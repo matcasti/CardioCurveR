@@ -1,7 +1,7 @@
 # Figures for the gallery on the home page of the website.
 # Run from the package root: Rscript data-raw/gallery.R
 devtools::load_all(quiet = TRUE)
-out <- "vignettes/articles/gallery"
+out <- "pkgdown/assets/gallery"
 dir.create(out, showWarnings = FALSE, recursive = TRUE)
 save <- function(p, name, w = 6, h = 3.6)
   ggplot2::ggsave(file.path(out, paste0(name, ".svg")), p, width = w, height = h)

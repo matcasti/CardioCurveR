@@ -73,7 +73,6 @@ footer:
     right: package
 
 template:
-  assets: vignettes/articles
   bootstrap: 5
   bslib:
     primary: "#3B4CC0"
