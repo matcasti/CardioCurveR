@@ -19,7 +19,6 @@ Description: Tools to analyse beat-to-beat R-R interval (RRi) recordings
     object.
 License: MIT + file LICENSE
 Suggests: 
-    cmdstanr,
     knitr,
     learnr,
     readxl,
@@ -50,4 +49,3 @@ LazyData: true
 LinkingTo: 
     Rcpp
 Config/Needs/website: rmarkdown
-Additional_repositories: https://stan-dev.r-universe.dev
