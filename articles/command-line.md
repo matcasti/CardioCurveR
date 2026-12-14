@@ -145,10 +145,10 @@ cardiocurver("fit", "exercise.csv", "--model", "dual-logistic", "--digits", "4",
 #> "exercise","exercise.csv","ok","",1727,1.506,"alpha",800.9,2.436,796.1,805.7
 #> "exercise","exercise.csv","ok","",1727,1.506,"beta",-380.8,5.354,-391.3,-370.3
 #> "exercise","exercise.csv","ok","",1727,1.506,"c",0.847,0.006889,0.8335,0.8605
-#> "exercise","exercise.csv","ok","",1727,1.506,"lambda",-2.969,0.1428,-3.249,-2.689
-#> "exercise","exercise.csv","ok","",1727,1.506,"phi",-1.998,0.08496,-2.164,-1.831
+#> "exercise","exercise.csv","ok","",1727,1.506,"lambda",-2.969,0.1429,-3.249,-2.689
+#> "exercise","exercise.csv","ok","",1727,1.506,"phi",-1.998,0.08495,-2.164,-1.831
 #> "exercise","exercise.csv","ok","",1727,1.506,"tau",6.008,0.01706,5.975,6.041
-#> "exercise","exercise.csv","ok","",1727,1.506,"delta",2.995,0.03371,2.929,3.061
+#> "exercise","exercise.csv","ok","",1727,1.506,"delta",2.995,0.03371,2.929,3.062
 cardiocurver("fit", "rest.csv", "--model", "ar", "--digits", "3", "--quiet")
 #> "id","source","status","message","n_total","artifact_pct","term","estimate"
 #> "rest","rest.csv","ok","",374,0,"vlf_power",3.48

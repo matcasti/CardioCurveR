@@ -50,16 +50,16 @@ cf <- fit_cohort(recs, design, progress = FALSE)
 cf
 #> <cohort_fit> dual-logistic model on 12 recordings (12 fitted)
 #>   design:    group, age
-#>   mean (SD): alpha 824 (29.1), beta -343 (21.7), c 0.849 (0.00509), lambda -3.02 (0.0764), phi -2.36 (0.803), tau 6.00 (0.00837), delta 2.99 (0.0159)
+#>   mean (SD): alpha 824 (29.1), beta -343 (21.7), c 0.849 (0.00509), lambda -3.02 (0.0762), phi -2.36 (0.803), tau 6.00 (0.00837), delta 2.99 (0.0159)
 head(as.data.frame(cf), 3)
 #>    id   group age    alpha      beta         c    lambda       phi      tau
-#> 1 P01 Control  58 800.3648 -326.7933 0.8555207 -2.968034 -1.596605 5.998872
-#> 2 P02 Control  61 835.4902 -342.9882 0.8448293 -2.913036 -1.602261 5.992099
-#> 3 P03 Control  72 852.5541 -376.9457 0.8490337 -2.994599 -1.613327 5.995684
+#> 1 P01 Control  58 800.3662 -326.7556 0.8554947 -2.968131 -1.596930 5.998774
+#> 2 P02 Control  61 835.4890 -342.9689 0.8448234 -2.913286 -1.602493 5.992067
+#> 3 P03 Control  72 852.5519 -376.9389 0.8490298 -2.994922 -1.613366 5.995693
 #>      delta
-#> 1 2.974585
-#> 2 2.982334
-#> 3 2.999068
+#> 1 2.974908
+#> 2 2.982487
+#> 3 2.999067
 ```
 
 Two figures show what was fitted: the mean curve of each group, and
@@ -99,19 +99,19 @@ cmp
 #> <group_comparison> linear model: value ~group + age
 #>  parameter term          estimate  95% CI                p      p (holm)
 #>  alpha     groupTraining 13.8      [-35.3, 62.9]         0.541  1.000   
-#>  alpha     age           -0.0366   [-3.38, 3.31]         0.981  1.000   
-#>  beta      groupTraining 28.3      [-2.25, 58.8]         0.066  0.394   
-#>  beta      age           -0.677    [-2.76, 1.40]         0.481  1.000   
-#>  c         groupTraining -0.000564 [-0.00911, 0.00798]   0.884  1.000   
-#>  c         age           -0.000148 [-0.000730, 0.000434] 0.579  1.000   
-#>  lambda    groupTraining -0.0721   [-0.193, 0.0483]      0.208  1.000   
-#>  lambda    age           0.00183   [-0.00637, 0.0100]    0.626  1.000   
+#>  alpha     age           -0.0357   [-3.38, 3.31]         0.981  1.000   
+#>  beta      groupTraining 28.3      [-2.25, 58.9]         0.066  0.394   
+#>  beta      age           -0.677    [-2.76, 1.40]         0.480  1.000   
+#>  c         groupTraining -0.000544 [-0.00908, 0.00799]   0.888  1.000   
+#>  c         age           -0.000151 [-0.000732, 0.000431] 0.572  1.000   
+#>  lambda    groupTraining -0.0724   [-0.192, 0.0476]      0.205  1.000   
+#>  lambda    age           0.00181   [-0.00637, 0.00998]   0.629  1.000   
 #>  phi       groupTraining -1.55     [-1.70, -1.40]        <0.001 <0.001  
-#>  phi       age           0.00310   [-0.00719, 0.0134]    0.513  1.000   
+#>  phi       age           0.00309   [-0.00720, 0.0134]    0.514  1.000   
 #>  tau       groupTraining -0.00431  [-0.0182, 0.00954]    0.499  1.000   
-#>  tau       age           0.000390  [-0.000553, 0.00133]  0.374  1.000   
-#>  delta     groupTraining 0.0130    [-0.00969, 0.0356]    0.228  1.000   
-#>  delta     age           0.000449  [-0.00109, 0.00199]   0.527  1.000
+#>  tau       age           0.000387  [-0.000556, 0.00133]  0.377  1.000   
+#>  delta     groupTraining 0.0130    [-0.00962, 0.0355]    0.226  1.000   
+#>  delta     age           0.000453  [-0.00109, 0.00199]   0.522  1.000
 ```
 
 The forest plot puts every difference on its own scale; filled points
@@ -146,8 +146,8 @@ compare_groups(pp, ~ session, random = ~ 1 | participant, parameters = c("phi", 
 #> <group_comparison> linear mixed model: value ~session, random ~1 | participant
 #>  parameter term        estimate 95% CI             p      p (holm)
 #>  phi       sessionpost -1.19    [-1.27, -1.11]     <0.001 <0.001  
-#>  tau       sessionpost -0.00422 [-0.0206, 0.0121]  0.536  0.536   
-#>  delta     sessionpost 0.0181   [-0.00628, 0.0424] 0.115  0.229
+#>  tau       sessionpost -0.00423 [-0.0206, 0.0121]  0.535  0.535   
+#>  delta     sessionpost 0.0181   [-0.00618, 0.0423] 0.114  0.227
 ```
 
 ## One mixed model for the whole study

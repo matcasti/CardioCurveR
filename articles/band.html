@@ -162,9 +162,9 @@ Morlet wavelet transform of the residuals. It takes a second or two.</p>
 <span><span class="va">band</span></span>
 <span><span class="co">#&gt; &lt;band_fit&gt; BAND model, two-stage maximum likelihood</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Timing   : tau = 6.008 min, delta = 2.988 min, lambda = -2.937 , phi = -1.957 </span></span>
-<span><span class="co">#&gt; Mean RR  : alpha = 803.66 , beta = -385.5 , c = 0.8377 </span></span>
-<span><span class="co">#&gt; SDNN     : alpha_s = 45.1 ms, f_s = -0.719 , c_s = 0.895 </span></span>
+<span><span class="co">#&gt; Timing   : tau = 6.008 min, delta = 2.988 min, lambda = -2.939 , phi = -1.958 </span></span>
+<span><span class="co">#&gt; Mean RR  : alpha = 803.64 , beta = -385.4 , c = 0.8378 </span></span>
+<span><span class="co">#&gt; SDNN     : alpha_s = 45.05 ms, f_s = -0.719 , c_s = 0.896 </span></span>
 <span><span class="co">#&gt; Coupling : c_c = 1 , R2 of shares = 0.488 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  band baseline perturbation</span></span>
@@ -198,16 +198,16 @@ end.</p>
 <span><span class="co">#&gt; BAND model: stage 1 (mean and SDNN)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;            Estimate  Std. Error z value</span></span>
-<span><span class="co">#&gt; alpha    8.0366e+02  2.3579e+00 340.842</span></span>
-<span><span class="co">#&gt; beta    -3.8550e+02  4.6304e+00 -83.254</span></span>
-<span><span class="co">#&gt; c        8.3774e-01  6.5813e-03 127.290</span></span>
-<span><span class="co">#&gt; lambda  -2.9366e+00  1.1062e-01 -26.547</span></span>
-<span><span class="co">#&gt; phi     -1.9574e+00  7.5998e-02 -25.756</span></span>
-<span><span class="co">#&gt; tau      6.0081e+00  1.3712e-02 438.162</span></span>
-<span><span class="co">#&gt; delta    2.9880e+00  2.7765e-02 107.618</span></span>
-<span><span class="co">#&gt; alpha_s  4.5104e+01  1.4629e+00  30.832</span></span>
-<span><span class="co">#&gt; f_s     -7.1947e-01  2.1158e-02 -34.004</span></span>
-<span><span class="co">#&gt; c_s      8.9504e-01  5.0674e-02  17.663</span></span>
+<span><span class="co">#&gt; alpha    8.0364e+02  2.3550e+00 341.252</span></span>
+<span><span class="co">#&gt; beta    -3.8540e+02  4.6215e+00 -83.394</span></span>
+<span><span class="co">#&gt; c        8.3778e-01  6.5773e-03 127.374</span></span>
+<span><span class="co">#&gt; lambda  -2.9393e+00  1.1068e-01 -26.557</span></span>
+<span><span class="co">#&gt; phi     -1.9581e+00  7.5966e-02 -25.776</span></span>
+<span><span class="co">#&gt; tau      6.0081e+00  1.3700e-02 438.556</span></span>
+<span><span class="co">#&gt; delta    2.9883e+00  2.7738e-02 107.734</span></span>
+<span><span class="co">#&gt; alpha_s  4.5051e+01  1.4589e+00  30.879</span></span>
+<span><span class="co">#&gt; f_s     -7.1864e-01  2.1202e-02 -33.894</span></span>
+<span><span class="co">#&gt; c_s      8.9617e-01  5.0733e-02  17.665</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; log-likelihood: -8573.34 on 1727 beats</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -228,10 +228,10 @@ protocol:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">band</span>, newdata <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">7.5</span>, <span class="fl">12</span>, <span class="fl">18</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   time     mean       sd        lf        hf</span></span>
-<span><span class="co">#&gt; 1  2.0 803.6623 45.10336 0.2996958 0.7003042</span></span>
-<span><span class="co">#&gt; 2  7.5 439.3205 14.52853 0.6960696 0.3039304</span></span>
-<span><span class="co">#&gt; 3 12.0 740.2122 41.61668 0.3008988 0.6991012</span></span>
-<span><span class="co">#&gt; 4 18.0 741.1123 41.69763 0.2997205 0.7002795</span></span></code></pre></div>
+<span><span class="co">#&gt; 1  2.0 803.6325 45.05064 0.2996987 0.7003013</span></span>
+<span><span class="co">#&gt; 2  7.5 439.3400 14.54446 0.6960628 0.3039372</span></span>
+<span><span class="co">#&gt; 3 12.0 740.2144 41.60847 0.3009000 0.6991000</span></span>
+<span><span class="co">#&gt; 4 18.0 741.1131 41.68923 0.2997234 0.7002766</span></span></code></pre></div>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">grid</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">band</span>, newdata <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">20</span>, by <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">grid</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">sd</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>

@@ -152,17 +152,17 @@ summary(fit)
 #> Optimization Method: L-BFGS-B 
 #> Estimated Parameters:
 #>          Estimate Std. Error z value Pr(>|z|)    
-#> alpha   798.35394    2.20126  362.68   <2e-16 ***
-#> beta   -437.84120   23.53061  -18.61   <2e-16 ***
-#> c         0.77010    0.01385   55.61   <2e-16 ***
-#> lambda   -3.10434    0.23766  -13.06   <2e-16 ***
-#> phi      -1.69123    0.16507  -10.25   <2e-16 ***
-#> tau       7.82484    0.03281  238.50   <2e-16 ***
-#> delta     2.25939    0.13261   17.04   <2e-16 ***
+#> alpha   798.38025    2.20121  362.70   <2e-16 ***
+#> beta   -437.93906   23.55704  -18.59   <2e-16 ***
+#> c         0.77010    0.01386   55.57   <2e-16 ***
+#> lambda   -3.10460    0.23772  -13.06   <2e-16 ***
+#> phi      -1.69047    0.16501  -10.24   <2e-16 ***
+#> tau       7.82487    0.03281  238.51   <2e-16 ***
+#> delta     2.25898    0.13272   17.02   <2e-16 ***
 #> (Sandwich standard errors; they ignore autocorrelation, see boot_RRi_parameters())
 #> 
 #> Objective Value (Huber loss): 2023122
-#> Residual Sum of Squares (RSS): 4653289 
+#> Residual Sum of Squares (RSS): 4653301 
 #> Total Sum of Squares (TSS): 27984687 
 #> R-squared: 0.8337 
 #> Root Mean Squared Error (RMSE): 48.2  ms 
@@ -192,7 +192,7 @@ feat <- dual_logistic_features(fit)
 round(feat[, c("baseline_rr", "nadir_rr", "nadir_time", "recovery_fraction",
                "drop_duration", "recovery_duration")], 2)
 #>   baseline_rr nadir_rr nadir_time recovery_fraction drop_duration
-#> 1      798.35   415.12       8.83              0.77          1.42
+#> 1      798.38   415.11       8.83              0.77          1.42
 #>   recovery_duration
 #> 1               2.6
 ```

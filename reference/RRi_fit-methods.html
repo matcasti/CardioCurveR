@@ -171,27 +171,27 @@ with <code>time</code>, <code>fit</code> and <code>se</code>.</p></li>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="estimate_RRi_curve.html">estimate_RRi_curve</a></span><span class="op">(</span><span class="va">sim_RRi</span><span class="op">$</span><span class="va">time</span>, <span class="va">sim_RRi</span><span class="op">$</span><span class="va">RRi_simulated</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       alpha        beta           c      lambda         phi         tau </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  800.307005 -400.357569    0.757533   -3.109080   -1.793352    5.975437 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       delta </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    3.016898 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        alpha         beta            c       lambda          phi          tau </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  800.3153847 -399.9679118    0.7572487   -3.1171098   -1.7977184    5.9745507 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        delta </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    3.0198442 </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>               2.5 %       97.5 %</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> alpha   795.4405982  805.1734111</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> beta   -423.2503223 -377.4648158</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> c         0.7383564    0.7767096</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> lambda   -3.5790270   -2.6391339</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> phi      -2.1183802   -1.4683235</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> tau       5.9134769    6.0373966</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> delta     2.8348680    3.1989290</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> alpha   795.4504571  805.1803123</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> beta   -422.7074072 -377.2284164</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> c         0.7381211    0.7763762</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> lambda   -3.5885662   -2.6456533</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> phi      -2.1237005   -1.4717363</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> tau       5.9128040    6.0362973</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> delta     2.8386853    3.2010031</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">fit</span>, newdata <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">20</span>, by <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span>, se.fit <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   time      fit       se</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  0.0 800.3070 2.482908</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  0.5 800.3071 2.482908</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  1.0 800.3071 2.482899</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  1.5 800.3071 2.482837</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  2.0 800.3064 2.482526</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  2.5 800.3015 2.481127</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  0.0 800.3154 2.482154</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  0.5 800.3154 2.482154</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  1.0 800.3155 2.482144</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  1.5 800.3155 2.482084</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  2.0 800.3148 2.481781</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  2.5 800.3100 2.480413</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit</span>, which <span class="op">=</span> <span class="st">"fit"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="RRi_fit-methods-1.png" alt="" width="768" height="528"></span>
 <span class="r-in"><span></span></span>
