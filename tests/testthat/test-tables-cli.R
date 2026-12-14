@@ -218,7 +218,8 @@ test_that("clean writes the cleaned series", {
 
 test_that("plot saves figures in several formats", {
   d <- tmp_dir(); a <- file.path(d, "a.csv"); b <- file.path(d, "sub", "b.csv")
-  jobs <- list(c(a, "rri", "png"), c(a, "psd", "pdf"), c(a, "ar", "svg"),
+  svg_ok <- isTRUE(capabilities("cairo"))
+  jobs <- list(c(a, "rri", "png"), c(a, "psd", "pdf"), c(a, "ar", if (svg_ok) "svg" else "pdf"),
                c(b, "fit", "png"), c(b, "hrr", "pdf"), c(a, "point-process", "pdf"))
   for (j in jobs) {
     f <- file.path(d, paste0(j[2], ".", j[3]))
@@ -280,8 +281,11 @@ test_that("the launcher is installed and runs", {
   msg2 <- capture.output(install_cli(d, overwrite = TRUE), type = "message")
   expect_match(msg2[1], "Installed")
   expect_error(install_cli(c("a", "b")), "single folder")
-  out <- system2(p, "version", stdout = TRUE, stderr = TRUE)
+  expect_match(readLines(p)[1], "^#!/usr/bin/env Rscript")
+  # run the launcher with this R's Rscript (R CMD check hides a bare `Rscript`)
+  rscript <- file.path(R.home("bin"), "Rscript")
+  out <- system2(rscript, c(shQuote(p), "version"), stdout = TRUE, stderr = TRUE)
   expect_match(out[1], "CardioCurveR")
-  st <- system2(p, "foo", stdout = FALSE, stderr = FALSE)
+  st <- system2(rscript, c(shQuote(p), "foo"), stdout = FALSE, stderr = FALSE)
   expect_identical(as.integer(st), 1L)
 })
