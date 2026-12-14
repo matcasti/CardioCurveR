@@ -1,0 +1,131 @@
+---
+title: "SPARK: fast and slow drives from RR intervals"
+description: "Reconstruct vagal-like and sympathetic-like drives of the pacemaker from beat-to-beat data."
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE, comment = "#>", dev = "svg", fig.ext = "svg",
+  out.width = "100%", fig.width = 8, fig.height = 3.8, message = FALSE
+)
+library(CardioCurveR)
+library(ggplot2)
+```
+
+SPARK treats the sinus node as an integrate-and-fire pacemaker whose rate is
+pushed by two hidden drives:
+
+$$\nu(t) = \nu_0 - x_p(t) + x_s(t)$$
+
+* $x_p$ is **fast** (time constant of seconds) and lowers the rate: a
+  *vagal-like* drive;
+* $x_s$ is **slow** (time constant of minutes) and raises it: a
+  *sympathetic-like* drive.
+
+Each drive is an Ornstein-Uhlenbeck process. A beat fires when the integrated
+rate reaches 1, so every RR interval is a noisy observation of the integral of
+both drives. `fit_spark()` reconstructs them with an exact Kalman filter,
+profiles $\nu_0$ and the variance exactly, and estimates the time constants by
+maximum a posteriori.
+
+> The drives are model-based reconstructions from RR intervals alone. Report
+> them as *vagal-like* and *sympathetic-like* states, not as measurements of
+> vagal or sympathetic activity or tone.
+
+## A recording with known drives
+
+`simulate_spark()` generates RR intervals from the model itself, so we can
+compare the reconstruction with the truth.
+
+```{r}
+sp <- simulate_spark(600, seed = 1)    # 10 minutes, true tau_p = 4 s, tau_s = 150 s
+sp
+```
+
+## Fitting
+
+```{r}
+fit <- fit_spark(sp)
+fit
+summary(fit)
+```
+
+The compiled filter makes a fit take well under a second for a 10-minute
+recording. `engine = "r"` runs the reference R implementation, which gives the
+same result and is useful for checking.
+
+## The reconstructed drives
+
+```{r, fig.height = 7}
+plot(fit)
+```
+
+* **Top**: observed RR and the filtered RR with its 95% band.
+* **Middle**: the two drives with 95% bands.
+* **Bottom**: the trajectory of the state over the stationary energy
+  landscape of the model.
+
+Because the data were simulated, we can lay the truth over the estimate:
+
+```{r, fig.height = 4.5}
+st <- spark_states(fit)
+truth <- sp[match(round(st$time, 6), round(sp$time, 6)), ]
+both <- rbind(
+  data.frame(time = st$time, drive = "vagal-like (x_p)", estimate = st$x_p,
+             lower = st$x_p_lower, upper = st$x_p_upper, truth = truth$x_p),
+  data.frame(time = st$time, drive = "sympathetic-like (x_s)", estimate = st$x_s,
+             lower = st$x_s_lower, upper = st$x_s_upper, truth = truth$x_s)
+)
+ggplot(both, aes(time)) +
+  geom_ribbon(aes(ymin = lower, ymax = upper), fill = cardio_colors()[["band"]], alpha = 0.6) +
+  geom_line(aes(y = truth), colour = "black", linewidth = 0.4) +
+  geom_line(aes(y = estimate), colour = cardio_colors()[["fit"]], linewidth = 0.7) +
+  facet_wrap(~drive, ncol = 1, scales = "free_y") +
+  labs(x = "Time (s)", y = "Drive (Hz)", title = "Reconstructed (blue, 95% band) and true (black) drives") +
+  theme_cardio()
+```
+
+## Checking the fit
+
+If the model describes the data, the standardized innovations are
+independent standard normal. `spark_diagnostics()` checks this with a
+Kolmogorov-Smirnov test on the probability-integral transform and with the
+partial autocorrelation.
+
+```{r, fig.height = 6}
+dg <- spark_diagnostics(fit)
+dg$ks
+plot(dg)
+```
+
+## Exercise and other perturbations
+
+Deterministic profiles can be added to each drive in the simulation, for
+example a vagal withdrawal and a slow sympathetic-like rise during exercise:
+
+```{r, fig.height = 7}
+withdrawal <- function(t) -0.25 * (t > 240 & t < 480)
+rise <- function(t) 0.2 * pmax(0, pmin(1, (t - 240) / 120)) * (t < 540)
+ex <- simulate_spark(780, m_p = withdrawal, m_s = rise, seed = 3)
+fit_ex <- fit_spark(ex)
+plot(fit_ex, which = c("fit", "drives"))
+```
+
+## Settings
+
+Priors and filter settings have their own constructors, so they can be
+printed, checked and reported:
+
+```{r}
+spark_priors()
+```
+
+Narrow or widen the prior on a time constant when your protocol says
+something about it, for example with paced breathing:
+
+```r
+fit_spark(x, priors = spark_priors(tau_p_bounds = c(2, 6)))
+```
+
+Clean your recording first (`clean_rri()`). Remaining large jumps are
+down-weighted by the artifact gate in `spark_control()`.

@@ -69,9 +69,9 @@ test_that("print.summary.boot_RRi_fit outputs expected text", {
 })
 
 test_that("plot.boot_RRi_fit produces density plots without error", {
-  # Since the plot method prints the plot, we can check that the output is invisible
-  expect_invisible(
-    suppressMessages(plot(dummy_obj))
-  )
+  p <- plot(dummy_obj)
+  expect_s3_class(p, "ggplot")
+  grDevices::pdf(NULL); on.exit(grDevices::dev.off())
+  expect_silent(print(p))
 })
 

@@ -7,7 +7,7 @@
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
-Automated and robust framework for analyzing R-R interval (RRi) signals using advanced nonlinear modeling and preprocessing techniques. The package implements a dual-logistic model to capture the rapid drop and subsequent recovery of RRi during exercise, as described by Castillo-Aguilar et al. (2025) \doi{10.1038/s41598-025-93654-6}. In addition, 'CardioCurveR' includes tools for filtering RRi signals using zero-phase Butterworth low-pass filtering and for cleaning ectopic beats via adaptive outlier replacement using local regression and robust statistics. These integrated methods preserve the dynamic features of RRi signals and facilitate accurate cardiovascular monitoring and clinical research.
+Tools to analyse beat-to-beat R-R interval (RRi) recordings from the raw file to the final results. Reads the exports of common heart rate monitors and electrocardiogram software in any unit, detects and corrects artifacts, filters, detrends and resamples the signal, and computes time-domain, frequency-domain (Welch, Lomb-Scargle and wavelet) and nonlinear heart rate variability indices. Implements the dual-logistic model of the drop and recovery of RRi during exercise described by Castillo-Aguilar et al. (2025) \doi{10.1038/s41598-025-93654-6}, with sandwich and block-bootstrap uncertainty, and models of exercise-related changes in the mean, variability and spectral composition of RRi (BAND), of fast and slow autonomic-like drives of an integrate-and-fire pacemaker (SPARK) and of departure from and return to rest (STATE). Whole studies can be processed in batch, and every figure is a customisable 'ggplot2' object.
 }
 \seealso{
 Useful links:
@@ -19,7 +19,7 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Mat<c3><ad>as Castillo-Aguilar \email{m99castillo@gmail.com} (\href{https://orcid.org/0000-0001-7291-247X}{ORCID}) [copyright holder]
+\strong{Maintainer}: Matías Castillo-Aguilar \email{m99castillo@gmail.com} (\href{https://orcid.org/0000-0001-7291-247X}{ORCID}) [copyright holder]
 
 }
 \keyword{internal}

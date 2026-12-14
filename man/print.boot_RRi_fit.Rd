@@ -21,3 +21,13 @@ Displays a concise summary of the bootstrap RRi model parameter estimates.
 The printed output shows the number of bootstrap replicates and a preview
 of the parameter estimates from the first few replicates.
 }
+\examples{
+\donttest{
+fit <- estimate_RRi_curve(as_rri(sim_RRi, time_unit = "min"))
+boot <- boot_RRi_parameters(fit, nboot = 50)
+boot
+summary(boot)
+plot(boot)
+}
+
+}

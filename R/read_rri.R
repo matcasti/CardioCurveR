@@ -6,8 +6,8 @@
 #' explicit. To read and process many files at once, see [rri_batch()].
 #'
 #' Supported layouts, detected automatically:
-#' * one value per line, with or without a header (Polar, Garmin, Elite HRV,
-#'   HRV4Training, Kubios RR exports);
+#' * one value per line, with or without a header (the plain RR export of most
+#'   chest straps and HRV apps);
 #' * all values on one line separated by commas, semicolons or spaces;
 #' * delimited tables (comma, semicolon, tab or space) with several columns; the
 #'   RR column is found by name (`RR`, `RRi`, `IBI`, `NN`, `RR-interval [ms]`,

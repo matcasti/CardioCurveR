@@ -13,17 +13,36 @@ navbar:
       icon: fa fa-fw fa-book
       text: Articles
       menu:
-      - text: External Articles
-      - text: Original Scientific Paper
+      - text: Visual tour
+        href: articles/visual-tour.html
+      - text: -------
+      - text: "Data and HRV"
+      - text: Data preparation
+        href: articles/data-preparation.html
+      - text: HRV analysis
+        href: articles/hrv-analysis.html
+      - text: Batch processing
+        href: articles/batch-processing.html
+      - text: -------
+      - text: "Models"
+      - text: Dual-logistic model
+        href: articles/dual-logistic.html
+      - text: "BAND: mean, variability and spectral shares"
+        href: articles/band.html
+      - text: "SPARK: fast and slow drives"
+        href: articles/spark.html
+      - text: "STATE: leaving and returning to rest"
+        href: articles/state.html
+      - text: -------
+      - text: "Figures"
+      - text: Figures for publication
+        href: articles/publication-plots.html
+      - text: -------
+      - text: "External"
+      - text: Original scientific paper
         href: https://www.nature.com/articles/s41598-025-93654-6
-      - text: Explainer Blog Post
+      - text: Explainer blog post
         href: https://doi.org/10.59350/qfn6w-qyt38
-      #- text: Title A2
-      #  href: articles/a2.html
-      #- text: -------
-      #- text: "Category B"
-      #- text: Article B1
-      #  href: articles/b1.html
     reference:
       icon: fab fa-r-project
       text: Documentation
@@ -58,26 +77,80 @@ template:
       <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
 
 reference:
-  - title: "About the Package"
+  - title: "About the package"
     contents:
-      - "CardioCurveR"
-  - title: "Core Modeling Functions"
+      - CardioCurveR-package
+      - CardioCurveR
+  - title: "Import"
+    desc: "Read files in any common format and unit, or convert data already in R."
     contents:
-      - matches("^dual_logistic$")
-      - matches("^estimate_RRi_curve$")
-  - title: "Signal Preprocessing"
+      - read_rri
+      - as_rri
+      - import_RRi_txt
+  - title: "Prepare"
+    desc: "Detect and correct artifacts, filter, detrend, resample and split recordings."
     contents:
-      - matches("^filter_signal$")
-      - matches("^clean_outlier$")
-  - title: "Bootstrap Analysis"
+      - clean_rri
+      - detect_artifacts
+      - correct_artifacts
+      - clean_outlier
+      - filter_signal
+      - detrend_rri
+      - resample_rri
+      - window_rri
+      - segment_rri
+  - title: "Heart rate variability"
     contents:
-      - matches("^boot_RRi_parameters$")
-  - title: "Simulated Data"
+      - hrv_metrics
+      - hrv_time
+      - hrv_frequency
+      - hrv_nonlinear
+      - hrv_windowed
+      - hrv_bands
+      - psd_rri
+      - cwt_rri
+  - title: "Dual-logistic model"
     contents:
-      - matches("^sim_RRi$")
-  - title: "Import RRi Data"
+      - dual_logistic
+      - dual_logistic_features
+      - estimate_RRi_curve
+      - RRi_fit-methods
+      - boot_RRi_parameters
+      - print.boot_RRi_fit
+      - summary.boot_RRi_fit
+      - print.summary.boot_RRi_fit
+      - plot.boot_RRi_fit
+  - title: "BAND"
     contents:
-      - matches("^import_RRi")
-  - title: "S3 Methods for Model Output"
+      - fit_band
+      - band_fit-methods
+      - band_stan_data
+  - title: "SPARK"
     contents:
-      - matches("^(print|summary|plot)\\.")
+      - fit_spark
+      - spark_fit-methods
+      - spark_states
+      - spark_diagnostics
+      - spark_priors
+      - spark_control
+      - simulate_spark
+  - title: "STATE"
+    contents:
+      - state_recovery
+      - state_params
+      - state_landscape
+      - simulate_state
+  - title: "Batch processing"
+    contents:
+      - rri_batch
+  - title: "Plots and theme"
+    contents:
+      - plot.rri
+      - plot.rri_psd
+      - plot.rri_cwt
+      - plot_poincare
+      - theme_cardio
+  - title: "Simulated data"
+    contents:
+      - simulate_rri
+      - sim_RRi

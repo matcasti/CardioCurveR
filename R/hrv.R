@@ -17,7 +17,7 @@
 #'   \item{sdsd}{Standard deviation of successive differences (ms).}
 #'   \item{nn50, pnn50, nn20, pnn20}{Count and percentage of successive
 #'     differences larger than 50 and 20 ms.}
-#'   \item{cvnn}{Coefficient of variation, `sdnn / mean_rr` (\%).}
+#'   \item{cvnn}{Coefficient of variation, `sdnn / mean_rr` (%).}
 #'   \item{mean_hr, sd_hr, min_hr, max_hr}{Instantaneous heart rate summary (bpm).}
 #'   \item{hti}{HRV triangular index: beats divided by the height of the NN
 #'     histogram with 7.8125 ms (1/128 s) bins.}
@@ -78,9 +78,9 @@ hrv_time <- function(x) {
 #'   `overlap`, `detrend`, `f_max`, `n_freq`).
 #'
 #' @returns A one-row data frame with, for each band `b`: `b_power` (ms^2),
-#'   `b_log` (natural log of the power), `b_rel` (\% of total power) and
+#'   `b_log` (natural log of the power), `b_rel` (% of total power) and
 #'   `b_peak` (Hz); plus `total_power` (ms^2, from the lowest to the highest band
-#'   limit), `lf_nu` and `hf_nu` (normalized units, \% of LF + HF) and `lf_hf`.
+#'   limit), `lf_nu` and `hf_nu` (normalized units, % of LF + HF) and `lf_hf`.
 #'
 #' @details
 #' Band power needs recordings long enough to contain several cycles of the

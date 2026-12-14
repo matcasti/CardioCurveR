@@ -16,7 +16,7 @@
 \item{...}{Unused.}
 }
 \value{
-Draws the plot and returns the \code{ggplot} invisibly.
+A \code{ggplot} object (drawn when printed).
 }
 \description{
 Plot a power spectral density

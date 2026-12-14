@@ -22,7 +22,7 @@ A one-row data frame with:
 \item{sdsd}{Standard deviation of successive differences (ms).}
 \item{nn50, pnn50, nn20, pnn20}{Count and percentage of successive
 differences larger than 50 and 20 ms.}
-\item{cvnn}{Coefficient of variation, \code{sdnn / mean_rr} (\\%).}
+\item{cvnn}{Coefficient of variation, \code{sdnn / mean_rr} (\%).}
 \item{mean_hr, sd_hr, min_hr, max_hr}{Instantaneous heart rate summary (bpm).}
 \item{hti}{HRV triangular index: beats divided by the height of the NN
 histogram with 7.8125 ms (1/128 s) bins.}

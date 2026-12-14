@@ -42,6 +42,7 @@
 #' # From a data frame
 #' as_rri(sim_RRi, time = sim_RRi$time, time_unit = "min")
 #'
+#' @aliases rri
 #' @export
 as_rri <- function(x, time = NULL, unit = c("auto", "ms", "s", "bpm"),
                    time_unit = c("s", "min"), column = NULL) {

@@ -1,7 +1,7 @@
 is_plot <- function(p) inherits(p, "ggplot") || inherits(p, "patchwork")
 draw <- function(expr) { grDevices::pdf(NULL); on.exit(grDevices::dev.off()); force(expr) }
 
-test_that("every plot method returns a modifiable plot invisibly", {
+test_that("every plot method returns a modifiable plot", {
   r <- suppressWarnings(clean_rri(as_rri(sim_RRi, time_unit = "min")))
   fit <- estimate_RRi_curve(sim_RRi$time, sim_RRi$RRi_simulated)
   plots <- draw(list(
@@ -10,7 +10,8 @@ test_that("every plot method returns a modifiable plot invisibly", {
     plot(suppressWarnings(fit_band(fit))), plot(simulate_state(5, seed = 1)),
     plot(state_recovery(r, rest_end = 200, challenge_end = 600))))
   expect_true(all(vapply(plots, is_plot, logical(1))))
-  expect_invisible(draw(plot(r)))
+  expect_visible(plot(r))
+  expect_silent(draw(print(plot(fit))))
   expect_s3_class(draw(plot(fit, which = "fit")) + ggplot2::theme_bw(), "ggplot")
   expect_true(is_plot(draw(plot(fit)) & ggplot2::theme_classic()))
 })

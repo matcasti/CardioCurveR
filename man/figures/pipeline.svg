@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7A7A8C"/>
+    </marker>
+  </defs>
+  <rect width="960" height="300" fill="#ffffff"/>
+  <!-- stage boxes -->
+  <g font-size="15" text-anchor="middle">
+    <rect x="20" y="40" width="200" height="220" rx="14" fill="#EEF0FB" stroke="#3B4CC0"/>
+    <text x="120" y="70" font-weight="bold" fill="#3B4CC0">1. Import</text>
+    <text x="120" y="105" font-family="monospace" font-size="13">read_rri()</text>
+    <text x="120" y="128" font-family="monospace" font-size="13">as_rri()</text>
+    <text x="120" y="151" font-family="monospace" font-size="13">simulate_rri()</text>
+    <text x="120" y="190" font-size="12" fill="#555">txt, csv, tsv, xlsx, gz,</text>
+    <text x="120" y="207" font-size="12" fill="#555">Polar .hrm, R-peak times;</text>
+    <text x="120" y="224" font-size="12" fill="#555">ms, s or bpm</text>
+
+    <rect x="255" y="40" width="200" height="220" rx="14" fill="#FDF3E1" stroke="#E69F00"/>
+    <text x="355" y="70" font-weight="bold" fill="#B37A00">2. Prepare</text>
+    <text x="355" y="105" font-family="monospace" font-size="13">clean_rri()</text>
+    <text x="355" y="128" font-family="monospace" font-size="13">detrend_rri()</text>
+    <text x="355" y="151" font-family="monospace" font-size="13">resample_rri()</text>
+    <text x="355" y="174" font-family="monospace" font-size="13">window_rri() / segment_rri()</text>
+    <text x="355" y="207" font-size="12" fill="#555">artifacts, trends,</text>
+    <text x="355" y="224" font-size="12" fill="#555">rest / exercise / recovery</text>
+
+    <rect x="490" y="40" width="210" height="220" rx="14" fill="#E3F1F8" stroke="#0072B2"/>
+    <text x="595" y="70" font-weight="bold" fill="#0072B2">3. Describe</text>
+    <text x="595" y="105" font-family="monospace" font-size="13">hrv_metrics()</text>
+    <text x="595" y="128" font-family="monospace" font-size="13">hrv_windowed()</text>
+    <text x="595" y="151" font-family="monospace" font-size="13">psd_rri() / cwt_rri()</text>
+    <text x="595" y="174" font-family="monospace" font-size="13">plot_poincare()</text>
+    <text x="595" y="207" font-size="12" fill="#555">time, frequency and</text>
+    <text x="595" y="224" font-size="12" fill="#555">nonlinear HRV</text>
+
+    <rect x="735" y="40" width="205" height="220" rx="14" fill="#FBE9E1" stroke="#D55E00"/>
+    <text x="837" y="70" font-weight="bold" fill="#D55E00">4. Model</text>
+    <text x="837" y="105" font-family="monospace" font-size="13">estimate_RRi_curve()</text>
+    <text x="837" y="128" font-family="monospace" font-size="13">fit_band()</text>
+    <text x="837" y="151" font-family="monospace" font-size="13">fit_spark()</text>
+    <text x="837" y="174" font-family="monospace" font-size="13">state_recovery()</text>
+    <text x="837" y="207" font-size="12" fill="#555">dual-logistic, BAND,</text>
+    <text x="837" y="224" font-size="12" fill="#555">SPARK, STATE</text>
+  </g>
+  <g stroke="#7A7A8C" stroke-width="2" marker-end="url(#a)">
+    <line x1="222" y1="150" x2="252" y2="150"/>
+    <line x1="457" y1="150" x2="487" y2="150"/>
+    <line x1="702" y1="150" x2="732" y2="150"/>
+  </g>
+  <text x="480" y="290" text-anchor="middle" font-size="13" fill="#555">Every step works on one recording or, with rri_batch(), on a whole folder. Every result has a plot() method.</text>
+</svg>

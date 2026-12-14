@@ -1,0 +1,110 @@
+---
+title: "A visual tour"
+description: "One recording from raw file to models, one picture per step."
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE, comment = "#>", dev = "svg", fig.ext = "svg",
+  out.width = "100%", fig.width = 8, fig.height = 4, message = FALSE
+)
+```
+
+This page follows one recording through the whole package. Each step is one
+or two lines of code and one picture, so you can skim the figures first and
+come back for the code.
+
+![The CardioCurveR workflow: import, prepare, describe and model.](pipeline.svg)
+
+```{r}
+library(CardioCurveR)
+```
+
+## 1. Get a recording
+
+`read_rri()` reads your own files (see *Reading and preparing data*). Here we
+simulate a 20-minute session with a rest, an exercise bout and a recovery, plus
+1% of ectopic and missed beats so there is something to clean.
+
+```{r}
+rr <- simulate_rri(seed = 2025)
+rr
+plot(rr)
+```
+
+## 2. Clean it
+
+`clean_rri()` finds artifacts with three rules (physiological range, change
+from the last good beat, and a robust local deviation) and interpolates them.
+The plot shows each original value (x) and its correction (dot).
+
+```{r}
+rr_clean <- clean_rri(rr)
+plot(rr_clean)
+```
+
+## 3. Describe the variability
+
+```{r}
+rest <- window_rri(rr_clean, from = 0, to = 5)  # first 5 minutes
+hrv_metrics(rest)[, c("mean_rr", "sdnn", "rmssd", "lf_nu", "hf_nu", "sd1", "dfa_alpha1")]
+```
+
+The spectrum and the Poincaré plot of the resting segment:
+
+```{r, fig.height = 3.5}
+plot(psd_rri(rest))
+```
+
+```{r, fig.width = 4.5, fig.height = 4.5, out.width = "60%"}
+plot_poincare(rest)
+```
+
+Over the whole session, a wavelet transform shows *when* each frequency band
+carries power. The shaded area is the cone of influence, where edge effects
+make the estimate unreliable.
+
+```{r, fig.height = 3.8}
+plot(cwt_rri(rr_clean))
+```
+
+## 4. Model the response
+
+The dual-logistic model describes the drop of RR at the start of exercise and
+its recovery with seven interpretable parameters.
+
+```{r}
+fit <- estimate_RRi_curve(rr_clean)
+fit
+plot(fit)
+```
+
+BAND extends it to the variability: the SDNN and the spectral composition follow
+the same timing as the mean.
+
+```{r, fig.height = 6}
+band <- fit_band(fit)
+plot(band)
+```
+
+## 5. Many recordings at once
+
+The same pipeline runs over a folder with `rri_batch()`, which reads each file,
+cleans it and returns one tidy table:
+
+```r
+results <- rri_batch("data/recordings/", fun = hrv_metrics, workers = 4)
+```
+
+## Where to go next
+
+| I want to... | Read |
+|---|---|
+| read my files, fix units, clean artifacts, cut segments | *Reading and preparing data* |
+| compute HRV indices, spectra, windows | *HRV analysis* |
+| fit the exercise response | *The dual-logistic model* |
+| model variability and spectrum over time | *BAND* |
+| separate fast and slow drives | *SPARK* |
+| quantify recovery and resilience | *STATE* |
+| process hundreds of files | *Batch processing* |
+| prepare figures for a paper | *Publication-ready plots* |

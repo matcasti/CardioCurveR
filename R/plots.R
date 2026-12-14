@@ -8,7 +8,7 @@
 #' @param y Plot RR intervals (`"rr"`, ms) or heart rate (`"hr"`, bpm).
 #' @param ... Unused.
 #'
-#' @returns Draws the plot and returns the `ggplot` object invisibly, so it can
+#' @returns A `ggplot` object, drawn when printed, so it can
 #'   be modified (see [theme_cardio()]).
 #'
 #' @examples
@@ -49,7 +49,7 @@ plot.rri <- function(x, y = c("rr", "hr"), ...) {
 #' @param bands Bands to shade, see [hrv_bands()]; `NULL` for none.
 #' @param log Use a logarithmic power axis.
 #' @param ... Unused.
-#' @returns Draws the plot and returns the `ggplot` invisibly.
+#' @returns A `ggplot` object (drawn when printed).
 #' @examples
 #' psd <- psd_rri(as_rri(sim_RRi, time_unit = "min"))
 #' plot(psd)
@@ -89,7 +89,7 @@ plot.rri_psd <- function(x, bands = hrv_bands(), log = FALSE, ...) {
 #' @param bands Band limits drawn as horizontal lines; `NULL` for none.
 #' @param log Colour by log10 power.
 #' @param ... Unused.
-#' @returns Draws the plot and returns the `ggplot` invisibly.
+#' @returns A `ggplot` object (drawn when printed).
 #' @examples
 #' w <- cwt_rri(as_rri(sim_RRi, time_unit = "min"), f_max = 0.5)
 #' plot(w)
@@ -127,7 +127,7 @@ plot.rri_cwt <- function(x, bands = hrv_bands(), log = TRUE, ...) {
 #'
 #' @param x An `rri` object, data frame or numeric vector of RR intervals (ms).
 #' @param ellipse Draw the SD1/SD2 ellipse and its axes.
-#' @returns Draws the plot and returns the `ggplot` invisibly.
+#' @returns A `ggplot` object (drawn when printed).
 #' @examples
 #' plot_poincare(as_rri(sim_RRi, time_unit = "min"))
 #' @export

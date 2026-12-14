@@ -4,26 +4,39 @@
 \alias{CardioCurveR}
 \title{CardioCurveR: Nonlinear Modeling and Preprocessing of R-R Interval Dynamics}
 \description{
-CardioCurveR provides an automated and robust framework for analyzing R-R interval (RRi)
-signals using advanced nonlinear modeling and preprocessing techniques. The package implements a
-dual-logistic model to capture both the rapid drop in RRi during exercise and the subsequent recovery
-phase, following the methodology described by Castillo-Aguilar et al. (2025):
+CardioCurveR takes beat-to-beat RR intervals from the raw file to the final
+results in four steps.
 }
 \details{
+\itemize{
+\item \strong{Import}: \code{\link[=read_rri]{read_rri()}} reads text, CSV, Polar \code{.hrm}, Excel, R-peak and
+heart-rate exports in any unit; \code{\link[=as_rri]{as_rri()}} converts data already in R.
+\item \strong{Prepare}: \code{\link[=clean_rri]{clean_rri()}} detects and corrects artifacts;
+\code{\link[=filter_signal]{filter_signal()}}, \code{\link[=detrend_rri]{detrend_rri()}}, \code{\link[=resample_rri]{resample_rri()}}, \code{\link[=window_rri]{window_rri()}} and
+\code{\link[=segment_rri]{segment_rri()}} filter, detrend, resample and split recordings.
+\item \strong{Describe}: \code{\link[=hrv_metrics]{hrv_metrics()}} gives time, frequency and nonlinear HRV
+indices; \code{\link[=psd_rri]{psd_rri()}}, \code{\link[=cwt_rri]{cwt_rri()}} and \code{\link[=hrv_windowed]{hrv_windowed()}} follow them over
+frequency and time.
+\item \strong{Model}: the dual-logistic model of exercise and recovery
+(\code{\link[=estimate_RRi_curve]{estimate_RRi_curve()}}, Castillo-Aguilar et al., 2025), BAND
+(\code{\link[=fit_band]{fit_band()}}), SPARK (\code{\link[=fit_spark]{fit_spark()}}) and STATE (\code{\link[=state_recovery]{state_recovery()}}).
+}
+
+\code{\link[=rri_batch]{rri_batch()}} runs any of these over a folder or a list of recordings, and
+every plot is a \code{ggplot} styled with \code{\link[=theme_cardio]{theme_cardio()}}.
+
+The dual-logistic model is
 \deqn{
 RRi(t) = \alpha + \frac{\beta}{1 + e^{\lambda (t-\tau)}} + \frac{-c \cdot \beta}{1 + e^{\phi (t-\tau-\delta)}}
 }
-
-In this model, \eqn{\alpha} denotes the baseline RRi, \eqn{\beta} controls the amplitude of the drop,
-\eqn{\lambda} and \eqn{\tau} modulate the drop phase, and \eqn{c}, \eqn{\phi}, and \eqn{\delta} govern the recovery
-dynamics.
-
-In addition to parameter estimation, CardioCurveR offers state-of-the-art signal preprocessing tools:
-
-CardioCurveR cleans RRi signals by applying zero-phase Butterworth low-pass filtering to remove high-frequency
-noise while preserving the signal phase. It further employs adaptive outlier replacement, using local regression
-(LOESS) and robust statistics, to identify and correct ectopic beats without "chopping" dynamic signal features.
-
-These methods ensure that the intrinsic dynamics of RRi signals are maintained, supporting accurate cardiovascular
-monitoring and facilitating clinical research.
+where \eqn{\alpha} is the baseline RR interval, \eqn{\beta} the amplitude of the
+drop, \eqn{\lambda} and \eqn{\tau} its rate and timing, and \eqn{c},
+\eqn{\phi} and \eqn{\delta} the proportion, rate and delay of the recovery.
+}
+\references{
+Castillo-Aguilar, M., Mabe-Castro, D., Medina, D., &
+Núñez-Espinosa, C. (2025). Enhancing cardiovascular monitoring: a
+non-linear model for characterizing RR interval fluctuations in exercise
+and recovery. \emph{Scientific Reports}, 15, 8628.
+\doi{10.1038/s41598-025-93654-6}
 }

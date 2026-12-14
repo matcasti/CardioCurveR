@@ -1,0 +1,152 @@
+---
+title: "The dual-logistic model"
+description: "What each parameter does, how to fit it robustly, and how to report its uncertainty."
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE, comment = "#>", dev = "svg", fig.ext = "svg",
+  out.width = "100%", fig.width = 8, fig.height = 3.8, message = FALSE
+)
+library(CardioCurveR)
+library(ggplot2)
+```
+
+During exercise RR intervals fall and during recovery they rise again. The
+dual-logistic model (Castillo-Aguilar et al., 2025, *Scientific Reports*)
+describes this with two logistic curves:
+
+$$
+RRi(t) = \alpha + \frac{\beta}{1 + e^{\lambda (t - \tau)}}
+- \frac{c\,\beta}{1 + e^{\phi (t - \tau - \delta)}}
+$$
+
+## What each parameter does
+
+| Parameter | Meaning | Typical value |
+|---|---|---|
+| `alpha` | resting RR (ms) | 700-1000 |
+| `beta` | size of the drop (ms, negative) | -200 to -500 |
+| `c` | share of the drop recovered | 0.6-1 |
+| `lambda` | steepness of the drop (1/min, negative) | -1 to -5 |
+| `phi` | steepness of the recovery (1/min, negative) | -0.5 to -3 |
+| `tau` | time of the drop (min) | protocol |
+| `delta` | delay from the drop to the recovery (min) | protocol |
+
+The panels below change one parameter at a time around a reference curve
+(black), so you can see what each one controls.
+
+```{r, fig.height = 6}
+t <- seq(0, 20, by = 0.05)
+ref <- c(alpha = 800, beta = -380, c = 0.85, lambda = -3, phi = -2, tau = 6, delta = 3)
+vary <- list(alpha = c(700, 900), beta = c(-250, -500), c = c(0.6, 1),
+             lambda = c(-1, -8), phi = c(-0.7, -5), delta = c(2, 5))
+curves <- do.call(rbind, lapply(names(vary), function(nm) {
+  do.call(rbind, lapply(vary[[nm]], function(v) {
+    p <- ref; p[[nm]] <- v
+    data.frame(t = t, RRi = dual_logistic(t, p), parameter = nm,
+               value = format(v), level = if (v == vary[[nm]][1]) "low" else "high")
+  }))
+}))
+curves$parameter <- factor(curves$parameter, names(vary))
+reference <- data.frame(t = t, RRi = dual_logistic(t, ref))
+
+ggplot(curves, aes(t, RRi)) +
+  geom_line(data = reference, colour = "black", linewidth = 0.4) +
+  geom_line(aes(colour = level), linewidth = 0.9) +
+  facet_wrap(~parameter, ncol = 3, labeller = label_both) +
+  scale_colour_manual(values = unname(cardio_colors()[c("hf", "sympathetic")])) +
+  labs(x = "Time (min)", y = "RR interval (ms)", colour = NULL) +
+  theme_cardio()
+```
+
+## Fitting
+
+`estimate_RRi_curve()` takes an `rri` object, a data frame or two vectors.
+Time is in minutes.
+
+```{r}
+rr <- clean_rri(simulate_rri(seed = 3))
+fit <- estimate_RRi_curve(rr)
+summary(fit)
+```
+
+```{r, fig.height = 6.5}
+plot(fit)
+```
+
+What happens under the hood, and why it matters:
+
+* **Huber loss** (default, `loss = "huber"`): beats far from the curve count
+  linearly instead of quadratically, so a few remaining artifacts do not pull
+  the fit. Use `loss = "l2"` for ordinary least squares.
+* **Analytic gradient** and **multiple starts** (`n_starts = 10`, spread over
+  the bounds with a Halton sequence): the optimizer converges fast and is much
+  less likely to stop in a local minimum.
+* **Sandwich standard errors** in `summary()` and `vcov()`: valid under
+  heteroscedastic residuals, but optimistic for autocorrelated beat-to-beat
+  data. For reporting, use the block bootstrap below.
+
+Bounds and starting values can be changed for unusual protocols:
+
+```{r}
+fit_long <- estimate_RRi_curve(rr, upper_lim = c(alpha = 1500, beta = 0, c = 2,
+                                                 lambda = 0, phi = 0, tau = 20, delta = 20))
+round(coef(fit_long), 3)
+```
+
+## Features for reporting
+
+`dual_logistic_features()` turns the parameters into quantities that are
+easy to read in a table: the nadir and when it happens, how much of the drop
+is recovered, and the maximum rates of change.
+
+```{r}
+t(round(dual_logistic_features(fit), 2))
+```
+
+```{r}
+f <- dual_logistic_features(fit)
+plot(fit, which = "fit") +
+  geom_vline(xintercept = c(f$drop_time, f$recovery_time), linetype = 2, colour = "grey40") +
+  annotate("point", x = f$nadir_time, y = f$nadir_rr, size = 3,
+           colour = cardio_colors()[["sympathetic"]]) +
+  annotate("text", x = f$nadir_time, y = f$nadir_rr - 40,
+           label = sprintf("nadir %.0f ms at %.1f min", f$nadir_rr, f$nadir_time))
+```
+
+## Uncertainty with the bootstrap
+
+`boot_RRi_parameters()` refits the model on resampled data. The block
+bootstrap (`type = "block"`) resamples blocks of residuals and keeps their
+autocorrelation, so its intervals are the ones to report.
+
+```{r}
+set.seed(1)
+boot <- boot_RRi_parameters(fit, nboot = 200, type = "block")
+summary(boot)
+```
+
+```{r, fig.height = 4.5}
+plot(boot)
+```
+
+## Several subjects
+
+Fit each recording and stack the estimates, or let `rri_batch()` do it for a
+folder (see *Batch processing*):
+
+```{r}
+subjects <- lapply(1:4, function(i) clean_rri(simulate_rri(seed = 100 + i)))
+names(subjects) <- paste0("S", 1:4)
+estimates <- rri_batch(subjects, fun = function(x) coef(estimate_RRi_curve(x)),
+                       clean = FALSE)
+estimates[, c("id", "alpha", "beta", "c", "tau", "delta")]
+```
+
+## Reference
+
+Castillo-Aguilar, M., Mabe-Castro, D., Medina, D., & Núñez-Espinosa, C. (2025). Enhancing
+cardiovascular monitoring: a non-linear model for characterizing RR interval
+fluctuations in exercise and recovery. *Scientific Reports*, 15, 8628.
+<https://doi.org/10.1038/s41598-025-93654-6>

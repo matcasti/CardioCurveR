@@ -21,5 +21,15 @@ A list with summary statistics for each parameter.
 \description{
 Computes summary statistics for each estimated parameter across the
 bootstrap replicates. For each parameter, the summary includes the mean,
-standard deviation, and the 2.5\\%, 50\\%, and 97.5\\% quantiles.
+standard deviation, and the 2.5\%, 50\%, and 97.5\% quantiles.
+}
+\examples{
+\donttest{
+fit <- estimate_RRi_curve(as_rri(sim_RRi, time_unit = "min"))
+boot <- boot_RRi_parameters(fit, nboot = 50)
+boot
+summary(boot)
+plot(boot)
+}
+
 }

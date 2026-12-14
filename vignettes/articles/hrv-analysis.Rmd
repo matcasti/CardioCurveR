@@ -1,0 +1,131 @@
+---
+title: "HRV analysis"
+description: "Time-domain, frequency-domain and nonlinear indices, spectra, wavelets and sliding windows."
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE, comment = "#>", dev = "svg", fig.ext = "svg",
+  out.width = "100%", fig.width = 8, fig.height = 3.5, message = FALSE
+)
+library(CardioCurveR)
+library(ggplot2)
+```
+
+```{r}
+rr <- clean_rri(simulate_rri(seed = 11))
+rest <- window_rri(rr, from = 0, to = 5)
+```
+
+## All indices in one call
+
+`hrv_metrics()` returns one row with the time-domain, frequency-domain and
+nonlinear indices. Use `domains` to pick what you need.
+
+```{r}
+m <- hrv_metrics(rest)
+t(round(m, 3))
+```
+
+| Domain | Function | Main indices |
+|---|---|---|
+| Time | `hrv_time()` | mean RR and HR, SDNN, RMSSD, pNN50, pNN20, HRV triangular index |
+| Frequency | `hrv_frequency()` | VLF, LF, HF power (ms², log, relative, peak), LF/HF, normalized units |
+| Nonlinear | `hrv_nonlinear()` | SD1, SD2, ellipse area, sample entropy, DFA α1 and α2 |
+
+Band limits follow the Task Force (1996) and can be changed for animals,
+children or controlled breathing with `hrv_bands()`:
+
+```{r}
+hrv_frequency(rest, bands = hrv_bands(hf = c(0.15, 0.5)))[, c("lf_nu", "hf_nu", "lf_hf")]
+```
+
+## Spectrum
+
+`psd_rri()` estimates the power spectral density with Welch's method on the
+resampled series (default) or with the Lomb-Scargle periodogram on the raw
+beat times (`method = "lomb"`), which needs no interpolation.
+
+```{r}
+p_welch <- psd_rri(rest)
+p_lomb <- psd_rri(rest, method = "lomb")
+plot(p_welch)
+```
+
+```{r}
+plot(p_lomb, log = TRUE) + ggtitle("Lomb-Scargle periodogram (log scale)")
+```
+
+The breathing peak at 0.25 Hz sits in the HF band, as it should for a person
+breathing 15 times a minute.
+
+## Poincaré plot
+
+Each beat against the next. SD1 (across the identity line) reflects
+short-term variability and SD2 (along it) longer-term variability.
+
+```{r, fig.width = 9, fig.height = 4.5}
+library(patchwork)
+plot_poincare(rest) + ggtitle("Rest") |
+  plot_poincare(window_rri(rr, 6, 8)) + ggtitle("Exercise")
+```
+
+## Time-frequency view
+
+Exercise is not stationary, so a single spectrum hides what happens. The
+continuous wavelet transform (`cwt_rri()`, Morlet, Torrence & Compo 1998)
+shows the power of each frequency over time. The shaded area is the cone of
+influence: values there are affected by the edges of the recording.
+
+```{r, fig.height = 4}
+w <- cwt_rri(rr)
+plot(w)
+```
+
+## Indices over time
+
+`hrv_windowed()` slides a window over the recording and returns one row per
+window, ready to plot. Window and step are in seconds.
+
+```{r}
+win <- hrv_windowed(rr, window = 60, step = 15, domains = c("time", "nonlinear"))
+head(win[, c("start", "mid", "rmssd", "sdnn", "sd1", "dfa_alpha1")])
+```
+
+```{r, fig.height = 4.5}
+long <- rbind(
+  data.frame(time = win$mid, value = win$rmssd, index = "RMSSD (ms)"),
+  data.frame(time = win$mid, value = win$mean_rr, index = "Mean RR (ms)"),
+  data.frame(time = win$mid, value = win$dfa_alpha1, index = "DFA alpha1")
+)
+ggplot(long, aes(time, value)) +
+  annotate("rect", xmin = 6, xmax = 9, ymin = -Inf, ymax = Inf, alpha = 0.12,
+           fill = cardio_colors()[["sympathetic"]]) +
+  geom_line(colour = cardio_colors()[["fit"]], linewidth = 0.8) +
+  facet_wrap(~index, ncol = 1, scales = "free_y") +
+  labs(x = "Time (min)", y = NULL,
+       title = "One-minute windows every 15 s", subtitle = "Shaded: exercise") +
+  theme_cardio()
+```
+
+## Comparing conditions
+
+Because every function returns a data frame, comparing phases or subjects is a
+`rbind()` away:
+
+```{r}
+phase_metrics <- lapply(list(rest = c(0, 5), exercise = c(6, 9), recovery = c(14, 19)),
+                        function(w) hrv_metrics(window_rri(rr, w[1], w[2]),
+                                                domains = c("time", "nonlinear")))
+round(do.call(rbind, phase_metrics)[, c("mean_rr", "rmssd", "sdnn", "sd1", "dfa_alpha1")], 2)
+```
+
+## Good practice
+
+* Clean first (*Reading and preparing data*), and report the share of
+  corrected beats.
+* Use segments of at least 2 minutes for HF and 5 minutes for LF power; the
+  functions return `NA` for bands the segment is too short to resolve.
+* Compare indices from segments of the same length.
+* For changes over time, prefer `hrv_windowed()`, the wavelet transform or the
+  BAND model to a single spectrum of a non-stationary recording.

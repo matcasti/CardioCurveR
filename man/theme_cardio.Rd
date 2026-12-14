@@ -23,9 +23,11 @@ A clean \code{ggplot2} theme used by every plot in the package, and the colour
 palette that goes with it.
 }
 \details{
-Every \code{plot()} method in CardioCurveR draws the figure and returns it
-invisibly as a \code{ggplot} (one panel) or a \code{patchwork} object (several
-panels), so it can be adjusted for publication:
+Every \code{plot()} method in CardioCurveR returns a \code{ggplot} (one panel) or a
+\code{patchwork} object (several panels). As with any \code{ggplot}, the figure is
+drawn when the object is printed (automatically at the console; use
+\code{print(plot(x))} inside loops and functions), and it can be adjusted for
+publication before it is drawn:
 \itemize{
 \item one panel: \code{p + ggplot2::theme_bw(base_size = 9)}, \code{p + ggplot2::labs(...)};
 \item every panel at once: \code{p & ggplot2::theme_classic(base_size = 9)};

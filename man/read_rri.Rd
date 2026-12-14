@@ -49,8 +49,8 @@ explicit. To read and process many files at once, see \code{\link[=rri_batch]{rr
 \details{
 Supported layouts, detected automatically:
 \itemize{
-\item one value per line, with or without a header (Polar, Garmin, Elite HRV,
-HRV4Training, Kubios RR exports);
+\item one value per line, with or without a header (the plain RR export of most
+chest straps and HRV apps);
 \item all values on one line separated by commas, semicolons or spaces;
 \item delimited tables (comma, semicolon, tab or space) with several columns; the
 RR column is found by name (\code{RR}, \code{RRi}, \code{IBI}, \code{NN}, \code{RR-interval [ms]},

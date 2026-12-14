@@ -16,7 +16,7 @@
 \item{...}{Unused.}
 }
 \value{
-Draws the plot and returns the \code{ggplot} invisibly.
+A \code{ggplot} object (drawn when printed).
 }
 \description{
 Time-frequency power of an \code{rri_cwt} object from \code{\link[=cwt_rri]{cwt_rri()}}. The region

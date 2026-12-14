@@ -47,3 +47,13 @@ test_that("band_stan_data matches the Stan data block", {
   expect_true(file.exists(system.file("stan", "band.stan", package = "CardioCurveR")))
   expect_error(band_stan_data(sim_RRi, bands = hrv_bands(vlf = NULL)), "three")
 })
+
+test_that("BAND band shares are proper shares and warn when extrapolated", {
+  rr <- suppressWarnings(clean_rri(simulate_rri(seed = 5)))
+  b <- fit_band(rr)
+  sh <- b$shares[b$shares$used, grep("^observed_", names(b$shares))]
+  expect_equal(unname(rowSums(sh)), rep(1, nrow(sh)), tolerance = 1e-10)
+  expect_true(all(unlist(b$coupling[c("base", "pert")]) > -0.05))
+  short <- window_rri(rr, 4.5, 9)
+  expect_warning(fit_band(short, bands = hrv_bands()), "extrapolated|cone of influence")
+})

@@ -44,7 +44,7 @@
 
 \item{which}{For \code{plot()}: any of \code{"fit"}, \code{"residuals"} and \code{"histogram"}.}
 
-\item{band}{Draw the 95\\% confidence band of the curve in the \code{"fit"} panel
+\item{band}{Draw the 95\% confidence band of the curve in the \code{"fit"} panel
 (needs a covariance matrix).}
 
 \item{parm, level}{For \code{confint()}: parameters and confidence level.}
@@ -60,7 +60,7 @@ with a \code{time} column. Defaults to the fitted times.}
 \item \code{summary()} returns a \code{summary.RRi_fit} list with the parameters, a
 \code{coefficients} table (estimate, standard error, z and p value), RSS, TSS,
 \code{R_squared}, RMSE, MAPE, \code{n} and the convergence code.
-\item \code{plot()} draws the selected panels and returns the plot invisibly.
+\item \code{plot()} returns the selected panels as a \code{ggplot}/\code{patchwork} object (drawn when printed).
 \item \code{coef()}, \code{vcov()}, \code{fitted()}, \code{residuals()} and \code{nobs()} return the
 usual quantities.
 \item \code{confint()} returns a matrix of Wald intervals (see

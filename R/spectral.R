@@ -184,7 +184,7 @@ psd_rri <- function(x, method = c("welch", "lomb"), fs = 4, window = 120,
 #' @param omega0 Morlet nondimensional frequency (default 6).
 #' @param dj Scale resolution in octaves (default 1/12).
 #' @param f_min,f_max Frequency range (Hz) of the scales. With `f_min = NULL`
-#'   the largest scale is 17\% of the series length (Torrence & Compo, 1998);
+#'   the largest scale is 17% of the series length (Torrence & Compo, 1998);
 #'   with `f_max = NULL` the smallest scale is twice the sampling interval.
 #' @param signal `"rr"` (default, ms) or `"hr"` (Hz).
 #'
@@ -268,7 +268,7 @@ cwt_rri <- function(x, fs = 4, omega0 = 6, dj = 1 / 12, f_min = NULL, f_max = 0.
   shares <- vapply(bands, function(b) {
     i <- w$freq >= b[1] & w$freq < b[2]
     if (!any(i)) return(rep(NA_real_, ncol(w$power)))
-    colSums(w$power[i, , drop = FALSE])
+    colSums(w$power[i, , drop = FALSE] / w$scale[i])
   }, numeric(ncol(w$power)))
   shares <- matrix(shares, ncol = length(bands), dimnames = list(NULL, names(bands)))
   shares / rowSums(shares)

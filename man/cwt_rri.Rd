@@ -25,7 +25,7 @@ With \code{signal = "hr"} the transform uses the heart rate in Hz (1000 / RRi).}
 \item{dj}{Scale resolution in octaves (default 1/12).}
 
 \item{f_min, f_max}{Frequency range (Hz) of the scales. With \code{f_min = NULL}
-the largest scale is 17\\% of the series length (Torrence & Compo, 1998);
+the largest scale is 17\% of the series length (Torrence & Compo, 1998);
 with \code{f_max = NULL} the smallest scale is twice the sampling interval.}
 
 \item{signal}{\code{"rr"} (default, ms) or \code{"hr"} (Hz).}

@@ -3,9 +3,11 @@
 #' A clean `ggplot2` theme used by every plot in the package, and the colour
 #' palette that goes with it.
 #'
-#' Every `plot()` method in CardioCurveR draws the figure and returns it
-#' invisibly as a `ggplot` (one panel) or a `patchwork` object (several
-#' panels), so it can be adjusted for publication:
+#' Every `plot()` method in CardioCurveR returns a `ggplot` (one panel) or a
+#' `patchwork` object (several panels). As with any `ggplot`, the figure is
+#' drawn when the object is printed (automatically at the console; use
+#' `print(plot(x))` inside loops and functions), and it can be adjusted for
+#' publication before it is drawn:
 #'
 #' * one panel: `p + ggplot2::theme_bw(base_size = 9)`, `p + ggplot2::labs(...)`;
 #' * every panel at once: `p & ggplot2::theme_classic(base_size = 9)`;
@@ -69,9 +71,6 @@ cardio_colors <- function() {
   patchwork::wrap_plots(plots, ncol = ncol)
 }
 
-#' Print a plot and return it invisibly, so it can be modified and saved.
+#' Return a plot like ggplot2 does: drawn when printed, so it can be modified first.
 #' @noRd
-.draw <- function(p) {
-  print(p)
-  invisible(p)
-}
+.draw <- function(p) p

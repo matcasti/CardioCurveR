@@ -14,7 +14,7 @@
 \item{...}{Unused.}
 }
 \value{
-Draws the plot and returns the \code{ggplot} object invisibly, so it can
+A \code{ggplot} object, drawn when printed, so it can
 be modified (see \code{\link[=theme_cardio]{theme_cardio()}}).
 }
 \description{

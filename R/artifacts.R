@@ -10,7 +10,7 @@
 #'   \describe{
 #'     \item{`"range"`}{Absolute limits: intervals outside `range` (ms).}
 #'     \item{`"percent"`}{Relative change from the last accepted beat larger
-#'       than `percent` (Malik et al., 1996; 20\% by default). Comparing with the
+#'       than `percent` (Malik et al., 1996; 20% by default). Comparing with the
 #'       last accepted beat, not simply the previous one, keeps the normal beat
 #'       that follows an ectopic one. The reference starts at the median of the
 #'       first five beats and moves to a new level held for five beats.}

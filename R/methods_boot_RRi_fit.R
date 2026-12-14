@@ -13,6 +13,15 @@
 #'
 #' @importFrom utils head
 #'
+#' @examples
+#' \donttest{
+#' fit <- estimate_RRi_curve(as_rri(sim_RRi, time_unit = "min"))
+#' boot <- boot_RRi_parameters(fit, nboot = 50)
+#' boot
+#' summary(boot)
+#' plot(boot)
+#' }
+#'
 #' @export
 print.boot_RRi_fit <- function(x, ...) {
   cat("Bootstrap RRi Parameter Estimates\n")
@@ -26,7 +35,7 @@ print.boot_RRi_fit <- function(x, ...) {
 #'
 #' Computes summary statistics for each estimated parameter across the
 #' bootstrap replicates. For each parameter, the summary includes the mean,
-#' standard deviation, and the 2.5\%, 50\%, and 97.5\% quantiles.
+#' standard deviation, and the 2.5%, 50%, and 97.5% quantiles.
 #'
 #' @param object An object of class "boot_RRi_fit".
 #' @param robust Logical. If TRUE (default) then uses median and MAD as
@@ -38,6 +47,15 @@ print.boot_RRi_fit <- function(x, ...) {
 #'
 #' @importFrom data.table as.data.table transpose `:=` .SD
 #' @importFrom stats median IQR quantile sd
+#'
+#' @examples
+#' \donttest{
+#' fit <- estimate_RRi_curve(as_rri(sim_RRi, time_unit = "min"))
+#' boot <- boot_RRi_parameters(fit, nboot = 50)
+#' boot
+#' summary(boot)
+#' plot(boot)
+#' }
 #'
 #' @export
 summary.boot_RRi_fit <- function(object, robust = TRUE, ...) {
@@ -83,7 +101,16 @@ summary.boot_RRi_fit <- function(object, robust = TRUE, ...) {
 #' @param ... Additional arguments.
 #'
 #' @returns A message (of class `NULL`) with bootstrapped parameter estimates, standard
-#' errors (SE) and 95\% quantile-based confidence intervals.
+#' errors (SE) and 95% quantile-based confidence intervals.
+#'
+#' @examples
+#' \donttest{
+#' fit <- estimate_RRi_curve(as_rri(sim_RRi, time_unit = "min"))
+#' boot <- boot_RRi_parameters(fit, nboot = 50)
+#' boot
+#' summary(boot)
+#' plot(boot)
+#' }
 #'
 #' @export
 print.summary.boot_RRi_fit <- function(x, ...) {
@@ -113,6 +140,15 @@ print.summary.boot_RRi_fit <- function(x, ...) {
 #'
 #' @returns A ggplot object with panel of density plots to visualize the
 #' bootstrap distributions of the RRi model parameters.
+#'
+#' @examples
+#' \donttest{
+#' fit <- estimate_RRi_curve(as_rri(sim_RRi, time_unit = "min"))
+#' boot <- boot_RRi_parameters(fit, nboot = 50)
+#' boot
+#' summary(boot)
+#' plot(boot)
+#' }
 #'
 #' @export
 plot.boot_RRi_fit <- function(x, ...) {

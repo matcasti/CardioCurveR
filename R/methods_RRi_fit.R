@@ -5,7 +5,7 @@
 #'
 #' @param x,object An object of class `RRi_fit`.
 #' @param which For `plot()`: any of `"fit"`, `"residuals"` and `"histogram"`.
-#' @param band Draw the 95\% confidence band of the curve in the `"fit"` panel
+#' @param band Draw the 95% confidence band of the curve in the `"fit"` panel
 #'   (needs a covariance matrix).
 #' @param newdata For `predict()`: a numeric vector of times or a data frame
 #'   with a `time` column. Defaults to the fitted times.
@@ -18,7 +18,7 @@
 #' * `summary()` returns a `summary.RRi_fit` list with the parameters, a
 #'   `coefficients` table (estimate, standard error, z and p value), RSS, TSS,
 #'   `R_squared`, RMSE, MAPE, `n` and the convergence code.
-#' * `plot()` draws the selected panels and returns the plot invisibly.
+#' * `plot()` returns the selected panels as a `ggplot`/`patchwork` object (drawn when printed).
 #' * `coef()`, `vcov()`, `fitted()`, `residuals()` and `nobs()` return the
 #'   usual quantities.
 #' * `confint()` returns a matrix of Wald intervals (see

@@ -1,0 +1,191 @@
+---
+title: "Batch processing: many recordings, one table"
+description: "Read, clean and analyse a whole study folder with mixed formats and units, and keep going when a file is broken."
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE, comment = "#>", dev = "svg", fig.ext = "svg",
+  out.width = "100%", fig.width = 8, fig.height = 4, message = FALSE
+)
+library(CardioCurveR)
+library(ggplot2)
+```
+
+A study rarely comes as one tidy file. Devices export different layouts,
+some in milliseconds, some in seconds, some as heart rate, and one file is
+always broken. `rri_batch()` reads, cleans and analyses every recording and
+returns **one data frame**, with one block of rows per recording.
+
+## A study folder with mixed formats
+
+We write seven files: two plain exports in milliseconds, two semicolon tables
+in seconds with decimal commas, two tables of time and heart rate, and one
+file that holds no data at all.
+
+```{r}
+dir <- file.path(tempdir(), "study")
+dir.create(dir, showWarnings = FALSE)
+alpha <- c(760, 790, 820, 860, 880, 900)      # resting RR differs between subjects
+recs <- lapply(1:6, function(i) simulate_rri(
+  duration = 20, seed = i,
+  params = c(alpha = alpha[i], beta = -0.45 * alpha[i], c = 0.85, lambda = -3,
+             phi = -2, tau = 6, delta = 3)))
+
+for (i in 1:2)                     # one value per line, in ms
+  writeLines(as.character(round(recs[[i]]$RRi)), file.path(dir, sprintf("S%02d.txt", i)))
+for (i in 3:4) {                   # seconds, decimal comma, unit in the header
+  d <- data.frame(beat = seq_len(nrow(recs[[i]])),
+                  rr = format(round(recs[[i]]$RRi / 1000, 3), decimal.mark = ","))
+  names(d)[2] <- "RR-interval [s]"
+  data.table::fwrite(d, file.path(dir, sprintf("S%02d.csv", i)), sep = ";")
+}
+for (i in 5:6) {                   # beat times and heart rate
+  d <- data.frame(time = round(cumsum(recs[[i]]$RRi) / 1000, 3),
+                  HR = round(60000 / recs[[i]]$RRi, 1))
+  data.table::fwrite(d, file.path(dir, sprintf("S%02d.csv", i)))
+}
+writeLines(c("this is", "not data"), file.path(dir, "S07.txt"))
+
+list.files(dir)
+```
+
+Three different first lines, no configuration needed:
+
+```{r}
+for (f in c("S01.txt", "S03.csv", "S05.csv"))
+  cat(f, ":", readLines(file.path(dir, f), n = 2), sep = "  ", fill = TRUE)
+```
+
+## One call, one table
+
+```{r}
+res <- rri_batch(dir, hrv_metrics, domains = c("time", "nonlinear"))
+res[, c("id", "status", "n_total", "artifact_pct", "mean_rr", "rmssd", "sd1")]
+```
+
+Every file was read in its own format and unit and converted to
+milliseconds. The broken file did not stop the run: its row says
+`status = "error"` and `message` says why. In a large study, look at those
+rows at the end instead of babysitting the run:
+
+```{r}
+res[res$status == "error", c("id", "source", "message")]
+```
+
+The bookkeeping columns come first:
+
+| Column | Meaning |
+|---|---|
+| `id` | File name without extension, or the list name |
+| `source` | File path (`NA` for recordings in memory) |
+| `status`, `message` | `"ok"` or `"error"`, and the error or warnings |
+| `n_total` | Beats in the recording |
+| `artifact_pct` | Percentage of beats corrected by `clean_rri()` |
+
+Everything after them is what `fun` returned.
+
+## Joining participant data
+
+Results are keyed by `id`, so merging them with a participants table is one
+line:
+
+```{r}
+participants <- data.frame(id = sprintf("S%02d", 1:6),
+                           group = rep(c("control", "trained"), each = 3),
+                           age = c(24, 31, 27, 29, 22, 35))
+study <- merge(participants, res[res$status == "ok", ], by = "id")
+aggregate(cbind(mean_rr, rmssd) ~ group, data = study, FUN = mean)
+```
+
+## Every beat of every recording
+
+With `fun = NULL` you get the cleaned beats in long format, ready for
+`ggplot2`:
+
+```{r batch-long, fig.height = 5}
+beats <- rri_batch(dir, fun = NULL)
+beats <- subset(beats, status == "ok")
+ggplot(beats, aes(time / 60, RRi)) +
+  geom_line(colour = cardio_colors()[["signal"]], linewidth = 0.3) +
+  geom_point(data = subset(beats, artifact), colour = cardio_colors()[["artifact"]],
+             size = 0.9) +
+  facet_wrap(~ id, ncol = 3) +
+  labs(x = "Time (min)", y = "RR interval (ms)",
+       title = "Six recordings, corrected beats in red") +
+  theme_cardio()
+```
+
+## Windows over time
+
+`fun` may return several rows per recording. `hrv_windowed()` gives one row
+per window, so the batch becomes a time course of every subject:
+
+```{r batch-windows}
+w <- rri_batch(dir, hrv_windowed, window = 120, step = 30)
+ggplot(subset(w, status == "ok"), aes(mid / 60, rmssd, colour = id)) +
+  geom_line(linewidth = 0.7) +
+  labs(x = "Window centre (min)", y = "RMSSD (ms)", colour = NULL,
+       title = "RMSSD in 2-minute windows") +
+  theme_cardio()
+```
+
+## Any function
+
+`fun` can return a one-row data frame, a data frame with several rows, a named
+vector or a list of scalars. A dual-logistic fit per subject, with its
+parameters and fit quality:
+
+```{r}
+fits <- rri_batch(dir, fun = function(x) {
+  fit <- estimate_RRi_curve(x)
+  c(coef(fit), R2 = summary(fit)$R_squared)
+}, read_args = list(time_unit = "min"))
+fits[fits$status == "ok", c("id", "alpha", "beta", "c", "tau", "delta", "R2")]
+```
+
+Your own summaries work the same way:
+
+```{r}
+rri_batch(dir, function(x) c(minutes = diff(range(x$time)) / 60,
+                             min_hr = min(60000 / x$RRi),
+                             max_hr = max(60000 / x$RRi)))[1:6, -(2:4)]
+```
+
+## Recordings already in memory
+
+A named list of `rri` objects, data frames or numeric vectors works like a
+folder. Data that are already clean can skip cleaning:
+
+```{r}
+s1 <- clean_rri(recs[[1]])
+mem <- list(rest = s1[s1$time < 5, ], recovery = s1[s1$time > 12, ])
+rri_batch(mem, hrv_metrics, domains = "time", clean = FALSE)[, c("id", "n_beats", "mean_rr", "rmssd")]
+```
+
+## Controlling the run
+
+| Argument | Use it to |
+|---|---|
+| `pattern`, `recursive` | Choose which files to read, also in sub-folders |
+| `read_args` | Pass options to `read_rri()` that hold for every file, e.g. `list(column = "IBI", unit = "s")` |
+| `clean`, `clean_args` | Turn cleaning off, or change its rules, e.g. `list(detect = c("range", "mad"))` |
+| `workers` | Process files in parallel |
+| `progress` | Show a progress bar in interactive sessions |
+
+```{r, eval = FALSE}
+res <- rri_batch("data/", hrv_metrics,
+                 pattern = "\\.csv$", recursive = TRUE,
+                 read_args = list(column = "RR", unit = "ms"),
+                 clean_args = list(detect = c("range", "percent"), percent = 0.25),
+                 workers = 4)
+```
+
+## Saving the results
+
+The result is a plain data frame. Write it with any tool, for example:
+
+```{r, eval = FALSE}
+data.table::fwrite(res, "hrv_results.csv")
+write.csv(res, "hrv_results.csv", row.names = FALSE)
+```

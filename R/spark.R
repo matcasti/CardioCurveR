@@ -471,17 +471,25 @@ fit_spark <- function(x, priors = spark_priors(), control = spark_control(),
 #' Methods for SPARK fits
 #'
 #' @param x,object A `spark_fit` object from [fit_spark()].
-#' @param which For `plot()`: any of `"fit"` (observed and filtered RR with 95\%
-#'   band), `"drives"` (reconstructed drives with 95\% bands) and `"phase"`
+#' @param which For `plot()`: any of `"fit"` (observed and filtered RR with 95%
+#'   band), `"drives"` (reconstructed drives with 95% bands) and `"phase"`
 #'   (trajectory over the stationary energy landscape).
 #' @param ... Unused.
 #'
 #' @returns `print()` returns `x` invisibly; `summary()` returns a
 #'   `summary.spark_fit` data frame with estimates, delta-method standard
-#'   errors (from the numerical Hessian of the MAP objective), 95\% intervals and
+#'   errors (from the numerical Hessian of the MAP objective), 95% intervals and
 #'   how each parameter was obtained; `coef()` returns the named parameters;
-#'   `plot()` draws and returns the plot invisibly.
+#'   `plot()` returns a `ggplot`/`patchwork` object (drawn when printed).
 #'
+#' @examples
+#' \donttest{
+#' sp <- simulate_spark(600, seed = 1)
+#' fit <- fit_spark(sp)
+#' fit
+#' summary(fit)
+#' plot(fit, which = c("fit", "drives"))
+#' }
 #' @name spark_fit-methods
 NULL
 
@@ -659,7 +667,7 @@ plot.spark_fit <- function(x, which = c("fit", "drives", "phase"), ...) {
 #'
 #' @returns A `spark_diagnostics` list with the innovations `z`, the
 #'   time-rescaled values `U = pnorm(z)`, the Kolmogorov-Smirnov test of `U`
-#'   against Uniform(0, 1), the PACF with its 95\% band and the number of lags
+#'   against Uniform(0, 1), the PACF with its 95% band and the number of lags
 #'   outside it. `plot()` draws a Q-Q plot, the KS plot, the PACF and a
 #'   histogram.
 #'

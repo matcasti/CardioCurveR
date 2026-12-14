@@ -18,9 +18,9 @@ hrv_frequency(x, method = c("welch", "lomb"), bands = hrv_bands(), ...)
 }
 \value{
 A one-row data frame with, for each band \code{b}: \code{b_power} (ms^2),
-\code{b_log} (natural log of the power), \code{b_rel} (\\% of total power) and
+\code{b_log} (natural log of the power), \code{b_rel} (\% of total power) and
 \code{b_peak} (Hz); plus \code{total_power} (ms^2, from the lowest to the highest band
-limit), \code{lf_nu} and \code{hf_nu} (normalized units, \\% of LF + HF) and \code{lf_hf}.
+limit), \code{lf_nu} and \code{hf_nu} (normalized units, \% of LF + HF) and \code{lf_hf}.
 }
 \description{
 Integrates the power spectral density of the tachogram (see \code{\link[=psd_rri]{psd_rri()}}) over

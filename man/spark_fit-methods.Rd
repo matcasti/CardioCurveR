@@ -21,17 +21,26 @@
 
 \item{...}{Unused.}
 
-\item{which}{For \code{plot()}: any of \code{"fit"} (observed and filtered RR with 95\\%
-band), \code{"drives"} (reconstructed drives with 95\\% bands) and \code{"phase"}
+\item{which}{For \code{plot()}: any of \code{"fit"} (observed and filtered RR with 95\%
+band), \code{"drives"} (reconstructed drives with 95\% bands) and \code{"phase"}
 (trajectory over the stationary energy landscape).}
 }
 \value{
 \code{print()} returns \code{x} invisibly; \code{summary()} returns a
 \code{summary.spark_fit} data frame with estimates, delta-method standard
-errors (from the numerical Hessian of the MAP objective), 95\\% intervals and
+errors (from the numerical Hessian of the MAP objective), 95\% intervals and
 how each parameter was obtained; \code{coef()} returns the named parameters;
-\code{plot()} draws and returns the plot invisibly.
+\code{plot()} returns a \code{ggplot}/\code{patchwork} object (drawn when printed).
 }
 \description{
 Methods for SPARK fits
+}
+\examples{
+\donttest{
+sp <- simulate_spark(600, seed = 1)
+fit <- fit_spark(sp)
+fit
+summary(fit)
+plot(fit, which = c("fit", "drives"))
+}
 }

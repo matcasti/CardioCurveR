@@ -4,14 +4,19 @@
 \alias{fit_band}
 \title{Fit the BAND model (two-stage maximum likelihood)}
 \usage{
-fit_band(x, bands = hrv_bands(), fs = 4, inside_coi = TRUE, ...)
+fit_band(x, bands = hrv_bands(vlf = NULL), fs = 4, inside_coi = TRUE, ...)
 }
 \arguments{
 \item{x}{An \code{rri} object, a data frame with time and RR columns, or an
 \code{RRi_fit} from \code{\link[=estimate_RRi_curve]{estimate_RRi_curve()}} (its data and estimates are reused).
 Time is taken in minutes, as in \code{\link[=estimate_RRi_curve]{estimate_RRi_curve()}}.}
 
-\item{bands}{Frequency bands for stage 2, see \code{\link[=hrv_bands]{hrv_bands()}}.}
+\item{bands}{Frequency bands for stage 2, see \code{\link[=hrv_bands]{hrv_bands()}}. Shares are
+relative to the total power of these bands. The default, LF and HF, gives
+shares in normalized units. VLF can be added
+(\code{bands = hrv_bands()}), but its cone of influence removes about five
+minutes at each end of the recording, so it needs long recordings with
+several minutes of rest.}
 
 \item{fs}{Resampling frequency (Hz) for the wavelet transform.}
 

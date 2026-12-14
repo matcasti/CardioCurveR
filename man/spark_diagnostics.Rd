@@ -22,7 +22,7 @@ spark_diagnostics(fit)
 \value{
 A \code{spark_diagnostics} list with the innovations \code{z}, the
 time-rescaled values \code{U = pnorm(z)}, the Kolmogorov-Smirnov test of \code{U}
-against Uniform(0, 1), the PACF with its 95\\% band and the number of lags
+against Uniform(0, 1), the PACF with its 95\% band and the number of lags
 outside it. \code{plot()} draws a Q-Q plot, the KS plot, the PACF and a
 histogram.
 }

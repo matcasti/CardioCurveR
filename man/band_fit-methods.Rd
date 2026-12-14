@@ -33,6 +33,22 @@
 band), \code{"sd"} (SDNN trajectory) and \code{"shares"} (observed and fitted band
 shares).}
 }
+\value{
+\code{print()} returns \code{x} invisibly; \code{summary()} a table of estimates
+with standard errors and 95\% intervals; \code{coef()} and \code{vcov()} the
+parameters and their covariance; \code{predict()} a data frame with the mean RR,
+the SDNN and the band shares at each time; \code{plot()} returns a
+\code{ggplot}/\code{patchwork} object (drawn when printed).
+}
 \description{
 Methods for BAND fits
+}
+\examples{
+fit <- fit_band(as_rri(sim_RRi, time_unit = "min"))
+fit
+summary(fit)
+head(predict(fit, newdata = seq(0, 20, by = 2)))
+
+# Pick the panels you need and restyle them like any ggplot
+plot(fit, which = c("mean", "sd"))
 }

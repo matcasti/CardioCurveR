@@ -2,6 +2,7 @@
 % Please edit documentation in R/rri.R
 \name{as_rri}
 \alias{as_rri}
+\alias{rri}
 \alias{is_rri}
 \title{Create an RR interval (\code{rri}) object}
 \usage{

@@ -12,7 +12,7 @@ plot_poincare(x, ellipse = TRUE)
 \item{ellipse}{Draw the SD1/SD2 ellipse and its axes.}
 }
 \value{
-Draws the plot and returns the \code{ggplot} invisibly.
+A \code{ggplot} object (drawn when printed).
 }
 \description{
 Scatter of each RR interval against the next, with the SD1/SD2 ellipse

@@ -20,3 +20,13 @@ Generates a panel of density plots to visualize the bootstrap distributions
 of the RRi model parameters. The method converts the bootstrap results to
 long format and creates one density plot per parameter.
 }
+\examples{
+\donttest{
+fit <- estimate_RRi_curve(as_rri(sim_RRi, time_unit = "min"))
+boot <- boot_RRi_parameters(fit, nboot = 50)
+boot
+summary(boot)
+plot(boot)
+}
+
+}

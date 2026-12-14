@@ -27,7 +27,12 @@
 #' @param x An `rri` object, a data frame with time and RR columns, or an
 #'   `RRi_fit` from [estimate_RRi_curve()] (its data and estimates are reused).
 #'   Time is taken in minutes, as in [estimate_RRi_curve()].
-#' @param bands Frequency bands for stage 2, see [hrv_bands()].
+#' @param bands Frequency bands for stage 2, see [hrv_bands()]. Shares are
+#'   relative to the total power of these bands. The default, LF and HF, gives
+#'   shares in normalized units. VLF can be added
+#'   (`bands = hrv_bands()`), but its cone of influence removes about five
+#'   minutes at each end of the recording, so it needs long recordings with
+#'   several minutes of rest.
 #' @param fs Resampling frequency (Hz) for the wavelet transform.
 #' @param inside_coi Use only times where every band lies inside the wavelet
 #'   cone of influence. If fewer than 30 such times remain, all times are used
@@ -50,7 +55,7 @@
 #' plot(fit)
 #'
 #' @export
-fit_band <- function(x, bands = hrv_bands(), fs = 4, inside_coi = TRUE, ...) {
+fit_band <- function(x, bands = hrv_bands(vlf = NULL), fs = 4, inside_coi = TRUE, ...) {
   dl <- if (inherits(x, "RRi_fit")) x else {
     r <- .as_rri_input(x)
     ok <- is.finite(r$RRi)
@@ -177,6 +182,9 @@ fit_band <- function(x, bands = hrv_bands(), fs = 4, inside_coi = TRUE, ...) {
   }
   cc <- stats::optimize(function(cc) ls_fit(cc)$rss, c(0, 1))$minimum
   f <- ls_fit(cc)
+  if (min(f$C[use]) > 0.1 || max(f$C[use]) < 0.5)
+    warning("The times used in stage 2 do not cover both rest and the perturbation; ",
+            "the baseline or perturbation shares are extrapolated.", call. = FALSE)
   fitted <- cbind(1, f$C) %*% f$B
   colnames(fitted) <- names(bands)
   tss <- sum(sweep(q[use, , drop = FALSE], 2, colMeans(q[use, , drop = FALSE]))^2)
@@ -196,6 +204,21 @@ fit_band <- function(x, bands = hrv_bands(), fs = 4, inside_coi = TRUE, ...) {
 #'   shares).
 #' @param newdata Optional vector of times (minutes) for `predict()`.
 #' @param ... Unused.
+#'
+#' @returns `print()` returns `x` invisibly; `summary()` a table of estimates
+#'   with standard errors and 95% intervals; `coef()` and `vcov()` the
+#'   parameters and their covariance; `predict()` a data frame with the mean RR,
+#'   the SDNN and the band shares at each time; `plot()` returns a
+#'   `ggplot`/`patchwork` object (drawn when printed).
+#'
+#' @examples
+#' fit <- fit_band(as_rri(sim_RRi, time_unit = "min"))
+#' fit
+#' summary(fit)
+#' head(predict(fit, newdata = seq(0, 20, by = 2)))
+#'
+#' # Pick the panels you need and restyle them like any ggplot
+#' plot(fit, which = c("mean", "sd"))
 #' @name band_fit-methods
 NULL
 

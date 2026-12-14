@@ -27,7 +27,7 @@ between \eqn{\tau - 5/|\lambda|} and \eqn{\tau + \delta}.}
 (ms per time unit, negative).}
 \item{max_recovery_rate}{Steepest slope of the recovery, \eqn{c\beta\phi/4}
 (ms per time unit, positive).}
-\item{drop_duration, recovery_duration}{10-90\\% duration of each logistic
+\item{drop_duration, recovery_duration}{10-90\% duration of each logistic
 phase, \eqn{2\ln 9/|\lambda|} and \eqn{2\ln 9/|\phi|}.}
 }
 Rates and durations are in the time unit of the fit (minutes by default).
