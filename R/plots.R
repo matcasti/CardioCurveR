@@ -87,7 +87,10 @@ plot.rri_psd <- function(x, bands = hrv_bands(), log = FALSE, max_freq = NULL, .
   }
   p <- p + ggplot2::geom_line(colour = col[["fit"]], linewidth = 0.6) +
     ggplot2::labs(title = sprintf("Power spectral density (%s)",
-                                  if (identical(attr(x, "method"), "lomb")) "Lomb-Scargle" else "Welch"),
+                                  switch(attr(x, "method") %||% "welch",
+                                         lomb = "Lomb-Scargle",
+                                         ar = sprintf("autoregressive, order %d", attr(x, "order")),
+                                         "Welch")),
                   x = "Frequency (Hz)", y = expression(Power~(ms^2/Hz)), fill = NULL) +
     .cardio_theme()
   if (log) {

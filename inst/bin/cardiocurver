@@ -1,0 +1,4 @@
+#!/usr/bin/env Rscript
+# Launcher for the CardioCurveR command line. Install with CardioCurveR::install_cli().
+status <- CardioCurveR::cardio_cli(commandArgs(trailingOnly = TRUE))
+quit(save = "no", status = status)

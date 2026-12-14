@@ -23,13 +23,15 @@ alt="From raw files to models: import, prepare, describe and model." />
 prepare, describe and model.</figcaption>
 </figure>
 
-| Step     | What you get                                                                       | Main functions                                                          |
-|----------|------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
-| Import   | One object from text, CSV, Polar `.hrm`, Excel, R-peaks or heart rate, in any unit | `read_rri()`, `as_rri()`                                                |
-| Prepare  | Artifact detection and correction, filtering, detrending, resampling, phases       | `clean_rri()`, `filter_signal()`, `detrend_rri()`, `segment_rri()`      |
-| Describe | Time, frequency (Welch, Lomb-Scargle, wavelet) and nonlinear HRV, in windows       | `hrv_metrics()`, `psd_rri()`, `cwt_rri()`, `hrv_windowed()`             |
-| Model    | Dual-logistic curve, BAND, SPARK and STATE                                         | `estimate_RRi_curve()`, `fit_band()`, `fit_spark()`, `state_recovery()` |
-| Scale up | Whole folders in mixed formats, in parallel, without stopping on broken files      | `rri_batch()`                                                           |
+| Step           | What you get                                                                                          | Main functions                                                          |
+|----------------|-------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
+| Import         | One object from text, CSV, Polar `.hrm`, Excel, R-peaks or heart rate, in any unit                    | `read_rri()`, `as_rri()`                                                |
+| Prepare        | Artifact detection and correction, filtering, detrending, resampling, phases                          | `clean_rri()`, `filter_signal()`, `detrend_rri()`, `segment_rri()`      |
+| Describe       | Time, frequency (Welch, Lomb-Scargle, wavelet) and nonlinear HRV, in windows                          | `hrv_metrics()`, `psd_rri()`, `cwt_rri()`, `hrv_windowed()`             |
+| Model          | Dual-logistic curve, BAND, SPARK and STATE                                                            | `estimate_RRi_curve()`, `fit_band()`, `fit_spark()`, `state_recovery()` |
+| Classic models | Heart rate recovery, autoregressive spectra, IPFM, point process                                      | `fit_hrr()`, `psd_ar()`, `simulate_ipfm()`, `fit_pointprocess()`        |
+| Report         | Parameters of any model, tables for papers, model comparison                                          | `tidy_fit()`, `fit_table()`, `compare_fits()`                           |
+| Scale up       | Whole folders in mixed formats, in parallel, without stopping on broken files, from R or the terminal | `rri_batch()`, `cardio_cli()`                                           |
 
 ## Installation
 
@@ -97,6 +99,12 @@ A whole folder, one table:
 results <- rri_batch("data/recordings/", hrv_metrics, workers = 4)
 ```
 
+or the same from a terminal, after `install_cli("~/.local/bin")`:
+
+``` bash
+cardiocurver hrv data/recordings/ --workers 4 --out hrv.csv
+```
+
 Every plot is a [`ggplot`](https://ggplot2.tidyverse.org), so
 `+ theme_classic()`, `+ labs()` and `ggsave()` work as usual.
 
@@ -117,6 +125,15 @@ Every plot is a [`ggplot`](https://ggplot2.tidyverse.org), so
 - **STATE** ([preprint](https://doi.org/10.64898/2026.11.02.763675)):
   how far a recording leaves rest during a challenge, whether it comes
   back and how long that takes, with censoring.
+- **Classic models**: heart rate recovery (HRR60, T30 and the
+  exponential time constant; [Imai et al.,
+  1994](https://doi.org/10.1016/0735-1097(94)90150-3); [Cole et al.,
+  1999](https://doi.org/10.1056/NEJM199910283411804)), autoregressive
+  spectra ([Pagani et al.,
+  1986](https://doi.org/10.1161/01.RES.59.2.178)), the IPFM pacemaker
+  ([Mateo & Laguna, 2000](https://doi.org/10.1109/10.855925)) and the
+  inverse Gaussian point-process model ([Barbieri et al.,
+  2005](https://doi.org/10.1152/ajpheart.00482.2003)).
 
 ## Learn more
 
@@ -131,8 +148,12 @@ Every plot is a [`ggplot`](https://ggplot2.tidyverse.org), so
   [SPARK](https://matcasti.github.io/CardioCurveR/articles/spark.html)
   and
   [STATE](https://matcasti.github.io/CardioCurveR/articles/state.html)
+- [Classic models, tables and model
+  comparison](https://matcasti.github.io/CardioCurveR/articles/classic-models.html)
 - [Batch
-  processing](https://matcasti.github.io/CardioCurveR/articles/batch-processing.html)
+  processing](https://matcasti.github.io/CardioCurveR/articles/batch-processing.html),
+  the [command
+  line](https://matcasti.github.io/CardioCurveR/articles/command-line.html)
   and [figures for
   publication](https://matcasti.github.io/CardioCurveR/articles/publication-plots.html)
 

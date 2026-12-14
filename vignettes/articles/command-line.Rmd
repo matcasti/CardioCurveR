@@ -1,0 +1,168 @@
+---
+title: "Command line"
+description: "Run CardioCurveR from a terminal, a shell script or a pipeline, without writing R code."
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE)
+library(CardioCurveR)
+dir <- file.path(tempdir(), "cli-article")
+dir.create(dir, showWarnings = FALSE)
+knitr::opts_knit$set(root.dir = dir)   # the examples write their files there
+# Run the command line as a terminal would, and show what it prints
+cardiocurver <- function(...) invisible(cardio_cli(c(...)))
+```
+
+Large studies are often run from a terminal or a pipeline (Make, Snakemake,
+Nextflow, Slurm job arrays) rather than from an R session. CardioCurveR
+ships a `cardiocurver` command for this: it reads files or whole folders in
+every format `read_rri()` understands, cleans them, runs the analysis and
+writes a table that other tools can read.
+
+## Installing the command
+
+Run once in R, choosing a folder that is on your `PATH`:
+
+```r
+CardioCurveR::install_cli("~/.local/bin")   # Linux and macOS
+CardioCurveR::install_cli("C:/Users/me/bin") # Windows (writes cardiocurver.cmd)
+```
+
+Then, in a terminal:
+
+```bash
+cardiocurver help
+```
+
+Without installing anything you can call the same interface through
+`Rscript`:
+
+```bash
+Rscript -e "CardioCurveR::cardio_cli()" --args hrv recordings/
+```
+
+In this article each command is run from R with `cardio_cli()`, which takes
+the same words you would type after `cardiocurver`, and shows what the
+terminal would print.
+
+## Commands
+
+```{r}
+cardiocurver("help")
+```
+
+### Simulated recordings to try it
+
+```{r}
+cardiocurver("simulate", "--model", "ipfm", "--duration", "300", "--seed", "1",
+             "--out", "rest.csv", "--quiet")
+cardiocurver("simulate", "--seed", "2", "--out", "exercise.csv", "--quiet")
+```
+
+```bash
+cardiocurver simulate --model ipfm --duration 300 --seed 1 --out rest.csv
+cardiocurver simulate --seed 2 --out exercise.csv
+```
+
+### What is in each file
+
+```{r}
+cardiocurver("info", "rest.csv", "exercise.csv", "--digits", "4", "--quiet")
+```
+
+### Heart rate variability
+
+Every recording in a folder, one row each, time domain only, as a Markdown
+table:
+
+```{r}
+cardiocurver("hrv", ".", "--domains", "time", "--digits", "3", "--format", "md", "--quiet")
+```
+
+With `--window` and `--step` (seconds) the metrics are computed over sliding
+windows, one row per window:
+
+```bash
+cardiocurver hrv exercise.csv --window 60 --step 30 --out hrv_windows.csv
+```
+
+### Model parameters
+
+`fit` returns one row per parameter with its 95% confidence interval, for
+`dual-logistic`, `hrr`, `point-process` or `ar`:
+
+```{r}
+cardiocurver("fit", "exercise.csv", "--model", "dual-logistic", "--digits", "4", "--quiet")
+cardiocurver("fit", "rest.csv", "--model", "ar", "--digits", "3", "--quiet")
+```
+
+### Figures
+
+```{r}
+cardiocurver("plot", "exercise.csv", "--what", "fit", "--out", "fit.png",
+             "--width", "8", "--height", "5")
+```
+
+```bash
+cardiocurver plot exercise.csv --what fit --out fit.png --width 8 --height 5
+cardiocurver plot rest.csv --what point-process --order 8 --out pp.pdf
+```
+
+### The cleaned series
+
+```bash
+cardiocurver clean raw_export.txt --unit s --out clean.csv
+```
+
+## Working with many files
+
+When a recording cannot be read or analysed, the others still run; the
+failed one gets `status = "error"` and the reason in `message`, and the exit
+status is 3 so that scripts notice:
+
+```{r}
+writeLines("not,a,recording", "broken.csv")
+status <- cardio_cli(c("info", ".", "--quiet"))
+status
+```
+
+| Exit status | Meaning |
+|---|---|
+| 0 | everything worked |
+| 1 | the command could not run (wrong option, missing file) |
+| 3 | some recordings failed, the others are in the table |
+
+Tables go to standard output and messages to standard error, so results can
+be piped into other tools:
+
+```bash
+cardiocurver hrv data/ --recursive --domains time --quiet | csvlook
+cardiocurver hrv data/ --recursive --workers 8 --out hrv.csv
+```
+
+A Slurm job array, one recording per task:
+
+```bash
+#SBATCH --array=1-200
+f=$(ls data/*.txt | sed -n "${SLURM_ARRAY_TASK_ID}p")
+cardiocurver fit "$f" --model dual-logistic --out "results/$(basename "$f" .txt).csv"
+```
+
+## Options
+
+| Option | Use |
+|---|---|
+| `--out <file>` | write to `.csv`, `.tsv` or `.md` (default: CSV to the screen) |
+| `--format csv\|tsv\|md` | format when writing to the screen |
+| `--unit auto\|ms\|s\|bpm` | unit of the values in the files |
+| `--type auto\|rr\|peaks` | RR intervals or R-peak times |
+| `--column <name>` | which column holds the data |
+| `--time-unit s\|min` | unit of a time column |
+| `--no-clean` | skip artifact cleaning |
+| `--max-artifacts <share>` | largest share of beats cleaning may correct |
+| `--recursive`, `--pattern <regex>` | search subfolders, which files to take |
+| `--workers <n>` | recordings processed in parallel |
+| `--digits <n>` | significant digits |
+| `--quiet` | no progress messages |
+
+Options also accept an equals sign: `--window=60`.

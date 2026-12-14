@@ -5,7 +5,7 @@
 \title{CardioCurveR: Nonlinear Modeling and Preprocessing of R-R Interval Dynamics}
 \description{
 CardioCurveR takes beat-to-beat RR intervals from the raw file to the final
-results in four steps.
+results in five steps.
 }
 \details{
 \itemize{
@@ -19,11 +19,17 @@ indices; \code{\link[=psd_rri]{psd_rri()}}, \code{\link[=cwt_rri]{cwt_rri()}} an
 frequency and time.
 \item \strong{Model}: the dual-logistic model of exercise and recovery
 (\code{\link[=estimate_RRi_curve]{estimate_RRi_curve()}}, Castillo-Aguilar et al., 2025), BAND
-(\code{\link[=fit_band]{fit_band()}}), SPARK (\code{\link[=fit_spark]{fit_spark()}}) and STATE (\code{\link[=state_recovery]{state_recovery()}}).
+(\code{\link[=fit_band]{fit_band()}}), SPARK (\code{\link[=fit_spark]{fit_spark()}}) and STATE (\code{\link[=state_recovery]{state_recovery()}});
+and classic models: heart rate recovery (\code{\link[=fit_hrr]{fit_hrr()}}), autoregressive
+spectra (\code{\link[=psd_ar]{psd_ar()}}), the IPFM pacemaker (\code{\link[=simulate_ipfm]{simulate_ipfm()}}) and the
+point-process model (\code{\link[=fit_pointprocess]{fit_pointprocess()}}).
+\item \strong{Report}: \code{\link[=tidy_fit]{tidy_fit()}}, \code{\link[=fit_table]{fit_table()}} and \code{\link[=compare_fits]{compare_fits()}} give
+parameter tables for papers and model comparison.
 }
 
-\code{\link[=rri_batch]{rri_batch()}} runs any of these over a folder or a list of recordings, and
-every plot is a \code{ggplot} styled with \code{\link[=theme_cardio]{theme_cardio()}}.
+\code{\link[=rri_batch]{rri_batch()}} runs any of these over a folder or a list of recordings,
+\code{\link[=cardio_cli]{cardio_cli()}} does the same from a terminal, and every plot is a \code{ggplot}
+styled with \code{\link[=theme_cardio]{theme_cardio()}}.
 
 The dual-logistic model is
 \deqn{

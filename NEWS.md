@@ -2,6 +2,22 @@
 
 ## New features
 
+* Classic models of RR intervals: heart rate recovery (`fit_hrr()`: HRR30,
+  HRR60, HRR120, Imai's T30 and a mono-exponential time constant, with the
+  end of exercise found automatically), autoregressive spectra (`psd_ar()`,
+  with spectral poles), the IPFM pacemaker (`simulate_ipfm()`) and the
+  inverse Gaussian point-process model of Barbieri et al. (2005)
+  (`fit_pointprocess()`, whole record or sliding windows, with a
+  Kolmogorov-Smirnov goodness-of-fit plot). New article "Classic models".
+* `tidy_fit()` returns the parameters of every model in one format,
+  `fit_table()` builds tables for papers ("estimate [95% CI]", wide, long or
+  Markdown) and `compare_fits()` ranks models by AIC with Akaike weights.
+  `logLik()` methods for dual-logistic, BAND, heart rate recovery and
+  point-process fits.
+* Command line: `cardio_cli()` and the `cardiocurver` launcher
+  (`install_cli()`) run `info`, `hrv`, `fit`, `clean`, `plot` and
+  `simulate` on files or folders from a terminal or a pipeline, with exit
+  statuses for scripts. New article "Command line".
 * Import: `read_rri()` reads plain RR exports, delimited tables, Polar `.hrm`,
   gzip and Excel files, R-peak times and beat-to-beat heart rate, detects the
   unit and the decimal mark, and returns an `rri` object. `as_rri()` converts

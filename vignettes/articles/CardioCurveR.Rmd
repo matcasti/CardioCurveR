@@ -168,6 +168,9 @@ plot(fit, which = "fit") +
 | model variability and the LF/HF shares over time | [BAND](band.html) |
 | separate fast vagal-like and slow sympathetic-like drives | [SPARK](spark.html) |
 | measure how far a recording leaves rest and when it returns | [STATE](state.html) |
+| use heart rate recovery, AR spectra or the point-process model | [Classic models](classic-models.html) |
+| make a parameter table for a paper or compare models | [Classic models](classic-models.html#tables-for-papers-and-model-comparison) |
 | process a whole folder | [Batch processing](batch-processing.html) |
+| run it from a terminal or a pipeline | [Command line](command-line.html) |
 
 To cite the package and the models, run `citation("CardioCurveR")`.

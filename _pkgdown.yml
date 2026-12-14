@@ -19,6 +19,8 @@ navbar:
         href: articles/hrv-analysis.html
       - text: Batch processing
         href: articles/batch-processing.html
+      - text: Command line
+        href: articles/command-line.html
       - text: -------
       - text: "Models"
       - text: Dual-logistic model
@@ -29,6 +31,8 @@ navbar:
         href: articles/spark.html
       - text: "STATE: leaving and returning to rest"
         href: articles/state.html
+      - text: "Classic models, tables and model comparison"
+        href: articles/classic-models.html
       - text: -------
       - text: "Figures"
       - text: Figures for publication
@@ -142,9 +146,27 @@ reference:
       - state_params
       - state_landscape
       - simulate_state
-  - title: "Batch processing"
+  - title: "Classic models"
+    desc: "Seminal models of RR intervals: heart rate recovery, autoregressive spectra, the IPFM pacemaker and the inverse Gaussian point process."
+    contents:
+      - fit_hrr
+      - hrr_fit-methods
+      - psd_ar
+      - plot.rri_ar
+      - fit_pointprocess
+      - pp_fit-methods
+      - simulate_ipfm
+  - title: "Tables and model comparison"
+    desc: "Parameters of any model in one format, tables for papers, and information criteria."
+    contents:
+      - tidy_fit
+      - fit_table
+      - compare_fits
+  - title: "Batch processing and command line"
     contents:
       - rri_batch
+      - cardio_cli
+      - install_cli
   - title: "Plots and theme"
     contents:
       - plot.rri

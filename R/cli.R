@@ -1,0 +1,421 @@
+# Command-line interface ---------------------------------------------------------
+
+#' Use CardioCurveR from the command line
+#'
+#' `cardio_cli()` runs CardioCurveR from a terminal, a shell script, a
+#' Makefile or a workflow manager (Snakemake, Nextflow, Slurm job arrays),
+#' without writing R code. It reads one or more recordings (files or whole
+#' folders, in every format [read_rri()] reads), cleans them, runs the chosen
+#' analysis and writes a table to the screen or to a file. Errors in one
+#' recording never stop the others: each row says whether it worked.
+#'
+#' Call it from a terminal with the launcher that [install_cli()] puts on your
+#' path,
+#' \preformatted{cardiocurver hrv recordings/ --out hrv.csv}
+#' or, with no installation, through `Rscript`:
+#' \preformatted{Rscript -e "CardioCurveR::cardio_cli()" --args hrv recordings/}
+#'
+#' @section Commands:
+#' \describe{
+#'   \item{`info <inputs>`}{Beats, duration, mean RR and heart rate, and the
+#'     share of artifacts of each recording.}
+#'   \item{`hrv <inputs>`}{Heart rate variability ([hrv_metrics()]); with
+#'     `--window` and `--step` (seconds), over sliding windows
+#'     ([hrv_windowed()]). `--domains time,frequency,nonlinear` picks the
+#'     domains.}
+#'   \item{`fit <inputs> --model <name>`}{Fits a model and returns its
+#'     parameters with confidence intervals ([tidy_fit()]). Models:
+#'     `dual-logistic` ([estimate_RRi_curve()]), `hrr` ([fit_hrr()], option
+#'     `--end`), `point-process` ([fit_pointprocess()], options `--order`,
+#'     `--window`), `ar` ([psd_ar()], band powers; option `--order`).}
+#'   \item{`clean <input>`}{Writes the cleaned series (time, RRi) of one
+#'     recording ([clean_rri()]).}
+#'   \item{`plot <input> --what <name> --out <file>`}{Saves a figure (`.png`,
+#'     `.pdf` or `.svg`) of `rri` (the series), `psd` (Welch spectrum), `ar`,
+#'     `fit` (dual-logistic), `hrr` or `point-process`. Options `--width`,
+#'     `--height` (inches) and `--dpi`.}
+#'   \item{`simulate --model rri|ipfm`}{Writes a simulated recording
+#'     ([simulate_rri()], [simulate_ipfm()]); options `--duration`, `--seed`.}
+#'   \item{`help`, `version`}{Usage, and the package version.}
+#' }
+#'
+#' @section Common options:
+#' \describe{
+#'   \item{`--out <file>`}{Where to write the result; the format follows the
+#'     extension (`.csv`, `.tsv`, `.md`). Without it the table goes to the
+#'     screen (standard output) as CSV, ready to pipe.}
+#'   \item{`--format csv|tsv|md`}{Format when writing to the screen.}
+#'   \item{`--unit auto|ms|s|bpm`, `--type auto|rr|peaks`,
+#'     `--column <name>`, `--time-unit s|min`}{How to read the files (see
+#'     [read_rri()]).}
+#'   \item{`--no-clean`}{Skip artifact cleaning ([clean_rri()] is applied by
+#'     default).}
+#'   \item{`--max-artifacts <share>`}{Largest share of beats that cleaning may
+#'     correct (default 0.05).}
+#'   \item{`--recursive`, `--pattern <regex>`, `--workers <n>`}{For folders:
+#'     look in subfolders, which files to take, and how many recordings to
+#'     process in parallel.}
+#'   \item{`--digits <n>`}{Significant digits in the output.}
+#'   \item{`--quiet`}{No progress messages.}
+#' }
+#'
+#' Options take their value after a space or an equals sign
+#' (`--window 300` or `--window=300`).
+#'
+#' @section Exit status:
+#' 0 when everything worked, 1 when the command could not run (for instance
+#' a wrong option), and 3 when some recordings failed and others worked (the
+#' failed ones are listed with their error in the `status` and `message`
+#' columns). Tables go to standard output and messages to standard error, so
+#' the output can be piped safely.
+#'
+#' @param args Character vector of arguments, as typed after the command name.
+#'   By default those given on the command line.
+#'
+#' @returns The exit status (an integer), invisibly. The launcher passes it to
+#'   the shell.
+#'
+#' @seealso [install_cli()] to put the `cardiocurver` command on your path,
+#'   [rri_batch()] for the same batch processing from R.
+#'
+#' @examples
+#' f <- tempfile(fileext = ".csv")
+#' cardio_cli(c("simulate", "--model", "ipfm", "--duration", "300",
+#'              "--seed", "1", "--out", f, "--quiet"))
+#' cardio_cli(c("info", f))
+#' cardio_cli(c("hrv", f, "--domains", "time", "--format", "md"))
+#' cardio_cli(c("fit", f, "--model", "point-process", "--order", "4"))
+#' @export
+cardio_cli <- function(args = commandArgs(trailingOnly = TRUE)) {
+  status <- tryCatch(.cli_run(as.character(args)), cardio_cli_error = function(e) {
+    message("cardiocurver: error: ", conditionMessage(e))
+    message("Run `cardiocurver help` for usage.")
+    1L
+  }, error = function(e) {
+    # a reader that closed the pipe early (`| head`) is not an error
+    if (grepl("SIGPIPE|broken pipe", conditionMessage(e), ignore.case = TRUE)) return(0L)
+    message("cardiocurver: error: ", conditionMessage(e))
+    1L
+  })
+  invisible(as.integer(status))
+}
+
+#' Put the `cardiocurver` command on your path
+#'
+#' Copies a small launcher script into a folder of your choice so that
+#' `cardiocurver` can be typed in any terminal. On Windows it writes
+#' `cardiocurver.cmd`. The folder must be on your `PATH`.
+#'
+#' @param dir Folder for the launcher, for example `"~/.local/bin"` on Linux
+#'   and macOS.
+#' @param overwrite Replace an existing launcher.
+#' @returns The path of the launcher, invisibly.
+#' @seealso [cardio_cli()].
+#' @examples
+#' \dontrun{
+#' install_cli("~/.local/bin")
+#' # then, in a terminal:  cardiocurver help
+#' }
+#' @export
+install_cli <- function(dir, overwrite = FALSE) {
+  if (!is.character(dir) || length(dir) != 1L || !nzchar(dir))
+    stop("`dir` must be a single folder path.", call. = FALSE)
+  .check_flag(overwrite, "overwrite")
+  dir <- path.expand(dir)
+  if (!dir.exists(dir) && !dir.create(dir, recursive = TRUE))
+    stop(sprintf("Could not create the folder %s.", dir), call. = FALSE)
+  win <- .Platform$OS.type == "windows"
+  dest <- file.path(dir, if (win) "cardiocurver.cmd" else "cardiocurver")
+  if (file.exists(dest) && !overwrite)
+    stop(sprintf("%s already exists; use `overwrite = TRUE` to replace it.", dest), call. = FALSE)
+  if (win) {
+    rscript <- file.path(R.home("bin"), "Rscript.exe")
+    writeLines(sprintf('@"%s" -e "quit(save = \'no\', status = CardioCurveR::cardio_cli())" --args %%*',
+                       rscript), dest)
+  } else {
+    src <- system.file("bin", "cardiocurver", package = "CardioCurveR")
+    if (!nzchar(src)) stop("The launcher was not found in the installed package.", call. = FALSE)
+    file.copy(src, dest, overwrite = TRUE)
+    Sys.chmod(dest, "755")
+  }
+  message("Installed ", dest)
+  path_dirs <- strsplit(Sys.getenv("PATH"), .Platform$path.sep, fixed = TRUE)[[1]]
+  if (!normalizePath(dir, mustWork = FALSE) %in% normalizePath(path_dirs, mustWork = FALSE))
+    message("Add ", dir, " to your PATH to call `cardiocurver` from any folder.")
+  invisible(dest)
+}
+
+# Internals --------------------------------------------------------------------
+
+.cli_abort <- function(...) {
+  stop(structure(class = c("cardio_cli_error", "error", "condition"),
+                 list(message = paste0(...), call = NULL)))
+}
+
+.cli_usage <- function() {
+  c("Usage: cardiocurver <command> [inputs] [options]",
+    "",
+    "Commands:",
+    "  info <inputs>                   Beats, duration, mean RR and HR, artifacts",
+    "  hrv <inputs>                    HRV metrics (--domains, --window, --step)",
+    "  fit <inputs> --model <name>     Parameters of dual-logistic, hrr,",
+    "                                  point-process or ar (--order, --end)",
+    "  clean <input>                   Cleaned series (time, RRi)",
+    "  plot <input> --what <name> --out fig.png",
+    "                                  rri, psd, ar, fit, hrr, point-process",
+    "  simulate --model rri|ipfm       Simulated recording (--duration, --seed)",
+    "  help | version",
+    "",
+    "Inputs are files or folders. Main options:",
+    "  --out <file>       .csv, .tsv or .md (default: CSV to the screen)",
+    "  --format <fmt>     csv, tsv or md, when writing to the screen",
+    "  --unit <u>         auto, ms, s or bpm     --type auto|rr|peaks",
+    "  --column <name>    column with the data   --time-unit s|min",
+    "  --no-clean         skip artifact cleaning --max-artifacts <share>",
+    "  --recursive        search subfolders      --pattern <regex>",
+    "  --workers <n>      parallel recordings    --digits <n>",
+    "  --quiet            no progress messages",
+    "",
+    "Exit status: 0 ok, 1 usage error, 3 some recordings failed.",
+    "More: https://matcasti.github.io/CardioCurveR/articles/command-line.html")
+}
+
+.cli_flags <- c("no-clean", "recursive", "quiet", "help")
+.cli_known <- c("out", "format", "unit", "type", "column", "time-unit", "max-artifacts",
+                "pattern", "workers", "digits", "domains", "window", "step", "model",
+                "order", "end", "what", "width", "height", "dpi", "duration", "seed",
+                .cli_flags)
+
+#' Split arguments into the command, positional inputs and named options.
+#' @noRd
+.cli_parse <- function(args) {
+  opts <- list(); pos <- character(0); i <- 1L
+  while (i <= length(args)) {
+    a <- args[i]
+    if (a %in% c("-h", "--help")) { opts$help <- TRUE; i <- i + 1L; next }
+    if (a %in% c("-v", "--version")) { opts$version <- TRUE; i <- i + 1L; next }
+    if (startsWith(a, "--")) {
+      key <- sub("^--", "", a); val <- NULL
+      if (grepl("=", key, fixed = TRUE)) {
+        val <- sub("^[^=]*=", "", key); key <- sub("=.*$", "", key)
+      }
+      if (!key %in% .cli_known) .cli_abort("unknown option `--", key, "`.")
+      if (key %in% .cli_flags) {
+        if (!is.null(val)) .cli_abort("`--", key, "` takes no value.")
+        opts[[key]] <- TRUE; i <- i + 1L; next
+      }
+      if (is.null(val)) {
+        if (i == length(args) || startsWith(args[i + 1L], "--"))
+          .cli_abort("`--", key, "` needs a value.")
+        val <- args[i + 1L]; i <- i + 1L
+      }
+      opts[[key]] <- val
+    } else pos <- c(pos, a)
+    i <- i + 1L
+  }
+  list(command = if (length(pos)) pos[1] else "help", inputs = pos[-1], opts = opts)
+}
+
+.cli_num <- function(opts, key, default = NULL, integer = FALSE) {
+  v <- opts[[key]]
+  if (is.null(v)) return(default)
+  n <- suppressWarnings(as.numeric(v))
+  if (length(n) != 1L || !is.finite(n) || (integer && n != round(n)))
+    .cli_abort("`--", key, "` must be ", if (integer) "a whole number" else "a number",
+               ", not `", v, "`.")
+  n
+}
+
+.cli_choice <- function(opts, key, choices, default = choices[1]) {
+  v <- opts[[key]] %||% default
+  if (!v %in% choices)
+    .cli_abort("`--", key, "` must be one of ", paste(choices, collapse = ", "), ", not `", v, "`.")
+  v
+}
+
+.cli_read_args <- function(o) {
+  ra <- list(unit = .cli_choice(o, "unit", c("auto", "ms", "s", "bpm")),
+             type = .cli_choice(o, "type", c("auto", "rr", "peaks")),
+             time_unit = .cli_choice(o, "time-unit", c("s", "min")))
+  if (!is.null(o$column)) ra$column <- o$column
+  ra
+}
+
+.cli_say <- function(o, ...) if (!isTRUE(o$quiet)) message(...)
+
+.cli_run <- function(args) {
+  p <- .cli_parse(args); o <- p$opts; cmd <- p$command
+  if (isTRUE(o$help) || cmd %in% c("help", "-h")) {
+    writeLines(.cli_usage()); return(0L)
+  }
+  if (isTRUE(o$version) || cmd == "version") {
+    writeLines(paste("CardioCurveR", as.character(utils::packageVersion("CardioCurveR"))))
+    return(0L)
+  }
+  cmds <- c("info", "hrv", "fit", "clean", "plot", "simulate")
+  if (!cmd %in% cmds)
+    .cli_abort("unknown command `", cmd, "`. Commands: ", paste(cmds, collapse = ", "), ".")
+  if (cmd != "simulate" && !length(p$inputs)) .cli_abort("`", cmd, "` needs at least one input.")
+  if (cmd %in% c("clean", "plot") && length(p$inputs) != 1L)
+    .cli_abort("`", cmd, "` takes exactly one input file.")
+  if (cmd == "simulate" && length(p$inputs)) .cli_abort("`simulate` takes no inputs.")
+  switch(cmd,
+         info = .cli_batch(p, function(r) .cli_info_row(r)),
+         hrv = .cli_hrv(p),
+         fit = .cli_fit(p),
+         clean = .cli_clean(p),
+         plot = .cli_plot(p),
+         simulate = .cli_simulate(p))
+}
+
+.cli_info_row <- function(r) {
+  rr <- r$RRi[is.finite(r$RRi)]
+  t <- .time_s(r)
+  data.frame(beats = length(rr), duration_s = max(t, na.rm = TRUE) - min(t, na.rm = TRUE),
+             mean_rr = mean(rr), sd_rr = stats::sd(rr), mean_hr = mean(60000 / rr))
+}
+
+#' Run a function over all inputs with rri_batch() and write the table.
+#' @noRd
+.cli_batch <- function(p, fun) {
+  o <- p$opts
+  clean <- !isTRUE(o[["no-clean"]])
+  clean_args <- list()
+  if (!is.null(o[["max-artifacts"]]))
+    clean_args$max_artifacts <- .cli_num(o, "max-artifacts")
+  workers <- .cli_num(o, "workers", 1, integer = TRUE)
+  pattern <- o$pattern %||% "\\.(txt|csv|tsv|dat|rr|hrm|xlsx?|gz)$"
+  read_args <- .cli_read_args(o)   # checked before any file is read
+  .cli_say(o, sprintf("cardiocurver: %s on %d input(s)", p$command, length(p$inputs)))
+  res <- rri_batch(p$inputs, fun = fun, pattern = pattern, recursive = isTRUE(o$recursive),
+                   read_args = read_args, clean = clean, clean_args = clean_args,
+                   workers = workers, progress = FALSE)
+  .cli_write(res, o)
+  n_bad <- length(unique(res$id[res$status != "ok"])); n <- length(unique(res$id))
+  if (n_bad) return(if (n_bad == n) 1L else 3L)   # rri_batch() has already said which
+  .cli_say(o, sprintf("cardiocurver: done, %d recording(s)", n))
+  0L
+}
+
+.cli_hrv <- function(p) {
+  o <- p$opts
+  domains <- strsplit(o$domains %||% "time,frequency,nonlinear", ",", fixed = TRUE)[[1]]
+  domains <- trimws(domains)
+  bad <- setdiff(domains, c("time", "frequency", "nonlinear"))
+  if (length(bad)) .cli_abort("unknown domain(s) in `--domains`: ", paste(bad, collapse = ", "), ".")
+  window <- .cli_num(o, "window")
+  if (is.null(window)) {
+    if (!is.null(o$step)) .cli_abort("`--step` needs `--window`.")
+    return(.cli_batch(p, function(r) hrv_metrics(r, domains = domains)))
+  }
+  step <- .cli_num(o, "step", window)
+  .cli_batch(p, function(r) hrv_windowed(r, window = window, step = step, domains = domains))
+}
+
+.cli_models <- c("dual-logistic", "hrr", "point-process", "ar")
+
+.cli_fit <- function(p) {
+  o <- p$opts
+  if (is.null(o$model)) .cli_abort("`fit` needs `--model` (", paste(.cli_models, collapse = ", "), ").")
+  model <- .cli_choice(o, "model", .cli_models)
+  order <- .cli_num(o, "order", integer = TRUE)
+  end <- .cli_num(o, "end")
+  window <- .cli_num(o, "window")
+  fun <- switch(model,
+    "dual-logistic" = function(r) tidy_fit(estimate_RRi_curve(r)),
+    "hrr" = function(r) tidy_fit(fit_hrr(r, end = end)),
+    "point-process" = function(r) tidy_fit(fit_pointprocess(r, order = order %||% 8,
+                                                            window = window)),
+    "ar" = function(r) {
+      a <- psd_ar(r, order = order); s <- summary(a)
+      data.frame(term = c(paste0(tolower(s$band), "_power"), paste0(tolower(s$band), "_peak"),
+                                 "lf_hf", "order"),
+                        estimate = c(s$power, s$peak,
+                                     s$power[s$band == "LF"] / s$power[s$band == "HF"],
+                                     attr(a, "order")))
+    })
+  .cli_batch(p, fun)
+}
+
+.cli_clean <- function(p) {
+  o <- p$opts
+  f <- p$inputs
+  if (!file.exists(f)) .cli_abort("file not found: ", f, ".")
+  r <- do.call(read_rri, c(list(f), .cli_read_args(o)))
+  if (!isTRUE(o[["no-clean"]])) {
+    ca <- list()
+    if (!is.null(o[["max-artifacts"]])) ca$max_artifacts <- .cli_num(o, "max-artifacts")
+    r <- do.call(clean_rri, c(list(r), ca))
+    .cli_say(o, sprintf("cardiocurver: %.1f%% of beats corrected",
+                        100 * attr(r, "cleaning")$share_flagged))
+  }
+  .cli_write(data.frame(time = r$time, RRi = r$RRi), o)
+  0L
+}
+
+.cli_plot <- function(p) {
+  o <- p$opts
+  if (is.null(o$out)) .cli_abort("`plot` needs `--out` with a .png, .pdf or .svg file.")
+  ext <- tolower(tools::file_ext(o$out))
+  if (!ext %in% c("png", "pdf", "svg")) .cli_abort("`--out` must end in .png, .pdf or .svg.")
+  what <- .cli_choice(o, "what", c("rri", "psd", "ar", "fit", "hrr", "point-process"), "rri")
+  f <- p$inputs
+  if (!file.exists(f)) .cli_abort("file not found: ", f, ".")
+  r <- do.call(read_rri, c(list(f), .cli_read_args(o)))
+  if (!isTRUE(o[["no-clean"]]) && what != "rri") r <- clean_rri(r)
+  order <- .cli_num(o, "order", integer = TRUE)
+  g <- switch(what,
+    rri = plot(r),
+    psd = plot(psd_rri(r)),
+    ar = plot(psd_ar(r, order = order)),
+    fit = plot(estimate_RRi_curve(r)),
+    hrr = plot(fit_hrr(r, end = .cli_num(o, "end"))),
+    "point-process" = plot(fit_pointprocess(r, order = order %||% 8, window = .cli_num(o, "window"))))
+  w <- .cli_num(o, "width", 8); h <- .cli_num(o, "height", 5.5); dpi <- .cli_num(o, "dpi", 150)
+  if (w <= 0 || h <= 0 || dpi <= 0) .cli_abort("`--width`, `--height` and `--dpi` must be positive.")
+  ggplot2::ggsave(o$out, g, width = w, height = h, dpi = dpi)
+  .cli_say(o, "cardiocurver: saved ", o$out)
+  0L
+}
+
+.cli_simulate <- function(p) {
+  o <- p$opts
+  model <- .cli_choice(o, "model", c("rri", "ipfm"), "rri")
+  seed <- .cli_num(o, "seed", integer = TRUE)
+  r <- if (model == "rri") {
+    simulate_rri(duration = .cli_num(o, "duration", 20), seed = seed)
+  } else simulate_ipfm(duration = .cli_num(o, "duration", 300), seed = seed)
+  t <- r$time
+  if (identical(attr(r, "time_unit"), "min")) t <- t * 60
+  .cli_write(data.frame(time = t, RRi = r$RRi), o)
+  .cli_say(o, sprintf("cardiocurver: simulated %d beats (time in seconds)", nrow(r)))
+  0L
+}
+
+#' Write a table to --out or to standard output.
+#' @noRd
+.cli_write <- function(d, o) {
+  digits <- .cli_num(o, "digits", 6, integer = TRUE)
+  fmt <- if (!is.null(o$out)) {
+    e <- tolower(tools::file_ext(o$out))
+    if (!e %in% c("csv", "tsv", "md", "txt"))
+      .cli_abort("`--out` must end in .csv, .tsv or .md.")
+    if (e == "txt") "tsv" else e
+  } else .cli_choice(o, "format", c("csv", "tsv", "md"))
+  # round measured values, never counts
+  num <- vapply(d, function(v) is.numeric(v) && any(v != round(v), na.rm = TRUE), logical(1))
+  d[num] <- lapply(d[num], signif, digits = digits)
+  con <- if (is.null(o$out)) stdout() else o$out
+  if (fmt == "md") {
+    cells <- as.data.frame(lapply(d, function(v) { v <- as.character(v); v[is.na(v)] <- ""; v }))
+    lines <- c(paste0("| ", paste(names(d), collapse = " | "), " |"),
+               paste0("|", paste(rep("---", ncol(d)), collapse = "|"), "|"),
+               apply(cells, 1, function(r) paste0("| ", paste(r, collapse = " | "), " |")))
+    writeLines(lines, con)
+  } else {
+    utils::write.table(d, con, sep = if (fmt == "csv") "," else "\t", row.names = FALSE,
+                       quote = fmt == "csv", na = "")
+  }
+  if (!is.null(o$out)) .cli_say(o, "cardiocurver: wrote ", o$out)
+  invisible(NULL)
+}

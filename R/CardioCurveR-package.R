@@ -1,7 +1,7 @@
 #' CardioCurveR: Nonlinear Modeling and Preprocessing of R-R Interval Dynamics
 #'
 #' CardioCurveR takes beat-to-beat RR intervals from the raw file to the final
-#' results in four steps.
+#' results in five steps.
 #'
 #' * **Import**: [read_rri()] reads text, CSV, Polar `.hrm`, Excel, R-peak and
 #'   heart-rate exports in any unit; [as_rri()] converts data already in R.
@@ -13,10 +13,16 @@
 #'   frequency and time.
 #' * **Model**: the dual-logistic model of exercise and recovery
 #'   ([estimate_RRi_curve()], Castillo-Aguilar et al., 2025), BAND
-#'   ([fit_band()]), SPARK ([fit_spark()]) and STATE ([state_recovery()]).
+#'   ([fit_band()]), SPARK ([fit_spark()]) and STATE ([state_recovery()]);
+#'   and classic models: heart rate recovery ([fit_hrr()]), autoregressive
+#'   spectra ([psd_ar()]), the IPFM pacemaker ([simulate_ipfm()]) and the
+#'   point-process model ([fit_pointprocess()]).
+#' * **Report**: [tidy_fit()], [fit_table()] and [compare_fits()] give
+#'   parameter tables for papers and model comparison.
 #'
-#' [rri_batch()] runs any of these over a folder or a list of recordings, and
-#' every plot is a `ggplot` styled with [theme_cardio()].
+#' [rri_batch()] runs any of these over a folder or a list of recordings,
+#' [cardio_cli()] does the same from a terminal, and every plot is a `ggplot`
+#' styled with [theme_cardio()].
 #'
 #' The dual-logistic model is
 #' \deqn{
