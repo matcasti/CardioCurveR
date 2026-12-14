@@ -39,7 +39,11 @@ long format and creates one density plot per parameter."><meta property="og:imag
     <li><a class="dropdown-item" href="../articles/publication-plots.html">Figures for publication</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>External</h6></li>
-    <li><a class="external-link dropdown-item" href="https://www.nature.com/articles/s41598-025-93654-6">Original scientific paper</a></li>
+    <li><a class="external-link dropdown-item" href="https://doi.org/10.1038/s41598-025-93654-6">Dual-logistic paper (Scientific Reports)</a></li>
+    <li><a class="external-link dropdown-item" href="https://doi.org/10.3390/technologies14090528">BAND paper (Technologies)</a></li>
+    <li><a class="external-link dropdown-item" href="https://doi.org/10.64898/2026.11.06.764976">SPARK preprint (bioRxiv)</a></li>
+    <li><a class="external-link dropdown-item" href="https://doi.org/10.64898/2026.11.02.763675">STATE preprint (bioRxiv)</a></li>
+    <li><a class="external-link dropdown-item" href="https://matcasti.github.io/SPARK-app/">SPARK web app</a></li>
     <li><a class="external-link dropdown-item" href="https://doi.org/10.59350/qfn6w-qyt38">Explainer blog post</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html"><span class="fa fab fa-r-project"></span> Documentation</a></li>
@@ -105,28 +109,28 @@ bootstrap distributions of the RRi model parameters.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Number of bootstrap replicates: 50 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Preview of estimated parameters (first 6 replicates):</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   nboot    alpha      beta         c    lambda       phi      tau    delta</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1     1 801.4032 -391.3013 0.7414771 -3.200540 -1.890470 6.002431 3.016917</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2     2 801.8212 -427.2334 0.7733194 -2.806822 -1.595669 6.039233 2.863656</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3     3 803.8867 -387.6974 0.7421887 -3.441120 -1.893038 5.914230 3.156058</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4     4 794.9687 -401.7443 0.7752870 -2.904088 -1.855800 6.009886 2.956944</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5     5 806.3280 -414.1677 0.7498224 -2.944394 -1.700942 5.965978 3.055857</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6     6 799.8026 -382.1220 0.7434642 -3.384141 -2.205467 5.907769 3.215547</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     1 802.2713 -397.8857 0.7439317 -3.097433 -1.826196 6.011417 2.978362</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     2 801.8157 -427.2445 0.7733065 -2.806734 -1.596604 6.039461 2.863071</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     3 804.9330 -398.5175 0.7473889 -3.255870 -1.765993 5.931958 3.087365</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4     4 796.1115 -421.9096 0.7842943 -2.700511 -1.691013 6.048710 2.836209</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5     5 806.3715 -414.4114 0.7498898 -2.940722 -1.699723 5.966290 3.054740</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6     6 799.8474 -382.4640 0.7435873 -3.376571 -2.201178 5.908371 3.213476</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">boot</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Summary of Bootstrap RRi Parameter Estimates</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Parameter Estimate   SE            95% CI</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1     alpha   800.34 2.11   [796.7, 803.88]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2      beta  -400.15  1.7 [-426.9, -380.77]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3         c     0.76 0.01      [0.74, 0.77]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4    lambda    -3.12 0.27    [-3.81, -2.78]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5       phi    -1.86 0.17    [-2.21, -1.59]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6       tau     5.97 0.03      [5.91, 6.03]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7     delta     3.02 0.06      [2.85, 3.17]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Parameter Estimate   SE             95% CI</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     alpha   800.31 2.26   [796.69, 804.73]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2      beta   -400.1 2.06 [-427.84, -381.03]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3         c     0.76 0.01       [0.74, 0.78]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4    lambda    -3.11 0.27      [-3.8, -2.72]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5       phi     -1.8 0.15     [-2.21, -1.59]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6       tau     5.97 0.03       [5.92, 6.04]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7     delta     3.01 0.06       [2.84, 3.17]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Note: Estimates and SE correspond to median and median absolute deviation</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 95% confidence intervals are quantile-based</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">boot</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plot.boot_RRi_fit-1.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="plot.boot_RRi_fit-1.png" alt="" width="768" height="528"></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

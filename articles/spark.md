@@ -189,3 +189,19 @@ Clean your recording first
 ([`clean_rri()`](https://matcasti.github.io/CardioCurveR/reference/clean_rri.md)).
 Remaining large jumps are down-weighted by the artifact gate in
 [`spark_control()`](https://matcasti.github.io/CardioCurveR/reference/spark_control.md).
+
+To try SPARK without installing anything, including live input from a
+chest strap, use the [SPARK web
+app](https://matcasti.github.io/SPARK-app/).
+
+## References
+
+Castillo-Aguilar, M., Beelders, N., & Núñez-Espinosa, C. (2026). SPARK:
+physiology-informed inference of latent cardiac autonomic dynamics from
+RR intervals. *bioRxiv* (preprint).
+<https://doi.org/10.64898/2026.11.06.764976>
+
+Torrence, C., & Compo, G. P. (1998). A practical guide to wavelet
+analysis. *Bulletin of the American Meteorological Society*, 79(1),
+61-78.
+<https://doi.org/10.1175/1520-0477(1998)079%3C0061:APGTWA%3E2.0.CO;2>

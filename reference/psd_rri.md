@@ -78,9 +78,11 @@ that its integral up to `f_max` equals the variance of the series.
 Welch, P. (1967). The use of fast Fourier transform for the estimation
 of power spectra. *IEEE Transactions on Audio and Electroacoustics*,
 15(2), 70-73.
+[doi:10.1109/TAU.1967.1161901](https://doi.org/10.1109/TAU.1967.1161901)
 
 Lomb, N. R. (1976). Least-squares frequency analysis of unequally spaced
 data. *Astrophysics and Space Science*, 39, 447-462.
+[doi:10.1007/BF00648343](https://doi.org/10.1007/BF00648343)
 
 ## See also
 

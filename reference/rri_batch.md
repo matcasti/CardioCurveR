@@ -113,9 +113,9 @@ for (i in 1:3) writeLines(as.character(round(800 + 40 * rnorm(400))),
 # Standard HRV indices for every file
 rri_batch(dir, hrv_metrics, domains = "time")
 #>           id                                  source status message n_total
-#> 1 subject_01 /tmp/RtmpAoov4X/rr_batch/subject_01.txt     ok             400
-#> 2 subject_02 /tmp/RtmpAoov4X/rr_batch/subject_02.txt     ok             400
-#> 3 subject_03 /tmp/RtmpAoov4X/rr_batch/subject_03.txt     ok             400
+#> 1 subject_01 /tmp/RtmpKh2v0F/rr_batch/subject_01.txt     ok             400
+#> 2 subject_02 /tmp/RtmpKh2v0F/rr_batch/subject_02.txt     ok             400
+#> 3 subject_03 /tmp/RtmpKh2v0F/rr_batch/subject_03.txt     ok             400
 #>   artifact_pct n_beats  mean_rr median_rr     sdnn    rmssd     sdsd nn50
 #> 1         0.50     400 800.8484     798.5 38.65326 54.70055 54.76902  143
 #> 2         1.25     400 796.3097     795.0 43.20244 59.24429 59.31726  174
@@ -128,9 +128,9 @@ rri_batch(dir, hrv_metrics, domains = "time")
 # Any custom summary
 rri_batch(dir, function(r) c(mean_hr = mean(60000 / r$RRi), n = nrow(r)))
 #>           id                                  source status message n_total
-#> 1 subject_01 /tmp/RtmpAoov4X/rr_batch/subject_01.txt     ok             400
-#> 2 subject_02 /tmp/RtmpAoov4X/rr_batch/subject_02.txt     ok             400
-#> 3 subject_03 /tmp/RtmpAoov4X/rr_batch/subject_03.txt     ok             400
+#> 1 subject_01 /tmp/RtmpKh2v0F/rr_batch/subject_01.txt     ok             400
+#> 2 subject_02 /tmp/RtmpKh2v0F/rr_batch/subject_02.txt     ok             400
+#> 3 subject_03 /tmp/RtmpKh2v0F/rr_batch/subject_03.txt     ok             400
 #>   artifact_pct  mean_hr   n
 #> 1         0.50 75.09668 400
 #> 2         1.25 75.57013 400

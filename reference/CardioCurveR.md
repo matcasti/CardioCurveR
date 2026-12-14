@@ -60,3 +60,20 @@ Castillo-Aguilar, M., Mabe-Castro, D., Medina, D., & Núñez-Espinosa, C.
 characterizing RR interval fluctuations in exercise and recovery.
 *Scientific Reports*, 15, 8628.
 [doi:10.1038/s41598-025-93654-6](https://doi.org/10.1038/s41598-025-93654-6)
+
+Castillo-Aguilar, M., Medina-Ortiz, D., Méndez Muñoz, R., Mabe-Castro,
+D., Beelders, N., Uribe-Ojeda, A., Navarrete, M. A., & Núñez-Espinosa,
+C. (2026). BAND: a probabilistic framework for modeling non-stationary
+heart rate variability in rest-stress-rest dynamics. *Technologies*,
+14(9), 528.
+[doi:10.3390/technologies14090528](https://doi.org/10.3390/technologies14090528)
+
+Castillo-Aguilar, M., Beelders, N., & Núñez-Espinosa, C. (2026). SPARK:
+physiology-informed inference of latent cardiac autonomic dynamics from
+RR intervals. *bioRxiv* (preprint).
+[doi:10.64898/2026.11.06.764976](https://doi.org/10.64898/2026.11.06.764976)
+
+Castillo-Aguilar, M., Mabe-Castro, D., & Núñez-Espinosa, C. (2026). A
+systems theory of cardiac-autonomic trajectories and equilibria.
+*bioRxiv* (preprint).
+[doi:10.64898/2026.11.02.763675](https://doi.org/10.64898/2026.11.02.763675)

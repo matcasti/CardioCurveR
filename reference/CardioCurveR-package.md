@@ -11,10 +11,15 @@ described by Castillo-Aguilar et al. (2025)
 [doi:10.1038/s41598-025-93654-6](https://doi.org/10.1038/s41598-025-93654-6)
 , with sandwich and block-bootstrap uncertainty, and models of
 exercise-related changes in the mean, variability and spectral
-composition of RRi (BAND), of fast and slow autonomic-like drives of an
-integrate-and-fire pacemaker (SPARK) and of departure from and return to
-rest (STATE). Whole studies can be processed in batch, and every figure
-is a customisable 'ggplot2' object.
+composition of RRi (BAND; Castillo-Aguilar et al., 2026
+[doi:10.3390/technologies14090528](https://doi.org/10.3390/technologies14090528)
+), of fast and slow autonomic-like drives of an integrate-and-fire
+pacemaker (SPARK;
+[doi:10.64898/2026.11.06.764976](https://doi.org/10.64898/2026.11.06.764976)
+) and of departure from and return to rest (STATE;
+[doi:10.64898/2026.11.02.763675](https://doi.org/10.64898/2026.11.02.763675)
+). Whole studies can be processed in batch, and every figure is a
+customisable 'ggplot2' object.
 
 ## See also
 

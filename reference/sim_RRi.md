@@ -46,9 +46,11 @@ and \\c\\, \\\phi\\, and \\\delta\\ govern the recovery.
 
 ## References
 
-Castillo-Aguilar, et al. (2025). *Enhancing Cardiovascular Monitoring: A
-Non-linear Model for Characterizing RR Interval Fluctuations in Exercise
-and Recovery*. Scientific Reports, 15(1), 8628.
+Castillo-Aguilar, M., Mabe-Castro, D., Medina, D., & Núñez-Espinosa, C.
+(2025). Enhancing cardiovascular monitoring: a non-linear model for
+characterizing RR interval fluctuations in exercise and recovery.
+*Scientific Reports*, 15, 8628.
+[doi:10.1038/s41598-025-93654-6](https://doi.org/10.1038/s41598-025-93654-6)
 
 ## Examples
 
@@ -65,13 +67,13 @@ head(sim_RRi)
 #> 5 0.04           806
 #> 6 0.05           886
 
-# Plot tha data
+# Plot the data (time is in minutes)
 library(ggplot2)
 
 ggplot(sim_RRi, aes(time, RRi_simulated)) +
-geom_line(linewidth = 1/4, col = "purple") +
-labs(x = "Time (s)", y = "RRi (ms)",
-     title = "Simulated RRi Signal with Ectopic Beats") +
-theme_minimal()
+  geom_line(linewidth = 0.3, colour = cardio_colors()[["signal"]]) +
+  labs(x = "Time (min)", y = "RR interval (ms)",
+       title = "Simulated RR intervals with ectopic beats") +
+  theme_cardio()
 
 ```

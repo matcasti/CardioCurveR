@@ -17,8 +17,9 @@ library(CardioCurveR)
 ## 1. Get a recording
 
 [`read_rri()`](https://matcasti.github.io/CardioCurveR/reference/read_rri.md)
-reads your own files (see *Reading and preparing data*). Here we
-simulate a 20-minute session with a rest, an exercise bout and a
+reads your own files (see [Reading and preparing
+data](https://matcasti.github.io/CardioCurveR/articles/data-preparation.md)).
+Here we simulate a 20-minute session with a rest, an exercise bout and a
 recovery, plus 1% of ectopic and missed beats so there is something to
 clean.
 
@@ -106,10 +107,10 @@ fit
 #> RRi_fit Object
 #> Optimization Method: L-BFGS-B 
 #> Estimated Parameters:
-#>        alpha         beta            c       lambda          phi          tau 
-#>  800.8406585 -377.3548548    0.8453356   -3.0148144   -2.1085452    5.9852058 
-#>        delta 
-#>    3.0254858 
+#>       alpha        beta           c      lambda         phi         tau 
+#>  800.848863 -377.370043    0.845326   -3.014216   -2.108137    5.985195 
+#>       delta 
+#>    3.025501 
 #> Objective Value (Huber loss): 1055918
 #> Convergence Code: 0
 plot(fit)
@@ -143,11 +144,11 @@ results <- rri_batch("data/recordings/", fun = hrv_metrics, workers = 4)
 
 | I want to… | Read |
 |----|----|
-| read my files, fix units, clean artifacts, cut segments | *Reading and preparing data* |
-| compute HRV indices, spectra, windows | *HRV analysis* |
-| fit the exercise response | *The dual-logistic model* |
-| model variability and spectrum over time | *BAND* |
-| separate fast and slow drives | *SPARK* |
-| quantify recovery and resilience | *STATE* |
-| process hundreds of files | *Batch processing* |
-| prepare figures for a paper | *Publication-ready plots* |
+| read my files, fix units, clean artifacts, cut segments | [Reading and preparing data](https://matcasti.github.io/CardioCurveR/articles/data-preparation.md) |
+| compute HRV indices, spectra, windows | [HRV analysis](https://matcasti.github.io/CardioCurveR/articles/hrv-analysis.md) |
+| fit the exercise response | [The dual-logistic model](https://matcasti.github.io/CardioCurveR/articles/dual-logistic.md) |
+| model variability and spectrum over time | [BAND](https://matcasti.github.io/CardioCurveR/articles/band.md) |
+| separate fast and slow drives | [SPARK](https://matcasti.github.io/CardioCurveR/articles/spark.md) |
+| quantify recovery and resilience | [STATE](https://matcasti.github.io/CardioCurveR/articles/state.md) |
+| process hundreds of files | [Batch processing](https://matcasti.github.io/CardioCurveR/articles/batch-processing.md) |
+| prepare figures for a paper | [Figures for publication](https://matcasti.github.io/CardioCurveR/articles/publication-plots.md) |

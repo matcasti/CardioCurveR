@@ -89,8 +89,7 @@ library(CardioCurveR)
 
 # Load the ggplot2 package. This package provides powerful and flexible
 # tools for creating a wide variety of plots beyond R's base graphics.
-# We'll use it later for potentially more advanced or customized visualizations,
-# although the base plot functions will also be demonstrated.
+# Every plot() method in CardioCurveR returns a ggplot that can be customized.
 library(ggplot2)
 ```
 
@@ -180,17 +179,17 @@ Once the data is successfully imported and stored in the `my_data`
 variable (which is now an R object called a data frame, containing
 columns for time and RRi), a good first step is always to visualize it.
 This gives us an immediate qualitative feel for the data’s pattern. We
-can achieve a quick basic plot using R’s built-in
-[`plot()`](https://rdrr.io/r/graphics/plot.default.html) function:
+can achieve a quick plot with the package’s
+[`plot()`](https://rdrr.io/r/graphics/plot.default.html) method for RR
+series:
 
 ``` r
 
 ## Step 3: Generate a preliminary plot of the imported R-R intervals
-# We pass the imported data frame 'my_data' to the plot function.
-# The 'type = "l"' argument specifically requests a line plot,
-# connecting the consecutive R-R interval points over time, which is
-# ideal for visualizing trends in time-series data like this.
-plot(my_data, type = "l")
+# as_rri() turns the imported data frame into an RR series (time in
+# minutes), and plot() draws it as a line over time, which is ideal for
+# visualizing trends in time-series data like this.
+plot(as_rri(my_data, time_unit = "min"))
 ```
 
 ![](CardioCurveR_files/figure-html/unnamed-chunk-3-1.svg)
@@ -301,17 +300,17 @@ summary(my_model)
 #> Optimization Method: L-BFGS-B 
 #> Estimated Parameters:
 #>          Estimate Std. Error z value Pr(>|z|)    
-#> alpha   801.91552    2.18028  367.80   <2e-16 ***
-#> beta   -468.11752   37.67205  -12.43   <2e-16 ***
-#> c         0.79658    0.01745   45.66   <2e-16 ***
-#> lambda   -2.66034    0.20688  -12.86   <2e-16 ***
-#> phi      -1.60014    0.15250  -10.49   <2e-16 ***
-#> tau       7.79387    0.04771  163.36   <2e-16 ***
-#> delta     2.05196    0.18380   11.16   <2e-16 ***
+#> alpha   801.89897    2.18017  367.81   <2e-16 ***
+#> beta   -468.01676   37.62877  -12.44   <2e-16 ***
+#> c         0.79657    0.01743   45.69   <2e-16 ***
+#> lambda   -2.66126    0.20693  -12.86   <2e-16 ***
+#> phi      -1.60049    0.15252  -10.49   <2e-16 ***
+#> tau       7.79384    0.04768  163.47   <2e-16 ***
+#> delta     2.05222    0.18365   11.18   <2e-16 ***
 #> (Sandwich standard errors; they ignore autocorrelation, see boot_RRi_parameters())
 #> 
 #> Objective Value (Huber loss): 1777818
-#> Residual Sum of Squares (RSS): 3924425 
+#> Residual Sum of Squares (RSS): 3924433 
 #> Total Sum of Squares (TSS): 26051637 
 #> R-squared: 0.8494 
 #> Root Mean Squared Error (RMSE): 44.8  ms 
@@ -394,9 +393,9 @@ print(my_model)
 #> Optimization Method: L-BFGS-B 
 #> Estimated Parameters:
 #>        alpha         beta            c       lambda          phi          tau 
-#>  801.9155181 -468.1175239    0.7965784   -2.6603351   -1.6001369    7.7938707 
+#>  801.8989725 -468.0167636    0.7965691   -2.6612577   -1.6004914    7.7938353 
 #>        delta 
-#>    2.0519606 
+#>    2.0522158 
 #> Objective Value (Huber loss): 1777818
 #> Convergence Code: 0
 ```
@@ -472,9 +471,9 @@ There you have it! This detailed walkthrough covers the essential
 workflow for using **CardioCurveR** to import R-R interval data, fit the
 specialized physiological model developed and described in the
 scientific literature (specifically referencing [Castillo-Aguilar et
-al. (2025)](https://www.nature.com/articles/s41598-025-93654-6)), and
-interpret the resulting parameters. Now you are well-equipped to apply
-this methodology to your own datasets or to further explore using the
+al. (2025)](https://doi.org/10.1038/s41598-025-93654-6)), and interpret
+the resulting parameters. Now you are well-equipped to apply this
+methodology to your own datasets or to further explore using the
 provided [example data
 file](https://matcasti.github.io/CardioCurveR/articles/example_data.txt).
 

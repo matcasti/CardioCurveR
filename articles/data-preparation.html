@@ -65,7 +65,11 @@
     <li><a class="dropdown-item" href="../articles/publication-plots.html">Figures for publication</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>External</h6></li>
-    <li><a class="external-link dropdown-item" href="https://www.nature.com/articles/s41598-025-93654-6">Original scientific paper</a></li>
+    <li><a class="external-link dropdown-item" href="https://doi.org/10.1038/s41598-025-93654-6">Dual-logistic paper (Scientific Reports)</a></li>
+    <li><a class="external-link dropdown-item" href="https://doi.org/10.3390/technologies14090528">BAND paper (Technologies)</a></li>
+    <li><a class="external-link dropdown-item" href="https://doi.org/10.64898/2026.11.06.764976">SPARK preprint (bioRxiv)</a></li>
+    <li><a class="external-link dropdown-item" href="https://doi.org/10.64898/2026.11.02.763675">STATE preprint (bioRxiv)</a></li>
+    <li><a class="external-link dropdown-item" href="https://matcasti.github.io/SPARK-app/">SPARK web app</a></li>
     <li><a class="external-link dropdown-item" href="https://doi.org/10.59350/qfn6w-qyt38">Explainer blog post</a></li>
   </ul>
 </li>
@@ -250,7 +254,8 @@ steps you can also call separately:</p>
 <code><a href="../reference/detect_artifacts.html">detect_artifacts()</a></code> flags beats with one or more rules:
 <code>"range"</code> (physiological limits), <code>"percent"</code>
 (change from the last accepted beat), <code>"quotient"</code>,
-<code>"mad"</code> (Hampel filter) and <code>"loess"</code>;</li>
+<code>"mad"</code> (<a href="https://doi.org/10.1080/01621459.1974.10482962" class="external-link">Hampel</a> filter)
+and <code>"loess"</code>;</li>
 <li>
 <code><a href="../reference/correct_artifacts.html">correct_artifacts()</a></code> replaces them
 (<code>"spline"</code>, <code>"linear"</code>, <code>"median"</code>) or
@@ -310,8 +315,8 @@ instead of the previous beat.</p>
 </h2>
 <p>Frequency-domain HRV assumes a stationary series.
 <code><a href="../reference/detrend_rri.html">detrend_rri()</a></code> removes slow trends with the
-smoothness-priors method (Tarvainen et al., 2002); <code>lambda</code>
-sets how slow a trend must be to be removed.</p>
+smoothness-priors method (<a href="https://doi.org/10.1109/10.979357" class="external-link">Tarvainen et al., 2002</a>);
+<code>lambda</code> sets how slow a trend must be to be removed.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">seg</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/window_rri.html">window_rri</a></span><span class="op">(</span><span class="va">rr_clean</span>, from <span class="op">=</span> <span class="fl">8</span>, to <span class="op">=</span> <span class="fl">14</span><span class="op">)</span>     <span class="co"># recovery, with a trend</span></span>
 <span><span class="va">dt</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/detrend_rri.html">detrend_rri</a></span><span class="op">(</span><span class="va">seg</span>, lambda <span class="op">=</span> <span class="fl">500</span><span class="op">)</span></span>
@@ -381,6 +386,23 @@ non-stationary segments.</li>
 <li>Report the rules, limits and share of corrected beats in your
 methods.</li>
 </ul>
+</div>
+<div class="section level2">
+<h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</h2>
+<p>Task Force of the European Society of Cardiology and the North
+American Society of Pacing and Electrophysiology (1996). Heart rate
+variability: standards of measurement, physiological interpretation and
+clinical use. <em>Circulation</em>, 93(5), 1043-1065. <a href="https://doi.org/10.1161/01.CIR.93.5.1043" class="external-link uri">https://doi.org/10.1161/01.CIR.93.5.1043</a></p>
+<p>Hampel, F. R. (1974). The influence curve and its role in robust
+estimation. <em>Journal of the American Statistical Association</em>,
+69(346), 383-393. <a href="https://doi.org/10.1080/01621459.1974.10482962" class="external-link uri">https://doi.org/10.1080/01621459.1974.10482962</a></p>
+<p>Piskorski, J., &amp; Guzik, P. (2005). Filtering Poincaré plots.
+<em>Computational Methods in Science and Technology</em>, 11(1), 39-48.
+<a href="https://doi.org/10.12921/cmst.2005.11.01.39-48" class="external-link uri">https://doi.org/10.12921/cmst.2005.11.01.39-48</a></p>
+<p>Tarvainen, M. P., Ranta-aho, P. O., &amp; Karjalainen, P. A. (2002).
+An advanced detrending method with application to HRV analysis. <em>IEEE
+Transactions on Biomedical Engineering</em>, 49(2), 172-175. <a href="https://doi.org/10.1109/10.979357" class="external-link uri">https://doi.org/10.1109/10.979357</a></p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

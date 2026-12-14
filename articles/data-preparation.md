@@ -113,7 +113,8 @@ runs two steps you can also call separately:
 - [`detect_artifacts()`](https://matcasti.github.io/CardioCurveR/reference/detect_artifacts.md)
   flags beats with one or more rules: `"range"` (physiological limits),
   `"percent"` (change from the last accepted beat), `"quotient"`,
-  `"mad"` (Hampel filter) and `"loess"`;
+  `"mad"` ([Hampel](https://doi.org/10.1080/01621459.1974.10482962)
+  filter) and `"loess"`;
 - [`correct_artifacts()`](https://matcasti.github.io/CardioCurveR/reference/correct_artifacts.md)
   replaces them (`"spline"`, `"linear"`, `"median"`) or drops them
   (`"remove"`).
@@ -184,8 +185,9 @@ the previous beat.
 
 Frequency-domain HRV assumes a stationary series.
 [`detrend_rri()`](https://matcasti.github.io/CardioCurveR/reference/detrend_rri.md)
-removes slow trends with the smoothness-priors method (Tarvainen et al.,
-2002); `lambda` sets how slow a trend must be to be removed.
+removes slow trends with the smoothness-priors method ([Tarvainen et
+al., 2002](https://doi.org/10.1109/10.979357)); `lambda` sets how slow a
+trend must be to be removed.
 
 ``` r
 
@@ -273,3 +275,24 @@ ggplot(phases, aes(time, RRi, colour = segment)) +
 - Detrend only for frequency-domain or nonlinear indices of
   non-stationary segments.
 - Report the rules, limits and share of corrected beats in your methods.
+
+## References
+
+Task Force of the European Society of Cardiology and the North American
+Society of Pacing and Electrophysiology (1996). Heart rate variability:
+standards of measurement, physiological interpretation and clinical use.
+*Circulation*, 93(5), 1043-1065.
+<https://doi.org/10.1161/01.CIR.93.5.1043>
+
+Hampel, F. R. (1974). The influence curve and its role in robust
+estimation. *Journal of the American Statistical Association*, 69(346),
+383-393. <https://doi.org/10.1080/01621459.1974.10482962>
+
+Piskorski, J., & Guzik, P. (2005). Filtering Poincaré plots.
+*Computational Methods in Science and Technology*, 11(1), 39-48.
+<https://doi.org/10.12921/cmst.2005.11.01.39-48>
+
+Tarvainen, M. P., Ranta-aho, P. O., & Karjalainen, P. A. (2002). An
+advanced detrending method with application to HRV analysis. *IEEE
+Transactions on Biomedical Engineering*, 49(2), 172-175.
+<https://doi.org/10.1109/10.979357>

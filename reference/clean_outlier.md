@@ -103,11 +103,11 @@ clean_signal <- clean_outlier(signal = signal,
 library(ggplot2)
 
 ggplot() +
-geom_line(aes(time_vec, signal), linewidth = 1/4, col = "purple") +
-geom_line(aes(time_vec, clean_signal), linewidth = 1/4, col = "blue") +
-labs(x = "Time (min)", y = "RRi (ms)",
-     title = "Original (Purple) vs Cleaned signal (Blue)") +
-theme_minimal()
+  geom_line(aes(time_vec, signal), linewidth = 0.3, colour = cardio_colors()[["artifact"]]) +
+  geom_line(aes(time_vec, clean_signal), linewidth = 0.3, colour = cardio_colors()[["fit"]]) +
+  labs(x = "Time (min)", y = "RR interval (ms)",
+       title = "Original (red) and cleaned (blue) signal") +
+  theme_cardio()
 
 
 ```

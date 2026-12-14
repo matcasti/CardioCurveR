@@ -68,9 +68,11 @@ Task Force of the European Society of Cardiology and the North American
 Society of Pacing and Electrophysiology (1996). Heart rate variability:
 standards of measurement, physiological interpretation and clinical use.
 *Circulation*, 93(5), 1043-1065.
+[doi:10.1161/01.CIR.93.5.1043](https://doi.org/10.1161/01.CIR.93.5.1043)
 
 Shaffer, F., & Ginsberg, J. P. (2017). An overview of heart rate
 variability metrics and norms. *Frontiers in Public Health*, 5, 258.
+[doi:10.3389/fpubh.2017.00258](https://doi.org/10.3389/fpubh.2017.00258)
 
 ## See also
 

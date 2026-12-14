@@ -18,12 +18,13 @@
 
     <rect x="255" y="40" width="200" height="220" rx="14" fill="#FDF3E1" stroke="#E69F00"/>
     <text x="355" y="70" font-weight="bold" fill="#B37A00">2. Prepare</text>
-    <text x="355" y="105" font-family="monospace" font-size="13">clean_rri()</text>
-    <text x="355" y="128" font-family="monospace" font-size="13">detrend_rri()</text>
-    <text x="355" y="151" font-family="monospace" font-size="13">resample_rri()</text>
-    <text x="355" y="174" font-family="monospace" font-size="13">window_rri() / segment_rri()</text>
-    <text x="355" y="207" font-size="12" fill="#555">artifacts, trends,</text>
-    <text x="355" y="224" font-size="12" fill="#555">rest / exercise / recovery</text>
+    <text x="355" y="100" font-family="monospace" font-size="13">clean_rri()</text>
+    <text x="355" y="120" font-family="monospace" font-size="13">detrend_rri()</text>
+    <text x="355" y="140" font-family="monospace" font-size="13">resample_rri()</text>
+    <text x="355" y="160" font-family="monospace" font-size="13">window_rri()</text>
+    <text x="355" y="180" font-family="monospace" font-size="13">segment_rri()</text>
+    <text x="355" y="212" font-size="12" fill="#555">artifacts, trends,</text>
+    <text x="355" y="229" font-size="12" fill="#555">rest / exercise / recovery</text>
 
     <rect x="490" y="40" width="210" height="220" rx="14" fill="#E3F1F8" stroke="#0072B2"/>
     <text x="595" y="70" font-weight="bold" fill="#0072B2">3. Describe</text>

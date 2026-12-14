@@ -167,5 +167,6 @@ system you are looking at; the response to a challenge says much more.
 
 ## Reference
 
-Castillo-Aguilar M. A Systems Theory of Cardiac-Autonomic Trajectories
-and Equilibria (STATE). Preprint.
+Castillo-Aguilar, M., Mabe-Castro, D., & Núñez-Espinosa, C. (2026). A
+systems theory of cardiac-autonomic trajectories and equilibria.
+*bioRxiv* (preprint). <https://doi.org/10.64898/2026.11.02.763675>

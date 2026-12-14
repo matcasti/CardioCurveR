@@ -81,9 +81,18 @@ coupling structure, not a replacement for the posterior.
 
 ## References
 
-Castillo-Aguilar M. et al. (2025). Enhancing cardiovascular monitoring:
-a non-linear model for characterizing RR interval fluctuations in
-exercise and recovery. *Scientific Reports*, 15, 8628.
+Castillo-Aguilar, M., Medina-Ortiz, D., Méndez Muñoz, R., Mabe-Castro,
+D., Beelders, N., Uribe-Ojeda, A., Navarrete, M. A., & Núñez-Espinosa,
+C. (2026). BAND: a probabilistic framework for modeling non-stationary
+heart rate variability in rest-stress-rest dynamics. *Technologies*,
+14(9), 528.
+[doi:10.3390/technologies14090528](https://doi.org/10.3390/technologies14090528)
+
+Castillo-Aguilar, M., Mabe-Castro, D., Medina, D., & Núñez-Espinosa, C.
+(2025). Enhancing cardiovascular monitoring: a non-linear model for
+characterizing RR interval fluctuations in exercise and recovery.
+*Scientific Reports*, 15, 8628.
+[doi:10.1038/s41598-025-93654-6](https://doi.org/10.1038/s41598-025-93654-6)
 
 ## Examples
 
@@ -92,9 +101,9 @@ fit <- fit_band(as_rri(sim_RRi, time_unit = "min"))
 fit
 #> <band_fit> BAND model, two-stage maximum likelihood
 #> 
-#> Timing   : tau = 5.982 min, delta = 2.926 min, lambda = -2.796 , phi = -1.843 
-#> Mean RR  : alpha = 800.85 , beta = -413.95 , c = 0.7651 
-#> SDNN     : alpha_s = 126.5 ms, f_s = -0.437 , c_s = 0.986 
+#> Timing   : tau = 5.982 min, delta = 2.926 min, lambda = -2.795 , phi = -1.846 
+#> Mean RR  : alpha = 800.85 , beta = -413.87 , c = 0.765 
+#> SDNN     : alpha_s = 126.5 ms, f_s = -0.438 , c_s = 0.985 
 #> Coupling : c_c = 1 , R2 of shares = 0.00358 
 #> 
 #>  band baseline perturbation

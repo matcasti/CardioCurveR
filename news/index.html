@@ -35,7 +35,11 @@
     <li><a class="dropdown-item" href="../articles/publication-plots.html">Figures for publication</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>External</h6></li>
-    <li><a class="external-link dropdown-item" href="https://www.nature.com/articles/s41598-025-93654-6">Original scientific paper</a></li>
+    <li><a class="external-link dropdown-item" href="https://doi.org/10.1038/s41598-025-93654-6">Dual-logistic paper (Scientific Reports)</a></li>
+    <li><a class="external-link dropdown-item" href="https://doi.org/10.3390/technologies14090528">BAND paper (Technologies)</a></li>
+    <li><a class="external-link dropdown-item" href="https://doi.org/10.64898/2026.11.06.764976">SPARK preprint (bioRxiv)</a></li>
+    <li><a class="external-link dropdown-item" href="https://doi.org/10.64898/2026.11.02.763675">STATE preprint (bioRxiv)</a></li>
+    <li><a class="external-link dropdown-item" href="https://matcasti.github.io/SPARK-app/">SPARK web app</a></li>
     <li><a class="external-link dropdown-item" href="https://doi.org/10.59350/qfn6w-qyt38">Explainer blog post</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html"><span class="fa fab fa-r-project"></span> Documentation</a></li>
@@ -76,6 +80,10 @@
 <li>
 <code><a href="../reference/theme_cardio.html">theme_cardio()</a></code>, <code><a href="../reference/theme_cardio.html">cardio_colors()</a></code> and the options <code>CardioCurveR.theme</code> and <code>CardioCurveR.colors</code> set the look of every plot.</li>
 <li>Nine new articles on the package website, from a visual tour to figures for publication.</li>
+<li>
+<code><a href="../reference/plot.rri_psd.html">plot.rri_psd()</a></code> gains <code>max_freq</code>; by default the spectrum is shown up to just above the HF band, with readable ticks on a log scale.</li>
+<li>Multi-panel plots use balanced layouts (residuals beside their histogram, the SPARK state space beside its time panels) and bold panel tags.</li>
+<li>Every cited paper has its reference with a DOI in the help pages, articles, <code>citation("CardioCurveR")</code> and the website menu, including BAND, SPARK and STATE.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="changes-2-0-0">Changes<a class="anchor" aria-label="anchor" href="#changes-2-0-0"></a></h3>

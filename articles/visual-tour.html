@@ -65,7 +65,11 @@
     <li><a class="dropdown-item" href="../articles/publication-plots.html">Figures for publication</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>External</h6></li>
-    <li><a class="external-link dropdown-item" href="https://www.nature.com/articles/s41598-025-93654-6">Original scientific paper</a></li>
+    <li><a class="external-link dropdown-item" href="https://doi.org/10.1038/s41598-025-93654-6">Dual-logistic paper (Scientific Reports)</a></li>
+    <li><a class="external-link dropdown-item" href="https://doi.org/10.3390/technologies14090528">BAND paper (Technologies)</a></li>
+    <li><a class="external-link dropdown-item" href="https://doi.org/10.64898/2026.11.06.764976">SPARK preprint (bioRxiv)</a></li>
+    <li><a class="external-link dropdown-item" href="https://doi.org/10.64898/2026.11.02.763675">STATE preprint (bioRxiv)</a></li>
+    <li><a class="external-link dropdown-item" href="https://matcasti.github.io/SPARK-app/">SPARK web app</a></li>
     <li><a class="external-link dropdown-item" href="https://doi.org/10.59350/qfn6w-qyt38">Explainer blog post</a></li>
   </ul>
 </li>
@@ -118,10 +122,10 @@ describe and model.</div>
 <div class="section level2">
 <h2 id="get-a-recording">1. Get a recording<a class="anchor" aria-label="anchor" href="#get-a-recording"></a>
 </h2>
-<p><code><a href="../reference/read_rri.html">read_rri()</a></code> reads your own files (see <em>Reading and
-preparing data</em>). Here we simulate a 20-minute session with a rest,
-an exercise bout and a recovery, plus 1% of ectopic and missed beats so
-there is something to clean.</p>
+<p><code><a href="../reference/read_rri.html">read_rri()</a></code> reads your own files (see <a href="data-preparation.html">Reading and preparing data</a>). Here we
+simulate a 20-minute session with a rest, an exercise bout and a
+recovery, plus 1% of ectopic and missed beats so there is something to
+clean.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">rr</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/simulate_rri.html">simulate_rri</a></span><span class="op">(</span>seed <span class="op">=</span> <span class="fl">2025</span><span class="op">)</span></span>
 <span><span class="va">rr</span></span>
@@ -184,10 +188,10 @@ exercise and its recovery with seven interpretable parameters.</p>
 <span><span class="co">#&gt; RRi_fit Object</span></span>
 <span><span class="co">#&gt; Optimization Method: L-BFGS-B </span></span>
 <span><span class="co">#&gt; Estimated Parameters:</span></span>
-<span><span class="co">#&gt;        alpha         beta            c       lambda          phi          tau </span></span>
-<span><span class="co">#&gt;  800.8406585 -377.3548548    0.8453356   -3.0148144   -2.1085452    5.9852058 </span></span>
-<span><span class="co">#&gt;        delta </span></span>
-<span><span class="co">#&gt;    3.0254858 </span></span>
+<span><span class="co">#&gt;       alpha        beta           c      lambda         phi         tau </span></span>
+<span><span class="co">#&gt;  800.848863 -377.370043    0.845326   -3.014216   -2.108137    5.985195 </span></span>
+<span><span class="co">#&gt;       delta </span></span>
+<span><span class="co">#&gt;    3.025501 </span></span>
 <span><span class="co">#&gt; Objective Value (Huber loss): 1055918</span></span>
 <span><span class="co">#&gt; Convergence Code: 0</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></code></pre></div>
@@ -222,35 +226,35 @@ which reads each file, cleans it and returns one tidy table:</p>
 <tbody>
 <tr class="odd">
 <td>read my files, fix units, clean artifacts, cut segments</td>
-<td><em>Reading and preparing data</em></td>
+<td><a href="data-preparation.html">Reading and preparing data</a></td>
 </tr>
 <tr class="even">
 <td>compute HRV indices, spectra, windows</td>
-<td><em>HRV analysis</em></td>
+<td><a href="hrv-analysis.html">HRV analysis</a></td>
 </tr>
 <tr class="odd">
 <td>fit the exercise response</td>
-<td><em>The dual-logistic model</em></td>
+<td><a href="dual-logistic.html">The dual-logistic model</a></td>
 </tr>
 <tr class="even">
 <td>model variability and spectrum over time</td>
-<td><em>BAND</em></td>
+<td><a href="band.html">BAND</a></td>
 </tr>
 <tr class="odd">
 <td>separate fast and slow drives</td>
-<td><em>SPARK</em></td>
+<td><a href="spark.html">SPARK</a></td>
 </tr>
 <tr class="even">
 <td>quantify recovery and resilience</td>
-<td><em>STATE</em></td>
+<td><a href="state.html">STATE</a></td>
 </tr>
 <tr class="odd">
 <td>process hundreds of files</td>
-<td><em>Batch processing</em></td>
+<td><a href="batch-processing.html">Batch processing</a></td>
 </tr>
 <tr class="even">
 <td>prepare figures for a paper</td>
-<td><em>Publication-ready plots</em></td>
+<td><a href="publication-plots.html">Figures for publication</a></td>
 </tr>
 </tbody>
 </table>

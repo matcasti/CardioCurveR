@@ -39,7 +39,11 @@ for each parameter."><meta property="og:image" content="https://matcasti.github.
     <li><a class="dropdown-item" href="../articles/publication-plots.html">Figures for publication</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>External</h6></li>
-    <li><a class="external-link dropdown-item" href="https://www.nature.com/articles/s41598-025-93654-6">Original scientific paper</a></li>
+    <li><a class="external-link dropdown-item" href="https://doi.org/10.1038/s41598-025-93654-6">Dual-logistic paper (Scientific Reports)</a></li>
+    <li><a class="external-link dropdown-item" href="https://doi.org/10.3390/technologies14090528">BAND paper (Technologies)</a></li>
+    <li><a class="external-link dropdown-item" href="https://doi.org/10.64898/2026.11.06.764976">SPARK preprint (bioRxiv)</a></li>
+    <li><a class="external-link dropdown-item" href="https://doi.org/10.64898/2026.11.02.763675">STATE preprint (bioRxiv)</a></li>
+    <li><a class="external-link dropdown-item" href="https://matcasti.github.io/SPARK-app/">SPARK web app</a></li>
     <li><a class="external-link dropdown-item" href="https://doi.org/10.59350/qfn6w-qyt38">Explainer blog post</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html"><span class="fa fab fa-r-project"></span> Documentation</a></li>
@@ -105,28 +109,28 @@ errors (SE) and 95% quantile-based confidence intervals.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Number of bootstrap replicates: 50 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Preview of estimated parameters (first 6 replicates):</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   nboot    alpha      beta         c    lambda       phi      tau    delta</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1     1 800.7020 -399.8268 0.7593446 -2.890015 -1.881061 5.951972 3.103967</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2     2 798.6045 -400.8594 0.7660235 -2.955238 -1.827336 5.998924 2.985955</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3     3 798.4623 -400.6799 0.7681024 -3.105273 -1.555800 5.993488 2.977116</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4     4 800.7312 -399.7801 0.7536161 -3.150146 -1.850478 5.952706 3.083297</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5     5 799.7630 -400.5251 0.7586022 -2.830914 -1.706598 5.953734 2.975276</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6     6 799.2010 -400.4455 0.7679698 -2.921542 -1.788113 5.981577 3.007644</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     1 800.7450 -399.7410 0.7591692 -2.891997 -1.883261 5.951624 3.104863</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     2 798.6121 -400.7975 0.7659568 -2.955726 -1.828417 5.998760 2.986463</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     3 798.4536 -400.6217 0.7680877 -3.104402 -1.555993 5.993432 2.977408</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4     4 800.7601 -399.7012 0.7534675 -3.148574 -1.853609 5.952378 3.084143</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5     5 799.7686 -400.4858 0.7585409 -2.832489 -1.707781 5.953706 2.975321</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6     6 799.2024 -400.3841 0.7679241 -2.919805 -1.788214 5.981431 3.008177</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">boot</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Summary of Bootstrap RRi Parameter Estimates</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Parameter Estimate   SE             95% CI</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1     alpha   800.24 2.51   [795.73, 805.67]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2      beta  -400.01 0.97 [-403.46, -387.01]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     alpha   800.17 2.32   [795.77, 805.67]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2      beta  -399.88 1.08 [-411.06, -386.73]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3         c     0.76 0.01       [0.74, 0.77]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4    lambda    -3.12  0.2     [-3.67, -2.83]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5       phi    -1.82 0.14      [-2.1, -1.57]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4    lambda    -3.12 0.22     [-3.77, -2.83]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5       phi    -1.83 0.17      [-2.1, -1.57]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 6       tau     5.97 0.02       [5.93, 6.02]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7     delta     3.03 0.06       [2.88, 3.14]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7     delta     3.03 0.06       [2.88, 3.15]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Note: Estimates and SE correspond to median and median absolute deviation</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 95% confidence intervals are quantile-based</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">boot</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="print.summary.boot_RRi_fit-1.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="print.summary.boot_RRi_fit-1.png" alt="" width="768" height="528"></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

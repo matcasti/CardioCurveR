@@ -61,6 +61,7 @@ factorization.
 Tarvainen, M. P., Ranta-aho, P. O., & Karjalainen, P. A. (2002). An
 advanced detrending method with application to HRV analysis. *IEEE
 Transactions on Biomedical Engineering*, 49(2), 172-175.
+[doi:10.1109/10.979357](https://doi.org/10.1109/10.979357)
 
 ## Examples
 

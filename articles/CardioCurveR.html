@@ -59,7 +59,11 @@
     <li><a class="dropdown-item" href="../articles/publication-plots.html">Figures for publication</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>External</h6></li>
-    <li><a class="external-link dropdown-item" href="https://www.nature.com/articles/s41598-025-93654-6">Original scientific paper</a></li>
+    <li><a class="external-link dropdown-item" href="https://doi.org/10.1038/s41598-025-93654-6">Dual-logistic paper (Scientific Reports)</a></li>
+    <li><a class="external-link dropdown-item" href="https://doi.org/10.3390/technologies14090528">BAND paper (Technologies)</a></li>
+    <li><a class="external-link dropdown-item" href="https://doi.org/10.64898/2026.11.06.764976">SPARK preprint (bioRxiv)</a></li>
+    <li><a class="external-link dropdown-item" href="https://doi.org/10.64898/2026.11.02.763675">STATE preprint (bioRxiv)</a></li>
+    <li><a class="external-link dropdown-item" href="https://matcasti.github.io/SPARK-app/">SPARK web app</a></li>
     <li><a class="external-link dropdown-item" href="https://doi.org/10.59350/qfn6w-qyt38">Explainer blog post</a></li>
   </ul>
 </li>
@@ -187,8 +191,7 @@ ability to explore and present the results effectively.</p>
 <span></span>
 <span><span class="co"># Load the ggplot2 package. This package provides powerful and flexible</span></span>
 <span><span class="co"># tools for creating a wide variety of plots beyond R's base graphics.</span></span>
-<span><span class="co"># We'll use it later for potentially more advanced or customized visualizations,</span></span>
-<span><span class="co"># although the base plot functions will also be demonstrated.</span></span>
+<span><span class="co"># Every plot() method in CardioCurveR returns a ggplot that can be customized.</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span></code></pre></div>
 <p>By running these <code><a href="https://rdrr.io/r/base/library.html" class="external-link">library()</a></code> commands, you are telling R:
 “Make the functions and capabilities contained within the
@@ -267,15 +270,14 @@ interfaces or file system structures.</p>
 <code>my_data</code> variable (which is now an R object called a data
 frame, containing columns for time and RRi), a good first step is always
 to visualize it. This gives us an immediate qualitative feel for the
-data’s pattern. We can achieve a quick basic plot using R’s built-in
-<code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> function:</p>
+data’s pattern. We can achieve a quick plot with the package’s
+<code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> method for RR series:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## Step 3: Generate a preliminary plot of the imported R-R intervals</span></span>
-<span><span class="co"># We pass the imported data frame 'my_data' to the plot function.</span></span>
-<span><span class="co"># The 'type = "l"' argument specifically requests a line plot,</span></span>
-<span><span class="co"># connecting the consecutive R-R interval points over time, which is</span></span>
-<span><span class="co"># ideal for visualizing trends in time-series data like this.</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">my_data</span>, type <span class="op">=</span> <span class="st">"l"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="co"># as_rri() turns the imported data frame into an RR series (time in</span></span>
+<span><span class="co"># minutes), and plot() draws it as a line over time, which is ideal for</span></span>
+<span><span class="co"># visualizing trends in time-series data like this.</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="../reference/as_rri.html">as_rri</a></span><span class="op">(</span><span class="va">my_data</span>, time_unit <span class="op">=</span> <span class="st">"min"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="CardioCurveR_files/figure-html/unnamed-chunk-3-1.svg" class="r-plt" alt="" width="100%"></p>
 <p>The plot you see represents the R-R intervals over the duration of
 the recording. However, it’s important to understand that the data
@@ -371,17 +373,17 @@ R-squared.</p>
 <span><span class="co">#&gt; Optimization Method: L-BFGS-B </span></span>
 <span><span class="co">#&gt; Estimated Parameters:</span></span>
 <span><span class="co">#&gt;          Estimate Std. Error z value Pr(&gt;|z|)    </span></span>
-<span><span class="co">#&gt; alpha   801.91552    2.18028  367.80   &lt;2e-16 ***</span></span>
-<span><span class="co">#&gt; beta   -468.11752   37.67205  -12.43   &lt;2e-16 ***</span></span>
-<span><span class="co">#&gt; c         0.79658    0.01745   45.66   &lt;2e-16 ***</span></span>
-<span><span class="co">#&gt; lambda   -2.66034    0.20688  -12.86   &lt;2e-16 ***</span></span>
-<span><span class="co">#&gt; phi      -1.60014    0.15250  -10.49   &lt;2e-16 ***</span></span>
-<span><span class="co">#&gt; tau       7.79387    0.04771  163.36   &lt;2e-16 ***</span></span>
-<span><span class="co">#&gt; delta     2.05196    0.18380   11.16   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; alpha   801.89897    2.18017  367.81   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; beta   -468.01676   37.62877  -12.44   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; c         0.79657    0.01743   45.69   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; lambda   -2.66126    0.20693  -12.86   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; phi      -1.60049    0.15252  -10.49   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; tau       7.79384    0.04768  163.47   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; delta     2.05222    0.18365   11.18   &lt;2e-16 ***</span></span>
 <span><span class="co">#&gt; (Sandwich standard errors; they ignore autocorrelation, see boot_RRi_parameters())</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Objective Value (Huber loss): 1777818</span></span>
-<span><span class="co">#&gt; Residual Sum of Squares (RSS): 3924425 </span></span>
+<span><span class="co">#&gt; Residual Sum of Squares (RSS): 3924433 </span></span>
 <span><span class="co">#&gt; Total Sum of Squares (TSS): 26051637 </span></span>
 <span><span class="co">#&gt; R-squared: 0.8494 </span></span>
 <span><span class="co">#&gt; Root Mean Squared Error (RMSE): 44.8  ms </span></span>
@@ -458,9 +460,9 @@ estimates:</p>
 <span><span class="co">#&gt; Optimization Method: L-BFGS-B </span></span>
 <span><span class="co">#&gt; Estimated Parameters:</span></span>
 <span><span class="co">#&gt;        alpha         beta            c       lambda          phi          tau </span></span>
-<span><span class="co">#&gt;  801.9155181 -468.1175239    0.7965784   -2.6603351   -1.6001369    7.7938707 </span></span>
+<span><span class="co">#&gt;  801.8989725 -468.0167636    0.7965691   -2.6612577   -1.6004914    7.7938353 </span></span>
 <span><span class="co">#&gt;        delta </span></span>
-<span><span class="co">#&gt;    2.0519606 </span></span>
+<span><span class="co">#&gt;    2.0522158 </span></span>
 <span><span class="co">#&gt; Objective Value (Huber loss): 1777818</span></span>
 <span><span class="co">#&gt; Convergence Code: 0</span></span></code></pre></div>
 <p>Look closely at the output section labeled “Estimated Parameters” (or
@@ -552,8 +554,8 @@ or the effects of training.</p>
 <p>There you have it! This detailed walkthrough covers the essential
 workflow for using <strong>CardioCurveR</strong> to import R-R interval
 data, fit the specialized physiological model developed and described in
-the scientific literature (specifically referencing <a href="https://www.nature.com/articles/s41598-025-93654-6" class="external-link">Castillo-Aguilar
-et al. (2025)</a>), and interpret the resulting parameters. Now you are
+the scientific literature (specifically referencing <a href="https://doi.org/10.1038/s41598-025-93654-6" class="external-link">Castillo-Aguilar et
+al. (2025)</a>), and interpret the resulting parameters. Now you are
 well-equipped to apply this methodology to your own datasets or to
 further explore using the provided
 <a href="example_data.txt" download="example_data.txt">example data

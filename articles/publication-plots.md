@@ -1,7 +1,8 @@
 # Figures for publication
 
 Every [`plot()`](https://rdrr.io/r/graphics/plot.default.html) in
-CardioCurveR returns a `ggplot` (one panel) or a `patchwork` (several
+CardioCurveR returns a [`ggplot`](https://ggplot2.tidyverse.org) (one
+panel) or a [`patchwork`](https://patchwork.data-imaginist.com) (several
 panels). The default look is clean, but nothing is locked: you change a
 figure exactly as you would change any `ggplot`, before it is drawn.
 
@@ -28,7 +29,7 @@ Add labels, scales, layers or a whole theme with `+`:
 
 plot(fit, which = "fit") +
   geom_vline(xintercept = c(5, 9), linetype = 2, colour = "grey50") +
-  annotate("text", x = 7, y = 1000, label = "Exercise", size = 3.2) +
+  annotate("text", x = 7, y = Inf, vjust = 1.5, label = "Exercise", size = 3.2) +
   scale_x_continuous(breaks = seq(0, 20, 5)) +
   labs(title = NULL, x = "Time (min)", y = "RR interval (ms)") +
   theme_classic(base_size = 10)
