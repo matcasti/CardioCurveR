@@ -44,16 +44,33 @@
   What each parameter does, how to fit it robustly, and how to report
   its uncertainty.
 
+- [From ECG to RR
+  intervals](https://matcasti.github.io/CardioCurveR/articles/ecg.md):
+
+  Detect R peaks in a raw ECG, check them, and read EDF, BDF, Garmin FIT
+  and Polar files.
+
 - [Which function do I
   need?](https://matcasti.github.io/CardioCurveR/articles/function-guide.md):
 
   Every CardioCurveR function, listed by the task it solves.
+
+- [Comparing
+  groups](https://matcasti.github.io/CardioCurveR/articles/group-comparisons.md):
+
+  Fit every participant, compare the model parameters between groups and
+  sessions, and fit one mixed model for the whole study.
 
 - [HRV
   analysis](https://matcasti.github.io/CardioCurveR/articles/hrv-analysis.md):
 
   Time-domain, frequency-domain and nonlinear indices, spectra, wavelets
   and sliding windows.
+
+- [Interactive
+  app](https://matcasti.github.io/CardioCurveR/articles/interactive-app.md):
+
+  Load, clean, explore and report a recording without writing code.
 
 - [Figures for
   publication](https://matcasti.github.io/CardioCurveR/articles/publication-plots.md):

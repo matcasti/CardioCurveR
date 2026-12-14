@@ -9,6 +9,10 @@ and the last column to the article with worked examples.
 |----|----|----|
 | read a file in any common format or unit | [`read_rri()`](https://matcasti.github.io/CardioCurveR/reference/read_rri.md) | [Data preparation](https://matcasti.github.io/CardioCurveR/articles/data-preparation.md) |
 | turn a vector or data frame into a recording | [`as_rri()`](https://matcasti.github.io/CardioCurveR/reference/as_rri.md) | [Data preparation](https://matcasti.github.io/CardioCurveR/articles/data-preparation.md) |
+| read a raw ECG from EDF, BDF or text | [`read_ecg()`](https://matcasti.github.io/CardioCurveR/reference/read_ecg.md), [`as_ecg()`](https://matcasti.github.io/CardioCurveR/reference/as_ecg.md) | [From ECG to RR](https://matcasti.github.io/CardioCurveR/articles/ecg.md) |
+| find the R peaks and get RR intervals | [`detect_rpeaks()`](https://matcasti.github.io/CardioCurveR/reference/detect_rpeaks.md), [`ecg_to_rri()`](https://matcasti.github.io/CardioCurveR/reference/ecg_to_rri.md) | [From ECG to RR](https://matcasti.github.io/CardioCurveR/articles/ecg.md) |
+| look at the ECG and the detected peaks | [`plot_ecg()`](https://matcasti.github.io/CardioCurveR/reference/plot_ecg.md) | [From ECG to RR](https://matcasti.github.io/CardioCurveR/articles/ecg.md) |
+| check the detector against a reference | [`rpeak_agreement()`](https://matcasti.github.io/CardioCurveR/reference/rpeak_agreement.md), [`simulate_ecg()`](https://matcasti.github.io/CardioCurveR/reference/simulate_ecg.md) | [From ECG to RR](https://matcasti.github.io/CardioCurveR/articles/ecg.md) |
 | practise on realistic data with a known truth | [`simulate_rri()`](https://matcasti.github.io/CardioCurveR/reference/simulate_rri.md), [`simulate_ipfm()`](https://matcasti.github.io/CardioCurveR/reference/simulate_ipfm.md) | [Visual tour](https://matcasti.github.io/CardioCurveR/articles/visual-tour.md) |
 
 ## Check and clean
@@ -44,6 +48,15 @@ and the last column to the article with worked examples.
 | classic heart rate recovery (HRR60, T30, tau) | [`fit_hrr()`](https://matcasti.github.io/CardioCurveR/reference/fit_hrr.md) | [Classic models](https://matcasti.github.io/CardioCurveR/articles/classic-models.md) |
 | beat-by-beat heart rate with a point process | [`fit_pointprocess()`](https://matcasti.github.io/CardioCurveR/reference/fit_pointprocess.md) | [Classic models](https://matcasti.github.io/CardioCurveR/articles/classic-models.md) |
 
+## Compare groups
+
+| I want to… | Function | Article |
+|----|----|----|
+| fit the same model to every participant | [`fit_cohort()`](https://matcasti.github.io/CardioCurveR/reference/fit_cohort.md) | [Comparing groups](https://matcasti.github.io/CardioCurveR/articles/group-comparisons.md) |
+| see every parameter by group | [`plot_parameters()`](https://matcasti.github.io/CardioCurveR/reference/plot_parameters.md) | [Comparing groups](https://matcasti.github.io/CardioCurveR/articles/group-comparisons.md) |
+| test group, session or covariate effects on each parameter | [`compare_groups()`](https://matcasti.github.io/CardioCurveR/reference/compare_groups.md) | [Comparing groups](https://matcasti.github.io/CardioCurveR/articles/group-comparisons.md) |
+| one nonlinear mixed model for the whole study | [`fit_mixed_curve()`](https://matcasti.github.io/CardioCurveR/reference/fit_mixed_curve.md) | [Comparing groups](https://matcasti.github.io/CardioCurveR/articles/group-comparisons.html#one-mixed-model-for-the-whole-study) |
+
 ## Report
 
 | I want to… | Function | Article |
@@ -60,4 +73,5 @@ and the last column to the article with worked examples.
 | I want to… | Function | Article |
 |----|----|----|
 | run any analysis over a folder of files | [`rri_batch()`](https://matcasti.github.io/CardioCurveR/reference/rri_batch.md) | [Batch processing](https://matcasti.github.io/CardioCurveR/articles/batch-processing.md) |
+| explore one recording without code | [`cardio_app()`](https://matcasti.github.io/CardioCurveR/reference/cardio_app.md) | [Interactive app](https://matcasti.github.io/CardioCurveR/articles/interactive-app.md) |
 | run it from a terminal, a script or a cluster | [`cardio_cli()`](https://matcasti.github.io/CardioCurveR/reference/cardio_cli.md), [`install_cli()`](https://matcasti.github.io/CardioCurveR/reference/install_cli.md) | [Command line](https://matcasti.github.io/CardioCurveR/articles/command-line.md) |

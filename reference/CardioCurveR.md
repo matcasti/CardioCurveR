@@ -1,16 +1,26 @@
 # CardioCurveR: Nonlinear Modeling and Preprocessing of R-R Interval Dynamics
 
 CardioCurveR takes beat-to-beat RR intervals from the raw file to the
-final results in six steps.
+final results.
 
 ## Details
 
 - **Import**:
   [`read_rri()`](https://matcasti.github.io/CardioCurveR/reference/read_rri.md)
   reads text, CSV, Polar `.hrm`, Excel, R-peak and heart-rate exports in
-  any unit;
+  any unit, Garmin `.fit` files and ECGs in EDF or BDF;
   [`as_rri()`](https://matcasti.github.io/CardioCurveR/reference/as_rri.md)
   converts data already in R.
+
+- **ECG**:
+  [`read_ecg()`](https://matcasti.github.io/CardioCurveR/reference/read_ecg.md)
+  reads a raw ECG,
+  [`detect_rpeaks()`](https://matcasti.github.io/CardioCurveR/reference/detect_rpeaks.md)
+  finds its R peaks (Pan-Tompkins),
+  [`plot_ecg()`](https://matcasti.github.io/CardioCurveR/reference/plot_ecg.md)
+  shows them and
+  [`ecg_to_rri()`](https://matcasti.github.io/CardioCurveR/reference/ecg_to_rri.md)
+  turns them into RR intervals.
 
 - **Check**:
   [`quality_rri()`](https://matcasti.github.io/CardioCurveR/reference/quality_rri.md)
@@ -53,6 +63,15 @@ final results in six steps.
   and the point-process model
   ([`fit_pointprocess()`](https://matcasti.github.io/CardioCurveR/reference/fit_pointprocess.md)).
 
+- **Compare groups**:
+  [`fit_cohort()`](https://matcasti.github.io/CardioCurveR/reference/fit_cohort.md)
+  fits every recording,
+  [`compare_groups()`](https://matcasti.github.io/CardioCurveR/reference/compare_groups.md)
+  tests group, session and covariate effects on each parameter with
+  linear or mixed models, and
+  [`fit_mixed_curve()`](https://matcasti.github.io/CardioCurveR/reference/fit_mixed_curve.md)
+  fits one nonlinear mixed model for the whole study.
+
 - **Report**:
   [`tidy_fit()`](https://matcasti.github.io/CardioCurveR/reference/tidy_fit.md),
   [`fit_table()`](https://matcasti.github.io/CardioCurveR/reference/fit_table.md)
@@ -69,7 +88,10 @@ final results in six steps.
 [`rri_batch()`](https://matcasti.github.io/CardioCurveR/reference/rri_batch.md)
 runs any of these over a folder or a list of recordings,
 [`cardio_cli()`](https://matcasti.github.io/CardioCurveR/reference/cardio_cli.md)
-does the same from a terminal, and every plot is a `ggplot` styled with
+does the same from a terminal,
+[`cardio_app()`](https://matcasti.github.io/CardioCurveR/reference/cardio_app.md)
+opens the main steps in a point-and-click app, and every plot is a
+`ggplot` styled with
 [`theme_cardio()`](https://matcasti.github.io/CardioCurveR/reference/theme_cardio.md).
 
 The dual-logistic model is \$\$ RRi(t) = \alpha + \frac{\beta}{1 +

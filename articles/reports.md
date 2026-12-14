@@ -9,6 +9,7 @@ file. CardioCurveR has one function for each.
 |----|----|----|
 | Decide which recordings are usable | [`quality_rri()`](https://matcasti.github.io/CardioCurveR/reference/quality_rri.md) | `cardiocurver quality` |
 | Show each group’s mean curve | [`plot_cohort()`](https://matcasti.github.io/CardioCurveR/reference/cohort_summary.md), [`cohort_summary()`](https://matcasti.github.io/CardioCurveR/reference/cohort_summary.md) |  |
+| Compare parameters between groups | [`fit_cohort()`](https://matcasti.github.io/CardioCurveR/reference/fit_cohort.md), [`compare_groups()`](https://matcasti.github.io/CardioCurveR/reference/compare_groups.md) ([article](https://matcasti.github.io/CardioCurveR/articles/group-comparisons.md)) |  |
 | Draft the methods paragraph with references | [`methods_text()`](https://matcasti.github.io/CardioCurveR/reference/methods_text.md) |  |
 | Keep a full report of each recording | [`cardio_report()`](https://matcasti.github.io/CardioCurveR/reference/cardio_report.md) | `cardiocurver report` |
 

@@ -2,11 +2,14 @@
 
 Tools to analyse beat-to-beat R-R interval (RRi) recordings from the raw
 file to the final results. Reads the exports of common heart rate
-monitors and electrocardiogram software in any unit, detects and
-corrects artifacts, filters, detrends and resamples the signal, and
-computes time-domain, frequency-domain (Welch, Lomb-Scargle and wavelet)
-and nonlinear heart rate variability indices. Implements the
-dual-logistic model of the drop and recovery of RRi during exercise
+monitors, Garmin 'FIT' files and electrocardiogram software in any unit,
+detects R peaks in raw electrocardiograms in 'EDF' or 'BDF' format with
+the Pan and Tompkins (1985) algorithm
+[doi:10.1109/TBME.1985.325532](https://doi.org/10.1109/TBME.1985.325532)
+, detects and corrects artifacts, filters, detrends and resamples the
+signal, and computes time-domain, frequency-domain (Welch, Lomb-Scargle
+and wavelet) and nonlinear heart rate variability indices. Implements
+the dual-logistic model of the drop and recovery of RRi during exercise
 described by Castillo-Aguilar et al. (2025)
 [doi:10.1038/s41598-025-93654-6](https://doi.org/10.1038/s41598-025-93654-6)
 , with sandwich and block-bootstrap uncertainty, and models of
@@ -30,10 +33,14 @@ inverse Gaussian point-process model of heartbeats (Barbieri et al.,
 ). Parameters of every model come in one tidy format, with tables for
 publication and model comparison by information criteria. Recordings are
 screened with quality checks, groups are summarised with mean curves and
-confidence intervals, a methods paragraph with references is drafted
-from the analysis objects, and each recording can get a self-contained
-HTML report. Whole studies can be processed in batch from R or from the
-command line, and every figure is a customisable 'ggplot2' object.
+confidence intervals and compared with linear, linear mixed or nonlinear
+mixed models (Lindstrom and Bates, 1990
+[doi:10.2307/2532087](https://doi.org/10.2307/2532087) ), a methods
+paragraph with references is drafted from the analysis objects, and each
+recording can get a self-contained HTML report. Whole studies can be
+processed in batch from R or from the command line, single recordings
+can be explored in an interactive 'shiny' app, and every figure is a
+customisable 'ggplot2' object.
 
 ## See also
 

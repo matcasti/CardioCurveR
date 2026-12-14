@@ -15,6 +15,7 @@ cardio_report(
   file,
   model = c("none", "dual-logistic", "hrr"),
   clean = TRUE,
+  clean_args = list(),
   title = NULL,
   read_args = list(),
   quality_args = list(),
@@ -49,6 +50,13 @@ cardio_report(
   Clean the recording with
   [`clean_rri()`](https://matcasti.github.io/CardioCurveR/reference/clean_rri.md)
   first (default `TRUE`).
+
+- clean_args:
+
+  List of arguments for
+  [`clean_rri()`](https://matcasti.github.io/CardioCurveR/reference/clean_rri.md),
+  such as `list(detect = "mad", correct = "linear")`; the report states
+  them.
 
 - title:
 

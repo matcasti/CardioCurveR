@@ -14,7 +14,8 @@
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Get Started">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
+<meta property="og:title" content="Get Started">
 <meta name="description" content="From a raw RR file to HRV indices and a fitted exercise curve in a few lines.">
 <meta property="og:description" content="From a raw RR file to HRV indices and a fitted exercise curve in a few lines.">
 <meta property="og:image" content="https://matcasti.github.io/CardioCurveR/logo.png">
@@ -53,6 +54,7 @@
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Data and HRV</h6></li>
     <li><a class="dropdown-item" href="../articles/data-preparation.html">Data preparation</a></li>
+    <li><a class="dropdown-item" href="../articles/ecg.html">From ECG to RR intervals</a></li>
     <li><a class="dropdown-item" href="../articles/hrv-analysis.html">HRV analysis</a></li>
     <li><a class="dropdown-item" href="../articles/batch-processing.html">Batch processing</a></li>
     <li><a class="dropdown-item" href="../articles/command-line.html">Command line</a></li>
@@ -63,10 +65,12 @@
     <li><a class="dropdown-item" href="../articles/spark.html">SPARK: fast and slow drives</a></li>
     <li><a class="dropdown-item" href="../articles/state.html">STATE: leaving and returning to rest</a></li>
     <li><a class="dropdown-item" href="../articles/classic-models.html">Classic models, tables and model comparison</a></li>
+    <li><a class="dropdown-item" href="../articles/group-comparisons.html">Comparing groups</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Figures and reports</h6></li>
     <li><a class="dropdown-item" href="../articles/publication-plots.html">Figures for publication</a></li>
     <li><a class="dropdown-item" href="../articles/reports.html">Reports and reproducibility</a></li>
+    <li><a class="dropdown-item" href="../articles/interactive-app.html">Interactive app</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>External</h6></li>
     <li><a class="external-link dropdown-item" href="https://doi.org/10.1038/s41598-025-93654-6">Dual-logistic paper (Scientific Reports)</a></li>
@@ -260,17 +264,17 @@ to minutes.</p>
 <span><span class="co">#&gt; Optimization Method: L-BFGS-B </span></span>
 <span><span class="co">#&gt; Estimated Parameters:</span></span>
 <span><span class="co">#&gt;          Estimate Std. Error z value Pr(&gt;|z|)    </span></span>
-<span><span class="co">#&gt; alpha   798.38025    2.20121  362.70   &lt;2e-16 ***</span></span>
-<span><span class="co">#&gt; beta   -437.93906   23.55704  -18.59   &lt;2e-16 ***</span></span>
-<span><span class="co">#&gt; c         0.77010    0.01386   55.57   &lt;2e-16 ***</span></span>
-<span><span class="co">#&gt; lambda   -3.10460    0.23772  -13.06   &lt;2e-16 ***</span></span>
-<span><span class="co">#&gt; phi      -1.69047    0.16501  -10.24   &lt;2e-16 ***</span></span>
-<span><span class="co">#&gt; tau       7.82487    0.03281  238.51   &lt;2e-16 ***</span></span>
-<span><span class="co">#&gt; delta     2.25898    0.13272   17.02   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; alpha   798.35394    2.20126  362.68   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; beta   -437.84120   23.53061  -18.61   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; c         0.77010    0.01385   55.61   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; lambda   -3.10434    0.23766  -13.06   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; phi      -1.69123    0.16507  -10.25   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; tau       7.82484    0.03281  238.50   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; delta     2.25939    0.13261   17.04   &lt;2e-16 ***</span></span>
 <span><span class="co">#&gt; (Sandwich standard errors; they ignore autocorrelation, see boot_RRi_parameters())</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Objective Value (Huber loss): 2023122</span></span>
-<span><span class="co">#&gt; Residual Sum of Squares (RSS): 4653301 </span></span>
+<span><span class="co">#&gt; Residual Sum of Squares (RSS): 4653289 </span></span>
 <span><span class="co">#&gt; Total Sum of Squares (TSS): 27984687 </span></span>
 <span><span class="co">#&gt; R-squared: 0.8337 </span></span>
 <span><span class="co">#&gt; Root Mean Squared Error (RMSE): 48.2  ms </span></span>
@@ -290,7 +294,7 @@ fraction and the durations of the drop and the recovery:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">feat</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"baseline_rr"</span>, <span class="st">"nadir_rr"</span>, <span class="st">"nadir_time"</span>, <span class="st">"recovery_fraction"</span>,</span>
 <span>               <span class="st">"drop_duration"</span>, <span class="st">"recovery_duration"</span><span class="op">)</span><span class="op">]</span>, <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   baseline_rr nadir_rr nadir_time recovery_fraction drop_duration</span></span>
-<span><span class="co">#&gt; 1      798.38   415.11       8.83              0.77          1.42</span></span>
+<span><span class="co">#&gt; 1      798.35   415.12       8.83              0.77          1.42</span></span>
 <span><span class="co">#&gt;   recovery_duration</span></span>
 <span><span class="co">#&gt; 1               2.6</span></span></code></pre></div>
 <p>The standard errors in <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> ignore the
@@ -339,33 +343,41 @@ see <a href="publication-plots.html">Figures for publication</a>.</p>
 <td><a href="data-preparation.html">Data preparation</a></td>
 </tr>
 <tr class="even">
+<td>start from a raw ECG (EDF, BDF, text)</td>
+<td><a href="ecg.html">From ECG to RR intervals</a></td>
+</tr>
+<tr class="odd">
 <td>compute HRV indices, spectra and windows</td>
 <td><a href="hrv-analysis.html">HRV analysis</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>report the exercise curve and its uncertainty</td>
 <td><a href="dual-logistic.html">The dual-logistic model</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>model variability and the LF/HF shares over time</td>
 <td><a href="band.html">BAND</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>separate fast vagal-like and slow sympathetic-like drives</td>
 <td><a href="spark.html">SPARK</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>measure how far a recording leaves rest and when it returns</td>
 <td><a href="state.html">STATE</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>use heart rate recovery, AR spectra or the point-process model</td>
 <td><a href="classic-models.html">Classic models</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>make a parameter table for a paper or compare models</td>
 <td><a href="classic-models.html#tables-for-papers-and-model-comparison">Classic
 models</a></td>
+</tr>
+<tr class="even">
+<td>compare groups or sessions, with mixed models</td>
+<td><a href="group-comparisons.html">Comparing groups</a></td>
 </tr>
 <tr class="odd">
 <td>check which recordings are usable</td>
@@ -388,6 +400,10 @@ reproducibility</a></td>
 <tr class="odd">
 <td>run it from a terminal or a pipeline</td>
 <td><a href="command-line.html">Command line</a></td>
+</tr>
+<tr class="even">
+<td>explore a recording without code</td>
+<td><a href="interactive-app.html">Interactive app</a></td>
 </tr>
 </tbody>
 </table>

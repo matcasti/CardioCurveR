@@ -49,9 +49,10 @@ cardiocurver("help")
 #>   hrv <inputs>                    HRV metrics (--domains, --window, --step)
 #>   fit <inputs> --model <name>     Parameters of dual-logistic, hrr,
 #>                                   point-process or ar (--order, --end)
+#>   ecg <input>                     R peaks of an ECG file (--channel, --fs)
 #>   clean <input>                   Cleaned series (time, RRi)
 #>   plot <input> --what <name> --out fig.png
-#>                                   rri, psd, ar, fit, hrr, point-process
+#>                                   rri, psd, ar, fit, hrr, point-process, ecg
 #>   report <inputs> --out <html|folder>
 #>                                   HTML report (--model none|dual-logistic|hrr)
 #>   simulate --model rri|ipfm       Simulated recording (--duration, --seed)
@@ -144,10 +145,10 @@ cardiocurver("fit", "exercise.csv", "--model", "dual-logistic", "--digits", "4",
 #> "exercise","exercise.csv","ok","",1727,1.506,"alpha",800.9,2.436,796.1,805.7
 #> "exercise","exercise.csv","ok","",1727,1.506,"beta",-380.8,5.354,-391.3,-370.3
 #> "exercise","exercise.csv","ok","",1727,1.506,"c",0.847,0.006889,0.8335,0.8605
-#> "exercise","exercise.csv","ok","",1727,1.506,"lambda",-2.969,0.1429,-3.249,-2.689
-#> "exercise","exercise.csv","ok","",1727,1.506,"phi",-1.998,0.08495,-2.164,-1.831
+#> "exercise","exercise.csv","ok","",1727,1.506,"lambda",-2.969,0.1428,-3.249,-2.689
+#> "exercise","exercise.csv","ok","",1727,1.506,"phi",-1.998,0.08496,-2.164,-1.831
 #> "exercise","exercise.csv","ok","",1727,1.506,"tau",6.008,0.01706,5.975,6.041
-#> "exercise","exercise.csv","ok","",1727,1.506,"delta",2.995,0.03371,2.929,3.062
+#> "exercise","exercise.csv","ok","",1727,1.506,"delta",2.995,0.03371,2.929,3.061
 cardiocurver("fit", "rest.csv", "--model", "ar", "--digits", "3", "--quiet")
 #> "id","source","status","message","n_total","artifact_pct","term","estimate"
 #> "rest","rest.csv","ok","",374,0,"vlf_power",3.48
@@ -159,6 +160,36 @@ cardiocurver("fit", "rest.csv", "--model", "ar", "--digits", "3", "--quiet")
 #> "rest","rest.csv","ok","",374,0,"lf_hf",1.24
 #> "rest","rest.csv","ok","",374,0,"order",19
 ```
+
+### From an ECG
+
+`ecg` finds the R peaks of an ECG file (EDF, EDF+, BDF or text) with the
+Pan-Tompkins detector and writes the time and RR interval of each beat
+(see [From ECG to RR
+intervals](https://matcasti.github.io/CardioCurveR/articles/ecg.md)).
+`--channel` picks the lead by name or number; `--fs` gives the sampling
+rate of a text file without a time column.
+
+``` r
+
+edf <- system.file("extdata", "example_ecg.edf", package = "CardioCurveR")
+cardiocurver("ecg", edf, "--out", "beats.csv")
+head(read.csv("beats.csv"), 4)
+#>    time RRi
+#> 1 0.500  NA
+#> 2 1.372 872
+#> 3 2.280 908
+#> 4 3.216 936
+```
+
+``` bash
+cardiocurver ecg holter.edf --channel "ECG II" --out beats.csv
+cardiocurver plot holter.edf --what ecg --from 60 --to 75 --out ecg.png
+```
+
+Every other command also accepts EDF, BDF and Garmin `.fit` files, so a
+folder that mixes ECGs and RR exports goes through `hrv`, `fit` or
+`report` as one batch.
 
 ### Figures
 
@@ -203,6 +234,7 @@ exit status is 3 so that scripts notice:
 writeLines("not,a,recording", "broken.csv")
 status <- cardio_cli(c("info", ".", "--quiet"))
 #> "id","source","status","message","n_total","artifact_pct","beats","duration_s","mean_rr","sd_rr","mean_hr"
+#> "beats","./beats.csv","ok","",32,3.125,32,27.876,897.625,38.5393,66.9621
 #> "broken","./broken.csv","error","The file holds no data.",,,,,,,
 #> "exercise","./exercise.csv","ok","",1727,1.5055,1727,1199.21,691.729,122.45,90.2435
 #> "rest","./rest.csv","ok","",374,0,374,298.541,800.296,31.604,75.0888
@@ -247,6 +279,8 @@ cardiocurver fit "$f" --model dual-logistic --out "results/$(basename "$f" .txt)
 | `--recursive`, `--pattern <regex>` | search subfolders, which files to take |
 | `--workers <n>` | recordings processed in parallel |
 | `--digits <n>` | significant digits |
+| `--channel <name or number>`, `--fs <Hz>` | ECG lead, and sampling rate of a text ECG |
+| `--from <s>`, `--to <s>` | time window of `plot --what ecg` |
 | `--quiet` | no progress messages |
 
 Options also accept an equals sign: `--window=60`.

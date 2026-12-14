@@ -83,7 +83,16 @@ Supported layouts, detected automatically:
   columns; the RR column is found by name (`RR`, `RRi`, `IBI`, `NN`,
   `RR-interval [ms]`, ...) or given in `column`;
 
-- Polar `.hrm` files (the `[HRData]` section);
+- Polar `.hrm` files (the `[HRData]` section) and the RR export of Polar
+  Sensor Logger;
+
+- Garmin `.fit` files with HRV (beat-to-beat) logging turned on;
+
+- ECG in EDF, EDF+ or BDF files: the R peaks are detected with
+  [`detect_rpeaks()`](https://matcasti.github.io/CardioCurveR/reference/detect_rpeaks.md)
+  and turned into RR intervals
+  ([`ecg_to_rri()`](https://matcasti.github.io/CardioCurveR/reference/ecg_to_rri.md)),
+  with `column` naming the ECG channel if needed;
 
 - decimal commas (`0,812`), as written by spreadsheets in many locales;
 

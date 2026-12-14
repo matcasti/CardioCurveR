@@ -14,7 +14,8 @@
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Command line">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
+<meta property="og:title" content="Command line">
 <meta name="description" content="Run CardioCurveR from a terminal, a shell script or a pipeline, without writing R code.">
 <meta property="og:description" content="Run CardioCurveR from a terminal, a shell script or a pipeline, without writing R code.">
 <meta property="og:image" content="https://matcasti.github.io/CardioCurveR/logo.png">
@@ -53,6 +54,7 @@
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Data and HRV</h6></li>
     <li><a class="dropdown-item" href="../articles/data-preparation.html">Data preparation</a></li>
+    <li><a class="dropdown-item" href="../articles/ecg.html">From ECG to RR intervals</a></li>
     <li><a class="dropdown-item" href="../articles/hrv-analysis.html">HRV analysis</a></li>
     <li><a class="dropdown-item" href="../articles/batch-processing.html">Batch processing</a></li>
     <li><a class="dropdown-item" href="../articles/command-line.html">Command line</a></li>
@@ -63,10 +65,12 @@
     <li><a class="dropdown-item" href="../articles/spark.html">SPARK: fast and slow drives</a></li>
     <li><a class="dropdown-item" href="../articles/state.html">STATE: leaving and returning to rest</a></li>
     <li><a class="dropdown-item" href="../articles/classic-models.html">Classic models, tables and model comparison</a></li>
+    <li><a class="dropdown-item" href="../articles/group-comparisons.html">Comparing groups</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Figures and reports</h6></li>
     <li><a class="dropdown-item" href="../articles/publication-plots.html">Figures for publication</a></li>
     <li><a class="dropdown-item" href="../articles/reports.html">Reports and reproducibility</a></li>
+    <li><a class="dropdown-item" href="../articles/interactive-app.html">Interactive app</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>External</h6></li>
     <li><a class="external-link dropdown-item" href="https://doi.org/10.1038/s41598-025-93654-6">Dual-logistic paper (Scientific Reports)</a></li>
@@ -150,9 +154,10 @@ print.</p>
 <span><span class="co">#&gt;   hrv &lt;inputs&gt;                    HRV metrics (--domains, --window, --step)</span></span>
 <span><span class="co">#&gt;   fit &lt;inputs&gt; --model &lt;name&gt;     Parameters of dual-logistic, hrr,</span></span>
 <span><span class="co">#&gt;                                   point-process or ar (--order, --end)</span></span>
+<span><span class="co">#&gt;   ecg &lt;input&gt;                     R peaks of an ECG file (--channel, --fs)</span></span>
 <span><span class="co">#&gt;   clean &lt;input&gt;                   Cleaned series (time, RRi)</span></span>
 <span><span class="co">#&gt;   plot &lt;input&gt; --what &lt;name&gt; --out fig.png</span></span>
-<span><span class="co">#&gt;                                   rri, psd, ar, fit, hrr, point-process</span></span>
+<span><span class="co">#&gt;                                   rri, psd, ar, fit, hrr, point-process, ecg</span></span>
 <span><span class="co">#&gt;   report &lt;inputs&gt; --out &lt;html|folder&gt;</span></span>
 <span><span class="co">#&gt;                                   HTML report (--model none|dual-logistic|hrr)</span></span>
 <span><span class="co">#&gt;   simulate --model rri|ipfm       Simulated recording (--duration, --seed)</span></span>
@@ -230,10 +235,10 @@ confidence interval, for <code>dual-logistic</code>, <code>hrr</code>,
 <span><span class="co">#&gt; "exercise","exercise.csv","ok","",1727,1.506,"alpha",800.9,2.436,796.1,805.7</span></span>
 <span><span class="co">#&gt; "exercise","exercise.csv","ok","",1727,1.506,"beta",-380.8,5.354,-391.3,-370.3</span></span>
 <span><span class="co">#&gt; "exercise","exercise.csv","ok","",1727,1.506,"c",0.847,0.006889,0.8335,0.8605</span></span>
-<span><span class="co">#&gt; "exercise","exercise.csv","ok","",1727,1.506,"lambda",-2.969,0.1429,-3.249,-2.689</span></span>
-<span><span class="co">#&gt; "exercise","exercise.csv","ok","",1727,1.506,"phi",-1.998,0.08495,-2.164,-1.831</span></span>
+<span><span class="co">#&gt; "exercise","exercise.csv","ok","",1727,1.506,"lambda",-2.969,0.1428,-3.249,-2.689</span></span>
+<span><span class="co">#&gt; "exercise","exercise.csv","ok","",1727,1.506,"phi",-1.998,0.08496,-2.164,-1.831</span></span>
 <span><span class="co">#&gt; "exercise","exercise.csv","ok","",1727,1.506,"tau",6.008,0.01706,5.975,6.041</span></span>
-<span><span class="co">#&gt; "exercise","exercise.csv","ok","",1727,1.506,"delta",2.995,0.03371,2.929,3.062</span></span>
+<span><span class="co">#&gt; "exercise","exercise.csv","ok","",1727,1.506,"delta",2.995,0.03371,2.929,3.061</span></span>
 <span><span class="fu">cardiocurver</span><span class="op">(</span><span class="st">"fit"</span>, <span class="st">"rest.csv"</span>, <span class="st">"--model"</span>, <span class="st">"ar"</span>, <span class="st">"--digits"</span>, <span class="st">"3"</span>, <span class="st">"--quiet"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; "id","source","status","message","n_total","artifact_pct","term","estimate"</span></span>
 <span><span class="co">#&gt; "rest","rest.csv","ok","",374,0,"vlf_power",3.48</span></span>
@@ -246,13 +251,38 @@ confidence interval, for <code>dual-logistic</code>, <code>hrr</code>,
 <span><span class="co">#&gt; "rest","rest.csv","ok","",374,0,"order",19</span></span></code></pre></div>
 </div>
 <div class="section level3">
+<h3 id="from-an-ecg">From an ECG<a class="anchor" aria-label="anchor" href="#from-an-ecg"></a>
+</h3>
+<p><code>ecg</code> finds the R peaks of an ECG file (EDF, EDF+, BDF or
+text) with the Pan-Tompkins detector and writes the time and RR interval
+of each beat (see <a href="ecg.html">From ECG to RR intervals</a>).
+<code>--channel</code> picks the lead by name or number;
+<code>--fs</code> gives the sampling rate of a text file without a time
+column.</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">edf</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"example_ecg.edf"</span>, package <span class="op">=</span> <span class="st">"CardioCurveR"</span><span class="op">)</span></span>
+<span><span class="fu">cardiocurver</span><span class="op">(</span><span class="st">"ecg"</span>, <span class="va">edf</span>, <span class="st">"--out"</span>, <span class="st">"beats.csv"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="st">"beats.csv"</span><span class="op">)</span>, <span class="fl">4</span><span class="op">)</span></span>
+<span><span class="co">#&gt;    time RRi</span></span>
+<span><span class="co">#&gt; 1 0.500  NA</span></span>
+<span><span class="co">#&gt; 2 1.372 872</span></span>
+<span><span class="co">#&gt; 3 2.280 908</span></span>
+<span><span class="co">#&gt; 4 3.216 936</span></span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="ex">cardiocurver</span> ecg holter.edf <span class="at">--channel</span> <span class="st">"ECG II"</span> <span class="at">--out</span> beats.csv</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="ex">cardiocurver</span> plot holter.edf <span class="at">--what</span> ecg <span class="at">--from</span> 60 <span class="at">--to</span> 75 <span class="at">--out</span> ecg.png</span></code></pre></div>
+<p>Every other command also accepts EDF, BDF and Garmin
+<code>.fit</code> files, so a folder that mixes ECGs and RR exports goes
+through <code>hrv</code>, <code>fit</code> or <code>report</code> as one
+batch.</p>
+</div>
+<div class="section level3">
 <h3 id="figures">Figures<a class="anchor" aria-label="anchor" href="#figures"></a>
 </h3>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">cardiocurver</span><span class="op">(</span><span class="st">"plot"</span>, <span class="st">"exercise.csv"</span>, <span class="st">"--what"</span>, <span class="st">"fit"</span>, <span class="st">"--out"</span>, <span class="st">"fit.png"</span>,</span>
 <span>             <span class="st">"--width"</span>, <span class="st">"8"</span>, <span class="st">"--height"</span>, <span class="st">"5"</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="ex">cardiocurver</span> plot exercise.csv <span class="at">--what</span> fit <span class="at">--out</span> fit.png <span class="at">--width</span> 8 <span class="at">--height</span> 5</span>
-<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="ex">cardiocurver</span> plot rest.csv <span class="at">--what</span> point-process <span class="at">--order</span> 8 <span class="at">--out</span> pp.pdf</span></code></pre></div>
+<div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="ex">cardiocurver</span> plot exercise.csv <span class="at">--what</span> fit <span class="at">--out</span> fit.png <span class="at">--width</span> 8 <span class="at">--height</span> 5</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a><span class="ex">cardiocurver</span> plot rest.csv <span class="at">--what</span> point-process <span class="at">--order</span> 8 <span class="at">--out</span> pp.pdf</span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="reports">Reports<a class="anchor" aria-label="anchor" href="#reports"></a>
@@ -260,13 +290,13 @@ confidence interval, for <code>dual-logistic</code>, <code>hrr</code>,
 <p>One HTML report per recording, with the quality checks, plots, HRV
 tables, an optional model fit and a draft methods paragraph (see <a href="reports.html">Reports and reproducibility</a>). With several
 inputs <code>--out</code> is a folder:</p>
-<div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="ex">cardiocurver</span> report exercise.csv <span class="at">--model</span> dual-logistic <span class="at">--title</span> <span class="st">"Participant 01"</span> <span class="at">--out</span> p01.html</span>
-<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a><span class="ex">cardiocurver</span> report recordings/ <span class="at">--out</span> reports/</span></code></pre></div>
+<div class="sourceCode" id="cb16"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a><span class="ex">cardiocurver</span> report exercise.csv <span class="at">--model</span> dual-logistic <span class="at">--title</span> <span class="st">"Participant 01"</span> <span class="at">--out</span> p01.html</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a><span class="ex">cardiocurver</span> report recordings/ <span class="at">--out</span> reports/</span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="the-cleaned-series">The cleaned series<a class="anchor" aria-label="anchor" href="#the-cleaned-series"></a>
 </h3>
-<div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="ex">cardiocurver</span> clean raw_export.txt <span class="at">--unit</span> s <span class="at">--out</span> clean.csv</span></code></pre></div>
+<div class="sourceCode" id="cb17"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="ex">cardiocurver</span> clean raw_export.txt <span class="at">--unit</span> s <span class="at">--out</span> clean.csv</span></code></pre></div>
 </div>
 </div>
 <div class="section level2">
@@ -276,10 +306,11 @@ inputs <code>--out</code> is a folder:</p>
 the failed one gets <code>status = "error"</code> and the reason in
 <code>message</code>, and the exit status is 3 so that scripts
 notice:</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/writeLines.html" class="external-link">writeLines</a></span><span class="op">(</span><span class="st">"not,a,recording"</span>, <span class="st">"broken.csv"</span><span class="op">)</span></span>
 <span><span class="va">status</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cardio_cli.html">cardio_cli</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"info"</span>, <span class="st">"."</span>, <span class="st">"--quiet"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; "id","source","status","message","n_total","artifact_pct","beats","duration_s","mean_rr","sd_rr","mean_hr"</span></span>
+<span><span class="co">#&gt; "beats","./beats.csv","ok","",32,3.125,32,27.876,897.625,38.5393,66.9621</span></span>
 <span><span class="co">#&gt; "broken","./broken.csv","error","The file holds no data.",,,,,,,</span></span>
 <span><span class="co">#&gt; "exercise","./exercise.csv","ok","",1727,1.5055,1727,1199.21,691.729,122.45,90.2435</span></span>
 <span><span class="co">#&gt; "rest","./rest.csv","ok","",374,0,374,298.541,800.296,31.604,75.0888</span></span>
@@ -307,12 +338,12 @@ notice:</p>
 </table>
 <p>Tables go to standard output and messages to standard error, so
 results can be piped into other tools:</p>
-<div class="sourceCode" id="cb17"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="ex">cardiocurver</span> hrv data/ <span class="at">--recursive</span> <span class="at">--domains</span> time <span class="at">--quiet</span> <span class="kw">|</span> <span class="ex">csvlook</span></span>
-<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a><span class="ex">cardiocurver</span> hrv data/ <span class="at">--recursive</span> <span class="at">--workers</span> 8 <span class="at">--out</span> hrv.csv</span></code></pre></div>
+<div class="sourceCode" id="cb19"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="ex">cardiocurver</span> hrv data/ <span class="at">--recursive</span> <span class="at">--domains</span> time <span class="at">--quiet</span> <span class="kw">|</span> <span class="ex">csvlook</span></span>
+<span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a><span class="ex">cardiocurver</span> hrv data/ <span class="at">--recursive</span> <span class="at">--workers</span> 8 <span class="at">--out</span> hrv.csv</span></code></pre></div>
 <p>A Slurm job array, one recording per task:</p>
-<div class="sourceCode" id="cb18"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a><span class="co">#SBATCH --array=1-200</span></span>
-<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a><span class="va">f</span><span class="op">=</span><span class="va">$(</span><span class="fu">ls</span> data/<span class="pp">*</span>.txt <span class="kw">|</span> <span class="fu">sed</span> <span class="at">-n</span> <span class="st">"</span><span class="va">${SLURM_ARRAY_TASK_ID}</span><span class="st">p"</span><span class="va">)</span></span>
-<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a><span class="ex">cardiocurver</span> fit <span class="st">"</span><span class="va">$f</span><span class="st">"</span> <span class="at">--model</span> dual-logistic <span class="at">--out</span> <span class="st">"results/</span><span class="va">$(</span><span class="fu">basename</span> <span class="st">"</span><span class="va">$f</span><span class="st">"</span> .txt<span class="va">)</span><span class="st">.csv"</span></span></code></pre></div>
+<div class="sourceCode" id="cb20"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a><span class="co">#SBATCH --array=1-200</span></span>
+<span id="cb20-2"><a href="#cb20-2" tabindex="-1"></a><span class="va">f</span><span class="op">=</span><span class="va">$(</span><span class="fu">ls</span> data/<span class="pp">*</span>.txt <span class="kw">|</span> <span class="fu">sed</span> <span class="at">-n</span> <span class="st">"</span><span class="va">${SLURM_ARRAY_TASK_ID}</span><span class="st">p"</span><span class="va">)</span></span>
+<span id="cb20-3"><a href="#cb20-3" tabindex="-1"></a><span class="ex">cardiocurver</span> fit <span class="st">"</span><span class="va">$f</span><span class="st">"</span> <span class="at">--model</span> dual-logistic <span class="at">--out</span> <span class="st">"results/</span><span class="va">$(</span><span class="fu">basename</span> <span class="st">"</span><span class="va">$f</span><span class="st">"</span> .txt<span class="va">)</span><span class="st">.csv"</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="options">Options<a class="anchor" aria-label="anchor" href="#options"></a>
@@ -373,6 +404,20 @@ results can be piped into other tools:</p>
 <tr class="odd">
 <td><code>--digits &lt;n&gt;</code></td>
 <td>significant digits</td>
+</tr>
+<tr class="even">
+<td>
+<code>--channel &lt;name or number&gt;</code>,
+<code>--fs &lt;Hz&gt;</code>
+</td>
+<td>ECG lead, and sampling rate of a text ECG</td>
+</tr>
+<tr class="odd">
+<td>
+<code>--from &lt;s&gt;</code>, <code>--to &lt;s&gt;</code>
+</td>
+<td>time window of <code>plot --what ecg</code>
+</td>
 </tr>
 <tr class="even">
 <td><code>--quiet</code></td>

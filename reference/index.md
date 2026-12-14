@@ -24,6 +24,26 @@ Read files in any common format and unit, or convert data already in R.
 - [`import_RRi_txt()`](https://matcasti.github.io/CardioCurveR/reference/import_RRi_txt.md)
   : Import RRi Signal from a TXT File and Preprocess It
 
+## From ECG to RR intervals
+
+Read an ECG, detect its R peaks, look at them and check them against a
+reference.
+
+- [`read_ecg()`](https://matcasti.github.io/CardioCurveR/reference/read_ecg.md)
+  : Read an ECG from a file
+- [`as_ecg()`](https://matcasti.github.io/CardioCurveR/reference/as_ecg.md)
+  : ECG signal
+- [`detect_rpeaks()`](https://matcasti.github.io/CardioCurveR/reference/detect_rpeaks.md)
+  : Detect R peaks in an ECG
+- [`ecg_to_rri()`](https://matcasti.github.io/CardioCurveR/reference/ecg_to_rri.md)
+  : RR intervals from an ECG
+- [`plot_ecg()`](https://matcasti.github.io/CardioCurveR/reference/plot_ecg.md)
+  : Plot an ECG with its R peaks
+- [`rpeak_agreement()`](https://matcasti.github.io/CardioCurveR/reference/rpeak_agreement.md)
+  : Agreement between detected and reference R peaks
+- [`simulate_ecg()`](https://matcasti.github.io/CardioCurveR/reference/simulate_ecg.md)
+  : Simulate an ECG
+
 ## Check quality
 
 Duration, artifacts and gaps of each recording, against limits you set.
@@ -204,6 +224,27 @@ information criteria.
 - [`compare_fits()`](https://matcasti.github.io/CardioCurveR/reference/compare_fits.md)
   : Compare models fitted to the same recording
 
+## Comparing groups
+
+Fit every recording, compare the parameters with linear or mixed models,
+or fit one nonlinear mixed model.
+
+- [`fit_cohort()`](https://matcasti.github.io/CardioCurveR/reference/fit_cohort.md)
+  [`plot(`*`<cohort_fit>`*`)`](https://matcasti.github.io/CardioCurveR/reference/fit_cohort.md)
+  : Fit one model to every recording of a study
+- [`plot_parameters()`](https://matcasti.github.io/CardioCurveR/reference/plot_parameters.md)
+  : See the parameters of every recording by group
+- [`compare_groups()`](https://matcasti.github.io/CardioCurveR/reference/compare_groups.md)
+  [`plot(`*`<group_comparison>`*`)`](https://matcasti.github.io/CardioCurveR/reference/compare_groups.md)
+  : Compare model parameters between groups or sessions
+- [`fit_mixed_curve()`](https://matcasti.github.io/CardioCurveR/reference/fit_mixed_curve.md)
+  [`tidy_fit(`*`<mixed_curve>`*`)`](https://matcasti.github.io/CardioCurveR/reference/fit_mixed_curve.md)
+  [`coef(`*`<mixed_curve>`*`)`](https://matcasti.github.io/CardioCurveR/reference/fit_mixed_curve.md)
+  [`logLik(`*`<mixed_curve>`*`)`](https://matcasti.github.io/CardioCurveR/reference/fit_mixed_curve.md)
+  [`predict(`*`<mixed_curve>`*`)`](https://matcasti.github.io/CardioCurveR/reference/fit_mixed_curve.md)
+  [`plot(`*`<mixed_curve>`*`)`](https://matcasti.github.io/CardioCurveR/reference/fit_mixed_curve.md)
+  : One-stage mixed model of the dual-logistic curve
+
 ## Group curves and reports
 
 Mean curves per group, a methods paragraph with references, and an HTML
@@ -216,6 +257,11 @@ report per recording.
   : Write the methods section for your analysis
 - [`cardio_report()`](https://matcasti.github.io/CardioCurveR/reference/cardio_report.md)
   : Write an HTML report of one recording
+
+## Interactive app
+
+- [`cardio_app()`](https://matcasti.github.io/CardioCurveR/reference/cardio_app.md)
+  : Analyse a recording in an interactive app
 
 ## Batch processing and command line
 

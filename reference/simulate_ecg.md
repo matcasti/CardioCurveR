@@ -1,0 +1,69 @@
+# Simulate an ECG
+
+Builds a synthetic ECG from a series of RR intervals, with P, Q, R, S
+and T waves made of Gaussian bumps whose timing scales with the heart
+rate, plus baseline wander, power-line interference and white noise.
+Useful to try
+[`detect_rpeaks()`](https://matcasti.github.io/CardioCurveR/reference/detect_rpeaks.md)
+and to test pipelines, since the true R-peak times are known (attribute
+`r_peaks`).
+
+## Usage
+
+``` r
+simulate_ecg(
+  rr = NULL,
+  fs = 250,
+  noise = 0.02,
+  baseline = 0.1,
+  powerline = 0,
+  invert = FALSE,
+  seed = NULL
+)
+```
+
+## Arguments
+
+- rr:
+
+  RR intervals in ms, or an
+  [rri](https://matcasti.github.io/CardioCurveR/reference/as_rri.md)
+  object (default: 60 s of
+  [`simulate_rri()`](https://matcasti.github.io/CardioCurveR/reference/simulate_rri.md)).
+
+- fs:
+
+  Sampling rate in Hz.
+
+- noise:
+
+  Standard deviation of white noise, in mV.
+
+- baseline:
+
+  Amplitude of baseline wander (0.25 Hz), in mV.
+
+- powerline:
+
+  Amplitude of 50 Hz interference, in mV.
+
+- invert:
+
+  Flip the polarity, as with reversed electrodes.
+
+- seed:
+
+  Random seed.
+
+## Value
+
+An `ecg` object (see
+[`as_ecg()`](https://matcasti.github.io/CardioCurveR/reference/as_ecg.md))
+with the attribute `r_peaks` (true R-peak times in seconds).
+
+## Examples
+
+``` r
+e <- simulate_ecg(fs = 250, seed = 1)
+plot_ecg(e, to = 10)
+```

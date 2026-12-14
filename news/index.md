@@ -4,6 +4,48 @@
 
 ### New features
 
+- Groups:
+  [`fit_cohort()`](https://matcasti.github.io/CardioCurveR/reference/fit_cohort.md)
+  fits the dual-logistic model, heart rate recovery, BAND or any model
+  of your own to every recording of a study and joins the parameters to
+  the design;
+  [`plot_parameters()`](https://matcasti.github.io/CardioCurveR/reference/plot_parameters.md)
+  shows them by group;
+  [`compare_groups()`](https://matcasti.github.io/CardioCurveR/reference/compare_groups.md)
+  tests group, session and covariate effects on each parameter with
+  linear models or, for repeated measures, linear mixed models (`nlme`),
+  with Holm-adjusted p-values and a forest plot;
+  [`fit_mixed_curve()`](https://matcasti.github.io/CardioCurveR/reference/fit_mixed_curve.md)
+  fits one nonlinear mixed dual-logistic model for the whole study. New
+  article “Comparing groups”.
+- ECG:
+  [`read_ecg()`](https://matcasti.github.io/CardioCurveR/reference/read_ecg.md)
+  reads EDF, EDF+, BDF and text ECGs;
+  [`detect_rpeaks()`](https://matcasti.github.io/CardioCurveR/reference/detect_rpeaks.md)
+  finds R peaks with the Pan-Tompkins algorithm (adaptive thresholds,
+  T-wave rejection, search back, peaks refined on the ECG);
+  [`ecg_to_rri()`](https://matcasti.github.io/CardioCurveR/reference/ecg_to_rri.md),
+  [`plot_ecg()`](https://matcasti.github.io/CardioCurveR/reference/plot_ecg.md),
+  [`rpeak_agreement()`](https://matcasti.github.io/CardioCurveR/reference/rpeak_agreement.md)
+  and
+  [`simulate_ecg()`](https://matcasti.github.io/CardioCurveR/reference/simulate_ecg.md)
+  complete it.
+  [`read_rri()`](https://matcasti.github.io/CardioCurveR/reference/read_rri.md)
+  and the batch tools also read Garmin `.fit` files, EDF/BDF ECGs and
+  Polar Sensor Logger exports. The command line gains `ecg` and
+  `plot --what ecg`. New article “From ECG to RR intervals”.
+- App:
+  [`cardio_app()`](https://matcasti.github.io/CardioCurveR/reference/cardio_app.md)
+  opens a ‘shiny’ app to load, clean, explore and report a recording
+  without code, with downloads of the cleaned series, HRV and parameter
+  tables, the methods text and the HTML report. New article “Interactive
+  app”.
+  [`cardio_report()`](https://matcasti.github.io/CardioCurveR/reference/cardio_report.md)
+  gains `clean_args`.
+- [`methods_text()`](https://matcasti.github.io/CardioCurveR/reference/methods_text.md)
+  describes R-peak detection, cohort fits, group comparisons and mixed
+  models.
+- The website has a new home page with a gallery.
 - Quality, groups and reports:
   [`quality_rri()`](https://matcasti.github.io/CardioCurveR/reference/quality_rri.md)
   checks duration, artifacts and gaps against limits you set;

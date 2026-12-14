@@ -39,7 +39,16 @@ methods_text(
   [`state_recovery()`](https://matcasti.github.io/CardioCurveR/reference/state_recovery.md),
   [`fit_hrr()`](https://matcasti.github.io/CardioCurveR/reference/fit_hrr.md)
   or
-  [`fit_pointprocess()`](https://matcasti.github.io/CardioCurveR/reference/fit_pointprocess.md).
+  [`fit_pointprocess()`](https://matcasti.github.io/CardioCurveR/reference/fit_pointprocess.md),
+  R peaks from
+  [`detect_rpeaks()`](https://matcasti.github.io/CardioCurveR/reference/detect_rpeaks.md)
+  (or RR intervals from
+  [`ecg_to_rri()`](https://matcasti.github.io/CardioCurveR/reference/ecg_to_rri.md)),
+  and the group analyses of
+  [`fit_cohort()`](https://matcasti.github.io/CardioCurveR/reference/fit_cohort.md),
+  [`compare_groups()`](https://matcasti.github.io/CardioCurveR/reference/compare_groups.md)
+  and
+  [`fit_mixed_curve()`](https://matcasti.github.io/CardioCurveR/reference/fit_mixed_curve.md).
   A list of such objects is accepted too.
 
 - analyses:

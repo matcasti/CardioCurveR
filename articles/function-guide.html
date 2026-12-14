@@ -14,7 +14,8 @@
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Which function do I need?">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
+<meta property="og:title" content="Which function do I need?">
 <meta name="description" content="Every CardioCurveR function, listed by the task it solves.">
 <meta property="og:description" content="Every CardioCurveR function, listed by the task it solves.">
 <meta property="og:image" content="https://matcasti.github.io/CardioCurveR/logo.png">
@@ -53,6 +54,7 @@
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Data and HRV</h6></li>
     <li><a class="dropdown-item" href="../articles/data-preparation.html">Data preparation</a></li>
+    <li><a class="dropdown-item" href="../articles/ecg.html">From ECG to RR intervals</a></li>
     <li><a class="dropdown-item" href="../articles/hrv-analysis.html">HRV analysis</a></li>
     <li><a class="dropdown-item" href="../articles/batch-processing.html">Batch processing</a></li>
     <li><a class="dropdown-item" href="../articles/command-line.html">Command line</a></li>
@@ -63,10 +65,12 @@
     <li><a class="dropdown-item" href="../articles/spark.html">SPARK: fast and slow drives</a></li>
     <li><a class="dropdown-item" href="../articles/state.html">STATE: leaving and returning to rest</a></li>
     <li><a class="dropdown-item" href="../articles/classic-models.html">Classic models, tables and model comparison</a></li>
+    <li><a class="dropdown-item" href="../articles/group-comparisons.html">Comparing groups</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Figures and reports</h6></li>
     <li><a class="dropdown-item" href="../articles/publication-plots.html">Figures for publication</a></li>
     <li><a class="dropdown-item" href="../articles/reports.html">Reports and reproducibility</a></li>
+    <li><a class="dropdown-item" href="../articles/interactive-app.html">Interactive app</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>External</h6></li>
     <li><a class="external-link dropdown-item" href="https://doi.org/10.1038/s41598-025-93654-6">Dual-logistic paper (Scientific Reports)</a></li>
@@ -139,6 +143,34 @@ page and the last column to the article with worked examples.</p>
 <td>turn a vector or data frame into a recording</td>
 <td><a href="../reference/as_rri.html"><code>as_rri()</code></a></td>
 <td><a href="data-preparation.html">Data preparation</a></td>
+</tr>
+<tr class="odd">
+<td>read a raw ECG from EDF, BDF or text</td>
+<td>
+<a href="../reference/read_ecg.html"><code>read_ecg()</code></a>, <a href="../reference/as_ecg.html"><code>as_ecg()</code></a>
+</td>
+<td><a href="ecg.html">From ECG to RR</a></td>
+</tr>
+<tr class="even">
+<td>find the R peaks and get RR intervals</td>
+<td>
+<a href="../reference/detect_rpeaks.html"><code>detect_rpeaks()</code></a>,
+<a href="../reference/ecg_to_rri.html"><code>ecg_to_rri()</code></a>
+</td>
+<td><a href="ecg.html">From ECG to RR</a></td>
+</tr>
+<tr class="odd">
+<td>look at the ECG and the detected peaks</td>
+<td><a href="../reference/plot_ecg.html"><code>plot_ecg()</code></a></td>
+<td><a href="ecg.html">From ECG to RR</a></td>
+</tr>
+<tr class="even">
+<td>check the detector against a reference</td>
+<td>
+<a href="../reference/rpeak_agreement.html"><code>rpeak_agreement()</code></a>,
+<a href="../reference/simulate_ecg.html"><code>simulate_ecg()</code></a>
+</td>
+<td><a href="ecg.html">From ECG to RR</a></td>
 </tr>
 <tr class="odd">
 <td>practise on realistic data with a known truth</td>
@@ -309,6 +341,45 @@ page and the last column to the article with worked examples.</p>
 </table>
 </div>
 <div class="section level2">
+<h2 id="compare-groups">Compare groups<a class="anchor" aria-label="anchor" href="#compare-groups"></a>
+</h2>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr class="header">
+<th>I want to…</th>
+<th>Function</th>
+<th>Article</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>fit the same model to every participant</td>
+<td><a href="../reference/fit_cohort.html"><code>fit_cohort()</code></a></td>
+<td><a href="group-comparisons.html">Comparing groups</a></td>
+</tr>
+<tr class="even">
+<td>see every parameter by group</td>
+<td><a href="../reference/plot_parameters.html"><code>plot_parameters()</code></a></td>
+<td><a href="group-comparisons.html">Comparing groups</a></td>
+</tr>
+<tr class="odd">
+<td>test group, session or covariate effects on each parameter</td>
+<td><a href="../reference/compare_groups.html"><code>compare_groups()</code></a></td>
+<td><a href="group-comparisons.html">Comparing groups</a></td>
+</tr>
+<tr class="even">
+<td>one nonlinear mixed model for the whole study</td>
+<td><a href="../reference/fit_mixed_curve.html"><code>fit_mixed_curve()</code></a></td>
+<td><a href="group-comparisons.html#one-mixed-model-for-the-whole-study">Comparing
+groups</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section level2">
 <h2 id="report">Report<a class="anchor" aria-label="anchor" href="#report"></a>
 </h2>
 <table class="table">
@@ -383,6 +454,11 @@ models</a></td>
 <td><a href="batch-processing.html">Batch processing</a></td>
 </tr>
 <tr class="even">
+<td>explore one recording without code</td>
+<td><a href="../reference/cardio_app.html"><code>cardio_app()</code></a></td>
+<td><a href="interactive-app.html">Interactive app</a></td>
+</tr>
+<tr class="odd">
 <td>run it from a terminal, a script or a cluster</td>
 <td>
 <a href="../reference/cardio_cli.html"><code>cardio_cli()</code></a>, <a href="../reference/install_cli.html"><code>install_cli()</code></a>

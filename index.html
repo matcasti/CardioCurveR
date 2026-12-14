@@ -14,9 +14,10 @@
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Nonlinear Modeling of R-R Interval Dynamics">
-<meta name="description" content="Tools to analyse beat-to-beat R-R interval (RRi) recordings from the raw file to the final results. Reads the exports of common heart rate monitors and electrocardiogram software in any unit, detects and corrects artifacts, filters, detrends and resamples the signal, and computes time-domain, frequency-domain (Welch, Lomb-Scargle and wavelet) and nonlinear heart rate variability indices. Implements the dual-logistic model of the drop and recovery of RRi during exercise described by Castillo-Aguilar et al. (2025) &lt;doi:10.1038/s41598-025-93654-6&gt;, with sandwich and block-bootstrap uncertainty, and models of exercise-related changes in the mean, variability and spectral composition of RRi (BAND; Castillo-Aguilar et al., 2026 &lt;doi:10.3390/technologies14090528&gt;), of fast and slow autonomic-like drives of an integrate-and-fire pacemaker (SPARK; &lt;doi:10.64898/2026.11.06.764976&gt;) and of departure from and return to rest (STATE; &lt;doi:10.64898/2026.11.02.763675&gt;). Also includes classic models: heart rate recovery indices and time constants (Imai et al., 1994 &lt;doi:10.1016/0735-1097(94)90150-3&gt;), autoregressive spectra, the integral pulse frequency modulation pacemaker (Mateo and Laguna, 2000 &lt;doi:10.1109/10.855925&gt;) and the inverse Gaussian point-process model of heartbeats (Barbieri et al., 2005 &lt;doi:10.1152/ajpheart.00482.2003&gt;). Parameters of every model come in one tidy format, with tables for publication and model comparison by information criteria. Recordings are screened with quality checks, groups are summarised with mean curves and confidence intervals, a methods paragraph with references is drafted from the analysis objects, and each recording can get a self-contained HTML report. Whole studies can be processed in batch from R or from the command line, and every figure is a customisable ggplot2 object.">
-<meta property="og:description" content="Tools to analyse beat-to-beat R-R interval (RRi) recordings from the raw file to the final results. Reads the exports of common heart rate monitors and electrocardiogram software in any unit, detects and corrects artifacts, filters, detrends and resamples the signal, and computes time-domain, frequency-domain (Welch, Lomb-Scargle and wavelet) and nonlinear heart rate variability indices. Implements the dual-logistic model of the drop and recovery of RRi during exercise described by Castillo-Aguilar et al. (2025) &lt;doi:10.1038/s41598-025-93654-6&gt;, with sandwich and block-bootstrap uncertainty, and models of exercise-related changes in the mean, variability and spectral composition of RRi (BAND; Castillo-Aguilar et al., 2026 &lt;doi:10.3390/technologies14090528&gt;), of fast and slow autonomic-like drives of an integrate-and-fire pacemaker (SPARK; &lt;doi:10.64898/2026.11.06.764976&gt;) and of departure from and return to rest (STATE; &lt;doi:10.64898/2026.11.02.763675&gt;). Also includes classic models: heart rate recovery indices and time constants (Imai et al., 1994 &lt;doi:10.1016/0735-1097(94)90150-3&gt;), autoregressive spectra, the integral pulse frequency modulation pacemaker (Mateo and Laguna, 2000 &lt;doi:10.1109/10.855925&gt;) and the inverse Gaussian point-process model of heartbeats (Barbieri et al., 2005 &lt;doi:10.1152/ajpheart.00482.2003&gt;). Parameters of every model come in one tidy format, with tables for publication and model comparison by information criteria. Recordings are screened with quality checks, groups are summarised with mean curves and confidence intervals, a methods paragraph with references is drafted from the analysis objects, and each recording can get a self-contained HTML report. Whole studies can be processed in batch from R or from the command line, and every figure is a customisable ggplot2 object.">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><link href="extra.css" rel="stylesheet">
+<meta property="og:title" content="Nonlinear Modeling of R-R Interval Dynamics">
+<meta name="description" content="Tools to analyse beat-to-beat R-R interval (RRi) recordings from the raw file to the final results. Reads the exports of common heart rate monitors, Garmin FIT files and electrocardiogram software in any unit, detects R peaks in raw electrocardiograms in EDF or BDF format with the Pan and Tompkins (1985) algorithm &lt;doi:10.1109/TBME.1985.325532&gt;, detects and corrects artifacts, filters, detrends and resamples the signal, and computes time-domain, frequency-domain (Welch, Lomb-Scargle and wavelet) and nonlinear heart rate variability indices. Implements the dual-logistic model of the drop and recovery of RRi during exercise described by Castillo-Aguilar et al. (2025) &lt;doi:10.1038/s41598-025-93654-6&gt;, with sandwich and block-bootstrap uncertainty, and models of exercise-related changes in the mean, variability and spectral composition of RRi (BAND; Castillo-Aguilar et al., 2026 &lt;doi:10.3390/technologies14090528&gt;), of fast and slow autonomic-like drives of an integrate-and-fire pacemaker (SPARK; &lt;doi:10.64898/2026.11.06.764976&gt;) and of departure from and return to rest (STATE; &lt;doi:10.64898/2026.11.02.763675&gt;). Also includes classic models: heart rate recovery indices and time constants (Imai et al., 1994 &lt;doi:10.1016/0735-1097(94)90150-3&gt;), autoregressive spectra, the integral pulse frequency modulation pacemaker (Mateo and Laguna, 2000 &lt;doi:10.1109/10.855925&gt;) and the inverse Gaussian point-process model of heartbeats (Barbieri et al., 2005 &lt;doi:10.1152/ajpheart.00482.2003&gt;). Parameters of every model come in one tidy format, with tables for publication and model comparison by information criteria. Recordings are screened with quality checks, groups are summarised with mean curves and confidence intervals and compared with linear, linear mixed or nonlinear mixed models (Lindstrom and Bates, 1990 &lt;doi:10.2307/2532087&gt;), a methods paragraph with references is drafted from the analysis objects, and each recording can get a self-contained HTML report. Whole studies can be processed in batch from R or from the command line, single recordings can be explored in an interactive shiny app, and every figure is a customisable ggplot2 object.">
+<meta property="og:description" content="Tools to analyse beat-to-beat R-R interval (RRi) recordings from the raw file to the final results. Reads the exports of common heart rate monitors, Garmin FIT files and electrocardiogram software in any unit, detects R peaks in raw electrocardiograms in EDF or BDF format with the Pan and Tompkins (1985) algorithm &lt;doi:10.1109/TBME.1985.325532&gt;, detects and corrects artifacts, filters, detrends and resamples the signal, and computes time-domain, frequency-domain (Welch, Lomb-Scargle and wavelet) and nonlinear heart rate variability indices. Implements the dual-logistic model of the drop and recovery of RRi during exercise described by Castillo-Aguilar et al. (2025) &lt;doi:10.1038/s41598-025-93654-6&gt;, with sandwich and block-bootstrap uncertainty, and models of exercise-related changes in the mean, variability and spectral composition of RRi (BAND; Castillo-Aguilar et al., 2026 &lt;doi:10.3390/technologies14090528&gt;), of fast and slow autonomic-like drives of an integrate-and-fire pacemaker (SPARK; &lt;doi:10.64898/2026.11.06.764976&gt;) and of departure from and return to rest (STATE; &lt;doi:10.64898/2026.11.02.763675&gt;). Also includes classic models: heart rate recovery indices and time constants (Imai et al., 1994 &lt;doi:10.1016/0735-1097(94)90150-3&gt;), autoregressive spectra, the integral pulse frequency modulation pacemaker (Mateo and Laguna, 2000 &lt;doi:10.1109/10.855925&gt;) and the inverse Gaussian point-process model of heartbeats (Barbieri et al., 2005 &lt;doi:10.1152/ajpheart.00482.2003&gt;). Parameters of every model come in one tidy format, with tables for publication and model comparison by information criteria. Recordings are screened with quality checks, groups are summarised with mean curves and confidence intervals and compared with linear, linear mixed or nonlinear mixed models (Lindstrom and Bates, 1990 &lt;doi:10.2307/2532087&gt;), a methods paragraph with references is drafted from the analysis objects, and each recording can get a self-contained HTML report. Whole studies can be processed in batch from R or from the command line, single recordings can be explored in an interactive shiny app, and every figure is a customisable ggplot2 object.">
 <meta property="og:image" content="https://matcasti.github.io/CardioCurveR/logo.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@matias_science">
@@ -53,6 +54,7 @@
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Data and HRV</h6></li>
     <li><a class="dropdown-item" href="articles/data-preparation.html">Data preparation</a></li>
+    <li><a class="dropdown-item" href="articles/ecg.html">From ECG to RR intervals</a></li>
     <li><a class="dropdown-item" href="articles/hrv-analysis.html">HRV analysis</a></li>
     <li><a class="dropdown-item" href="articles/batch-processing.html">Batch processing</a></li>
     <li><a class="dropdown-item" href="articles/command-line.html">Command line</a></li>
@@ -63,10 +65,12 @@
     <li><a class="dropdown-item" href="articles/spark.html">SPARK: fast and slow drives</a></li>
     <li><a class="dropdown-item" href="articles/state.html">STATE: leaving and returning to rest</a></li>
     <li><a class="dropdown-item" href="articles/classic-models.html">Classic models, tables and model comparison</a></li>
+    <li><a class="dropdown-item" href="articles/group-comparisons.html">Comparing groups</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Figures and reports</h6></li>
     <li><a class="dropdown-item" href="articles/publication-plots.html">Figures for publication</a></li>
     <li><a class="dropdown-item" href="articles/reports.html">Reports and reproducibility</a></li>
+    <li><a class="dropdown-item" href="articles/interactive-app.html">Interactive app</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>External</h6></li>
     <li><a class="external-link dropdown-item" href="https://doi.org/10.1038/s41598-025-93654-6">Dual-logistic paper (Scientific Reports)</a></li>
@@ -99,85 +103,54 @@
   </div>
 </nav><div class="container template-home">
 <div class="row">
-  <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header">
-<img src="logo.png" class="logo" alt=""><h1 id="cardiocurver-">CardioCurveR 
-<a class="anchor" aria-label="anchor" href="#cardiocurver-"></a>
-</h1>
+  <main id="main" class="col-md-9"><div class="cc-hero">
+<img src="logo.png" class="cc-hero-logo" alt="CardioCurveR logo"><div>
+<p class="cc-hero-title">
+From the raw beat to the published result
+</p>
+<p class="cc-hero-lead">
+CardioCurveR reads RR intervals from most devices or finds the beats in a raw ECG, cleans them, computes standard heart rate variability, fits models of how the heart rate leaves and returns to rest, and compares them between groups. One package, from R, the terminal or a point-and-click app.
+</p>
+<p class="cc-hero-buttons">
+<a class="btn btn-primary btn-lg" href="articles/CardioCurveR.html">Get started</a> <a class="btn btn-outline-primary btn-lg" href="articles/visual-tour.html">Visual tour</a> <a class="btn btn-outline-secondary btn-lg" href="articles/function-guide.html">Which function do I need?</a>
+</p>
 </div>
-<!-- README.md is generated from README.Rmd. Please edit that file -->
-<p><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental" class="external-link"><img src="https://img.shields.io/badge/lifecycle-experimental-orange.svg" alt="Lifecycle: experimental"></a> <a href="https://CRAN.R-project.org/package=CardioCurveR" class="external-link"><img src="https://www.r-pkg.org/badges/version/CardioCurveR" alt="CRAN status"></a> <a href="https://github.com/matcasti/CardioCurveR/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/matcasti/CardioCurveR/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a> <a href="https://app.codecov.io/gh/matcasti/CardioCurveR" class="external-link"><img src="https://codecov.io/gh/matcasti/CardioCurveR/graph/badge.svg" alt="Codecov test coverage"></a></p>
-<p><strong>CardioCurveR</strong> takes beat-to-beat RR intervals from the raw file to publication-ready results: it reads the exports of most devices, cleans and filters the signal, computes standard HRV indices, and fits models of how the heart rate leaves and returns to rest.</p>
-<figure><img src="reference/figures/pipeline.svg" alt="From raw files to models: import, prepare, describe and model."><figcaption aria-hidden="true">
-From raw files to models: import, prepare, describe and model.
-</figcaption></figure><table class="table">
-<colgroup>
-<col width="8%">
-<col width="53%">
-<col width="38%">
-</colgroup>
-<thead><tr>
-<th>Step</th>
-<th>What you get</th>
-<th>Main functions</th>
-</tr></thead>
-<tbody>
-<tr>
-<td>Import</td>
-<td>One object from text, CSV, Polar <code>.hrm</code>, Excel, R-peaks or heart rate, in any unit</td>
-<td>
-<code><a href="reference/read_rri.html">read_rri()</a></code>, <code><a href="reference/as_rri.html">as_rri()</a></code>
-</td>
-</tr>
-<tr>
-<td>Prepare</td>
-<td>Artifact detection and correction, filtering, detrending, resampling, phases</td>
-<td>
-<code><a href="reference/clean_rri.html">clean_rri()</a></code>, <code><a href="reference/filter_signal.html">filter_signal()</a></code>, <code><a href="reference/detrend_rri.html">detrend_rri()</a></code>, <code><a href="reference/window_rri.html">segment_rri()</a></code>
-</td>
-</tr>
-<tr>
-<td>Describe</td>
-<td>Time, frequency (Welch, Lomb-Scargle, wavelet) and nonlinear HRV, in windows</td>
-<td>
-<code><a href="reference/hrv_metrics.html">hrv_metrics()</a></code>, <code><a href="reference/psd_rri.html">psd_rri()</a></code>, <code><a href="reference/cwt_rri.html">cwt_rri()</a></code>, <code><a href="reference/hrv_windowed.html">hrv_windowed()</a></code>
-</td>
-</tr>
-<tr>
-<td>Model</td>
-<td>Dual-logistic curve, BAND, SPARK and STATE</td>
-<td>
-<code><a href="reference/estimate_RRi_curve.html">estimate_RRi_curve()</a></code>, <code><a href="reference/fit_band.html">fit_band()</a></code>, <code><a href="reference/fit_spark.html">fit_spark()</a></code>, <code><a href="reference/state_recovery.html">state_recovery()</a></code>
-</td>
-</tr>
-<tr>
-<td>Classic models</td>
-<td>Heart rate recovery, autoregressive spectra, IPFM, point process</td>
-<td>
-<code><a href="reference/fit_hrr.html">fit_hrr()</a></code>, <code><a href="reference/psd_ar.html">psd_ar()</a></code>, <code><a href="reference/simulate_ipfm.html">simulate_ipfm()</a></code>, <code><a href="reference/fit_pointprocess.html">fit_pointprocess()</a></code>
-</td>
-</tr>
-<tr>
-<td>Check</td>
-<td>Duration, artifacts and gaps of each recording, pass or fail</td>
-<td><code><a href="reference/quality_rri.html">quality_rri()</a></code></td>
-</tr>
-<tr>
-<td>Report</td>
-<td>Parameters of any model, tables for papers, model comparison, group curves, a methods paragraph and an HTML report per recording</td>
-<td>
-<code><a href="reference/fit_table.html">fit_table()</a></code>, <code><a href="reference/compare_fits.html">compare_fits()</a></code>, <code><a href="reference/cohort_summary.html">plot_cohort()</a></code>, <code><a href="reference/methods_text.html">methods_text()</a></code>, <code><a href="reference/cardio_report.html">cardio_report()</a></code>
-</td>
-</tr>
-<tr>
-<td>Scale up</td>
-<td>Whole folders in mixed formats, in parallel, without stopping on broken files, from R or the terminal</td>
-<td>
-<code><a href="reference/rri_batch.html">rri_batch()</a></code>, <code><a href="reference/cardio_cli.html">cardio_cli()</a></code>
-</td>
-</tr>
-</tbody>
-</table>
+</div>
+<div class="cc-badges">
+<p><a href="https://CRAN.R-project.org/package=CardioCurveR" class="external-link"><img src="https://www.r-pkg.org/badges/version/CardioCurveR" alt="CRAN status"></a> <a href="https://github.com/matcasti/CardioCurveR/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/matcasti/CardioCurveR/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a> <a href="https://app.codecov.io/gh/matcasti/CardioCurveR" class="external-link"><img src="https://codecov.io/gh/matcasti/CardioCurveR/graph/badge.svg" alt="Codecov test coverage"></a></p>
+</div>
+<div class="section level2">
+<h2 id="what-it-does">What it does<a class="anchor" aria-label="anchor" href="#what-it-does"></a>
+</h2>
+<div class="cc-cards">
+<p><a class="cc-card" href="articles/data-preparation.html"> <span class="cc-card-step">Import and clean</span> <span class="cc-card-text">Text, CSV, Excel, Polar, Garmin <code>.fit</code>, R peaks or heart rate, in any unit. Artifacts found and corrected, filters, detrending, phases.</span> </a> <a class="cc-card" href="articles/ecg.html"> <span class="cc-card-step">Start from the ECG</span> <span class="cc-card-text">R peaks of a raw ECG in EDF, BDF or text with the Pan-Tompkins detector, checked by eye and against a reference.</span> </a> <a class="cc-card" href="articles/hrv-analysis.html"> <span class="cc-card-step">Describe</span> <span class="cc-card-text">Time, frequency (Welch, Lomb-Scargle, autoregressive, wavelet) and nonlinear HRV, whole or in moving windows.</span> </a> <a class="cc-card" href="articles/dual-logistic.html"> <span class="cc-card-step">Model</span> <span class="cc-card-text">Dual-logistic, BAND, SPARK and STATE, plus heart rate recovery, IPFM and the point-process model.</span> </a> <a class="cc-card" href="articles/group-comparisons.html"> <span class="cc-card-step">Compare groups</span> <span class="cc-card-text">Every participant fitted, parameters compared with linear or mixed models, or one nonlinear mixed model for the study.</span> </a> <a class="cc-card" href="articles/reports.html"> <span class="cc-card-step">Report</span> <span class="cc-card-text">Quality checks, tables for papers, a methods paragraph with references and an HTML report per recording.</span> </a> <a class="cc-card" href="articles/batch-processing.html"> <span class="cc-card-step">Scale up</span> <span class="cc-card-text">Whole folders in mixed formats, in parallel, from R or with the <code>cardiocurver</code> command line.</span> </a> <a class="cc-card" href="articles/interactive-app.html"> <span class="cc-card-step">Point and click</span> <span class="cc-card-text"><code>cardio_app()</code> loads, cleans, explores and reports a recording without a line of code.</span> </a></p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="gallery">Gallery<a class="anchor" aria-label="anchor" href="#gallery"></a>
+</h2>
+<div class="cc-gallery">
+<figure><a href="articles/data-preparation.html"><img src="gallery/clean.svg" alt="Tachogram with corrected artifacts"></a>
+<figcaption>
+Artifacts found and corrected
+</figcaption></figure><figure><a href="articles/dual-logistic.html"><img src="gallery/dual-logistic.svg" alt="Dual-logistic fit of an exercise test"></a>
+<figcaption>
+Dual-logistic model of exercise and recovery
+</figcaption></figure><figure><a href="articles/ecg.html"><img src="gallery/ecg.svg" alt="ECG with detected R peaks"></a>
+<figcaption>
+R peaks detected in a raw ECG
+</figcaption></figure><figure><a href="articles/hrv-analysis.html"><img src="gallery/spectrum.svg" alt="Power spectrum with VLF, LF and HF bands"></a>
+<figcaption>
+Power spectrum at rest
+</figcaption></figure><figure><a href="articles/group-comparisons.html"><img src="gallery/groups.svg" alt="Mean curves of two groups"></a>
+<figcaption>
+Mean curve of each group
+</figcaption></figure><figure><a href="articles/group-comparisons.html"><img src="gallery/forest.svg" alt="Forest plot of group differences"></a>
+<figcaption>
+Group differences in model parameters
+</figcaption></figure>
+</div>
+</div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
@@ -189,47 +162,24 @@ From raw files to models: import, prepare, describe and model.
 <div class="section level2">
 <h2 id="a-first-look">A first look<a class="anchor" aria-label="anchor" href="#a-first-look"></a>
 </h2>
-<p><code><a href="reference/simulate_rri.html">simulate_rri()</a></code> creates a 20-minute recording of rest, exercise and recovery, with artifacts. Replace it with <code>read_rri("your_file.txt")</code>.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/matcasti/CardioCurveR" class="external-link">CardioCurveR</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/clean_rri.html">clean_rri</a></span><span class="op">(</span><span class="fu"><a href="reference/simulate_rri.html">simulate_rri</a></span><span class="op">(</span>seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">x</span></span>
-<span><span class="co">#&gt; &lt;rri&gt; 1727 beats over 19.99 min</span></span>
-<span><span class="co">#&gt;   RR  : mean 691.6 ms (SD 123.0), range 403-892 ms</span></span>
-<span><span class="co">#&gt;   HR  : mean 90.3 bpm</span></span>
-<span><span class="co">#&gt;   Artifacts flagged: 27 (1.6%)</span></span>
-<span><span class="co">#&gt;        time      RRi RRi_mean RRi_sd true_artifact  RRi_raw artifact</span></span>
-<span><span class="co">#&gt;  0.00000000 803.7622      800     40         FALSE 803.7622    FALSE</span></span>
-<span><span class="co">#&gt;  0.01339604 856.0300      800     40         FALSE 856.0300    FALSE</span></span>
-<span><span class="co">#&gt;  0.02766320 868.8940      800     40         FALSE 868.8940    FALSE</span></span>
-<span><span class="co">#&gt;  0.04214477 823.2111      800     40         FALSE 823.2111    FALSE</span></span>
-<span><span class="co">#&gt;  0.05586495 779.3850      800     40         FALSE 779.3850    FALSE</span></span>
-<span><span class="co">#&gt;  0.06885470 788.9324      800     40         FALSE 788.9324    FALSE</span></span>
-<span><span class="co">#&gt;   ... 1721 more rows</span></span></code></pre></div>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/README-readme-clean-1.svg" width="100%"></p>
-<p>Standard HRV indices of the first five minutes, all domains at once:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">rest</span> <span class="op">&lt;-</span> <span class="va">x</span><span class="op">[</span><span class="va">x</span><span class="op">$</span><span class="va">time</span> <span class="op">&lt;</span> <span class="fl">5</span>, <span class="op">]</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="reference/hrv_metrics.html">hrv_metrics</a></span><span class="op">(</span><span class="va">rest</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mean_rr"</span>, <span class="st">"sdnn"</span>, <span class="st">"rmssd"</span>, <span class="st">"lf_nu"</span>, <span class="st">"hf_nu"</span>, <span class="st">"sd1"</span>, <span class="st">"sd2"</span><span class="op">)</span><span class="op">]</span>, <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   mean_rr sdnn rmssd lf_nu hf_nu  sd1  sd2</span></span>
-<span><span class="co">#&gt; 1   797.8 39.2    38  31.8  68.2 26.9 48.5</span></span></code></pre></div>
-<p>The dual-logistic model of exercise and recovery (<a href="https://doi.org/10.1038/s41598-025-93654-6" class="external-link">Castillo-Aguilar et al., 2025</a>):</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/estimate_RRi_curve.html">estimate_RRi_curve</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   alpha    beta       c  lambda     phi     tau   delta </span></span>
-<span><span class="co">#&gt;  799.07 -379.77    0.85   -3.00   -2.02    6.00    2.99</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit</span>, which <span class="op">=</span> <span class="st">"fit"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/README-readme-fit-1.svg" width="100%"></p>
-<p>A whole folder, one table:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">results</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/rri_batch.html">rri_batch</a></span><span class="op">(</span><span class="st">"data/recordings/"</span>, <span class="va">hrv_metrics</span>, workers <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span></code></pre></div>
-<p>or the same from a terminal, after <code>install_cli("~/.local/bin")</code>:</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="ex">cardiocurver</span> hrv data/recordings/ <span class="at">--workers</span> 4 <span class="at">--out</span> hrv.csv</span></code></pre></div>
-<p>Every plot is a <a href="https://ggplot2.tidyverse.org" class="external-link"><code>ggplot</code></a>, so <code>+ theme_classic()</code>, <code>+ labs()</code> and <code>ggsave()</code> work as usual.</p>
+<span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/clean_rri.html">clean_rri</a></span><span class="op">(</span><span class="fu"><a href="reference/read_rri.html">read_rri</a></span><span class="op">(</span><span class="st">"participant_01.txt"</span><span class="op">)</span><span class="op">)</span>   <span class="co"># or simulate_rri(seed = 1)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/hrv_metrics.html">hrv_metrics</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="va">x</span><span class="op">$</span><span class="va">time</span> <span class="op">&lt;</span> <span class="fl">5</span>, <span class="op">]</span><span class="op">)</span>                       <span class="co"># HRV of the first five minutes</span></span>
+<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/estimate_RRi_curve.html">estimate_RRi_curve</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>                       <span class="co"># exercise and recovery</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">cohort</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/fit_cohort.html">fit_cohort</a></span><span class="op">(</span><span class="st">"data/recordings/"</span>, design <span class="op">=</span> <span class="va">participants</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/compare_groups.html">compare_groups</a></span><span class="op">(</span><span class="va">cohort</span>, <span class="op">~</span> <span class="va">group</span> <span class="op">+</span> <span class="va">age</span><span class="op">)</span>              <span class="co"># groups, adjusted for age</span></span>
+<span><span class="fu"><a href="reference/methods_text.html">methods_text</a></span><span class="op">(</span><span class="va">cohort</span><span class="op">)</span>                               <span class="co"># the paragraph for the paper</span></span>
+<span></span>
+<span><span class="fu"><a href="reference/cardio_app.html">cardio_app</a></span><span class="op">(</span><span class="op">)</span>                                       <span class="co"># or explore it all in a browser</span></span></code></pre></div>
+<p>From a terminal, after <code>install_cli("~/.local/bin")</code>:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="ex">cardiocurver</span> hrv data/recordings/ <span class="at">--workers</span> 4 <span class="at">--out</span> hrv.csv</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="ex">cardiocurver</span> ecg holter.edf <span class="at">--out</span> beats.csv</span></code></pre></div>
+<p>Every plot is a <a href="https://ggplot2.tidyverse.org" class="external-link">ggplot</a>, so <code>+ theme_classic()</code>, <code>+ labs()</code> and <code>ggsave()</code> work as usual; see <a href="articles/publication-plots.html">figures for publication</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="models">Models<a class="anchor" aria-label="anchor" href="#models"></a>
@@ -238,43 +188,22 @@ From raw files to models: import, prepare, describe and model.
 <li>
 <strong>Dual-logistic</strong> (<a href="https://doi.org/10.1038/s41598-025-93654-6" class="external-link">paper</a>): rest, drop and recovery of the RR intervals in seven interpretable parameters, with sandwich and block-bootstrap uncertainty.</li>
 <li>
-<strong>BAND</strong> (<a href="https://doi.org/10.3390/technologies14090528" class="external-link">paper</a>): the mean and variability of the RR intervals during exercise, and how the LF and HF shares follow them (exact two-stage fit, with a <a href="https://mc-stan.org/" class="external-link">Stan</a> model for full Bayesian inference).</li>
+<strong>BAND</strong> (<a href="https://doi.org/10.3390/technologies14090528" class="external-link">paper</a>): the mean and variability of the RR intervals during exercise, and how the LF and HF shares follow them.</li>
 <li>
-<strong>SPARK</strong> (<a href="https://doi.org/10.64898/2026.11.06.764976" class="external-link">preprint</a>, <a href="https://matcasti.github.io/SPARK-app/" class="external-link">web app</a>): an integrate-and-fire pacemaker driven by a fast <em>vagal-like</em> and a slow <em>sympathetic-like</em> state, reconstructed with an exact Kalman filter.</li>
+<strong>SPARK</strong> (<a href="https://doi.org/10.64898/2026.11.06.764976" class="external-link">preprint</a>, <a href="https://matcasti.github.io/SPARK-app/" class="external-link">web app</a>): an integrate-and-fire pacemaker driven by a fast <em>vagal-like</em> and a slow <em>sympathetic-like</em> state.</li>
 <li>
-<strong>STATE</strong> (<a href="https://doi.org/10.64898/2026.11.02.763675" class="external-link">preprint</a>): how far a recording leaves rest during a challenge, whether it comes back and how long that takes, with censoring.</li>
+<strong>STATE</strong> (<a href="https://doi.org/10.64898/2026.11.02.763675" class="external-link">preprint</a>): how far a recording leaves rest, whether it comes back and how long that takes.</li>
 <li>
-<strong>Classic models</strong>: heart rate recovery (HRR60, T30 and the exponential time constant; <a href="https://doi.org/10.1016/0735-1097(94)90150-3" class="external-link">Imai et al., 1994</a>; <a href="https://doi.org/10.1056/NEJM199910283411804" class="external-link">Cole et al., 1999</a>), autoregressive spectra (<a href="https://doi.org/10.1161/01.RES.59.2.178" class="external-link">Pagani et al., 1986</a>), the IPFM pacemaker (<a href="https://doi.org/10.1109/10.855925" class="external-link">Mateo &amp; Laguna, 2000</a>) and the inverse Gaussian point-process model (<a href="https://doi.org/10.1152/ajpheart.00482.2003" class="external-link">Barbieri et al., 2005</a>).</li>
-</ul>
-</div>
-<div class="section level2">
-<h2 id="learn-more">Learn more<a class="anchor" aria-label="anchor" href="#learn-more"></a>
-</h2>
-<ul>
-<li><a href="https://matcasti.github.io/CardioCurveR/articles/visual-tour.html">Visual tour</a></li>
-<li>
-<a href="https://matcasti.github.io/CardioCurveR/articles/data-preparation.html">Data preparation</a> and <a href="https://matcasti.github.io/CardioCurveR/articles/hrv-analysis.html">HRV analysis</a>
-</li>
-<li>
-<a href="https://matcasti.github.io/CardioCurveR/articles/dual-logistic.html">Dual-logistic</a>, <a href="https://matcasti.github.io/CardioCurveR/articles/band.html">BAND</a>, <a href="https://matcasti.github.io/CardioCurveR/articles/spark.html">SPARK</a> and <a href="https://matcasti.github.io/CardioCurveR/articles/state.html">STATE</a>
-</li>
-<li><a href="https://matcasti.github.io/CardioCurveR/articles/classic-models.html">Classic models, tables and model comparison</a></li>
-<li>
-<a href="https://matcasti.github.io/CardioCurveR/articles/reports.html">Reports and reproducibility</a>: quality checks, group curves, the methods paragraph and HTML reports</li>
-<li><a href="https://matcasti.github.io/CardioCurveR/articles/function-guide.html">Which function do I need?</a></li>
-<li>
-<a href="https://matcasti.github.io/CardioCurveR/articles/batch-processing.html">Batch processing</a>, the <a href="https://matcasti.github.io/CardioCurveR/articles/command-line.html">command line</a> and <a href="https://matcasti.github.io/CardioCurveR/articles/publication-plots.html">figures for publication</a>
-</li>
+<strong>Classic models</strong> (<a href="articles/classic-models.html">article</a>): heart rate recovery, autoregressive spectra, the IPFM pacemaker and the inverse Gaussian point process.</li>
 </ul>
 </div>
 <div class="section level2">
 <h2 id="citation">Citation<a class="anchor" aria-label="anchor" href="#citation"></a>
 </h2>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/citation.html" class="external-link">citation</a></span><span class="op">(</span><span class="st">"CardioCurveR"</span><span class="op">)</span></span></code></pre></div>
 <p>Castillo-Aguilar, M., Mabe-Castro, D., Medina, D., &amp; Núñez-Espinosa, C. (2025). Enhancing cardiovascular monitoring: a non-linear model for characterizing RR interval fluctuations in exercise and recovery. <em>Scientific Reports</em>, 15, 8628. <a href="https://doi.org/10.1038/s41598-025-93654-6" class="external-link uri">https://doi.org/10.1038/s41598-025-93654-6</a></p>
+<p>Run <code>citation("CardioCurveR")</code> for the BibTeX entries.</p>
 </div>
-</div>
+
   </main><aside class="col-md-3"><div class="links">
 <h2 data-toc-skip>Links</h2>
 <ul class="list-unstyled">
