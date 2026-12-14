@@ -34,5 +34,5 @@ hrv_bands(hf = c(0.15, 0.6))   # extended HF band, e.g. during exercise
 Task Force of the European Society of Cardiology and the North American
 Society of Pacing and Electrophysiology (1996). Heart rate variability:
 standards of measurement, physiological interpretation and clinical use.
-\emph{Circulation}, 93(5), 1043-1065.
+\emph{Circulation}, 93(5), 1043-1065. \doi{10.1161/01.CIR.93.5.1043}
 }

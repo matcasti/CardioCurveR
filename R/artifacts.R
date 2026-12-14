@@ -34,14 +34,18 @@
 #'   holds a logical matrix with one column per rule.
 #'
 #' @references
-#' Malik, M., et al. (1996). Heart rate variability: Standards of measurement,
-#' physiological interpretation and clinical use. *Circulation*, 93(5), 1043-1065.
+#' Task Force of the European Society of Cardiology and the North American
+#' Society of Pacing and Electrophysiology (1996). Heart rate variability:
+#' standards of measurement, physiological interpretation and clinical use.
+#' *Circulation*, 93(5), 1043-1065. \doi{10.1161/01.CIR.93.5.1043}
 #'
 #' Piskorski, J., & Guzik, P. (2005). Filtering Poincare plots. *Computational
 #' Methods in Science and Technology*, 11(1), 39-48.
+#' \doi{10.12921/cmst.2005.11.01.39-48}
 #'
 #' Hampel, F. R. (1974). The influence curve and its role in robust estimation.
 #' *Journal of the American Statistical Association*, 69(346), 383-393.
+#' \doi{10.1080/01621459.1974.10482962}
 #'
 #' @seealso [correct_artifacts()], [clean_rri()].
 #'

@@ -41,10 +41,11 @@ hrv_time(rr)
 Task Force of the European Society of Cardiology and the North American
 Society of Pacing and Electrophysiology (1996). Heart rate variability:
 standards of measurement, physiological interpretation and clinical use.
-\emph{Circulation}, 93(5), 1043-1065.
+\emph{Circulation}, 93(5), 1043-1065. \doi{10.1161/01.CIR.93.5.1043}
 
 Shaffer, F., & Ginsberg, J. P. (2017). An overview of heart rate variability
 metrics and norms. \emph{Frontiers in Public Health}, 5, 258.
+\doi{10.3389/fpubh.2017.00258}
 }
 \seealso{
 \code{\link[=hrv_frequency]{hrv_frequency()}}, \code{\link[=hrv_nonlinear]{hrv_nonlinear()}}, \code{\link[=hrv_metrics]{hrv_metrics()}}, \code{\link[=hrv_windowed]{hrv_windowed()}}.

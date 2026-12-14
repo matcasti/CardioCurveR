@@ -33,7 +33,7 @@ t(round(m, 3))
 | Frequency | `hrv_frequency()` | VLF, LF, HF power (ms², log, relative, peak), LF/HF, normalized units |
 | Nonlinear | `hrv_nonlinear()` | SD1, SD2, ellipse area, sample entropy, DFA α1 and α2 |
 
-Band limits follow the Task Force (1996) and can be changed for animals,
+Band limits follow the [Task Force (1996)](https://doi.org/10.1161/01.CIR.93.5.1043) and can be changed for animals,
 children or controlled breathing with `hrv_bands()`:
 
 ```{r}
@@ -73,7 +73,7 @@ plot_poincare(rest) + ggtitle("Rest") |
 ## Time-frequency view
 
 Exercise is not stationary, so a single spectrum hides what happens. The
-continuous wavelet transform (`cwt_rri()`, Morlet, Torrence & Compo 1998)
+continuous wavelet transform (`cwt_rri()`, Morlet, [Torrence & Compo 1998](https://doi.org/10.1175/1520-0477(1998)079%3C0061:APGTWA%3E2.0.CO;2))
 shows the power of each frequency over time. The shaded area is the cone of
 influence: values there are affected by the edges of the recording.
 
@@ -122,10 +122,46 @@ round(do.call(rbind, phase_metrics)[, c("mean_rr", "rmssd", "sdnn", "sd1", "dfa_
 
 ## Good practice
 
-* Clean first (*Reading and preparing data*), and report the share of
+* Clean first ([Reading and preparing data](data-preparation.html)), and report the share of
   corrected beats.
 * Use segments of at least 2 minutes for HF and 5 minutes for LF power; the
   functions return `NA` for bands the segment is too short to resolve.
 * Compare indices from segments of the same length.
 * For changes over time, prefer `hrv_windowed()`, the wavelet transform or the
   BAND model to a single spectrum of a non-stationary recording.
+
+## References
+
+Task Force of the European Society of Cardiology and the North American Society
+of Pacing and Electrophysiology (1996). Heart rate variability: standards of
+measurement, physiological interpretation and clinical use. *Circulation*,
+93(5), 1043-1065. <https://doi.org/10.1161/01.CIR.93.5.1043>
+
+Shaffer, F., & Ginsberg, J. P. (2017). An overview of heart rate variability
+metrics and norms. *Frontiers in Public Health*, 5, 258.
+<https://doi.org/10.3389/fpubh.2017.00258>
+
+Welch, P. (1967). The use of fast Fourier transform for the estimation of power
+spectra. *IEEE Transactions on Audio and Electroacoustics*, 15(2), 70-73.
+<https://doi.org/10.1109/TAU.1967.1161901>
+
+Lomb, N. R. (1976). Least-squares frequency analysis of unequally spaced data.
+*Astrophysics and Space Science*, 39, 447-462. <https://doi.org/10.1007/BF00648343>
+
+Torrence, C., & Compo, G. P. (1998). A practical guide to wavelet analysis.
+*Bulletin of the American Meteorological Society*, 79(1), 61-78.
+<https://doi.org/10.1175/1520-0477(1998)079%3C0061:APGTWA%3E2.0.CO;2>
+
+Brennan, M., Palaniswami, M., & Kamen, P. (2001). Do existing measures of
+Poincaré plot geometry reflect nonlinear features of heart rate variability?
+*IEEE Transactions on Biomedical Engineering*, 48(11), 1342-1347.
+<https://doi.org/10.1109/10.959330>
+
+Richman, J. S., & Moorman, J. R. (2000). Physiological time-series analysis
+using approximate entropy and sample entropy. *American Journal of
+Physiology-Heart and Circulatory Physiology*, 278(6), H2039-H2049.
+<https://doi.org/10.1152/ajpheart.2000.278.6.H2039>
+
+Peng, C. K., Havlin, S., Stanley, H. E., & Goldberger, A. L. (1995).
+Quantification of scaling exponents and crossover phenomena in nonstationary
+heartbeat time series. *Chaos*, 5(1), 82-87. <https://doi.org/10.1063/1.166141>

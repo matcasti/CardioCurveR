@@ -51,4 +51,5 @@ plot(w)
 \references{
 Torrence, C., & Compo, G. P. (1998). A practical guide to wavelet analysis.
 \emph{Bulletin of the American Meteorological Society}, 79(1), 61-78.
+\doi{10.1175/1520-0477(1998)079<0061:APGTWA>2.0.CO;2}
 }

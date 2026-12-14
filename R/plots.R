@@ -48,14 +48,20 @@ plot.rri <- function(x, y = c("rr", "hr"), ...) {
 #' @param x An `rri_psd` object from [psd_rri()].
 #' @param bands Bands to shade, see [hrv_bands()]; `NULL` for none.
 #' @param log Use a logarithmic power axis.
+#' @param max_freq Highest frequency shown (Hz). By default the upper edge of
+#'   the bands plus a quarter, so the plot is not dominated by the empty part
+#'   of the spectrum up to the Nyquist frequency; `Inf` shows everything.
 #' @param ... Unused.
 #' @returns A `ggplot` object (drawn when printed).
 #' @examples
 #' psd <- psd_rri(as_rri(sim_RRi, time_unit = "min"))
 #' plot(psd)
+#' plot(psd, log = TRUE)
 #' @export
-plot.rri_psd <- function(x, bands = hrv_bands(), log = FALSE, ...) {
+plot.rri_psd <- function(x, bands = hrv_bands(), log = FALSE, max_freq = NULL, ...) {
   col <- cardio_colors(); d <- as.data.frame(x)
+  if (is.null(max_freq)) max_freq <- if (length(bands)) 1.25 * max(unlist(bands)) else Inf
+  d <- d[d$freq <= max_freq, , drop = FALSE]
   p <- ggplot2::ggplot(d, ggplot2::aes(.data$freq, .data$power))
   if (length(bands)) {
     pos <- d$power[d$power > 0]
@@ -75,7 +81,17 @@ plot.rri_psd <- function(x, bands = hrv_bands(), log = FALSE, ...) {
                                   if (identical(attr(x, "method"), "lomb")) "Lomb-Scargle" else "Welch"),
                   x = "Frequency (Hz)", y = expression(Power~(ms^2/Hz)), fill = NULL) +
     .cardio_theme()
-  if (log) p <- p + ggplot2::scale_y_log10()
+  if (log) {
+    rng <- log10(range(d$power[d$power > 0]))
+    k <- seq(floor(rng[1]), ceiling(rng[2]))
+    if (diff(rng) < 2) { # narrow range: 1-2-5 steps, written out
+      br <- as.vector(outer(c(1, 2, 5), 10^k))
+      lab <- format(br, big.mark = ",", scientific = FALSE, trim = TRUE)
+    } else {
+      br <- 10^k; lab <- parse(text = paste0("10^", k))
+    }
+    p <- p + ggplot2::scale_y_log10(breaks = br, labels = lab)
+  }
   .draw(p)
 }
 

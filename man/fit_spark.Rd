@@ -81,8 +81,13 @@ plot(fit)
 }
 }
 \references{
+Castillo-Aguilar, M., Beelders, N., & Núñez-Espinosa, C. (2026). SPARK:
+physiology-informed inference of latent cardiac autonomic dynamics from RR
+intervals. \emph{bioRxiv} (preprint). \doi{10.64898/2026.11.06.764976}
+
 Torrence, C., & Compo, G. P. (1998). A practical guide to wavelet analysis.
 \emph{Bulletin of the American Meteorological Society}, 79(1), 61-78.
+\doi{10.1175/1520-0477(1998)079<0061:APGTWA>2.0.CO;2}
 }
 \seealso{
 \code{\link[=simulate_spark]{simulate_spark()}}, \code{\link[=state_recovery]{state_recovery()}}.

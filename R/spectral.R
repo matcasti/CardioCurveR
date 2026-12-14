@@ -15,7 +15,7 @@
 #' Task Force of the European Society of Cardiology and the North American
 #' Society of Pacing and Electrophysiology (1996). Heart rate variability:
 #' standards of measurement, physiological interpretation and clinical use.
-#' *Circulation*, 93(5), 1043-1065.
+#' *Circulation*, 93(5), 1043-1065. \doi{10.1161/01.CIR.93.5.1043}
 #'
 #' @examples
 #' hrv_bands()
@@ -60,9 +60,10 @@ hrv_bands <- function(vlf = c(0.0033, 0.04), lf = c(0.04, 0.15), hf = c(0.15, 0.
 #' @references
 #' Welch, P. (1967). The use of fast Fourier transform for the estimation of
 #' power spectra. *IEEE Transactions on Audio and Electroacoustics*, 15(2), 70-73.
+#' \doi{10.1109/TAU.1967.1161901}
 #'
 #' Lomb, N. R. (1976). Least-squares frequency analysis of unequally spaced
-#' data. *Astrophysics and Space Science*, 39, 447-462.
+#' data. *Astrophysics and Space Science*, 39, 447-462. \doi{10.1007/BF00648343}
 #'
 #' @seealso [hrv_frequency()] for band powers.
 #'
@@ -196,6 +197,7 @@ psd_rri <- function(x, method = c("welch", "lomb"), fs = 4, window = 120,
 #' @references
 #' Torrence, C., & Compo, G. P. (1998). A practical guide to wavelet analysis.
 #' *Bulletin of the American Meteorological Society*, 79(1), 61-78.
+#' \doi{10.1175/1520-0477(1998)079<0061:APGTWA>2.0.CO;2}
 #'
 #' @examples
 #' w <- cwt_rri(clean_rri(sim_RRi$RRi_simulated))

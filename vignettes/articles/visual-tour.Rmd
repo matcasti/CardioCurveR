@@ -22,7 +22,7 @@ library(CardioCurveR)
 
 ## 1. Get a recording
 
-`read_rri()` reads your own files (see *Reading and preparing data*). Here we
+`read_rri()` reads your own files (see [Reading and preparing data](data-preparation.html)). Here we
 simulate a 20-minute session with a rest, an exercise bout and a recovery, plus
 1% of ectopic and missed beats so there is something to clean.
 
@@ -73,7 +73,7 @@ plot(cwt_rri(rr_clean))
 The dual-logistic model describes the drop of RR at the start of exercise and
 its recovery with seven interpretable parameters.
 
-```{r}
+```{r, fig.height = 5.5}
 fit <- estimate_RRi_curve(rr_clean)
 fit
 plot(fit)
@@ -100,11 +100,11 @@ results <- rri_batch("data/recordings/", fun = hrv_metrics, workers = 4)
 
 | I want to... | Read |
 |---|---|
-| read my files, fix units, clean artifacts, cut segments | *Reading and preparing data* |
-| compute HRV indices, spectra, windows | *HRV analysis* |
-| fit the exercise response | *The dual-logistic model* |
-| model variability and spectrum over time | *BAND* |
-| separate fast and slow drives | *SPARK* |
-| quantify recovery and resilience | *STATE* |
-| process hundreds of files | *Batch processing* |
-| prepare figures for a paper | *Publication-ready plots* |
+| read my files, fix units, clean artifacts, cut segments | [Reading and preparing data](data-preparation.html) |
+| compute HRV indices, spectra, windows | [HRV analysis](hrv-analysis.html) |
+| fit the exercise response | [The dual-logistic model](dual-logistic.html) |
+| model variability and spectrum over time | [BAND](band.html) |
+| separate fast and slow drives | [SPARK](spark.html) |
+| quantify recovery and resilience | [STATE](state.html) |
+| process hundreds of files | [Batch processing](batch-processing.html) |
+| prepare figures for a paper | [Figures for publication](publication-plots.html) |

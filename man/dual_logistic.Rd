@@ -71,13 +71,16 @@ RRi_model <- dual_logistic(t, params)
 library(ggplot2)
 
 ggplot() +
-geom_line(aes(t, RRi_model), linewidth = 1, col = "purple") +
-  labs(x = "Time (min)", y = "RRi (ms)",
-       title = "Dual-Logistic RRi Model",
+  geom_line(aes(t, RRi_model), linewidth = 1, colour = cardio_colors()[["fit"]]) +
+  labs(x = "Time (min)", y = "RR interval (ms)",
+       title = "Dual-logistic RRi model",
        caption = "Castillo-Aguilar et al. (2025)") +
-  theme_minimal()
+  theme_cardio()
 
 }
 \references{
-Castillo-Aguilar, et al. (2025). \emph{Enhancing Cardiovascular Monitoring: A Non-linear Model for Characterizing RR Interval Fluctuations in Exercise and Recovery}. \strong{Scientific Reports}, 15(1), 8628.
+Castillo-Aguilar, M., Mabe-Castro, D., Medina, D., & Núñez-Espinosa, C.
+(2025). Enhancing cardiovascular monitoring: a non-linear model for
+characterizing RR interval fluctuations in exercise and recovery.
+\emph{Scientific Reports}, 15, 8628. \doi{10.1038/s41598-025-93654-6}
 }

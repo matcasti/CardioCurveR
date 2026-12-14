@@ -27,10 +27,11 @@
 #' Task Force of the European Society of Cardiology and the North American
 #' Society of Pacing and Electrophysiology (1996). Heart rate variability:
 #' standards of measurement, physiological interpretation and clinical use.
-#' *Circulation*, 93(5), 1043-1065.
+#' *Circulation*, 93(5), 1043-1065. \doi{10.1161/01.CIR.93.5.1043}
 #'
 #' Shaffer, F., & Ginsberg, J. P. (2017). An overview of heart rate variability
 #' metrics and norms. *Frontiers in Public Health*, 5, 258.
+#' \doi{10.3389/fpubh.2017.00258}
 #'
 #' @seealso [hrv_frequency()], [hrv_nonlinear()], [hrv_metrics()], [hrv_windowed()].
 #'
@@ -91,7 +92,7 @@ hrv_time <- function(x) {
 #' Task Force of the European Society of Cardiology and the North American
 #' Society of Pacing and Electrophysiology (1996). Heart rate variability:
 #' standards of measurement, physiological interpretation and clinical use.
-#' *Circulation*, 93(5), 1043-1065.
+#' *Circulation*, 93(5), 1043-1065. \doi{10.1161/01.CIR.93.5.1043}
 #'
 #' @examples
 #' rr <- clean_rri(sim_RRi$RRi_simulated)
@@ -159,14 +160,16 @@ hrv_frequency <- function(x, method = c("welch", "lomb"), bands = hrv_bands(), .
 #' Brennan, M., Palaniswami, M., & Kamen, P. (2001). Do existing measures of
 #' Poincaré plot geometry reflect nonlinear features of heart rate
 #' variability? *IEEE Transactions on Biomedical Engineering*, 48(11), 1342-1347.
+#' \doi{10.1109/10.959330}
 #'
 #' Richman, J. S., & Moorman, J. R. (2000). Physiological time-series analysis
 #' using approximate entropy and sample entropy. *American Journal of
 #' Physiology-Heart and Circulatory Physiology*, 278(6), H2039-H2049.
+#' \doi{10.1152/ajpheart.2000.278.6.H2039}
 #'
 #' Peng, C. K., Havlin, S., Stanley, H. E., & Goldberger, A. L. (1995).
 #' Quantification of scaling exponents and crossover phenomena in nonstationary
-#' heartbeat time series. *Chaos*, 5(1), 82-87.
+#' heartbeat time series. *Chaos*, 5(1), 82-87. \doi{10.1063/1.166141}
 #'
 #' @examples
 #' rr <- clean_rri(sim_RRi$RRi_simulated)

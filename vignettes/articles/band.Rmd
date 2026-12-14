@@ -41,7 +41,7 @@ band <- fit_band(rr)
 band
 ```
 
-```{r, fig.height = 7}
+```{r, fig.height = 6}
 plot(band)
 ```
 
@@ -102,8 +102,9 @@ all.equal(coef(band), coef(band2), tolerance = 1e-3)
 
 The fast estimator above shares the structure of the full BAND model, whose
 spectral part is an oscillator basis with Gaussian-process amplitudes. That
-Stan program ships with the package, and `band_stan_data()` prepares its data
-from a dual-logistic fit (its priors are centred on that fit):
+[Stan](https://mc-stan.org/) program ships with the package, and `band_stan_data()` prepares its data
+from a dual-logistic fit (its priors are centred on that fit). Sample it with
+[cmdstanr](https://mc-stan.org/cmdstanr/):
 
 ```r
 library(cmdstanr)
@@ -113,3 +114,16 @@ posterior <- model$sample(data = band_stan_data(fit), chains = 4, parallel_chain
 
 Use the fast fit for exploration, large samples and as a starting point, and
 the posterior when you need full uncertainty for a final analysis.
+
+## References
+
+Castillo-Aguilar, M., Medina-Ortiz, D., Méndez Muñoz, R., Mabe-Castro, D.,
+Beelders, N., Uribe-Ojeda, A., Navarrete, M. A., & Núñez-Espinosa, C. (2026).
+BAND: a probabilistic framework for modeling non-stationary heart rate
+variability in rest-stress-rest dynamics. *Technologies*, 14(9), 528.
+<https://doi.org/10.3390/technologies14090528>
+
+Castillo-Aguilar, M., Mabe-Castro, D., Medina, D., & Núñez-Espinosa, C. (2025).
+Enhancing cardiovascular monitoring: a non-linear model for characterizing RR
+interval fluctuations in exercise and recovery. *Scientific Reports*, 15, 8628.
+<https://doi.org/10.1038/s41598-025-93654-6>

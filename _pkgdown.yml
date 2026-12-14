@@ -39,8 +39,16 @@ navbar:
         href: articles/publication-plots.html
       - text: -------
       - text: "External"
-      - text: Original scientific paper
-        href: https://www.nature.com/articles/s41598-025-93654-6
+      - text: Dual-logistic paper (Scientific Reports)
+        href: https://doi.org/10.1038/s41598-025-93654-6
+      - text: BAND paper (Technologies)
+        href: https://doi.org/10.3390/technologies14090528
+      - text: SPARK preprint (bioRxiv)
+        href: https://doi.org/10.64898/2026.11.06.764976
+      - text: STATE preprint (bioRxiv)
+        href: https://doi.org/10.64898/2026.11.02.763675
+      - text: SPARK web app
+        href: https://matcasti.github.io/SPARK-app/
       - text: Explainer blog post
         href: https://doi.org/10.59350/qfn6w-qyt38
     reference:
@@ -154,3 +162,7 @@ reference:
     contents:
       - simulate_rri
       - sim_RRi
+
+figures:
+  fig.width: 8
+  fig.height: 5.5

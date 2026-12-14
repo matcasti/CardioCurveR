@@ -51,12 +51,14 @@ hrv_nonlinear(rr)
 Brennan, M., Palaniswami, M., & Kamen, P. (2001). Do existing measures of
 Poincaré plot geometry reflect nonlinear features of heart rate
 variability? \emph{IEEE Transactions on Biomedical Engineering}, 48(11), 1342-1347.
+\doi{10.1109/10.959330}
 
 Richman, J. S., & Moorman, J. R. (2000). Physiological time-series analysis
 using approximate entropy and sample entropy. \emph{American Journal of
 Physiology-Heart and Circulatory Physiology}, 278(6), H2039-H2049.
+\doi{10.1152/ajpheart.2000.278.6.H2039}
 
 Peng, C. K., Havlin, S., Stanley, H. E., & Goldberger, A. L. (1995).
 Quantification of scaling exponents and crossover phenomena in nonstationary
-heartbeat time series. \emph{Chaos}, 5(1), 82-87.
+heartbeat time series. \emph{Chaos}, 5(1), 82-87. \doi{10.1063/1.166141}
 }

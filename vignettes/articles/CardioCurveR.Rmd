@@ -55,8 +55,7 @@ library(CardioCurveR)
 
 # Load the ggplot2 package. This package provides powerful and flexible
 # tools for creating a wide variety of plots beyond R's base graphics.
-# We'll use it later for potentially more advanced or customized visualizations,
-# although the base plot functions will also be demonstrated.
+# Every plot() method in CardioCurveR returns a ggplot that can be customized.
 library(ggplot2)
 ```
 
@@ -96,15 +95,14 @@ my_data <- import_RRi_txt(my_file)
 
 **Alternative File Selection:** If specifying file paths feels cumbersome or you're unsure about the exact location or syntax, R provides an interactive alternative. You can replace the code in Step 1 above with `my_file <- file.choose()`. Executing this will open your operating system's standard file selection dialog box, allowing you to navigate your folders and click on the desired `example_data.txt` file directly. This method is often more intuitive, especially for users less familiar with command-line interfaces or file system structures.
 
-Once the data is successfully imported and stored in the `my_data` variable (which is now an R object called a data frame, containing columns for time and RRi), a good first step is always to visualize it. This gives us an immediate qualitative feel for the data's pattern. We can achieve a quick basic plot using R's built-in `plot()` function:
+Once the data is successfully imported and stored in the `my_data` variable (which is now an R object called a data frame, containing columns for time and RRi), a good first step is always to visualize it. This gives us an immediate qualitative feel for the data's pattern. We can achieve a quick plot with the package's `plot()` method for RR series:
 
 ```{r}
 ## Step 3: Generate a preliminary plot of the imported R-R intervals
-# We pass the imported data frame 'my_data' to the plot function.
-# The 'type = "l"' argument specifically requests a line plot,
-# connecting the consecutive R-R interval points over time, which is
-# ideal for visualizing trends in time-series data like this.
-plot(my_data, type = "l")
+# as_rri() turns the imported data frame into an RR series (time in
+# minutes), and plot() draws it as a line over time, which is ideal for
+# visualizing trends in time-series data like this.
+plot(as_rri(my_data, time_unit = "min"))
 ```
 
 The plot you see represents the R-R intervals over the duration of the recording. However, it's important to understand that the data displayed here might already have undergone some pre-processing. By default, the `import_RRi_txt()` function performs crucial cleaning steps to enhance data quality. Firstly, it attempts to identify and remove *ectopic beats*, i.e., heartbeats originating from locations other than the sinoatrial node (the heart's natural pacemaker), which can manifest as unusually short or long RR intervals that disrupt the underlying physiological rhythm. Removing these artifacts is vital for accurate modeling of the intended cardiovascular response. Secondly, the function offers an option (enabled by default, but controllable via arguments) to apply a *Butterworth low-pass filter*. This type of digital filter helps to smooth out high-frequency noise in the data, which might arise from measurement inaccuracies or minor physiological fluctuations, without distorting the main trend of the exercise response and recovery. The filtering uses a zero-phase approach (`filtfilt`) to avoid introducing time delays into the signal. For a comprehensive understanding of all the import options, including controlling the filtering process, specifying time units, or handling different file encodings, you should consult the function's detailed documentation by typing `?import_RRi_txt` into your R console. This help page provides a full description of all arguments and their functionalities.
@@ -160,7 +158,7 @@ In addition to the numerical summary, visual diagnostics are indispensable for j
 
 Let's generate these diagnostic visualizations:
 
-```{r fig.height=8, out.width="100%"}
+```{r fig.width=8, fig.height=5.5, out.width="100%"}
 # Calling plot() on the 'my_model' object invokes a specialized plotting
 # method designed for CardioCurveR model results. It generates multiple
 # informative plots arranged together, helping us visually assess the
@@ -201,7 +199,7 @@ Let's break down the physiological interpretation of each key parameter, relatin
 
 So, by examining these estimated parameters ($\alpha, \beta, \lambda, \tau, c, \phi, \delta$), we gain a multi-faceted quantitative summary of the individual's heart rate dynamics throughout the entire rest-exercise-recovery protocol. These parameters can be compared across individuals, conditions, or interventions to study differences in cardiovascular control, fitness, or the effects of training.
 
-There you have it! This detailed walkthrough covers the essential workflow for using **CardioCurveR** to import R-R interval data, fit the specialized physiological model developed and described in the scientific literature (specifically referencing [Castillo-Aguilar et al. (2025)](https://www.nature.com/articles/s41598-025-93654-6)), and interpret the resulting parameters. Now you are well-equipped to apply this methodology to your own datasets or to further explore using the provided <a href="example_data.txt" download="example_data.txt">example data file</a>.
+There you have it! This detailed walkthrough covers the essential workflow for using **CardioCurveR** to import R-R interval data, fit the specialized physiological model developed and described in the scientific literature (specifically referencing [Castillo-Aguilar et al. (2025)](https://doi.org/10.1038/s41598-025-93654-6)), and interpret the resulting parameters. Now you are well-equipped to apply this methodology to your own datasets or to further explore using the provided <a href="example_data.txt" download="example_data.txt">example data file</a>.
 
 The analysis doesn't necessarily have to stop here. The fitted model object (`my_model`) can serve as a basis for more advanced statistical techniques. For instance, one could perform **bootstrap resampling** to obtain more robust estimates of the uncertainty surrounding each parameter (confidence intervals). Alternatively, adopting a **Bayesian statistical framework** could provide richer insights through posterior distributions for the parameters, allowing for probabilistic statements about their values. However, these advanced topics extend beyond this introductory tutorial and are avenues for future exploration.
 

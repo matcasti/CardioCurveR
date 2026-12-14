@@ -98,6 +98,7 @@ state_recovery(rr, time = t, rest_end = 300, challenge_end = 420, horizon = 120)
 
 }
 \references{
-Castillo-Aguilar M. A Systems Theory of Cardiac-Autonomic
-Trajectories and Equilibria (STATE). Preprint.
+Castillo-Aguilar, M., Mabe-Castro, D., & Núñez-Espinosa, C. (2026). A
+systems theory of cardiac-autonomic trajectories and equilibria. \emph{bioRxiv}
+(preprint). \doi{10.64898/2026.11.02.763675}
 }

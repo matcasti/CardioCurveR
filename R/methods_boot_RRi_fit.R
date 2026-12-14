@@ -174,7 +174,8 @@ plot.boot_RRi_fit <- function(x, ...) {
     ggplot2::labs(title = "Bootstrap distribution of the dual-logistic parameters",
                   subtitle = "Dashed line: bootstrap median",
                   x = "Estimate", y = "Density") +
-    .cardio_theme()
+    .cardio_theme() +
+    ggplot2::theme(axis.text.y = ggplot2::element_blank(), panel.spacing = ggplot2::unit(1, "lines"))
 
   .draw(p)
 }

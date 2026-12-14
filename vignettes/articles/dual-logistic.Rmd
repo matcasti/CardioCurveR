@@ -13,7 +13,7 @@ library(ggplot2)
 ```
 
 During exercise RR intervals fall and during recovery they rise again. The
-dual-logistic model (Castillo-Aguilar et al., 2025, *Scientific Reports*)
+dual-logistic model ([Castillo-Aguilar et al., 2025](https://doi.org/10.1038/s41598-025-93654-6), *Scientific Reports*)
 describes this with two logistic curves:
 
 $$
@@ -71,7 +71,7 @@ fit <- estimate_RRi_curve(rr)
 summary(fit)
 ```
 
-```{r, fig.height = 6.5}
+```{r, fig.height = 5.5}
 plot(fit)
 ```
 
@@ -111,7 +111,7 @@ plot(fit, which = "fit") +
   geom_vline(xintercept = c(f$drop_time, f$recovery_time), linetype = 2, colour = "grey40") +
   annotate("point", x = f$nadir_time, y = f$nadir_rr, size = 3,
            colour = cardio_colors()[["sympathetic"]]) +
-  annotate("text", x = f$nadir_time, y = f$nadir_rr - 40,
+  annotate("text", x = f$nadir_time + 1, y = f$nadir_rr - 15, hjust = 0,
            label = sprintf("nadir %.0f ms at %.1f min", f$nadir_rr, f$nadir_time))
 ```
 
@@ -134,7 +134,7 @@ plot(boot)
 ## Several subjects
 
 Fit each recording and stack the estimates, or let `rri_batch()` do it for a
-folder (see *Batch processing*):
+folder (see [Batch processing](batch-processing.html)):
 
 ```{r}
 subjects <- lapply(1:4, function(i) clean_rri(simulate_rri(seed = 100 + i)))

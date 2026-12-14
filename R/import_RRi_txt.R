@@ -59,10 +59,10 @@
 #' library(ggplot2)
 #'
 #' ggplot(sim_data, aes(time, RRi)) +
-#'   geom_line(linewidth = 1/4, col = "purple") +
-#'   labs(x = "Time (min)", y = "RRi (ms)",
-#'        title = "Processed RRi Signal") +
-#'   theme_minimal()
+#'   geom_line(linewidth = 0.3, colour = cardio_colors()[["signal"]]) +
+#'   labs(x = "Time (min)", y = "RR interval (ms)",
+#'        title = "Imported and cleaned RR intervals") +
+#'   theme_cardio()
 #'
 #'
 #' @export

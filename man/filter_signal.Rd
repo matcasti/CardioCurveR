@@ -67,13 +67,17 @@ RRi_clean <- filter_signal(x = RRi, n = 3, W = 0.5, abs = 5)
 library(ggplot2)
 
 ggplot() +
-geom_line(aes(time, RRi), linewidth = 1/2, col = "gray") +
-geom_line(aes(time, RRi_clean), linewidth = 1/2, col = "purple", na.rm = TRUE) +
-labs(x = "Time (s)", y = "RRi (ms)",
-     title = "Original (Gray) vs Filtered Signal (Purple)") +
-theme_minimal()
+  geom_line(aes(time, RRi), linewidth = 0.4, colour = cardio_colors()[["signal"]]) +
+  geom_line(aes(time, RRi_clean), linewidth = 0.8, colour = cardio_colors()[["fit"]],
+            na.rm = TRUE) +
+  labs(x = "Time (s)", y = "RR interval (ms)",
+       title = "Original (grey) and filtered (blue) signal") +
+  theme_cardio()
 
 }
 \references{
-Castillo-Aguilar, et al. (2025). \emph{Enhancing Cardiovascular Monitoring: A Non-linear Model for Characterizing RR Interval Fluctuations in Exercise and Recovery}. \strong{Scientific Reports}, 15(1), 8628.
+Castillo-Aguilar, M., Mabe-Castro, D., Medina, D., & Núñez-Espinosa, C.
+(2025). Enhancing cardiovascular monitoring: a non-linear model for
+characterizing RR interval fluctuations in exercise and recovery.
+\emph{Scientific Reports}, 15, 8628. \doi{10.1038/s41598-025-93654-6}
 }

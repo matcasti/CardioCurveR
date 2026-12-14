@@ -12,6 +12,36 @@ c(
     header   = "Original paper's citation with the described statistical model."
   ),
   bibentry(
+    bibtype  = "Article",
+    title    = "BAND: A Probabilistic Framework for Modeling Non-Stationary Heart Rate Variability in Rest-Stress-Rest Dynamics",
+    author   = "Matías Castillo-Aguilar, David Medina-Ortiz, Ruby Méndez Muñoz, Diego Mabe-Castro, Noah Beelders, Atenea Uribe-Ojeda, Marcelo A. Navarrete, Cristian Núñez-Espinosa",
+    journal  = "Technologies",
+    year     = 2026,
+    volume   = 14,
+    number   = 9,
+    pages    = 528,
+    doi      = "10.3390/technologies14090528",
+    header   = "If you use fit_band(), please also cite:"
+  ),
+  bibentry(
+    bibtype  = "Article",
+    title    = "SPARK: Physiology-informed inference of latent cardiac autonomic dynamics from RR intervals",
+    author   = "Matías Castillo-Aguilar, Noah Beelders, Cristian Núñez-Espinosa",
+    journal  = "bioRxiv",
+    year     = 2026,
+    doi      = "10.64898/2026.11.06.764976",
+    header   = "If you use fit_spark(), please also cite:"
+  ),
+  bibentry(
+    bibtype  = "Article",
+    title    = "A Systems Theory of Cardiac-Autonomic Trajectories and Equilibria",
+    author   = "Matías Castillo-Aguilar, Diego Mabe-Castro, Cristian Núñez-Espinosa",
+    journal  = "bioRxiv",
+    year     = 2026,
+    doi      = "10.64898/2026.11.02.763675",
+    header   = "If you use the STATE functions, please also cite:"
+  ),
+  bibentry(
     bibtype  = "Manual",
     title    = "CardioCurveR: Nonlinear Modeling of R-R Interval Dynamics",
     author   = person("Matías", "Castillo-Aguilar", , "m99castillo@gmail.com", role = c("aut", "cre", "cph"), comment = c(ORCID = "0000-0001-7291-247X")),

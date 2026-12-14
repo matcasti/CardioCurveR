@@ -196,8 +196,13 @@ print.spark_control <- function(x, ...) {
 #' states, not as vagal or sympathetic activity or tone.
 #'
 #' @references
+#' Castillo-Aguilar, M., Beelders, N., & Núñez-Espinosa, C. (2026). SPARK:
+#' physiology-informed inference of latent cardiac autonomic dynamics from RR
+#' intervals. *bioRxiv* (preprint). \doi{10.64898/2026.11.06.764976}
+#'
 #' Torrence, C., & Compo, G. P. (1998). A practical guide to wavelet analysis.
 #' *Bulletin of the American Meteorological Society*, 79(1), 61-78.
+#' \doi{10.1175/1520-0477(1998)079<0061:APGTWA>2.0.CO;2}
 #'
 #' @seealso [simulate_spark()], [state_recovery()].
 #' @examples
@@ -612,7 +617,7 @@ plot.spark_fit <- function(x, which = c("fit", "drives", "phase"), ...) {
         ggplot2::geom_line(ggplot2::aes(y = .data$rr), colour = col[["signal"]], linewidth = 0.3) +
         ggplot2::geom_line(ggplot2::aes(y = .data$rr_filtered), colour = col[["fit"]], linewidth = 0.5) +
         ggplot2::labs(title = "Observed and filtered RR (95% band)", x = "Time (s)",
-                      y = "RR interval (ms)") +
+                      y = "RR (ms)") +
         .cardio_theme()
     },
     drives = if ("drives" %in% which) {
@@ -647,11 +652,17 @@ plot.spark_fit <- function(x, which = c("fit", "drives", "phase"), ...) {
                            linewidth = 0.3) +
         ggplot2::scale_fill_viridis_c(option = "mako", name = "Energy") +
         ggplot2::scale_colour_viridis_c(option = "plasma", guide = "none") +
-        ggplot2::labs(title = "State-space trajectory over the stationary energy",
+        ggplot2::labs(title = "State space and stationary energy",
                       x = "Vagal-like drive (Hz)", y = "Sympathetic-like drive (Hz)") +
         .cardio_theme()
     }
   )
+  panels <- panels[!vapply(panels, is.null, logical(1))]
+  # The state space is a 2-D picture: give it its own column beside the time series.
+  if ("phase" %in% names(panels) && length(panels) > 1L) {
+    left <- .stack_plots(panels[setdiff(names(panels), "phase")])
+    return(.draw(patchwork::wrap_plots(left, panels$phase, widths = c(1.6, 1))))
+  }
   .draw(.stack_plots(panels))
 }
 
@@ -730,7 +741,7 @@ plot.spark_diagnostics <- function(x, ...) {
     ggplot2::ggplot(pa, ggplot2::aes(.data$lag, .data$pacf)) +
       ggplot2::geom_segment(ggplot2::aes(xend = .data$lag, yend = 0)) +
       ggplot2::geom_hline(yintercept = c(-1, 1) * x$pacf_band, colour = "grey60") +
-      ggplot2::labs(title = "Partial autocorrelation of innovations", x = "Lag (beats)",
+      ggplot2::labs(title = "PACF of innovations", x = "Lag (beats)",
                     y = "PACF") +
       .cardio_theme(),
     ggplot2::ggplot(dz, ggplot2::aes(.data$z)) +

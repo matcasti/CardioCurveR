@@ -29,6 +29,13 @@
   `CardioCurveR.colors` set the look of every plot.
 * Nine new articles on the package website, from a visual tour to figures for
   publication.
+* `plot.rri_psd()` gains `max_freq`; by default the spectrum is shown up to
+  just above the HF band, with readable ticks on a log scale.
+* Multi-panel plots use balanced layouts (residuals beside their histogram,
+  the SPARK state space beside its time panels) and bold panel tags.
+* Every cited paper has its reference with a DOI in the help pages, articles,
+  `citation("CardioCurveR")` and the website menu, including BAND, SPARK and
+  STATE.
 
 ## Changes
 

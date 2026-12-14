@@ -4,7 +4,7 @@
 \alias{plot.rri_psd}
 \title{Plot a power spectral density}
 \usage{
-\method{plot}{rri_psd}(x, bands = hrv_bands(), log = FALSE, ...)
+\method{plot}{rri_psd}(x, bands = hrv_bands(), log = FALSE, max_freq = NULL, ...)
 }
 \arguments{
 \item{x}{An \code{rri_psd} object from \code{\link[=psd_rri]{psd_rri()}}.}
@@ -12,6 +12,10 @@
 \item{bands}{Bands to shade, see \code{\link[=hrv_bands]{hrv_bands()}}; \code{NULL} for none.}
 
 \item{log}{Use a logarithmic power axis.}
+
+\item{max_freq}{Highest frequency shown (Hz). By default the upper edge of
+the bands plus a quarter, so the plot is not dominated by the empty part
+of the spectrum up to the Nyquist frequency; \code{Inf} shows everything.}
 
 \item{...}{Unused.}
 }
@@ -24,4 +28,5 @@ Plot a power spectral density
 \examples{
 psd <- psd_rri(as_rri(sim_RRi, time_unit = "min"))
 plot(psd)
+plot(psd, log = TRUE)
 }

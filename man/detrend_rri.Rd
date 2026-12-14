@@ -50,5 +50,5 @@ head(dt)
 \references{
 Tarvainen, M. P., Ranta-aho, P. O., & Karjalainen, P. A. (2002). An advanced
 detrending method with application to HRV analysis. \emph{IEEE Transactions on
-Biomedical Engineering}, 49(2), 172-175.
+Biomedical Engineering}, 49(2), 172-175. \doi{10.1109/10.979357}
 }

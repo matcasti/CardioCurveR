@@ -44,7 +44,9 @@ theme_cardio <- function(base_size = 11, base_family = "") {
       plot.title.position = "plot",
       panel.grid.minor = ggplot2::element_blank(),
       strip.text = ggplot2::element_text(face = "bold", hjust = 0),
-      legend.position = "bottom"
+      legend.position = "bottom",
+      plot.tag = ggplot2::element_text(face = "bold"),
+      plot.tag.location = "margin"
     )
 }
 
@@ -65,10 +67,11 @@ cardio_colors <- function() {
 
 #' Combine several ggplots in a column (or grid) with patchwork.
 #' @noRd
-.stack_plots <- function(plots, ncol = 1L) {
+.stack_plots <- function(plots, ncol = 1L, heights = NULL) {
   plots <- plots[!vapply(plots, is.null, logical(1))]
   if (length(plots) == 1L) return(plots[[1]])
-  patchwork::wrap_plots(plots, ncol = ncol)
+  if (!is.null(heights)) heights <- unname(heights[names(plots)])
+  patchwork::wrap_plots(plots, ncol = ncol, heights = heights)
 }
 
 #' Return a plot like ggplot2 does: drawn when printed, so it can be modified first.

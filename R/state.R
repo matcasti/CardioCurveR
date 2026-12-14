@@ -32,8 +32,9 @@
 #'   `returned`, `T_rec` (seconds after `challenge_end`), `horizon` and
 #'   `censored`.
 #'
-#' @references Castillo-Aguilar M. A Systems Theory of Cardiac-Autonomic
-#'   Trajectories and Equilibria (STATE). Preprint.
+#' @references Castillo-Aguilar, M., Mabe-Castro, D., & Núñez-Espinosa, C. (2026). A
+#'   systems theory of cardiac-autonomic trajectories and equilibria. *bioRxiv*
+#'   (preprint). \doi{10.64898/2026.11.02.763675}
 #'
 #' @examples
 #' set.seed(1)

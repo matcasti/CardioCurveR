@@ -68,7 +68,14 @@ plot(fit)
 
 }
 \references{
-Castillo-Aguilar M. et al. (2025). Enhancing cardiovascular
-monitoring: a non-linear model for characterizing RR interval fluctuations
-in exercise and recovery. \emph{Scientific Reports}, 15, 8628.
+Castillo-Aguilar, M., Medina-Ortiz, D., Méndez Muñoz, R.,
+Mabe-Castro, D., Beelders, N., Uribe-Ojeda, A., Navarrete, M. A., &
+Núñez-Espinosa, C. (2026). BAND: a probabilistic framework for modeling
+non-stationary heart rate variability in rest-stress-rest dynamics.
+\emph{Technologies}, 14(9), 528. \doi{10.3390/technologies14090528}
+
+Castillo-Aguilar, M., Mabe-Castro, D., Medina, D., & Núñez-Espinosa, C.
+(2025). Enhancing cardiovascular monitoring: a non-linear model for
+characterizing RR interval fluctuations in exercise and recovery.
+\emph{Scientific Reports}, 15, 8628. \doi{10.1038/s41598-025-93654-6}
 }

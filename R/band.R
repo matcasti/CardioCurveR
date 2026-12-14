@@ -45,9 +45,16 @@
 #'   `coupling` (`c_c`, baseline and perturbation shares, `r_squared`).
 #'   Methods: `print`, `summary`, `coef`, `vcov`, `predict`, `plot`.
 #'
-#' @references Castillo-Aguilar M. et al. (2025). Enhancing cardiovascular
-#'   monitoring: a non-linear model for characterizing RR interval fluctuations
-#'   in exercise and recovery. *Scientific Reports*, 15, 8628.
+#' @references Castillo-Aguilar, M., Medina-Ortiz, D., Méndez Muñoz, R.,
+#'   Mabe-Castro, D., Beelders, N., Uribe-Ojeda, A., Navarrete, M. A., &
+#'   Núñez-Espinosa, C. (2026). BAND: a probabilistic framework for modeling
+#'   non-stationary heart rate variability in rest-stress-rest dynamics.
+#'   *Technologies*, 14(9), 528. \doi{10.3390/technologies14090528}
+#'
+#'   Castillo-Aguilar, M., Mabe-Castro, D., Medina, D., & Núñez-Espinosa, C.
+#'   (2025). Enhancing cardiovascular monitoring: a non-linear model for
+#'   characterizing RR interval fluctuations in exercise and recovery.
+#'   *Scientific Reports*, 15, 8628. \doi{10.1038/s41598-025-93654-6}
 #'
 #' @examples
 #' fit <- fit_band(as_rri(sim_RRi, time_unit = "min"))
@@ -317,9 +324,9 @@ plot.band_fit <- function(x, which = c("mean", "sd", "shares"), ...) {
         ggplot2::geom_line(ggplot2::aes(y = .data$fitted), linewidth = 0.8) +
         ggplot2::scale_colour_manual(values = pal) +
         ggplot2::labs(title = "Band shares of the residual (observed and fitted)",
-                      x = "Time (min)", y = "Share of power", colour = NULL) + .cardio_theme()
+                      x = "Time (min)", y = "Share", colour = NULL) + .cardio_theme()
     })
-  .draw(.stack_plots(panels))
+  .draw(.stack_plots(panels, heights = c(mean = 2, sd = 1.2, shares = 1.6)))
 }
 
 #' Data for the Bayesian BAND model in Stan

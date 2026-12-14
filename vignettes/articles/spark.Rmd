@@ -56,7 +56,7 @@ same result and is useful for checking.
 
 ## The reconstructed drives
 
-```{r, fig.height = 7}
+```{r, fig.height = 5.5}
 plot(fit)
 ```
 
@@ -103,7 +103,7 @@ plot(dg)
 Deterministic profiles can be added to each drive in the simulation, for
 example a vagal withdrawal and a slow sympathetic-like rise during exercise:
 
-```{r, fig.height = 7}
+```{r, fig.height = 5}
 withdrawal <- function(t) -0.25 * (t > 240 & t < 480)
 rise <- function(t) 0.2 * pmax(0, pmin(1, (t - 240) / 120)) * (t < 540)
 ex <- simulate_spark(780, m_p = withdrawal, m_s = rise, seed = 3)
@@ -129,3 +129,16 @@ fit_spark(x, priors = spark_priors(tau_p_bounds = c(2, 6)))
 
 Clean your recording first (`clean_rri()`). Remaining large jumps are
 down-weighted by the artifact gate in `spark_control()`.
+
+To try SPARK without installing anything, including live input from a chest
+strap, use the [SPARK web app](https://matcasti.github.io/SPARK-app/).
+
+## References
+
+Castillo-Aguilar, M., Beelders, N., & Núñez-Espinosa, C. (2026). SPARK:
+physiology-informed inference of latent cardiac autonomic dynamics from RR
+intervals. *bioRxiv* (preprint). <https://doi.org/10.64898/2026.11.06.764976>
+
+Torrence, C., & Compo, G. P. (1998). A practical guide to wavelet analysis.
+*Bulletin of the American Meteorological Society*, 79(1), 61-78.
+<https://doi.org/10.1175/1520-0477(1998)079%3C0061:APGTWA%3E2.0.CO;2>

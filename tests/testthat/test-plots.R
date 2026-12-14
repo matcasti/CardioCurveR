@@ -24,3 +24,11 @@ test_that("colours and theme can be set globally", {
   p <- draw(plot(as_rri(sim_rr(100))))
   expect_equal(p$theme, ggplot2::theme_classic(), ignore_attr = TRUE)
 })
+
+test_that("spectrum plot is cropped to max_freq", {
+  r <- suppressWarnings(clean_rri(as_rri(sim_RRi, time_unit = "min")))
+  psd <- psd_rri(r)
+  expect_lte(max(draw(plot(psd))$data$freq), 0.5)
+  expect_lte(max(draw(plot(psd, max_freq = 0.2))$data$freq), 0.2)
+  expect_equal(max(draw(plot(psd, max_freq = Inf))$data$freq), max(psd$freq))
+})

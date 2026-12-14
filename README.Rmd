@@ -80,19 +80,19 @@ A whole folder, one table:
 results <- rri_batch("data/recordings/", hrv_metrics, workers = 4)
 ```
 
-Every plot is a `ggplot`, so `+ theme_classic()`, `+ labs()` and `ggsave()`
+Every plot is a [`ggplot`](https://ggplot2.tidyverse.org), so `+ theme_classic()`, `+ labs()` and `ggsave()`
 work as usual.
 
 ## Models
 
-* **Dual-logistic**: rest, drop and recovery of the RR intervals in seven
+* **Dual-logistic** ([paper](https://doi.org/10.1038/s41598-025-93654-6)): rest, drop and recovery of the RR intervals in seven
   interpretable parameters, with sandwich and block-bootstrap uncertainty.
-* **BAND**: the mean and variability of the RR intervals during exercise, and
-  how the LF and HF shares follow them (exact two-stage fit, with a Stan model
+* **BAND** ([paper](https://doi.org/10.3390/technologies14090528)): the mean and variability of the RR intervals during exercise, and
+  how the LF and HF shares follow them (exact two-stage fit, with a [Stan](https://mc-stan.org/) model
   for full Bayesian inference).
-* **SPARK**: an integrate-and-fire pacemaker driven by a fast *vagal-like* and a
+* **SPARK** ([preprint](https://doi.org/10.64898/2026.11.06.764976), [web app](https://matcasti.github.io/SPARK-app/)): an integrate-and-fire pacemaker driven by a fast *vagal-like* and a
   slow *sympathetic-like* state, reconstructed with an exact Kalman filter.
-* **STATE**: how far a recording leaves rest during a challenge, whether it
+* **STATE** ([preprint](https://doi.org/10.64898/2026.11.02.763675)): how far a recording leaves rest during a challenge, whether it
   comes back and how long that takes, with censoring.
 
 ## Learn more

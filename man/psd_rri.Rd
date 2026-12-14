@@ -59,9 +59,10 @@ plot(psd)
 \references{
 Welch, P. (1967). The use of fast Fourier transform for the estimation of
 power spectra. \emph{IEEE Transactions on Audio and Electroacoustics}, 15(2), 70-73.
+\doi{10.1109/TAU.1967.1161901}
 
 Lomb, N. R. (1976). Least-squares frequency analysis of unequally spaced
-data. \emph{Astrophysics and Space Science}, 39, 447-462.
+data. \emph{Astrophysics and Space Science}, 39, 447-462. \doi{10.1007/BF00648343}
 }
 \seealso{
 \code{\link[=hrv_frequency]{hrv_frequency()}} for band powers.

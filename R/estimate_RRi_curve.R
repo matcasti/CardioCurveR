@@ -69,12 +69,13 @@
 #' with time in minutes; adjust them for other protocols.
 #'
 #' @references
-#' Castillo-Aguilar, M., et al. (2025). Enhancing cardiovascular monitoring: a
-#' non-linear model for characterizing RR interval fluctuations in exercise and
-#' recovery. *Scientific Reports*, 15(1), 8628. \doi{10.1038/s41598-025-93654-6}
+#' Castillo-Aguilar, M., Mabe-Castro, D., Medina, D., & Núñez-Espinosa, C.
+#' (2025). Enhancing cardiovascular monitoring: a non-linear model for
+#' characterizing RR interval fluctuations in exercise and recovery.
+#' *Scientific Reports*, 15, 8628. \doi{10.1038/s41598-025-93654-6}
 #'
 #' Huber, P. J. (1964). Robust estimation of a location parameter. *The Annals
-#' of Mathematical Statistics*, 35(1), 73-101.
+#' of Mathematical Statistics*, 35(1), 73-101. \doi{10.1214/aoms/1177703732}
 #'
 #' @examples
 #' true_params <- c(alpha = 800, beta = -300, c = 0.80,

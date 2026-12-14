@@ -136,7 +136,13 @@ plot.RRi_fit <- function(x, which = c("fit", "residuals", "histogram"), band = T
         .cardio_theme()
     }
   )
-  .draw(.stack_plots(panels))
+  panels <- panels[!vapply(panels, is.null, logical(1))]
+  # Residuals over time and their histogram share a row below the fit.
+  if (all(c("residuals", "histogram") %in% names(panels))) {
+    bottom <- patchwork::wrap_plots(panels$residuals, panels$histogram, widths = c(2, 1))
+    panels <- c(panels["fit"], list(bottom = bottom))
+  }
+  .draw(.stack_plots(panels, heights = c(fit = 3, residuals = 2, histogram = 2, bottom = 2)))
 }
 
 #' @rdname RRi_fit-methods
