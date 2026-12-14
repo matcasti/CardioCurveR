@@ -84,3 +84,6 @@ ggplot() +
 
 
 }
+\seealso{
+\code{\link[=clean_rri]{clean_rri()}} for the whole cleaning step, \code{\link[=detect_artifacts]{detect_artifacts()}}.
+}

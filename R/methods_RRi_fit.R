@@ -39,18 +39,25 @@ NULL
 #' @rdname RRi_fit-methods
 #' @export
 print.RRi_fit <- function(x, ...) {
+  .check_dots(..., .fn = "print")
   cat("RRi_fit Object\n")
   cat("Optimization Method:", x$method, "\n")
   cat("Estimated Parameters:\n")
   print(x$parameters)
   cat("Objective Value (", .loss_label(x), "): ", x$objective_value, "\n", sep = "")
   cat("Convergence Code:", x$convergence, "\n")
+  .print_diagnostics(x$diagnostics)
   invisible(x)
+}
+
+.print_diagnostics <- function(d) {
+  if (length(d)) cat("Check:\n", paste0("  * ", d, "\n"), sep = "")
 }
 
 #' @rdname RRi_fit-methods
 #' @export
 summary.RRi_fit <- function(object, ...) {
+  .check_dots(..., .fn = "summary")
   res <- object$data$RRi - object$data$fitted
   rss <- sum(res^2)
   tss <- sum((object$data$RRi - mean(object$data$RRi))^2)
@@ -66,6 +73,7 @@ summary.RRi_fit <- function(object, ...) {
     R_squared = 1 - rss / tss,
     RMSE = sqrt(mean(res^2)),
     MAPE = mean(abs(res / object$data$RRi)),
+    diagnostics = object$diagnostics,
     n = nrow(object$data)
   )
   class(out) <- "summary.RRi_fit"
@@ -75,6 +83,7 @@ summary.RRi_fit <- function(object, ...) {
 #' @rdname RRi_fit-methods
 #' @export
 print.summary.RRi_fit <- function(x, ...) {
+  .check_dots(..., .fn = "print")
   cat("Summary of RRi_fit Object\n")
   cat("Optimization Method:", x$method, "\n")
   cat("Estimated Parameters:\n")
@@ -92,12 +101,14 @@ print.summary.RRi_fit <- function(x, ...) {
   cat("Mean Absolute Percentage Error (MAPE):", round(x$MAPE * 100, 1), " % \n")
   cat("Number of observations:", x$n, "\n")
   cat("Convergence Code:", x$convergence, "\n")
+  .print_diagnostics(x$diagnostics)
   invisible(x)
 }
 
 #' @rdname RRi_fit-methods
 #' @export
 plot.RRi_fit <- function(x, which = c("fit", "residuals", "histogram"), band = TRUE, ...) {
+  .check_dots(..., .fn = "plot")
   which <- match.arg(which, several.ok = TRUE)
   col <- cardio_colors()
   df <- x$data

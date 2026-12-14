@@ -67,3 +67,6 @@ ggplot(sim, aes(time)) +
   geom_line(aes(y = x_s, colour = "sympathetic-like")) +
   labs(x = "Time (s)", y = "State", colour = NULL) + theme_cardio()
 }
+\seealso{
+\code{\link[=fit_spark]{fit_spark()}}, \code{\link[=simulate_protocol]{simulate_protocol()}}.
+}

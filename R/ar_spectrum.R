@@ -115,6 +115,7 @@ psd_ar <- function(x, order = NULL, max_order = 20, fs = 4,
 
 #' @export
 print.rri_ar <- function(x, ...) {
+  .check_dots(..., .fn = "print")
   cat(sprintf("<rri_ar> autoregressive spectrum, order %d (%s)\n", attr(x, "order"),
               if (is.null(attr(x, "aic"))) "fixed" else "chosen by AIC"))
   pl <- attr(x, "poles"); pl <- pl[!is.na(pl$band), , drop = FALSE]
@@ -135,6 +136,7 @@ print.rri_ar <- function(x, ...) {
 #' @param ... Unused.
 #' @export
 summary.rri_ar <- function(object, bands = hrv_bands(), ...) {
+  .check_dots(..., .fn = "summary")
   bp <- .band_powers(object, bands)
   tot <- sum(bp$power, na.rm = TRUE)
   lfhf <- bp$power[names(bands) %in% c("lf", "hf")]
@@ -159,6 +161,7 @@ summary.rri_ar <- function(object, bands = hrv_bands(), ...) {
 #' @export
 plot.rri_ar <- function(x, which = c("spectrum", "poles"), bands = hrv_bands(),
                         log = FALSE, max_freq = NULL, ...) {
+  .check_dots(..., .fn = "plot")
   which <- match.arg(which, several.ok = TRUE)
   col <- cardio_colors()
   p_s <- p_p <- NULL

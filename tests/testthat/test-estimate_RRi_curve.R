@@ -10,7 +10,7 @@ test_that("estimate_RRi_curve runs correctly on simulated data", {
   fit <- estimate_RRi_curve(time = time_vec, RRi = RRi_simulated)
 
   expect_type(fit, "list")
-  expect_named(fit, c("data", "method", "parameters", "objective_value", "convergence", "vcov", "settings"))
+  expect_named(fit, c("data", "method", "parameters", "objective_value", "convergence", "vcov", "settings", "diagnostics"))
   expect_length(fit$parameters, length(true_params))
   expect_true(fit$convergence == 0)  # Check if optimization converged
 })
@@ -24,7 +24,8 @@ test_that("estimate_RRi_curve handles missing values correctly", {
   RRi_simulated[c(10, 50, 100)] <- NA
   time_vec[c(10, 50, 100)] <- NA
 
-  fit <- estimate_RRi_curve(time = time_vec, RRi = RRi_simulated)
+  # Pure noise has no drop or recovery, so the fit warns
+  fit <- suppressWarnings(estimate_RRi_curve(time = time_vec, RRi = RRi_simulated))
 
   expect_type(fit, "list")
   expect_true(fit$convergence == 0)
@@ -61,7 +62,7 @@ test_that("estimate_RRi_curve works with boundary conditions", {
   time_vec <- seq(0, 20, by = 0.1)
   RRi_constant <- rep(800, length(time_vec))  # No variation in RRi
 
-  fit <- estimate_RRi_curve(time = time_vec, RRi = RRi_constant)
+  expect_warning(fit <- estimate_RRi_curve(time = time_vec, RRi = RRi_constant), "bound")
 
   expect_type(fit, "list")
   expect_true(fit$convergence == 0)

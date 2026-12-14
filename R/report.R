@@ -3,7 +3,8 @@
 #' Produces a single, self-contained HTML file that documents a recording from
 #' raw data to results: where the data came from, the quality checks, the
 #' cleaning, the tachogram, HRV indices, the spectrum and Poincaré plot, an
-#' optional model fit with its parameter table, a draft methods paragraph with
+#' optional model fit with its parameter table, optional changes of regime
+#' ([detect_regimes()]), a draft methods paragraph with
 #' references, and the R and package versions used. Send it to a colleague,
 #' attach it to a lab notebook or keep one per participant.
 #'
@@ -18,6 +19,9 @@
 #'   nothing is written unless you name a file.
 #' @param model Model to fit and report: `"none"` (default), `"dual-logistic"`
 #'   ([estimate_RRi_curve()]) or `"hrr"` ([fit_hrr()]).
+#' @param regimes Add a section on changes of regime found by
+#'   [detect_regimes()] with this method: `"none"` (default), `"pelt"`,
+#'   `"binseg"` or `"hmm"`.
 #' @param clean Clean the recording with [clean_rri()] first (default `TRUE`).
 #' @param clean_args List of arguments for [clean_rri()], such as
 #'   `list(detect = "mad", correct = "linear")`; the report states them.
@@ -36,18 +40,21 @@
 #' if (rmarkdown::pandoc_available()) {
 #'   rr <- simulate_rri(seed = 1)
 #'   out <- cardio_report(rr, file = file.path(tempdir(), "report.html"),
-#'                        model = "dual-logistic", title = "Participant 01")
+#'                        model = "dual-logistic", regimes = "hmm",
+#'                        title = "Participant 01")
 #'   file.exists(out)
 #' }
 #' }
 #'
 #' @export
 cardio_report <- function(x, file,
-                          model = c("none", "dual-logistic", "hrr"), clean = TRUE,
+                          model = c("none", "dual-logistic", "hrr"),
+                          regimes = c("none", "pelt", "binseg", "hmm"), clean = TRUE,
                           clean_args = list(),
                           title = NULL, read_args = list(), quality_args = list(),
                           quiet = TRUE) {
   model <- match.arg(model)
+  regimes <- match.arg(regimes)
   .check_flag(clean, "clean")
   .check_flag(quiet, "quiet")
   if (missing(file))
@@ -90,7 +97,8 @@ cardio_report <- function(x, file,
   rmd <- file.path(work, "cardio_report.Rmd")
   file.copy(system.file("report", "cardio_report.Rmd", package = "CardioCurveR"), rmd)
 
-  params <- list(rec = rec, clean = clean, model = model, title = title, source = source,
+  params <- list(rec = rec, clean = clean, model = model, regimes = regimes, title = title,
+                 source = source,
                  quality_args = quality_args, clean_args = clean_args)
   out <- rmarkdown::render(rmd, output_file = basename(file), output_dir = work,
                            intermediates_dir = work, params = params, envir = new.env(),

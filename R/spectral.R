@@ -17,6 +17,8 @@
 #' standards of measurement, physiological interpretation and clinical use.
 #' *Circulation*, 93(5), 1043-1065. \doi{10.1161/01.CIR.93.5.1043}
 #'
+#' @seealso [hrv_frequency()], [psd_rri()], [fit_band()].
+#'
 #' @examples
 #' hrv_bands()
 #' hrv_bands(hf = c(0.15, 0.6))   # extended HF band, e.g. during exercise
@@ -212,6 +214,8 @@ psd_rri <- function(x, method = c("welch", "lomb"), fs = 4, window = 120,
 #' Torrence, C., & Compo, G. P. (1998). A practical guide to wavelet analysis.
 #' *Bulletin of the American Meteorological Society*, 79(1), 61-78.
 #' \doi{10.1175/1520-0477(1998)079<0061:APGTWA>2.0.CO;2}
+#'
+#' @seealso [psd_rri()] for a spectrum of the whole recording, [fit_band()] to model band power over time, [hrv_bands()].
 #'
 #' @examples
 #' w <- cwt_rri(clean_rri(sim_RRi$RRi_simulated))

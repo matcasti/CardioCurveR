@@ -7,10 +7,10 @@ raw ECG, cleans them, computes standard heart rate variability, fits models of
 how the heart rate leaves and returns to rest, and compares them between
 groups. One package, from R, the terminal or a point-and-click app.</p>
 <p class="cc-hero-buttons">
-<a class="btn btn-primary btn-lg" href="articles/CardioCurveR.html">Get started</a>
-<a class="btn btn-outline-primary btn-lg" href="articles/visual-tour.html">Visual tour</a>
-<a class="btn btn-outline-secondary btn-lg" href="articles/function-guide.html">Which function do I need?</a>
-<a class="btn btn-outline-secondary btn-lg" href="articles/faq.html">FAQ</a>
+<a class="btn cc-btn-solid btn-lg" href="articles/CardioCurveR.html">Get started</a>
+<a class="btn cc-btn-ghost btn-lg" href="articles/visual-tour.html">Visual tour</a>
+<a class="btn cc-btn-ghost btn-lg" href="articles/function-guide.html">Which function do I need?</a>
+<a class="btn cc-btn-ghost btn-lg" href="articles/faq.html">FAQ</a>
 </p>
 </div>
 </div>
@@ -68,7 +68,7 @@ groups. One package, from R, the terminal or a point-and-click app.</p>
 <figure><a href="articles/ecg.html"><img src="gallery/ecg.svg" alt="ECG with detected R peaks"></a><figcaption>R peaks detected in a raw ECG</figcaption></figure>
 <figure><a href="articles/hrv-analysis.html"><img src="gallery/spectrum.svg" alt="Power spectrum with VLF, LF and HF bands"></a><figcaption>Power spectrum at rest</figcaption></figure>
 <figure><a href="articles/group-comparisons.html"><img src="gallery/groups.svg" alt="Mean curves of two groups"></a><figcaption>Mean curve of each group</figcaption></figure>
-<figure><a href="articles/group-comparisons.html"><img src="gallery/forest.svg" alt="Forest plot of group differences"></a><figcaption>Group differences in model parameters</figcaption></figure>
+<figure><a href="articles/regimes.html"><img src="gallery/regimes.svg" alt="RR intervals split into three regimes"></a><figcaption>Changes of regime found by a hidden Markov model</figcaption></figure>
 </div>
 
 ## Installation

@@ -24,6 +24,7 @@
 #'
 #' @export
 print.boot_RRi_fit <- function(x, ...) {
+  .check_dots(..., .fn = "print")
   cat("Bootstrap RRi Parameter Estimates\n")
   cat("Number of bootstrap replicates:", nrow(x), "\n")
   cat("Preview of estimated parameters (first 6 replicates):\n")
@@ -59,6 +60,7 @@ print.boot_RRi_fit <- function(x, ...) {
 #'
 #' @export
 summary.boot_RRi_fit <- function(object, robust = TRUE, ...) {
+  .check_dots(..., .fn = "summary")
   dt <- data.table::as.data.table(object)
   # Exclude the replicate identifier "nboot" from the parameters
   summary_list <- dt[, lapply(.SD, function(x) {
@@ -114,6 +116,7 @@ summary.boot_RRi_fit <- function(object, robust = TRUE, ...) {
 #'
 #' @export
 print.summary.boot_RRi_fit <- function(x, ...) {
+  .check_dots(..., .fn = "print")
   cat("Summary of Bootstrap RRi Parameter Estimates\n\n")
   print.data.frame(x)
   cat("\nNote: Estimates and SE correspond to ")
@@ -152,6 +155,7 @@ print.summary.boot_RRi_fit <- function(x, ...) {
 #'
 #' @export
 plot.boot_RRi_fit <- function(x, ...) {
+  .check_dots(..., .fn = "plot")
   # Global variables
   assign("estimate", NULL); assign("density", NULL)
 

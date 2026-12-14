@@ -70,3 +70,6 @@ Peng, C. K., Havlin, S., Stanley, H. E., & Goldberger, A. L. (1995).
 Quantification of scaling exponents and crossover phenomena in nonstationary
 heartbeat time series. \emph{Chaos}, 5(1), 82-87. \doi{10.1063/1.166141}
 }
+\seealso{
+\code{\link[=hrv_metrics]{hrv_metrics()}}, \code{\link[=plot_poincare]{plot_poincare()}}.
+}

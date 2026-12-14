@@ -58,13 +58,22 @@ as_rri(c(75, 74, 76), unit = "bpm")    # heart rate, converted
 <summary>My time column is in minutes, or I have no time column</summary>
 
 Without a time column the times are the cumulative sum of the intervals,
-starting at the first beat. With one, say its unit with `time_unit = "min"`;
-the package keeps it and every result (windows, phases, plots) uses it.
+starting at the first beat. With one, the unit is read from the column name
+(`time_min`, `Time (s)`, `t_ms`) or, if the name says nothing, from how long
+the times last compared with the sum of the intervals. Times in minutes stay
+in minutes and times in milliseconds become seconds, and a message says so.
+Set `time_unit` yourself to skip the guess.
 
 ```{r}
-rr <- as_rri(sim_RRi, time_unit = "min")
+rr <- as_rri(sim_RRi)                    # times in minutes are recognised
 attr(rr, "time_unit")
+rr <- as_rri(sim_RRi, time_unit = "min")   # no message
 ```
+
+The same check runs on long tables given to `fit_cohort()` or
+`compare_groups()`, so a study table with times in minutes is read correctly.
+`sim_RRi` keeps its times in minutes and `sim_cohort` in seconds, so the two
+show both cases.
 </details>
 
 <details>
@@ -164,6 +173,24 @@ hrv_metrics(ph, domains = "time", by = "segment")[, c("segment", "mean_rr", "sdn
 </details>
 
 <details>
+<summary>I do not know when each phase started. Can the package find it?</summary>
+
+Yes. `detect_regimes()` finds where the RR intervals change level or
+variability and returns the segments, ready for `hrv_metrics(by = "segment")`
+or `by = "regime"`. `method = "hmm"` groups stretches that share a state,
+such as the rest before exercise and the recovery after it. Clean the
+artifacts first: an ectopic beat looks like a short regime.
+
+```{r}
+reg <- detect_regimes(rr, method = "hmm", n_regimes = 3)
+hrv_metrics(reg$data, domains = "time", by = "regime")[, c("regime", "mean_rr", "rmssd")]
+```
+
+See [Changes of regime](regimes.html) for the methods and how to choose
+`min_length` and the penalty.
+</details>
+
+<details>
 <summary>How do I follow HRV over time?</summary>
 
 `hrv_windowed()` computes the metrics in sliding windows. `window` and `step`
@@ -172,6 +199,7 @@ are in seconds, whatever the time unit of the recording.
 ```{r}
 w <- hrv_windowed(rr, window = 60, step = 30)
 head(w[, c("mid", "rmssd")])
+plot(w, metrics = c("mean_hr", "rmssd"))
 ```
 </details>
 
@@ -228,6 +256,34 @@ estimate_RRi_curve(x, start_params = c(alpha = 900, beta = -450, c = 0.8,
 ```
 
 The default Huber loss already limits the pull of outliers.
+
+The fit warns, and `print()` lists the problem under "Check:", when fewer than
+5% of the beats fall before the drop or after the recovery starts, or when a
+parameter ends at one of its limits. The same notes are kept in
+`fit$diagnostics`:
+
+```{r}
+r <- as_rri(sim_RRi, time_unit = "min")
+fit <- suppressWarnings(estimate_RRi_curve(r[r$time > 6.5, ]))  # no rest
+fit$diagnostics
+```
+</details>
+
+<details>
+<summary>R ignored an argument I gave, or says "unused argument"</summary>
+
+Arguments in CardioCurveR use `snake_case`, so it is `conf_level`, not
+`conf.level`, and `time_unit`, not `timeunit`. Where a function would
+otherwise drop a misspelled argument without a word, it warns and suggests
+the closest name:
+
+```{r}
+fit <- estimate_RRi_curve(as_rri(sim_RRi, time_unit = "min"))
+tab <- tidy_fit(fit, conf.level = 0.9)
+```
+
+Every command-line command also lists its options with
+`cardiocurver help <command>`.
 </details>
 
 <details>
@@ -321,6 +377,26 @@ More: [Interactive app](interactive-app.html), [Command line](command-line.html)
   objects they return, with their methods.
 - `cardiocurver help` and `cardiocurver help hrv` for the command line.
 - [Which function do I need?](function-guide.html) maps tasks to functions.
+</details>
+
+<details>
+<summary>Can I use the package to teach?</summary>
+
+Yes. `simulate_protocol()` makes recordings of classic experiments (rest,
+active standing, paced breathing, exercise, an incremental test, mental
+stress) whose phases are known, `add_artifacts()` plants errors for students
+to find and `artifact_agreement()` scores them, and `simulate_study()` makes a
+whole trial with a known group effect. The article
+[Teaching with simulated data](teaching.html) has exercises with solutions.
+</details>
+
+<details>
+<summary>Does every result come with a plot and a methods sentence?</summary>
+
+Yes, that is a rule of the package: whatever a function returns can be
+printed, plotted, turned into a table (`tidy_fit()`, or it already is one)
+and described by `methods_text()`. Automatic tests check it for every class.
+The [style guide](style-guide.html) lists the rules and the few exceptions.
 </details>
 
 <details>

@@ -29,3 +29,6 @@ plot_poincare(rr, ellipse = FALSE)
 library(patchwork)
 plot_poincare(window_rri(rr, to = 5)) + plot_poincare(window_rri(rr, from = 6, to = 9))
 }
+\seealso{
+\code{\link[=hrv_nonlinear]{hrv_nonlinear()}}.
+}

@@ -81,3 +81,6 @@ Castillo-Aguilar, M., Mabe-Castro, D., Medina, D., & Núñez-Espinosa, C.
 characterizing RR interval fluctuations in exercise and recovery.
 \emph{Scientific Reports}, 15, 8628. \doi{10.1038/s41598-025-93654-6}
 }
+\seealso{
+\code{\link[=detect_rpeaks]{detect_rpeaks()}}, \code{\link[=detrend_rri]{detrend_rri()}}.
+}

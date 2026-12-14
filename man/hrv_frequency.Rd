@@ -49,3 +49,6 @@ Society of Pacing and Electrophysiology (1996). Heart rate variability:
 standards of measurement, physiological interpretation and clinical use.
 \emph{Circulation}, 93(5), 1043-1065. \doi{10.1161/01.CIR.93.5.1043}
 }
+\seealso{
+\code{\link[=hrv_metrics]{hrv_metrics()}}, \code{\link[=psd_rri]{psd_rri()}}, \code{\link[=psd_ar]{psd_ar()}}, \code{\link[=hrv_bands]{hrv_bands()}}.
+}

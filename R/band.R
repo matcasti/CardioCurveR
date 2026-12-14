@@ -56,6 +56,8 @@
 #'   characterizing RR interval fluctuations in exercise and recovery.
 #'   *Scientific Reports*, 15, 8628. \doi{10.1038/s41598-025-93654-6}
 #'
+#' @seealso [cwt_rri()], [fit_spark()], [band_stan_data()], [tidy_fit()].
+#'
 #' @examples
 #' fit <- fit_band(clean_rri(as_rri(sim_RRi, time_unit = "min")))
 #' fit
@@ -242,6 +244,7 @@ NULL
 #' @rdname band_fit-methods
 #' @export
 print.band_fit <- function(x, ...) {
+  .check_dots(..., .fn = "print")
   cat("<band_fit> BAND model, two-stage maximum likelihood\n\n")
   p <- x$parameters
   cat("Timing   : tau =", format(p[["tau"]], digits = 4), "min, delta =",
@@ -262,6 +265,7 @@ print.band_fit <- function(x, ...) {
 #' @rdname band_fit-methods
 #' @export
 summary.band_fit <- function(object, ...) {
+  .check_dots(..., .fn = "summary")
   est <- object$parameters
   se <- if (is.null(object$vcov)) rep(NA_real_, length(est)) else sqrt(pmax(diag(object$vcov), 0))
   structure(list(coefficients = cbind(Estimate = est, `Std. Error` = se,
@@ -272,6 +276,7 @@ summary.band_fit <- function(object, ...) {
 
 #' @export
 print.summary.band_fit <- function(x, ...) {
+  .check_dots(..., .fn = "print")
   cat("BAND model: stage 1 (mean and SDNN)\n\n")
   stats::printCoefmat(x$coefficients, has.Pvalue = FALSE)
   cat(sprintf("\nlog-likelihood: %.2f on %d beats\n", x$loglik, x$n))
@@ -304,6 +309,7 @@ predict.band_fit <- function(object, newdata = NULL, ...) {
 #' @rdname band_fit-methods
 #' @export
 plot.band_fit <- function(x, which = c("mean", "sd", "shares"), ...) {
+  .check_dots(..., .fn = "plot")
   which <- match.arg(which, several.ok = TRUE)
   col <- cardio_colors(); d <- x$data
   panels <- list(
@@ -354,6 +360,8 @@ plot.band_fit <- function(x, which = c("mean", "sd", "shares"), ...) {
 #' @param ... Passed to [estimate_RRi_curve()] when `x` is not an `RRi_fit`.
 #'
 #' @returns A named list ready for Stan.
+#'
+#' @seealso [fit_band()], which fits BAND without Stan.
 #'
 #' @examples
 #' d <- band_stan_data(as_rri(sim_RRi, time_unit = "min"), n_sin = 10)

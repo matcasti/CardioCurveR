@@ -38,3 +38,6 @@ plot_ecg(e, peaks = pk, from = 0, to = 5)
 # It is a ggplot: restyle it for a paper
 plot_ecg(e, to = 5) + ggplot2::theme_classic(base_size = 9)
 }
+\seealso{
+\code{\link[=read_ecg]{read_ecg()}}, \code{\link[=detect_rpeaks]{detect_rpeaks()}}, \code{\link[=ecg_to_rri]{ecg_to_rri()}}.
+}

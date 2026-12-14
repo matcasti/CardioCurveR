@@ -53,3 +53,6 @@ head(attr(e2, "r_peaks"))   # the true peak times
 # A hard signal: inverted, with baseline wander and mains noise
 plot_ecg(simulate_ecg(invert = TRUE, baseline = 0.5, powerline = 0.1, seed = 3), to = 5)
 }
+\seealso{
+\code{\link[=detect_rpeaks]{detect_rpeaks()}}, \code{\link[=rpeak_agreement]{rpeak_agreement()}}, \code{\link[=simulate_rri]{simulate_rri()}}.
+}

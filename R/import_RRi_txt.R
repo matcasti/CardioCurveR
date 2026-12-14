@@ -41,6 +41,8 @@
 #' and applies a Butterworth low-pass filter if requested. Finally, it computes a time vector based on the cumulative sum of
 #' the cleaned RRi signal and returns the result in a data frame.
 #'
+#' @seealso [read_rri()], which reads more formats.
+#'
 #' @examples
 #'
 #' temp_file <- tempfile(fileext = ".txt")

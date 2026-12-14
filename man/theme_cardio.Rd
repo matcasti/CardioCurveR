@@ -51,3 +51,6 @@ p <- plot(fit, which = c("fit", "residuals"))
 p & theme_classic(base_size = 9)
 
 }
+\seealso{
+\code{\link[=cardio_colors]{cardio_colors()}}.
+}

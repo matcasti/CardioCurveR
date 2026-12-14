@@ -7,8 +7,8 @@
   <rect width="960" height="300" fill="#ffffff"/>
   <!-- stage boxes -->
   <g font-size="15" text-anchor="middle">
-    <rect x="20" y="40" width="200" height="220" rx="14" fill="#EEF0FB" stroke="#3B4CC0"/>
-    <text x="120" y="70" font-weight="bold" fill="#3B4CC0">1. Import</text>
+    <rect x="20" y="40" width="200" height="220" rx="14" fill="#EEF4F9" stroke="#1B3247"/>
+    <text x="120" y="70" font-weight="bold" fill="#1B3247">1. Import</text>
     <text x="120" y="105" font-family="monospace" font-size="13">read_rri()</text>
     <text x="120" y="128" font-family="monospace" font-size="13">as_rri()</text>
     <text x="120" y="151" font-family="monospace" font-size="13">simulate_rri()</text>
@@ -16,8 +16,8 @@
     <text x="120" y="207" font-size="12" fill="#555">Polar .hrm, R-peak times;</text>
     <text x="120" y="224" font-size="12" fill="#555">ms, s or bpm</text>
 
-    <rect x="255" y="40" width="200" height="220" rx="14" fill="#FDF3E1" stroke="#E69F00"/>
-    <text x="355" y="70" font-weight="bold" fill="#B37A00">2. Prepare</text>
+    <rect x="255" y="40" width="200" height="220" rx="14" fill="#EAF1F8" stroke="#24496B"/>
+    <text x="355" y="70" font-weight="bold" fill="#24496B">2. Prepare</text>
     <text x="355" y="100" font-family="monospace" font-size="13">clean_rri()</text>
     <text x="355" y="120" font-family="monospace" font-size="13">detrend_rri()</text>
     <text x="355" y="140" font-family="monospace" font-size="13">resample_rri()</text>
@@ -26,8 +26,8 @@
     <text x="355" y="212" font-size="12" fill="#555">artifacts, trends,</text>
     <text x="355" y="229" font-size="12" fill="#555">rest / exercise / recovery</text>
 
-    <rect x="490" y="40" width="210" height="220" rx="14" fill="#E3F1F8" stroke="#0072B2"/>
-    <text x="595" y="70" font-weight="bold" fill="#0072B2">3. Describe</text>
+    <rect x="490" y="40" width="210" height="220" rx="14" fill="#E6EFF7" stroke="#2E5C85"/>
+    <text x="595" y="70" font-weight="bold" fill="#2E5C85">3. Describe</text>
     <text x="595" y="105" font-family="monospace" font-size="13">hrv_metrics()</text>
     <text x="595" y="128" font-family="monospace" font-size="13">hrv_windowed()</text>
     <text x="595" y="151" font-family="monospace" font-size="13">psd_rri() / cwt_rri()</text>
@@ -35,8 +35,8 @@
     <text x="595" y="207" font-size="12" fill="#555">time, frequency and</text>
     <text x="595" y="224" font-size="12" fill="#555">nonlinear HRV</text>
 
-    <rect x="735" y="40" width="205" height="220" rx="14" fill="#FBE9E1" stroke="#D55E00"/>
-    <text x="837" y="70" font-weight="bold" fill="#D55E00">4. Model</text>
+    <rect x="735" y="40" width="205" height="220" rx="14" fill="#E2ECF6" stroke="#4682B4"/>
+    <text x="837" y="70" font-weight="bold" fill="#3A719F">4. Model</text>
     <text x="837" y="105" font-family="monospace" font-size="13">estimate_RRi_curve()</text>
     <text x="837" y="128" font-family="monospace" font-size="13">fit_band()</text>
     <text x="837" y="151" font-family="monospace" font-size="13">fit_spark()</text>

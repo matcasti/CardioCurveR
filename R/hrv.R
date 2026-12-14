@@ -104,6 +104,8 @@ hrv_time <- function(x) {
 #' standards of measurement, physiological interpretation and clinical use.
 #' *Circulation*, 93(5), 1043-1065. \doi{10.1161/01.CIR.93.5.1043}
 #'
+#' @seealso [hrv_metrics()], [psd_rri()], [psd_ar()], [hrv_bands()].
+#'
 #' @examples
 #' rr <- clean_rri(sim_RRi$RRi_simulated)
 #' hrv_frequency(rr)
@@ -187,6 +189,8 @@ hrv_frequency <- function(x, method = c("welch", "lomb"), bands = hrv_bands(), .
 #' Quantification of scaling exponents and crossover phenomena in nonstationary
 #' heartbeat time series. *Chaos*, 5(1), 82-87. \doi{10.1063/1.166141}
 #'
+#' @seealso [hrv_metrics()], [plot_poincare()].
+#'
 #' @examples
 #' rr <- clean_rri(sim_RRi$RRi_simulated)
 #' hrv_nonlinear(rr)
@@ -233,8 +237,9 @@ hrv_nonlinear <- function(x, m = 2L, r = 0.2, dfa_short = c(4, 16), dfa_long = c
 #'   computed for each value, in order, and missing values of the column are
 #'   left out. A group with too few beats for a metric gets `NA`.
 #'
-#' @returns A one-row data frame, or with `by` one row per group whose first
-#'   column is named after `by`.
+#' @returns A one-row data frame of class `rri_hrv`, or with `by` one row per
+#'   group whose first column is named after `by`. It has a
+#'   [plot()][plot.rri_hrv] method, and [methods_text()] describes it.
 #'
 #' @seealso [hrv_windowed()] for sliding windows, [segment_rri()] to mark
 #'   phases.
@@ -263,13 +268,14 @@ hrv_metrics <- function(x, domains = c("time", "frequency", "nonlinear"),
   domains <- match.arg(domains, several.ok = TRUE)
   if (!is.list(frequency_args) || !is.list(nonlinear_args))
     stop("`frequency_args` and `nonlinear_args` must be lists.", call. = FALSE)
-  if (!is.null(by)) return(.hrv_by(x, by, domains, frequency_args, nonlinear_args))
+  if (!is.null(by)) return(.as_hrv(.hrv_by(x, by, domains, frequency_args, nonlinear_args)))
+  x <- .as_rri_input(x)
   parts <- list(
     time      = if ("time" %in% domains) hrv_time(x),
     frequency = if ("frequency" %in% domains) do.call(hrv_frequency, c(list(x), frequency_args)),
     nonlinear = if ("nonlinear" %in% domains) do.call(hrv_nonlinear, c(list(x), nonlinear_args))
   )
-  do.call(cbind, unname(parts[!vapply(parts, is.null, logical(1))]))
+  .as_hrv(do.call(cbind, unname(parts[!vapply(parts, is.null, logical(1))])))
 }
 
 #' hrv_metrics() for each value of a column.
@@ -312,9 +318,12 @@ hrv_metrics <- function(x, domains = c("time", "frequency", "nonlinear"),
 #' @param step Step between window starts in seconds (default 30).
 #' @param ... Further arguments passed to [hrv_metrics()].
 #'
-#' @returns A data frame with one row per window: `start`, `end` and `mid` (in
-#'   the time unit of `x`), followed by the metrics. Windows where a metric
-#'   cannot be computed get `NA`.
+#' @returns A data frame of class `rri_hrv_windowed` with one row per window:
+#'   `start`, `end` and `mid` (in the time unit of `x`), followed by the
+#'   metrics. Windows where a metric cannot be computed get `NA`. It has a
+#'   [plot()][plot.rri_hrv] method, and [methods_text()] describes it.
+#'
+#' @seealso [hrv_metrics()], [plot.rri_hrv()], and [detect_regimes()] to find the phases from the data.
 #'
 #' @examples
 #' rr <- as_rri(sim_RRi$RRi_simulated, time = sim_RRi$time, time_unit = "min")
@@ -322,9 +331,7 @@ hrv_metrics <- function(x, domains = c("time", "frequency", "nonlinear"),
 #' head(w[, c("mid", "rmssd", "sdnn")])
 #'
 #' # Plot RMSSD across rest, exercise and recovery
-#' library(ggplot2)
-#' ggplot(w, aes(mid, rmssd)) + geom_line() +
-#'   labs(x = "Time (min)", y = "RMSSD (ms)") + theme_cardio()
+#' plot(w, metrics = c("mean_hr", "rmssd"))
 #'
 #' # Two-minute windows with the frequency domain
 #' w2 <- hrv_windowed(clean_rri(rr), window = 120, step = 60, domains = "frequency")
@@ -360,8 +367,10 @@ hrv_windowed <- function(x, window = 60, step = 30, domains = "time", ...) {
 
   out <- do.call(rbind, rows)
   rownames(out) <- NULL
-  cbind(data.frame(start = starts / scale, end = (starts + window) / scale,
-                   mid = (starts + window / 2) / scale), out)
+  out <- cbind(data.frame(start = starts / scale, end = (starts + window) / scale,
+                          mid = (starts + window / 2) / scale), out)
+  .as_hrv(out, "rri_hrv_windowed", window = window, step = step,
+          time_unit = attr(rri, "time_unit") %||% "s")
 }
 
 # Internal ---------------------------------------------------------------------

@@ -38,3 +38,6 @@ mod <- cmdstanr::cmdstan_model(system.file("stan", "band.stan", package = "Cardi
 fit <- mod$sample(data = d, init = 0)
 }
 }
+\seealso{
+\code{\link[=fit_band]{fit_band()}}, which fits BAND without Stan.
+}

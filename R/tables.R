@@ -50,6 +50,7 @@ tidy_fit.default <- function(x, conf_level = 0.95, ...) {
 
 #' @export
 tidy_fit.RRi_fit <- function(x, conf_level = 0.95, ...) {
+  .check_dots(..., .fn = "tidy_fit")
   est <- x$parameters
   se <- if (is.null(x$vcov)) rep(NA_real_, length(est)) else sqrt(pmax(diag(x$vcov), 0))
   .wald(names(est), est, se, conf_level)
@@ -60,6 +61,7 @@ tidy_fit.band_fit <- tidy_fit.RRi_fit
 
 #' @export
 tidy_fit.boot_RRi_fit <- function(x, conf_level = 0.95, ...) {
+  .check_dots(..., .fn = "tidy_fit")
   d <- as.data.frame(x); d$nboot <- NULL
   a <- (1 - conf_level) / 2
   data.frame(term = names(d),
@@ -72,12 +74,14 @@ tidy_fit.boot_RRi_fit <- function(x, conf_level = 0.95, ...) {
 
 #' @export
 tidy_fit.spark_fit <- function(x, conf_level = 0.95, ...) {
+  .check_dots(..., .fn = "tidy_fit")
   s <- summary(x)
   .wald(as.character(s$parameter), s$estimate, s$se, conf_level)
 }
 
 #' @export
 tidy_fit.hrr_fit <- function(x, conf_level = 0.95, ...) {
+  .check_dots(..., .fn = "tidy_fit")
   p <- x$parameters
   out <- .wald(p$term, p$estimate, p$std_error, conf_level)
   idx <- x$indices[c("hr_end", "hrr30", "hrr60", "hrr120", "t30")]
@@ -87,6 +91,7 @@ tidy_fit.hrr_fit <- function(x, conf_level = 0.95, ...) {
 
 #' @export
 tidy_fit.pp_fit <- function(x, conf_level = 0.95, ...) {
+  .check_dots(..., .fn = "tidy_fit")
   .wald(names(x$coefficients), x$coefficients, x$std_error[names(x$coefficients)], conf_level)
 }
 

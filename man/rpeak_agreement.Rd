@@ -40,3 +40,6 @@ sapply(c(0.05, 0.2, 0.4), function(n) {
   rpeak_agreement(detect_rpeaks(e), attr(e, "r_peaks"))$f1
 })
 }
+\seealso{
+\code{\link[=detect_rpeaks]{detect_rpeaks()}}, and \code{\link[=artifact_agreement]{artifact_agreement()}} for artifact detection.
+}

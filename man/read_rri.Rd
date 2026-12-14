@@ -38,7 +38,9 @@ present; otherwise times are the cumulative sum of the intervals.}
 }
 \value{
 An \link{rri} object. The attribute \code{source} holds the file path and, when
-the file had date-time stamps, \code{start_time} holds the first one.
+the file had date-time stamps, \code{start_time} holds the first one. Columns
+named \code{phase}, \code{segment}, \code{regime} or \code{true_artifact} (as written by
+\code{\link[=simulate_protocol]{simulate_protocol()}}, \code{\link[=segment_rri]{segment_rri()}} or \code{\link[=detect_regimes]{detect_regimes()}}) are kept.
 }
 \description{
 Reads RR intervals from the export formats of chest straps, watches, ECG

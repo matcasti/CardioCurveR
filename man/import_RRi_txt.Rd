@@ -87,3 +87,6 @@ ggplot(sim_data, aes(time, RRi)) +
 
 
 }
+\seealso{
+\code{\link[=read_rri]{read_rri()}}, which reads more formats.
+}

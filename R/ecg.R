@@ -85,6 +85,7 @@ as_ecg <- function(x, fs = NULL, column = NULL, unit = "mV") {
 
 #' @export
 print.ecg <- function(x, ...) {
+  .check_dots(..., .fn = "print")
   fs <- attr(x, "fs")
   cat(sprintf("<ecg> %d samples at %s Hz (%s), %s\n", nrow(x), format(signif(fs, 4)),
               .fmt_duration(nrow(x) / fs), attr(x, "label") %||% "ecg"))
@@ -115,6 +116,8 @@ plot.ecg <- function(x, y, ...) plot_ecg(x, ...)
 #'
 #' @returns An `ecg` object (see [as_ecg()]) with the attribute `r_peaks`
 #'   (true R-peak times in seconds).
+#' @seealso [detect_rpeaks()], [rpeak_agreement()], [simulate_rri()].
+#'
 #' @examples
 #' e <- simulate_ecg(fs = 250, seed = 1)
 #' plot_ecg(e, to = 10)
@@ -320,6 +323,7 @@ detect_rpeaks <- function(x, fs = NULL, min_rr = 0.25, search_back = TRUE) {
 
 #' @export
 print.rpeaks <- function(x, ...) {
+  .check_dots(..., .fn = "print")
   rr <- diff(x$time)
   cat(sprintf("<rpeaks> %d R peaks at %s Hz, mean HR %s bpm%s\n", nrow(x),
               format(signif(attr(x, "fs"), 4)),
@@ -391,6 +395,8 @@ ecg_to_rri <- function(x, fs = NULL, ..., time_unit = c("s", "min")) {
 #'
 #' @returns A one-row data frame with `n_reference`, `n_detected`, `tp`, `fp`,
 #'   `fn`, `sensitivity`, `ppv`, `f1` and `mean_abs_error_ms`.
+#' @seealso [detect_rpeaks()], and [artifact_agreement()] for artifact detection.
+#'
 #' @examples
 #' e <- simulate_ecg(seed = 2, noise = 0.05)
 #' rpeak_agreement(detect_rpeaks(e), attr(e, "r_peaks"))
@@ -448,6 +454,8 @@ rpeak_agreement <- function(detected, reference, tolerance = 0.05) {
 #' @param tachogram Add the RR intervals below the ECG.
 #'
 #' @returns A `ggplot` object (a patchwork when `tachogram = TRUE`).
+#' @seealso [read_ecg()], [detect_rpeaks()], [ecg_to_rri()].
+#'
 #' @examples
 #' e <- simulate_ecg(seed = 1)
 #' plot_ecg(e, from = 5, to = 15)

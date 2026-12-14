@@ -15,7 +15,9 @@ segment_rri(x, breaks, labels = NULL)
 \item{from, to}{Start and end of the window, in the time unit of \code{x}.}
 
 \item{breaks}{Increasing numeric vector of phase boundaries (time unit of \code{x}),
-including the start of the first and the end of the last phase.}
+including the start of the first and the end of the last phase, or the
+result of \code{\link[=detect_regimes]{detect_regimes()}} to cut at the changes it found (the segments
+then keep their names, \code{S1}, \code{S2}, ...).}
 
 \item{labels}{Phase names, one fewer than \code{breaks}.}
 }
@@ -46,4 +48,7 @@ hrv_metrics(seg, domains = "time", by = "segment")[, c("segment", "mean_rr", "rm
 
 # Colour the phases on the plot
 plot(seg) + ggplot2::aes(colour = segment)
+}
+\seealso{
+\code{\link[=segment_rri]{segment_rri()}}, \code{\link[=resample_rri]{resample_rri()}}.
 }

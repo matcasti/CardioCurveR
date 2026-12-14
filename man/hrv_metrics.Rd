@@ -30,8 +30,9 @@ computed for each value, in order, and missing values of the column are
 left out. A group with too few beats for a metric gets \code{NA}.}
 }
 \value{
-A one-row data frame, or with \code{by} one row per group whose first
-column is named after \code{by}.
+A one-row data frame of class \code{rri_hrv}, or with \code{by} one row per
+group whose first column is named after \code{by}. It has a
+\link[=plot.rri_hrv]{plot()} method, and \code{\link[=methods_text]{methods_text()}} describes it.
 }
 \description{
 Binds the time-domain, frequency-domain and nonlinear metrics into one row,

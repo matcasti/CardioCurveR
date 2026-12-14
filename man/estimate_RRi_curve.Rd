@@ -57,6 +57,8 @@ An object of class \code{RRi_fit}, a list with:
 \item{vcov}{Sandwich (M-estimator) covariance of the parameters.}
 \item{settings}{Starting values, bounds, loss and \code{huber_delta}, reused
 by \code{\link[=boot_RRi_parameters]{boot_RRi_parameters()}}.}
+\item{diagnostics}{Character vector of problems found after the fit
+(empty when none); see Details.}
 }
 Methods: \code{print()}, \code{summary()}, \code{plot()}, \code{coef()}, \code{vcov()},
 \code{confint()}, \code{fitted()}, \code{residuals()}, \code{predict()} and \code{nobs()}; see
@@ -83,6 +85,14 @@ RRi(t) = \alpha + \frac{\beta}{1 + e^{\lambda (t - \tau)}} - \frac{c \cdot \beta
 \item{\eqn{\phi}}{Steepness of the recovery (1/time, negative).}
 \item{\eqn{\delta}}{Delay from the drop to the centre of the recovery.}
 }
+
+\strong{Checks after the fit.} The model expects a rest period, a drop and a
+recovery. When fewer than 5\% of the beats fall before \eqn{\tau}, or after
+\eqn{\tau + \delta}, the recording probably lacks the rest or the recovery,
+and the function warns. It also warns when a parameter ends at one of its
+bounds, which usually means that the bound, or the recording, does not fit
+the protocol. The same messages are kept in \verb{$diagnostics} and shown by
+\code{print()}.
 
 The gradient of the loss is computed analytically, so the optimizer does
 not rely on finite differences. The covariance is the exact asymptotic
@@ -122,4 +132,7 @@ characterizing RR interval fluctuations in exercise and recovery.
 
 Huber, P. J. (1964). Robust estimation of a location parameter. \emph{The Annals
 of Mathematical Statistics}, 35(1), 73-101. \doi{10.1214/aoms/1177703732}
+}
+\seealso{
+\code{\link[=boot_RRi_parameters]{boot_RRi_parameters()}}, \code{\link[=state_recovery]{state_recovery()}}, \code{\link[=compare_fits]{compare_fits()}}, and \code{\link[=fit_cohort]{fit_cohort()}} for many recordings.
 }

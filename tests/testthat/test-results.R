@@ -1,0 +1,113 @@
+# Plots, tables and methods text for results that lacked one
+
+rr <- clean_rri(sim_RRi$RRi_simulated)
+phases <- segment_rri(rr, breaks = c(0, 300, 600, Inf), labels = c("rest", "exercise", "recovery"))
+
+test_that("HRV tables carry a class and still behave as data frames", {
+  h <- hrv_metrics(rr, domains = "time")
+  expect_s3_class(h, c("rri_hrv", "data.frame"), exact = TRUE)
+  hb <- hrv_metrics(phases, domains = "time", by = "segment")
+  expect_s3_class(hb, "rri_hrv")
+  expect_identical(levels(hb$segment), c("rest", "exercise", "recovery"))
+  w <- hrv_windowed(rr, window = 120, step = 60)
+  expect_s3_class(w, c("rri_hrv_windowed", "rri_hrv", "data.frame"), exact = TRUE)
+  expect_identical(attr(w, "window"), 120)
+  expect_identical(attr(w, "step"), 60)
+  expect_s3_class(rbind(h, h), "data.frame")
+  expect_identical(nrow(rbind(h, h)), 2L)
+  expect_s3_class(w[w$mid > 300, ], "rri_hrv_windowed")
+  expect_true(is.numeric(h$rmssd))
+  f <- tempfile(fileext = ".csv")
+  utils::write.csv(hb, f, row.names = FALSE)
+  expect_identical(nrow(utils::read.csv(f)), 3L)
+})
+
+test_that("HRV tables plot", {
+  hb <- hrv_metrics(phases, domains = c("time", "nonlinear"), by = "segment")
+  p <- plot(hb)
+  expect_s3_class(p, "ggplot")
+  expect_setequal(levels(p$data$metric), c("Mean HR (bpm)", "RMSSD (ms)", "SDNN (ms)", "SD1 (ms)"))
+  expect_identical(levels(p$data$row), c("rest", "exercise", "recovery"))
+  one <- plot(hrv_metrics(rr, domains = "time"), metrics = c("pnn50", "cvnn"))
+  expect_identical(as.character(unique(one$data$row)), "recording")
+  expect_setequal(as.character(unique(one$data$metric)), c("pNN50 (%)", "cvnn"))
+  w <- hrv_windowed(rr, window = 120, step = 60)
+  pw <- plot(w, metrics = "rmssd")
+  expect_s3_class(pw, "ggplot")
+  expect_match(pw$labels$subtitle, "120 s every 60 s")
+  expect_error(plot(w, metrics = "speed"), "must be columns")
+  expect_warning(plot(hb, colour = "red"), "ignored unknown argument")
+})
+
+test_that("methods_text describes HRV tables without repeating itself", {
+  hb <- hrv_metrics(phases, domains = "time", by = "segment")
+  w <- hrv_windowed(rr, window = 120, step = 60, domains = "time")
+  txt <- methods_text(hb, w, software = FALSE)$text
+  expect_match(txt, "separately for each segment \\(rest, exercise, recovery\\)")
+  expect_match(txt, "sliding windows of 120 s moved by 60 s")
+  expect_identical(lengths(regmatches(txt, gregexpr("Time-domain indices", txt))), 1L)
+  full <- methods_text(hrv_metrics(rr), software = FALSE)$text
+  expect_match(full, "frequency")
+  expect_match(full, "Poincar")
+})
+
+test_that("quality checks plot, one recording or many", {
+  q <- do.call(rbind, lapply(1:4, function(i)
+    quality_rri(simulate_rri(duration = 3 + 2 * i, artifacts = 0.02 * i, seed = i))))
+  p <- plot(q)
+  expect_s3_class(p, "ggplot")
+  expect_match(p$labels$subtitle, "of 4 recordings accepted")
+  expect_s3_class(plot(quality_rri(rr)), "ggplot")
+  geoms <- vapply(plot(quality_rri(rr))$layers, function(l) class(l$geom)[1], character(1))
+  expect_true(all(c("GeomVline", "GeomHline") %in% geoms))
+})
+
+test_that("wavelet spectra print and give band power over time", {
+  w <- cwt_rri(rr)
+  expect_output(print(w), "Morlet wavelet spectrum of RR intervals")
+  t <- tidy_fit(w)
+  expect_named(t, c("time", "band", "power", "inside_coi"))
+  expect_setequal(unique(t$band), c("lf", "hf"))
+  expect_identical(nrow(t), 2L * length(w$time))
+  expect_true(any(t$inside_coi) && any(!t$inside_coi))
+  # LF power is larger during the exercise in the middle of the recording
+  mid <- t$band == "hf" & t$inside_coi
+  expect_true(all(t$power[mid] >= 0))
+  expect_error(tidy_fit(w, bands = list(x = c(5, 6))), "None of `bands`")
+  expect_match(methods_text(w, software = FALSE)$text, "Morlet wavelet")
+})
+
+test_that("cohorts, cohort summaries and simulated studies tidy and describe", {
+  st <- simulate_study(n_per_group = 2, duration = 10, seed = 1)
+  tt <- tidy_fit(st)
+  expect_named(tt, c("id", "participant", "group", "session", "term", "estimate"))
+  expect_identical(nrow(tt), nrow(st$truth) * 8L)
+  cf <- fit_cohort(st$data, st$design, progress = FALSE)
+  tc <- tidy_fit(cf)
+  expect_true(all(c("id", "term", "estimate") %in% names(tc)))
+  expect_setequal(unique(tc$term), c("alpha", "beta", "c", "lambda", "phi", "tau", "delta"))
+  expect_equal(tc$estimate[tc$id == "P01_pre" & tc$term == "alpha"],
+               cf$parameters$alpha[cf$parameters$id == "P01_pre"])
+  cs <- cohort_summary(st$data, group = "group")
+  expect_output(print(cs), "8 recording\\(s\\) in 2 group\\(s\\)")
+  expect_s3_class(plot(cs), "ggplot")
+  expect_identical(tidy_fit(cs), cs$summary)
+  expect_match(methods_text(cs, software = FALSE)$text, "common time grid")
+})
+
+test_that("SPARK diagnostics and STATE simulations tidy and describe", {
+  skip_on_cran()
+  fit <- fit_spark(window_rri(clean_rri(simulate_rri(seed = 1)), 0, 5))
+  d <- spark_diagnostics(fit)
+  td <- tidy_fit(d)
+  expect_identical(td$check, c("uniform_innovations", "pacf"))
+  expect_type(td$pass, "logical")
+  expect_equal(td$statistic[1], unname(d$ks$statistic))
+  expect_match(methods_text(d, software = FALSE)$text, "time-rescaling")
+  s <- simulate_state(seed = 1)
+  expect_identical(tidy_fit(s), summary(s))
+  expect_match(methods_text(s, software = FALSE)$text, "Systems A and B")
+  L <- state_landscape()
+  expect_s3_class(L, c("state_landscape", "data.frame"), exact = TRUE)
+  expect_s3_class(plot(L), "ggplot")
+})

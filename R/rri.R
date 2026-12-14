@@ -12,13 +12,21 @@
 #'   column is used.
 #' @param time Optional numeric vector of beat times, in `time_unit`. If `NULL`
 #'   (the default) times are the cumulative sum of the RR intervals. For a data
-#'   frame a column named `time` or `t` is used when present.
+#'   frame a column named `time` or `t` is used when present, or else one whose
+#'   name starts with `time`, `seconds` or `minutes` (such as `time_min` or
+#'   `Time (s)`).
 #' @param unit Unit of the values: `"auto"` (default), `"ms"`, `"s"` or
 #'   `"bpm"` (beat-to-beat heart rate, converted with \eqn{60000/HR}). With
-#'   `"auto"` a median below 10 is read as seconds, a median between 25 and
+#'   `"auto"` a unit written in the column name (`rr_ms`, `RR (s)`, `HR [bpm]`)
+#'   is used first; otherwise a median below 10 is read as seconds, a median between 25 and
 #'   250 as beat-to-beat heart rate (with a message) and anything else as
 #'   milliseconds. Intervals are always stored in milliseconds.
 #' @param time_unit Unit of the `time` column: `"s"` (default) or `"min"`.
+#'   When it is left out and times are given, the unit is read from the time
+#'   column's name (`time_min`, `t_ms`, `Time (s)`) or, failing that, from
+#'   how the span of the times compares with the sum of the intervals: times
+#'   in minutes are kept in minutes and times in milliseconds are converted to
+#'   seconds, with a message. Set it to skip the check.
 #' @param column Name of the RR column when `x` is a data frame.
 #'
 #' @returns An object of class `c("rri", "data.frame")` with columns:
@@ -45,6 +53,14 @@
 #' # From a data frame
 #' as_rri(sim_RRi, time = sim_RRi$time, time_unit = "min")
 #'
+#' # Units written in the column names are used
+#' d <- data.frame(time_min = c(0, 0.0133, 0.0268), `RR (s)` = c(0.80, 0.81, 0.79),
+#'                 check.names = FALSE)
+#' as_rri(d)
+#'
+#' # Times in minutes are recognised from their span
+#' as_rri(sim_RRi)
+#'
 #' # Name the column when it is not obvious
 #' d <- data.frame(beat = 1:4, ibi_ms = c(812, 798, 805, 820))
 #' as_rri(d, column = "ibi_ms")
@@ -54,19 +70,23 @@
 as_rri <- function(x, time = NULL, unit = c("auto", "ms", "s", "bpm"),
                    time_unit = c("s", "min"), column = NULL) {
   unit <- match.arg(unit)
+  tu_given <- !missing(time_unit)
   time_unit <- match.arg(time_unit)
   extra <- NULL
+  t_hint <- NULL
 
   if (is.data.frame(x)) {
     df <- as.data.frame(x)
     rr_col <- column %||% .detect_rr_column(df)
     if (!rr_col %in% names(df))
       stop(sprintf("Column `%s` not found in `x`.", rr_col), call. = FALSE)
-    if (is.null(time)) {
-      t_col <- intersect(c("time", "t"), names(df))
-      if (length(t_col)) time <- df[[t_col[1]]]
+    if (unit == "auto") unit <- .unit_from_name(rr_col) %||% "auto"
+    t_col <- .detect_time_column(df, rr_col)
+    if (is.null(time) && !is.null(t_col)) {
+      time <- df[[t_col]]
+      t_hint <- .time_unit_from_name(t_col)
     }
-    extra <- df[setdiff(names(df), c(rr_col, "time", "t"))]
+    extra <- df[setdiff(names(df), c(rr_col, t_col, "time", "t"))]
     x <- df[[rr_col]]
   }
 
@@ -86,11 +106,57 @@ as_rri <- function(x, time = NULL, unit = c("auto", "ms", "s", "bpm"),
     if (time_unit == "min") time <- time / 60
   } else {
     .check_numeric(time, "time", len = length(rr))
+    time <- as.numeric(time)
+    if (!tu_given) {
+      found <- t_hint %||% .guess_time_unit(time, rr)
+      if (identical(found, "ms")) time <- time / 1000
+      if (identical(found, "min")) time_unit <- "min"
+    }
   }
 
-  out <- data.frame(time = as.numeric(time), RRi = rr)
+  out <- data.frame(time = time, RRi = rr)
   if (!is.null(extra) && ncol(extra) > 0L) out <- cbind(out, extra)
   .new_rri(out, time_unit)
+}
+
+#' Time column of a data frame: `time`, `t`, or a name such as `time_min`,
+#' `Time (s)`, `t_ms`, `seconds` or `minutes`.
+#' @noRd
+.detect_time_column <- function(df, rr_col) {
+  nm <- setdiff(names(df), rr_col)
+  hit <- intersect(c("time", "t"), nm)
+  if (length(hit)) return(hit[1])
+  rx <- grepl("^\\s*(time|t|seconds|secs|minutes|mins|elapsed)([^a-z]|$)", nm, ignore.case = TRUE)
+  rx <- rx & vapply(df[nm], is.numeric, logical(1))
+  if (any(rx)) nm[rx][1] else NULL
+}
+
+#' Unit written in a time column header, if any.
+#' @noRd
+.time_unit_from_name <- function(name) {
+  n <- tolower(name)
+  if (grepl("(^|[^a-z])min(s|ute|utes)?([^a-z]|$)|minute", n)) return("min")
+  if (grepl("(\\[|\\(|_|\\s|^t)ms(\\]|\\)|$)|milli", n)) return("ms")
+  if (grepl("(\\[|\\(|_|\\s)(s|sec|secs|seconds)(\\]|\\)|$)|^sec", n)) return("s")
+  NULL
+}
+
+#' Guess whether beat times are in seconds, minutes or milliseconds by comparing
+#' their span with the sum of the RR intervals.
+#' @noRd
+.guess_time_unit <- function(time, rr) {
+  ok <- is.finite(time) & is.finite(rr)
+  if (sum(ok) < 10L || is.unsorted(time[ok])) return("s")
+  span <- diff(range(time[ok]))
+  total <- sum(rr[ok]) / 1000
+  if (!is.finite(span) || span <= 0 || total <= 0) return("s")
+  ratio <- span / total
+  unit <- if (ratio > 1 / 200 && ratio < 1 / 18) "min" else
+    if (ratio > 300 && ratio < 3500) "ms" else "s"
+  if (unit != "s")
+    message(sprintf("Beat times look like %s; set `time_unit` to override.",
+                    c(min = "minutes", ms = "milliseconds (converted to seconds)")[[unit]]))
+  unit
 }
 
 #' @rdname as_rri
@@ -131,7 +197,7 @@ is_rri <- function(x) inherits(x, "rri")
   rx <- grepl("^\\s*(rr|rri|ibi|nn|r-r|inter.?beat)([^a-z]|$)", names(df), ignore.case = TRUE)
   if (any(rx)) return(names(df)[rx][1])
   num <- names(df)[vapply(df, is.numeric, logical(1))]
-  num <- setdiff(num, c("time", "t"))
+  num <- setdiff(num, c("time", "t", .detect_time_column(df, "")))
   if (!length(num)) stop("No numeric RR column found in `x`.", call. = FALSE)
   num[length(num)]
 }
@@ -175,6 +241,7 @@ print.rri <- function(x, ...) {
 
 #' @export
 summary.rri <- function(object, ...) {
+  .check_dots(..., .fn = "summary")
   hrv_time(object)
 }
 

@@ -2,6 +2,52 @@
 
 ## New features
 
+* Teaching with simulated data: `simulate_protocol()` makes recordings of
+  classic experiments in phases (rest, active standing, paced breathing,
+  exercise, an incremental test, mental stress; `rri_protocols()`, or a
+  protocol of your own), with the truth attached. `add_artifacts()` plants
+  ectopic, missed and extra beats, marked in `true_artifact`, and
+  `artifact_agreement()` scores a detection against them. `simulate_study()`
+  makes a whole trial with between-participant variation and group effects
+  you set, ready for `fit_cohort()` and `compare_groups()`. Plots of
+  recordings shade their phases, `methods_text()` describes simulated data,
+  the command line gains `simulate --protocol` and `--artifacts`, the app
+  lists the teaching protocols, and the article "Teaching with simulated
+  data" has exercises with solutions.
+* Every result can be seen and reported: HRV tables (`hrv_metrics()`,
+  `hrv_windowed()`) and quality checks gain `plot()` methods; wavelet spectra,
+  cohort fits and summaries, SPARK diagnostics, STATE simulations and
+  simulated studies gain `print()`, `tidy_fit()` or `methods_text()` support
+  where they lacked it; `state_landscape()` gains a plot. A new style guide for
+  contributors, and tests that check it, hold every function to these rules:
+  help pages with values, examples and related functions; every export tested
+  and on the website; misspelled arguments caught by every method.
+
+* New look: the website uses a steel-blue theme that reads well in light and
+  dark mode, and the default plot colours (`cardio_colors()`) follow it: the
+  fitted curve is steel blue (`"#2E5C85"`) and its band a lighter tint.
+
+* Changes of regime: `detect_regimes()` finds where the RR intervals change
+  level or variability, without protocol times, with PELT (exact, about
+  linear time), binary segmentation, or a Markov-switching AR(1) hidden
+  Markov model whose states can recur (rest and recovery share a regime).
+  The penalty is corrected for the autocorrelation of RR intervals, so slow
+  drift is not taken for change (no false changes in 30 simulated series
+  without one), and segments have a minimum length in seconds. It comes with
+  `print()`, `summary()`, `plot()` and `tidy_fit()` methods, HRV per segment
+  or regime (`hrv_metrics(by = "regime")`), `segment_rri(breaks = )`, a
+  methods paragraph, a section in `cardio_report(regimes = )`, the command
+  `cardiocurver regimes` (and `plot --what regimes`, `report --regimes`), a
+  Regimes tab in the app and the article "Changes of regime".
+* Clearer results: `estimate_RRi_curve()` checks each fit and warns when the
+  recording lacks a rest or a recovery, or when a parameter ends at its
+  bound (also in `print()`, `summary()` and `fit$diagnostics`).
+  `state_recovery()` takes its windows from a dual-logistic fit when
+  `rest_end` and `challenge_end` are not given, and accepts a fitted model.
+  `as_rri()` and `read_rri()` recognise beat times in minutes or
+  milliseconds from the column name or their span. Misspelled arguments to
+  `plot()`, `summary()`, `tidy_fit()` and `state_recovery()` give a warning
+  that names the closest argument.
 * Realistic simulated data: `simulate_rri()` now generates the beats with the
   SPARK model (`engine = "spark"`, the default): an integrate-and-fire
   pacemaker driven by a vagal-like drive (resting vagal brake, its withdrawal

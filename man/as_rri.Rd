@@ -24,15 +24,23 @@ column is used.}
 
 \item{time}{Optional numeric vector of beat times, in \code{time_unit}. If \code{NULL}
 (the default) times are the cumulative sum of the RR intervals. For a data
-frame a column named \code{time} or \code{t} is used when present.}
+frame a column named \code{time} or \code{t} is used when present, or else one whose
+name starts with \code{time}, \code{seconds} or \code{minutes} (such as \code{time_min} or
+\code{Time (s)}).}
 
 \item{unit}{Unit of the values: \code{"auto"} (default), \code{"ms"}, \code{"s"} or
 \code{"bpm"} (beat-to-beat heart rate, converted with \eqn{60000/HR}). With
-\code{"auto"} a median below 10 is read as seconds, a median between 25 and
+\code{"auto"} a unit written in the column name (\code{rr_ms}, \code{RR (s)}, \code{HR [bpm]})
+is used first; otherwise a median below 10 is read as seconds, a median between 25 and
 250 as beat-to-beat heart rate (with a message) and anything else as
 milliseconds. Intervals are always stored in milliseconds.}
 
-\item{time_unit}{Unit of the \code{time} column: \code{"s"} (default) or \code{"min"}.}
+\item{time_unit}{Unit of the \code{time} column: \code{"s"} (default) or \code{"min"}.
+When it is left out and times are given, the unit is read from the time
+column's name (\code{time_min}, \code{t_ms}, \code{Time (s)}) or, failing that, from
+how the span of the times compares with the sum of the intervals: times
+in minutes are kept in minutes and times in milliseconds are converted to
+seconds, with a message. Set it to skip the check.}
 
 \item{column}{Name of the RR column when \code{x} is a data frame.}
 }
@@ -66,6 +74,14 @@ as_rri(c(75, 74, 76, 75), unit = "bpm")
 
 # From a data frame
 as_rri(sim_RRi, time = sim_RRi$time, time_unit = "min")
+
+# Units written in the column names are used
+d <- data.frame(time_min = c(0, 0.0133, 0.0268), `RR (s)` = c(0.80, 0.81, 0.79),
+                check.names = FALSE)
+as_rri(d)
+
+# Times in minutes are recognised from their span
+as_rri(sim_RRi)
 
 # Name the column when it is not obvious
 d <- data.frame(beat = 1:4, ibi_ms = c(812, 798, 805, 820))

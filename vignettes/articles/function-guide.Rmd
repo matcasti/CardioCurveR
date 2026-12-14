@@ -17,6 +17,9 @@ the last column to the article with worked examples.
 | look at the ECG and the detected peaks | [`plot_ecg()`](../reference/plot_ecg.html) | [From ECG to RR](ecg.html) |
 | check the detector against a reference | [`rpeak_agreement()`](../reference/rpeak_agreement.html), [`simulate_ecg()`](../reference/simulate_ecg.html) | [From ECG to RR](ecg.html) |
 | practise on realistic data with a known truth | [`simulate_rri()`](../reference/simulate_rri.html), [`simulate_ipfm()`](../reference/simulate_ipfm.html) | [Visual tour](visual-tour.html) |
+| simulate a classic experiment with known phases (standing, paced breathing, stress) | [`simulate_protocol()`](../reference/simulate_protocol.html), [`rri_protocols()`](../reference/rri_protocols.html) | [Teaching](teaching.html) |
+| plant artifacts and score a detector | [`add_artifacts()`](../reference/add_artifacts.html), [`artifact_agreement()`](../reference/artifact_agreement.html) | [Teaching](teaching.html) |
+| simulate a whole study with a known group effect | [`simulate_study()`](../reference/simulate_study.html) | [Teaching](teaching.html) |
 
 ## Check and clean
 
@@ -26,6 +29,7 @@ the last column to the article with worked examples.
 | remove artifacts and ectopic beats in one step | [`clean_rri()`](../reference/clean_rri.html) | [Data preparation](data-preparation.html) |
 | choose the detection and correction rules myself | [`detect_artifacts()`](../reference/detect_artifacts.html), [`correct_artifacts()`](../reference/correct_artifacts.html) | [Data preparation](data-preparation.html) |
 | cut rest, exercise and recovery phases | [`window_rri()`, `segment_rri()`](../reference/window_rri.html) | [Data preparation](data-preparation.html) |
+| find where the rhythm changes, without protocol times | [`detect_regimes()`](../reference/detect_regimes.html) | [Changes of regime](regimes.html) |
 | remove slow trends or resample evenly | [`detrend_rri()`](../reference/detrend_rri.html), [`resample_rri()`](../reference/resample_rri.html) | [HRV analysis](hrv-analysis.html) |
 
 ## Heart rate variability
@@ -34,7 +38,7 @@ the last column to the article with worked examples.
 |---|---|---|
 | all standard indices at once | [`hrv_metrics()`](../reference/hrv_metrics.html) | [HRV analysis](hrv-analysis.html) |
 | only time, frequency or nonlinear indices | [`hrv_time()`](../reference/hrv_time.html), [`hrv_frequency()`](../reference/hrv_frequency.html), [`hrv_nonlinear()`](../reference/hrv_nonlinear.html) | [HRV analysis](hrv-analysis.html) |
-| indices over sliding windows | [`hrv_windowed()`](../reference/hrv_windowed.html) | [HRV analysis](hrv-analysis.html) |
+| indices over sliding windows, and their plot | [`hrv_windowed()`](../reference/hrv_windowed.html), [`plot()`](../reference/plot.rri_hrv.html) | [HRV analysis](hrv-analysis.html) |
 | indices for each phase (rest, exercise, recovery) | [`hrv_metrics(by = "segment")`](../reference/hrv_metrics.html) | [FAQ](faq.html) |
 | a spectrum (Welch, Lomb-Scargle or autoregressive) | [`psd_rri()`](../reference/psd_rri.html), [`psd_ar()`](../reference/psd_ar.html) | [HRV analysis](hrv-analysis.html), [Classic models](classic-models.html) |
 | how the spectrum changes over time | [`cwt_rri()`](../reference/cwt_rri.html) | [HRV analysis](hrv-analysis.html) |

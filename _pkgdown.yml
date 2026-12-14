@@ -39,6 +39,8 @@ navbar:
         href: articles/classic-models.html
       - text: Comparing groups
         href: articles/group-comparisons.html
+      - text: Changes of regime
+        href: articles/regimes.html
       - text: -------
       - text: "Figures and reports"
       - text: Figures for publication
@@ -47,6 +49,12 @@ navbar:
         href: articles/reports.html
       - text: Interactive app
         href: articles/interactive-app.html
+      - text: -------
+      - text: "Teaching and development"
+      - text: Teaching with simulated data
+        href: articles/teaching.html
+      - text: Style guide for contributors
+        href: articles/style-guide.html
       - text: -------
       - text: "External"
       - text: Dual-logistic paper (Scientific Reports)
@@ -79,16 +87,18 @@ footer:
 template:
   bootstrap: 5
   bslib:
-    primary: "#3B4CC0"
-    secondary: "#7A7A8C"
-    info: "#0072B2"
-    warning: "#E69F00"
-    danger: "#D7301F"
-    link-color: "#3B4CC0"
-    navbar-bg: "#3B4CC0"
-    code-color: "#B5432C"
+    primary: "#2E5C85"
+    secondary: "#5E7183"
+    success: "#2F7D5B"
+    info: "#3D7BB0"
+    warning: "#B7791F"
+    danger: "#B0413E"
+    body-color: "#1E2A36"
+    link-color: "#2E5C85"
+    navbar-bg: "#1B3247"
+    code-color: "#24496B"
     border-radius: "0.5rem"
-    headings-font-weight: 600
+    headings-font-weight: 650
   light-switch: true
   opengraph:
     image:
@@ -131,6 +141,7 @@ reference:
     desc: "Duration, artifacts and gaps of each recording, against limits you set."
     contents:
       - quality_rri
+      - plot.rri_quality
   - title: "Prepare"
     desc: "Detect and correct artifacts, filter, detrend, resample and split recordings."
     contents:
@@ -150,6 +161,7 @@ reference:
       - hrv_frequency
       - hrv_nonlinear
       - hrv_windowed
+      - plot.rri_hrv
       - hrv_bands
       - psd_rri
       - cwt_rri
@@ -194,6 +206,11 @@ reference:
       - fit_pointprocess
       - pp_fit-methods
       - simulate_ipfm
+  - title: "Changes of regime"
+    desc: "Find where the heart rhythm changes and which stretches share a state: change-point search (PELT, binary segmentation) and a Markov-switching model."
+    contents:
+      - detect_regimes
+      - rri_regimes-methods
   - title: "Tables and model comparison"
     desc: "Parameters of any model in one format, tables for papers, and information criteria."
     contents:
@@ -228,8 +245,14 @@ reference:
       - plot.rri_cwt
       - plot_poincare
       - theme_cardio
-  - title: "Simulated data"
+  - title: "Simulated data and teaching"
+    desc: "Recordings and whole studies with a known truth: protocols with phases, planted artifacts to find, and group effects to recover."
     contents:
+      - simulate_protocol
+      - rri_protocols
+      - add_artifacts
+      - artifact_agreement
+      - simulate_study
       - simulate_rri
       - sim_RRi
       - sim_cohort

@@ -37,6 +37,8 @@
 #' \code{estimate_RRi_curve()} using the same loss and bounds as \code{fit}, started at the original estimates.
 #' The output has one row per bootstrap replicate.
 #'
+#' @seealso [estimate_RRi_curve()] for the fit, [tidy_fit()] and [fit_table()] for the intervals.
+#'
 #' @examples
 #' \donttest{
 #' library(CardioCurveR)
@@ -88,7 +90,7 @@ boot_RRi_parameters <- function(fit = NULL,
     args <- list(time = time, RRi = RRi, start_params = fit$parameters, method = fit$method,
                  n_starts = 1L)
     if (!is.null(s)) args <- c(args, s[c("lower_lim", "upper_lim", "loss", "huber_delta")])
-    est <- tryCatch(do.call(estimate_RRi_curve, args)$parameters,
+    est <- tryCatch(suppressWarnings(do.call(estimate_RRi_curve, args))$parameters,
                     error = function(e) stats::setNames(rep(NA_real_, 7L), .dl_names))
     as.list(est)
   }

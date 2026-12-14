@@ -2,11 +2,15 @@
 #'
 #' Tachogram of an [rri] object. Beats corrected by [correct_artifacts()] or
 #' [clean_rri()] are marked: the original value as a cross and the corrected
-#' value as a dot.
+#' value as a dot. When the recording has a `phase` column (from
+#' [simulate_protocol()]) or a `segment` column (from [segment_rri()]), the
+#' phases are shaded and named.
 #'
 #' @param x An `rri` object.
 #' @param y Plot RR intervals (`"rr"`, ms) or heart rate (`"hr"`, bpm).
-#' @param ... Unused.
+#' @param phases Shade and name the phases or segments when the recording has
+#'   them (default `TRUE`).
+#' @param ... Not used; a misspelled argument gives a warning.
 #'
 #' @returns A `ggplot` object, drawn when printed, so it can
 #'   be modified (see [theme_cardio()]).
@@ -15,14 +19,23 @@
 #' rr <- clean_rri(as_rri(sim_RRi, time_unit = "min"), max_artifacts = 1)
 #' plot(rr)
 #' plot(rr, y = "hr")
+#'
+#' # Phases of a simulated protocol, or segments cut by segment_rri()
+#' plot(simulate_protocol("orthostatic", seed = 1))
+#' plot(segment_rri(rr, breaks = c(-Inf, 5, 10, Inf),
+#'                  labels = c("rest", "exercise", "recovery")))
 #' @export
-plot.rri <- function(x, y = c("rr", "hr"), ...) {
+plot.rri <- function(x, y = c("rr", "hr"), phases = TRUE, ...) {
+  .check_dots(..., .fn = "plot")
   y <- match.arg(y)
+  .check_flag(phases, "phases")
   col <- cardio_colors()
   tr <- function(v) if (y == "hr") 60000 / v else v
   d <- data.frame(time = x$time, value = tr(x$RRi))
   unit <- attr(x, "time_unit") %||% "s"
-  p <- ggplot2::ggplot(d, ggplot2::aes(.data$time, .data$value)) +
+  p <- ggplot2::ggplot(d, ggplot2::aes(.data$time, .data$value))
+  if (phases) p <- p + .phase_layers(x)
+  p <- p +
     ggplot2::geom_line(colour = col[["signal"]], linewidth = 0.35) +
     ggplot2::labs(title = if (y == "hr") "Heart rate" else "RR intervals",
                   x = sprintf("Time (%s)", unit),
@@ -68,6 +81,7 @@ plot.rri <- function(x, y = c("rr", "hr"), ...) {
 #' plot(psd, log = TRUE)
 #' @export
 plot.rri_psd <- function(x, bands = hrv_bands(), log = FALSE, max_freq = NULL, ...) {
+  .check_dots(..., .fn = "plot")
   col <- cardio_colors(); d <- as.data.frame(x)
   if (is.null(max_freq)) max_freq <- if (length(bands)) 1.25 * max(unlist(bands)) else Inf
   d <- d[d$freq <= max_freq, , drop = FALSE]
@@ -123,6 +137,7 @@ plot.rri_psd <- function(x, bands = hrv_bands(), log = FALSE, max_freq = NULL, .
 #' plot(w)
 #' @export
 plot.rri_cwt <- function(x, bands = hrv_bands(), log = TRUE, ...) {
+  .check_dots(..., .fn = "plot")
   # Show the frequencies of the bands (if any); thin the time axis for drawing
   fr <- range(x$freq)
   if (length(bands)) fr <- c(max(fr[1], min(unlist(bands))), min(fr[2], max(unlist(bands))))
@@ -169,6 +184,8 @@ plot.rri_cwt <- function(x, bands = hrv_bands(), log = TRUE, ...) {
 #' @param x An `rri` object, data frame or numeric vector of RR intervals (ms).
 #' @param ellipse Draw the SD1/SD2 ellipse and its axes.
 #' @returns A `ggplot` object (drawn when printed).
+#' @seealso [hrv_nonlinear()].
+#'
 #' @examples
 #' plot_poincare(as_rri(sim_RRi, time_unit = "min"))
 #'
@@ -206,4 +223,31 @@ plot_poincare <- function(x, ellipse = TRUE) {
                             colour = c(col[["sympathetic"]], col[["vagal"]]), linewidth = 0.6)
   }
   .draw(p)
+}
+
+# Shaded, named phases for plot.rri(): runs of the `phase` or `segment` column.
+.phase_layers <- function(x) {
+  lab <- if (!is.null(x$phase)) x$phase else x$segment
+  if (is.null(lab) || length(lab) != nrow(x)) return(list())
+  lab <- as.character(lab)
+  ok <- !is.na(lab)
+  if (!any(ok)) return(list())
+  r <- rle(lab)
+  if (length(r$values) < 2L || length(r$values) > 30L) return(list())
+  end_i <- cumsum(r$lengths); start_i <- end_i - r$lengths + 1L
+  tt <- x$time
+  bounds <- c(tt[start_i], tt[length(tt)])
+  rs <- data.frame(xmin = bounds[-length(bounds)], xmax = bounds[-1], label = r$values,
+                   shade = seq_along(r$values) %% 2L == 1L)
+  rs <- rs[!is.na(rs$label), , drop = FALSE]
+  list(
+    ggplot2::geom_rect(data = rs[rs$shade, , drop = FALSE],
+                       ggplot2::aes(xmin = .data$xmin, xmax = .data$xmax, ymin = -Inf, ymax = Inf),
+                       inherit.aes = FALSE, fill = "grey50", alpha = 0.08),
+    ggplot2::geom_vline(xintercept = rs$xmin[-1], linetype = "dashed", colour = "grey55",
+                        linewidth = 0.3),
+    ggplot2::geom_text(data = rs, ggplot2::aes(x = (.data$xmin + .data$xmax) / 2, y = Inf,
+                                               label = .data$label),
+                       inherit.aes = FALSE, vjust = 1.4, size = 3.2, colour = "grey30")
+  )
 }

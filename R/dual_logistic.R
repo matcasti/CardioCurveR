@@ -52,6 +52,8 @@
 #' characterizing RR interval fluctuations in exercise and recovery.
 #' *Scientific Reports*, 15, 8628. \doi{10.1038/s41598-025-93654-6}
 #'
+#' @seealso [estimate_RRi_curve()] to fit it, [dual_logistic_features()] for derived features.
+#'
 #' @examples
 #' # Define example parameters based on Castillo-Aguilar et al. (2025)
 #' params <- list(alpha = 1000, beta = -380, lambda = -3, tau = 6,

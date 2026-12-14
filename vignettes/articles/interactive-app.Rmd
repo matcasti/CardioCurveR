@@ -60,9 +60,11 @@ patchwork::wrap_plots(plot(psd_rri(rr[rr$time < 5, ])), plot_poincare(rr), width
 Choose **Upload a file** and pick any file that `read_rri()` reads: text and
 CSV exports from Polar, Garmin, Suunto, Kubios or Elite HRV, Excel files,
 Garmin `.fit` files, or an ECG in EDF or BDF. For an ECG saved as text, tick
-**an ECG** and give the sampling rate if the file has no time column. Three
-examples are ready to try: a simulated exercise test, a Garmin file and an
-ECG.
+**an ECG** and give the sampling rate if the file has no time column. Examples
+are ready to try: a simulated exercise test, a Garmin file, an ECG, and five
+teaching protocols (rest, active standing, paced breathing, an incremental
+test and mental stress) whose phases are shaded in the plots, for classes
+without a single file to prepare.
 
 You can also open the app with a recording you already have in R:
 

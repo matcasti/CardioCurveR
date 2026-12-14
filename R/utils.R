@@ -84,3 +84,24 @@
   df[num] <- lapply(df[num], round, digits = digits)
   df
 }
+
+#' Warn about named arguments that fall into an unused `...`, with a
+#' suggestion when one is close to a real argument (`conf.level` ->
+#' `conf_level`). Call it as `.check_dots(..., .fn = "name")` from the function
+#' whose arguments should be checked.
+#' @noRd
+.check_dots <- function(..., .fn) {
+  nm <- names(substitute(list(...)))[-1]
+  nm <- nm[!is.na(nm) & nzchar(nm)]
+  if (!length(nm)) return(invisible(NULL))
+  allowed <- setdiff(names(formals(sys.function(sys.parent()))), "...")
+  parts <- vapply(nm, function(a) {
+    d <- if (length(allowed)) utils::adist(a, allowed, ignore.case = TRUE)[1, ] else Inf
+    if (min(d) <= max(2, nchar(a) %/% 3))
+      sprintf("`%s` (did you mean `%s`?)", a, allowed[which.min(d)])
+    else sprintf("`%s`", a)
+  }, character(1))
+  warning(sprintf("`%s()` ignored unknown argument(s): %s.", .fn, paste(parts, collapse = ", ")),
+          call. = FALSE)
+  invisible(NULL)
+}

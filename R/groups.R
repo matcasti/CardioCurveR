@@ -136,6 +136,7 @@ fit_cohort <- function(x, design = NULL, model = "dual-logistic", ..., id = "id"
 
 #' @export
 print.cohort_fit <- function(x, ...) {
+  .check_dots(..., .fn = "print")
   n <- nrow(x$status); k <- sum(x$status$status == "ok")
   cat(sprintf("<cohort_fit> %s model on %d recording%s (%d fitted%s)\n", x$model, n,
               if (n == 1L) "" else "s", k, if (k < n) sprintf(", %d failed", n - k) else ""))
@@ -274,6 +275,10 @@ compare_groups <- function(x, formula = ~ group, random = NULL, parameters = NUL
   if (!is.data.frame(d)) stop("`x` must be a cohort_fit or a data frame.", call. = FALSE)
   if (!inherits(formula, "formula") || length(formula) != 2L)
     stop("`formula` must be one-sided, like `~ group`.", call. = FALSE)
+  if (inherits(formula, "formula") && any(grepl("|", deparse(formula), fixed = TRUE)))
+    stop(paste("Random effects go in `random`, not in the formula: e.g.",
+               "compare_groups(x, ~ group * session, random = ~ 1 | participant)."),
+         call. = FALSE)
   if (!is.null(random) && !inherits(random, "formula"))
     stop("`random` must be NULL or a formula such as `~ 1 | participant`.", call. = FALSE)
   .check_scalar(conf_level, "conf_level", 0, 1, lower_open = TRUE, upper_open = TRUE)
@@ -334,6 +339,7 @@ compare_groups <- function(x, formula = ~ group, random = NULL, parameters = NUL
 
 #' @export
 print.group_comparison <- function(x, ...) {
+  .check_dots(..., .fn = "print")
   f <- paste(deparse(attr(x, "formula")), collapse = "")
   r <- attr(x, "random")
   cat(sprintf("<group_comparison> %s: value %s%s\n",
@@ -358,6 +364,7 @@ print.group_comparison <- function(x, ...) {
 #' @rdname compare_groups
 #' @export
 plot.group_comparison <- function(x, y, ..., intercept = FALSE) {
+  .check_dots(..., .fn = "plot")
   d <- as.data.frame(unclass(x), stringsAsFactors = FALSE)
   if (!intercept) d <- d[d$term != "(Intercept)", , drop = FALSE]
   if (!nrow(d)) stop("Nothing to draw: the model has intercepts only.", call. = FALSE)
@@ -536,6 +543,7 @@ fit_mixed_curve <- function(x, design = NULL, fixed = ~ 1,
 #' @param conf_level Confidence level.
 #' @export
 tidy_fit.mixed_curve <- function(x, conf_level = 0.95, ...) {
+  .check_dots(..., .fn = "tidy_fit")
   tt <- summary(x$model)$tTable
   df <- max(x$n_clusters - x$k, 1)
   est <- tt[, "Value"]; se <- tt[, "Std.Error"]
@@ -582,6 +590,7 @@ predict.mixed_curve <- function(object, newdata = NULL, level = 0, ...) {
 
 #' @export
 print.mixed_curve <- function(x, ...) {
+  .check_dots(..., .fn = "print")
   f <- paste(deparse(x$fixed), collapse = "")
   cat(sprintf("<mixed_curve> dual-logistic mixed model, %d %s%s\n", x$n_clusters,
               if (identical(x$cluster, x$id)) "recordings" else paste0(x$cluster, "s"),
@@ -603,6 +612,7 @@ print.mixed_curve <- function(x, ...) {
 #' @param points Draw the binned data of each recording.
 #' @export
 plot.mixed_curve <- function(x, y, ..., points = TRUE) {
+  .check_dots(..., .fn = "plot")
   d <- x$data
   vars <- all.vars(x$fixed)
   combos <- if (length(vars)) unique(d[vars]) else data.frame(.all = 1)

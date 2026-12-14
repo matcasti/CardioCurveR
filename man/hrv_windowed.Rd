@@ -21,9 +21,10 @@ that span a missing beat are not used.}
 \item{...}{Further arguments passed to \code{\link[=hrv_metrics]{hrv_metrics()}}.}
 }
 \value{
-A data frame with one row per window: \code{start}, \code{end} and \code{mid} (in
-the time unit of \code{x}), followed by the metrics. Windows where a metric
-cannot be computed get \code{NA}.
+A data frame of class \code{rri_hrv_windowed} with one row per window:
+\code{start}, \code{end} and \code{mid} (in the time unit of \code{x}), followed by the
+metrics. Windows where a metric cannot be computed get \code{NA}. It has a
+\link[=plot.rri_hrv]{plot()} method, and \code{\link[=methods_text]{methods_text()}} describes it.
 }
 \description{
 Computes HRV metrics in sliding time windows, to follow how variability
@@ -35,11 +36,12 @@ w <- hrv_windowed(rr, window = 60, step = 30, domains = "time")
 head(w[, c("mid", "rmssd", "sdnn")])
 
 # Plot RMSSD across rest, exercise and recovery
-library(ggplot2)
-ggplot(w, aes(mid, rmssd)) + geom_line() +
-  labs(x = "Time (min)", y = "RMSSD (ms)") + theme_cardio()
+plot(w, metrics = c("mean_hr", "rmssd"))
 
 # Two-minute windows with the frequency domain
 w2 <- hrv_windowed(clean_rri(rr), window = 120, step = 60, domains = "frequency")
 head(w2[, c("mid", "lf_nu", "hf_nu")])
+}
+\seealso{
+\code{\link[=hrv_metrics]{hrv_metrics()}}, \code{\link[=plot.rri_hrv]{plot.rri_hrv()}}, and \code{\link[=detect_regimes]{detect_regimes()}} to find the phases from the data.
 }

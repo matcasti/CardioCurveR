@@ -57,3 +57,6 @@ ctl <- spark_control(maxit = 200)
 fit <- fit_spark(simulate_spark(120, seed = 1), control = ctl)
 fit
 }
+\seealso{
+\code{\link[=fit_spark]{fit_spark()}}, \code{\link[=spark_priors]{spark_priors()}}.
+}

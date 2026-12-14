@@ -183,6 +183,7 @@ fit_pointprocess <- function(x, order = 8, window = NULL, step = 5, burn_in = or
 
 #' @export
 print.pp_fit <- function(x, digits = 3, ...) {
+  .check_dots(..., .fn = "print")
   i <- x$instant
   cat(sprintf("Inverse Gaussian point-process model (order %d, %s)\n", x$order,
               if (is.null(x$window)) "whole record" else sprintf("%g s windows", x$window)))
@@ -221,6 +222,7 @@ coef.pp_fit <- function(object, ...) object$coefficients
 #' @rdname pp_fit-methods
 #' @export
 summary.pp_fit <- function(object, ...) {
+  .check_dots(..., .fn = "summary")
   est <- object$coefficients; se <- object$std_error[names(est)]
   data.frame(term = names(est), estimate = unname(est), std_error = unname(se),
              conf_low = unname(est - 1.96 * se), conf_high = unname(est + 1.96 * se))
@@ -240,6 +242,7 @@ nobs.pp_fit <- function(object, ...) object$nobs
 #' @rdname pp_fit-methods
 #' @export
 plot.pp_fit <- function(x, which = c("rr", "hr", "ks"), ...) {
+  .check_dots(..., .fn = "plot")
   which <- match.arg(which, several.ok = TRUE)
   col <- cardio_colors(); d <- x$instant
   xlab <- sprintf("Time (%s)", x$time_unit)

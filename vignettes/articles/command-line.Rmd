@@ -71,6 +71,23 @@ cardiocurver simulate --model ipfm --duration 300 --seed 1 --out rest.csv
 cardiocurver simulate --seed 2 --out exercise.csv
 ```
 
+A teaching protocol gives a recording in phases, and `--artifacts` plants
+errors that are marked in a `true_artifact` column, so students can check
+their cleaning:
+
+```{r}
+cardiocurver("simulate", "--protocol", "orthostatic", "--artifacts", "0.02", "--seed", "3",
+             "--out", "standing.csv", "--quiet")
+head(read.csv("standing.csv"), 3)
+```
+
+```bash
+cardiocurver simulate --protocol orthostatic --artifacts 0.02 --seed 3 --out standing.csv
+```
+
+The protocols are `rest`, `orthostatic`, `paced_breathing`, `exercise`,
+`incremental` and `mental_stress`; see [Teaching with simulated data](teaching.html).
+
 ### What is in each file
 
 ```{r}
@@ -111,6 +128,24 @@ cardiocurver hrv exercise.csv --window 60 --step 30 --out hrv_windows.csv
 ```{r}
 cardiocurver("fit", "exercise.csv", "--model", "dual-logistic", "--digits", "4", "--quiet")
 cardiocurver("fit", "rest.csv", "--model", "ar", "--digits", "3", "--quiet")
+```
+
+### Changes of regime
+
+`regimes` finds where the rhythm changes and writes one row per segment,
+with its regime, start, end, beats, mean RR and RMSSD (see
+[Changes of regime](regimes.html)). `--method` is `pelt` (default), `binseg`
+or `hmm`; `--min-length` is the shortest segment in seconds and
+`--n-regimes` groups the segments.
+
+```{r}
+cardiocurver("regimes", "exercise.csv", "--method", "hmm", "--digits", "1", "--quiet")
+```
+
+```bash
+cardiocurver regimes data/ --recursive --method hmm --n-regimes 3 --out regimes.csv
+cardiocurver plot exercise.csv --what regimes --out regimes.png
+cardiocurver report exercise.csv --regimes hmm --out exercise_report.html
 ```
 
 ### From an ECG

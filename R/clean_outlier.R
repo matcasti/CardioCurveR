@@ -29,6 +29,8 @@
 #'
 #' @returns A \code{numeric} vector containing the cleaned RRi signal.
 #'
+#' @seealso [clean_rri()] for the whole cleaning step, [detect_artifacts()].
+#'
 #' @examples
 #'
 #' # Simulate an RRi signal with dynamic behavior and ectopic beats:

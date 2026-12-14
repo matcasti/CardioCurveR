@@ -84,6 +84,7 @@ quality_rri <- function(x, min_duration = 300, max_artifacts = 0.05, max_gap = 3
 
 #' @export
 print.rri_quality <- function(x, ...) {
+  .check_dots(..., .fn = "print")
   lim <- attr(x, "limits")
   if (nrow(x) != 1L || is.null(lim)) {
     print(structure(x, class = "data.frame"))

@@ -29,3 +29,6 @@ str(state_params())
 # Exact quantities (recovery rate, critical forcing, mean escape time)
 state_exact(state_params(a = 0.5))
 }
+\seealso{
+\code{\link[=simulate_state]{simulate_state()}}, \code{\link[=state_recovery]{state_recovery()}}.
+}

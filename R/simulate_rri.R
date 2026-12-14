@@ -185,7 +185,8 @@ simulate_rri <- function(duration = 20,
                              method = "recursive", init = stats::rnorm(1)))
   }
   # Breathing whose rate drifts slowly, as in a real recording.
-  bf <- pmax(resp_freq * (1 + 0.1 * ou(1 / 20)), 0.05)
+  rf <- if (is.function(resp_freq)) resp_freq(tm) else resp_freq
+  bf <- pmax(rf * (1 + (sp$resp_drift %||% 0.1) * ou(1 / 20)), 0.05)
   rsa <- sqrt(2) * sin(2 * pi * cumsum(bf) * h + stats::runif(1, 0, 2 * pi))
   # Slower rhythm around lf_freq: an AR(2) resonance on a 4 Hz grid.
   g <- seq(0, max(ts) + 1, by = 0.25)

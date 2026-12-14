@@ -25,6 +25,8 @@
 #' @returns `theme_cardio()` returns a `ggplot2` theme; `cardio_colors()` returns
 #'   a named character vector of colours.
 #'
+#' @seealso [cardio_colors()].
+#'
 #' @examples
 #' library(ggplot2)
 #' ggplot(sim_RRi, aes(time, RRi_simulated)) +
@@ -54,7 +56,7 @@ theme_cardio <- function(base_size = 11, base_family = "") {
 #' @rdname theme_cardio
 #' @export
 cardio_colors <- function() {
-  col <- c(signal = "#7A7A8C", fit = "#3B4CC0", band = "#9FA8E8", artifact = "#D7301F",
+  col <- c(signal = "#7A7A8C", fit = "#2E5C85", band = "#9DBDDB", artifact = "#D7301F",
     vlf = "#B8B8C8", lf = "#E69F00", hf = "#0072B2", vagal = "#0072B2",
     sympathetic = "#D55E00", neutral = "grey40")
   user <- getOption("CardioCurveR.colors")

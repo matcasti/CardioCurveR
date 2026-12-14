@@ -4,6 +4,7 @@
 \alias{state_recovery}
 \alias{state_recovery.default}
 \alias{state_recovery.data.frame}
+\alias{state_recovery.RRi_fit}
 \alias{state_recovery.spark_fit}
 \alias{plot.state_recovery}
 \title{STATE recovery descriptors}
@@ -33,6 +34,17 @@ state_recovery(x, ...)
   ...
 )
 
+\method{state_recovery}{RRi_fit}(
+  x,
+  rest_end,
+  challenge_end,
+  horizon = NULL,
+  tau = 5,
+  q = 0.999,
+  delta = NULL,
+  ...
+)
+
 \method{state_recovery}{spark_fit}(
   x,
   rest_end,
@@ -48,14 +60,17 @@ state_recovery(x, ...)
 }
 \arguments{
 \item{x}{An \code{rri} object, a data frame with time and RR columns, a numeric
-vector of values (with \code{time}), or a \code{spark_fit}. For a \code{spark_fit} the
+vector of values (with \code{time}), an \code{RRi_fit} from \code{\link[=estimate_RRi_curve]{estimate_RRi_curve()}},
+or a \code{spark_fit}. For a \code{spark_fit} the
 signal is the distance of the reconstructed state from the origin,
 \eqn{\sqrt{x_p^2 + x_s^2}}.}
 
-\item{...}{Unused.}
+\item{...}{Not used; a misspelled argument gives a warning.}
 
 \item{rest_end, challenge_end}{End of the resting segment and of the
-challenge, in seconds.}
+challenge, in seconds. When both are left out for an RR series (or given
+an \code{RRi_fit}), they are taken from the dual-logistic fit as \eqn{\tau}
+and \eqn{\tau + \delta}, with a message saying so.}
 
 \item{horizon}{Length of the recovery window after \code{challenge_end}, in
 seconds. Defaults to the rest of the recording.}
@@ -96,9 +111,15 @@ rr <- 800 + rnorm(length(t), 0, 20) +
   ifelse(t >= 300 & t <= 420, -250, ifelse(t > 420, -250 * exp(-(t - 420) / 10), 0))
 state_recovery(rr, time = t, rest_end = 300, challenge_end = 420, horizon = 120)
 
+# Without the windows, they come from the dual-logistic fit
+state_recovery(as_rri(sim_RRi, time_unit = "min"))
+
 }
 \references{
 Castillo-Aguilar, M., Mabe-Castro, D., & Núñez-Espinosa, C. (2026). A
 systems theory of cardiac-autonomic trajectories and equilibria. \emph{bioRxiv}
 (preprint). \doi{10.64898/2026.11.02.763675}
+}
+\seealso{
+\code{\link[=estimate_RRi_curve]{estimate_RRi_curve()}}, \code{\link[=simulate_state]{simulate_state()}}, \code{\link[=state_params]{state_params()}}.
 }

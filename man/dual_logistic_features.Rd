@@ -49,3 +49,6 @@ dual_logistic_features(coef(fit))
 p2 <- replace(p, c("beta", "phi"), c(-400, -0.5))
 rbind(p1 = dual_logistic_features(p), p2 = dual_logistic_features(p2))
 }
+\seealso{
+\code{\link[=dual_logistic]{dual_logistic()}}, \code{\link[=estimate_RRi_curve]{estimate_RRi_curve()}}.
+}

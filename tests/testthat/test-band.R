@@ -34,7 +34,7 @@ test_that("fit_band reuses an RRi_fit and warns on short recordings", {
   dl <- estimate_RRi_curve(as_rri(sim_RRi, time_unit = "min"))
   f <- suppressWarnings(fit_band(dl))
   expect_equal(f$data$time, dl$data$time)
-  expect_error(fit_band(as_rri(rep(800, 20))), "50")
+  expect_error(suppressWarnings(fit_band(as_rri(rep(800, 20)))), "50")
   expect_warning(fit_band(dl, bands = hrv_bands(vlf = c(0.001, 0.04))), "cone of influence")
 })
 
@@ -55,5 +55,6 @@ test_that("BAND band shares are proper shares and warn when extrapolated", {
   expect_equal(unname(rowSums(sh)), rep(1, nrow(sh)), tolerance = 1e-10)
   expect_true(all(unlist(b$coupling[c("base", "pert")]) > -0.05))
   short <- window_rri(rr, 4.5, 9)
-  expect_warning(fit_band(short, bands = hrv_bands()), "extrapolated|cone of influence")
+  expect_warning(expect_warning(fit_band(short, bands = hrv_bands()), "extrapolated|cone of influence"),
+                 "may not be reliable")
 })

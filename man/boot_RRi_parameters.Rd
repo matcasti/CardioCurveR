@@ -83,3 +83,6 @@ print(boot_fit)
 }
 
 }
+\seealso{
+\code{\link[=estimate_RRi_curve]{estimate_RRi_curve()}} for the fit, \code{\link[=tidy_fit]{tidy_fit()}} and \code{\link[=fit_table]{fit_table()}} for the intervals.
+}

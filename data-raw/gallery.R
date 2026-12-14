@@ -29,3 +29,6 @@ cf <- fit_cohort(recs, design, progress = FALSE)
 save(plot(cf, group = "group"), "groups")
 save(plot(compare_groups(cf, ~ group, parameters = c("alpha", "beta", "phi", "tau"))) +
        ggplot2::labs(subtitle = "Training minus control, 95% CI"), "forest")
+
+reg <- detect_regimes(clean_rri(as_rri(sim_RRi, time_unit = "min")), method = "hmm", n_regimes = 3)
+save(plot(reg) + ggplot2::labs(subtitle = "Three regimes found without protocol times"), "regimes")

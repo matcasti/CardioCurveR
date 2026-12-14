@@ -186,6 +186,7 @@ fit_hrr <- function(x, end = NULL, window = 300, t30 = c(0, 30)) {
 
 #' @export
 print.hrr_fit <- function(x, digits = 3, ...) {
+  .check_dots(..., .fn = "print")
   i <- x$indices
   cat("Heart rate recovery\n")
   cat(sprintf("  End of exercise : %g %s, heart rate %.1f bpm\n", round(x$end, 3),
@@ -218,6 +219,7 @@ NULL
 #' @rdname hrr_fit-methods
 #' @export
 summary.hrr_fit <- function(object, ...) {
+  .check_dots(..., .fn = "summary")
   out <- object$parameters
   out$z_value <- out$estimate / out$std_error
   out
@@ -240,6 +242,7 @@ predict.hrr_fit <- function(object, newdata = NULL, ...) {
 #' @rdname hrr_fit-methods
 #' @export
 plot.hrr_fit <- function(x, which = c("fit", "t30"), ...) {
+  .check_dots(..., .fn = "plot")
   which <- match.arg(which, several.ok = TRUE)
   col <- cardio_colors(); d <- x$data; i <- x$indices
   p_fit <- p_t30 <- NULL

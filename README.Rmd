@@ -34,6 +34,7 @@ interactive app.
 | ECG | R peaks of a raw ECG (Pan-Tompkins) from EDF, BDF or text, checked by eye and against a reference | `read_ecg()`, `detect_rpeaks()`, `plot_ecg()`, `ecg_to_rri()` |
 | Prepare | Artifact detection and correction, filtering, detrending, resampling, phases | `clean_rri()`, `filter_signal()`, `detrend_rri()`, `segment_rri()` |
 | Describe | Time, frequency (Welch, Lomb-Scargle, wavelet) and nonlinear HRV, in windows | `hrv_metrics()`, `psd_rri()`, `cwt_rri()`, `hrv_windowed()` |
+| Find regimes | Where the rhythm changes, without protocol times, and which stretches share a state (PELT, hidden Markov model) | `detect_regimes()` |
 | Model | Dual-logistic curve, BAND, SPARK and STATE | `estimate_RRi_curve()`, `fit_band()`, `fit_spark()`, `state_recovery()` |
 | Classic models | Heart rate recovery, autoregressive spectra, IPFM, point process | `fit_hrr()`, `psd_ar()`, `simulate_ipfm()`, `fit_pointprocess()` |
 | Check | Duration, artifacts and gaps of each recording, pass or fail | `quality_rri()` |
@@ -41,6 +42,7 @@ interactive app.
 | Compare groups | Every participant fitted, parameters compared with linear or mixed models, or one nonlinear mixed model for the whole study | `fit_cohort()`, `compare_groups()`, `fit_mixed_curve()` |
 | Point and click | Load, clean, explore and download results and reports without code | `cardio_app()` |
 | Scale up | Whole folders in mixed formats, in parallel, without stopping on broken files, from R or the terminal | `rri_batch()`, `cardio_cli()` |
+| Teach | Classic experiments with known phases, planted artifacts to find, whole studies with a known effect, and exercises | `simulate_protocol()`, `add_artifacts()`, `simulate_study()` |
 
 ## Installation
 

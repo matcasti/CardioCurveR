@@ -264,6 +264,8 @@ correct_artifacts <- function(x, flags = NULL,
 #'
 #' @returns An [rri] object with an `artifact` column.
 #'
+#' @seealso [detect_artifacts()], [correct_artifacts()], [quality_rri()], and [add_artifacts()] to practise on known errors.
+#'
 #' @examples
 #' clean <- clean_rri(sim_RRi$RRi_simulated)
 #' attr(clean, "cleaning")

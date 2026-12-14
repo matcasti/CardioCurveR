@@ -8,6 +8,7 @@ cardio_report(
   x,
   file,
   model = c("none", "dual-logistic", "hrr"),
+  regimes = c("none", "pelt", "binseg", "hmm"),
   clean = TRUE,
   clean_args = list(),
   title = NULL,
@@ -25,6 +26,10 @@ nothing is written unless you name a file.}
 
 \item{model}{Model to fit and report: \code{"none"} (default), \code{"dual-logistic"}
 (\code{\link[=estimate_RRi_curve]{estimate_RRi_curve()}}) or \code{"hrr"} (\code{\link[=fit_hrr]{fit_hrr()}}).}
+
+\item{regimes}{Add a section on changes of regime found by
+\code{\link[=detect_regimes]{detect_regimes()}} with this method: \code{"none"} (default), \code{"pelt"},
+\code{"binseg"} or \code{"hmm"}.}
 
 \item{clean}{Clean the recording with \code{\link[=clean_rri]{clean_rri()}} first (default \code{TRUE}).}
 
@@ -46,7 +51,8 @@ The path of the report, invisibly.
 Produces a single, self-contained HTML file that documents a recording from
 raw data to results: where the data came from, the quality checks, the
 cleaning, the tachogram, HRV indices, the spectrum and Poincaré plot, an
-optional model fit with its parameter table, a draft methods paragraph with
+optional model fit with its parameter table, optional changes of regime
+(\code{\link[=detect_regimes]{detect_regimes()}}), a draft methods paragraph with
 references, and the R and package versions used. Send it to a colleague,
 attach it to a lab notebook or keep one per participant.
 }
@@ -61,7 +67,8 @@ the report.
 if (rmarkdown::pandoc_available()) {
   rr <- simulate_rri(seed = 1)
   out <- cardio_report(rr, file = file.path(tempdir(), "report.html"),
-                       model = "dual-logistic", title = "Participant 01")
+                       model = "dual-logistic", regimes = "hmm",
+                       title = "Participant 01")
   file.exists(out)
 }
 }

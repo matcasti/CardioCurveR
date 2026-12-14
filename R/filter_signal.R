@@ -37,6 +37,8 @@
 #' characterizing RR interval fluctuations in exercise and recovery.
 #' *Scientific Reports*, 15, 8628. \doi{10.1038/s41598-025-93654-6}
 #'
+#' @seealso [detect_rpeaks()], [detrend_rri()].
+#'
 #' @examples
 #'
 #' # Example: Simulate a noisy RRi signal

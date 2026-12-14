@@ -27,6 +27,8 @@
 #' detrending method with application to HRV analysis. *IEEE Transactions on
 #' Biomedical Engineering*, 49(2), 172-175. \doi{10.1109/10.979357}
 #'
+#' @seealso [resample_rri()], [filter_signal()], [psd_rri()].
+#'
 #' @examples
 #' rr <- clean_rri(sim_RRi$RRi_simulated)
 #' dt <- detrend_rri(rr, lambda = 500)
@@ -90,6 +92,8 @@ detrend_rri <- function(x, method = c("smoothness_priors", "polynomial", "loess"
 #' @returns A data frame with columns `time` (seconds, evenly spaced) and `RRi`
 #'   (ms). The attribute `"fs"` stores the sampling rate.
 #'
+#' @seealso [detrend_rri()], [psd_rri()], [cwt_rri()].
+#'
 #' @examples
 #' rs <- resample_rri(clean_rri(sim_RRi$RRi_simulated), fs = 4)
 #' head(rs)
@@ -132,12 +136,16 @@ resample_rri <- function(x, fs = 4, method = c("spline", "linear")) {
 #' @param x An [rri] object, a data frame or a numeric vector of RR intervals.
 #' @param from,to Start and end of the window, in the time unit of `x`.
 #' @param breaks Increasing numeric vector of phase boundaries (time unit of `x`),
-#'   including the start of the first and the end of the last phase.
+#'   including the start of the first and the end of the last phase, or the
+#'   result of [detect_regimes()] to cut at the changes it found (the segments
+#'   then keep their names, `S1`, `S2`, ...).
 #' @param labels Phase names, one fewer than `breaks`.
 #'
 #' @returns An [rri] object: the selected beats for `window_rri()`, or all
 #'   beats with an extra factor column `segment` for `segment_rri()` (beats
 #'   outside `breaks` get `NA`).
+#'
+#' @seealso [segment_rri()], [resample_rri()].
 #'
 #' @examples
 #' rr <- as_rri(sim_RRi$RRi_simulated, time = sim_RRi$time, time_unit = "min")
@@ -172,6 +180,12 @@ window_rri <- function(x, from = -Inf, to = Inf) {
 #' @export
 segment_rri <- function(x, breaks, labels = NULL) {
   rri <- .as_rri_input(x)
+  if (inherits(breaks, "rri_regimes")) {
+    k <- (if (identical(breaks$settings$time_unit, "min")) 60 else 1) /
+      (if (identical(attr(rri, "time_unit"), "min")) 60 else 1)
+    labels <- labels %||% as.character(breaks$segments$segment)
+    breaks <- c(-Inf, breaks$changepoints * k, Inf)
+  }
   if (!is.numeric(breaks) || length(breaks) < 2L || is.unsorted(breaks, strictly = TRUE))
     stop("`breaks` must be a strictly increasing numeric vector of length >= 2.",
          call. = FALSE)

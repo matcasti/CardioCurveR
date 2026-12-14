@@ -28,3 +28,6 @@ head(spark_states(fit))
 st <- spark_states(fit, level = 0.8)
 names(st)
 }
+\seealso{
+\code{\link[=fit_spark]{fit_spark()}}, \code{\link[=spark_diagnostics]{spark_diagnostics()}}.
+}

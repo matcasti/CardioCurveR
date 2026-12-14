@@ -32,6 +32,11 @@
 #'     `dual-logistic` ([estimate_RRi_curve()]), `hrr` ([fit_hrr()], option
 #'     `--end`), `point-process` ([fit_pointprocess()], options `--order`,
 #'     `--window`), `ar` ([psd_ar()], band powers; option `--order`).}
+#'   \item{`regimes <inputs>`}{Changes of regime ([detect_regimes()]), one row
+#'     per segment with its regime, start, end, beats, mean RR and RMSSD.
+#'     Options `--method pelt|binseg|hmm`, `--min-length` (seconds),
+#'     `--n-regimes`, `--penalty mbic|bic|aic|<number>`, `--change-in
+#'     meanvar|mean` and `--signal rr|hr`.}
 #'   \item{`ecg <input>`}{Detects the R peaks of an ECG file (EDF, EDF+, BDF
 #'     or text; [read_ecg()], [detect_rpeaks()]) and writes each beat time with
 #'     its RR interval. Options `--channel` (EDF channel), `--fs` (sampling
@@ -40,15 +45,20 @@
 #'     recording ([clean_rri()]).}
 #'   \item{`plot <input> --what <name> --out <file>`}{Saves a figure (`.png`,
 #'     `.pdf` or `.svg`) of `rri` (the series), `psd` (Welch spectrum), `ar`,
-#'     `fit` (dual-logistic), `hrr`, `point-process` or `ecg` (the ECG with its
+#'     `fit` (dual-logistic), `hrr`, `point-process`, `regimes` (with the
+#'     options of `regimes`) or `ecg` (the ECG with its
 #'     R peaks and RR intervals; options `--from`, `--to` in seconds). Options `--width`,
 #'     `--height` (inches) and `--dpi`.}
 #'   \item{`report <inputs> --out <file.html | folder>`}{Writes an HTML report
 #'     of each recording ([cardio_report()]); with several inputs `--out` is a
 #'     folder and each report takes the name of its file. Options `--model
-#'     none|dual-logistic|hrr` and `--title`.}
+#'     none|dual-logistic|hrr`, `--regimes none|pelt|binseg|hmm` and `--title`.}
 #'   \item{`simulate --model rri|ipfm`}{Writes a simulated recording
-#'     ([simulate_rri()], [simulate_ipfm()]); options `--duration`, `--seed`.}
+#'     ([simulate_rri()], [simulate_ipfm()]); options `--duration`, `--seed`.
+#'     With `--protocol <name>` the recording follows one of the
+#'     [rri_protocols()] and has a `phase` column ([simulate_protocol()]);
+#'     `--artifacts <share>` plants artifacts ([add_artifacts()]) marked in
+#'     `true_artifact`.}
 #'   \item{`help`, `version`}{Usage, and the package version.}
 #' }
 #'
@@ -177,10 +187,14 @@ install_cli <- function(dir, overwrite = FALSE) {
     "  ecg <input>                     R peaks of an ECG file (--channel, --fs)",
     "  clean <input>                   Cleaned series (time, RRi)",
     "  plot <input> --what <name> --out fig.png",
-    "                                  rri, psd, ar, fit, hrr, point-process, ecg",
+    "                                  rri, psd, ar, fit, hrr, point-process,",
+    "                                  regimes, ecg",
+    "  regimes <inputs>                Changes of regime, one row per segment",
+    "                                  (--method pelt|binseg|hmm, --min-length)",
     "  report <inputs> --out <html|folder>",
-    "                                  HTML report (--model none|dual-logistic|hrr)",
-    "  simulate --model rri|ipfm       Simulated recording (--duration, --seed)",
+    "                                  HTML report (--model, --regimes)",
+    "  simulate --model rri|ipfm       Simulated recording (--duration, --seed,",
+    "           --protocol <name>       --artifacts); a teaching protocol with phases",
     "  help [command] | version",
     "",
     "Inputs are files or folders. Main options:",
@@ -227,11 +241,23 @@ install_cli <- function(dir, overwrite = FALSE) {
             "--column <name>      column of a text ECG"),
           c("cardiocurver ecg holter.edf --out beats.csv",
             "cardiocurver ecg lead.csv --fs 500")),
+  regimes = c("regimes <inputs>",
+              "Changes of regime: one row per segment with its regime, times, mean RR and RMSSD.",
+              c("--method <name>      pelt, binseg or hmm (pelt)",
+                "--min-length <s>     shortest segment in seconds (30)",
+                "--penalty <p>        mbic, bic, aic or a number (mbic)",
+                "--n-regimes <n>      number of regimes (hmm: states; others: groups)",
+                "--change-in <what>   meanvar or mean (meanvar)",
+                "--signal <s>         rr or hr (rr)"),
+              c("cardiocurver regimes test.csv",
+                "cardiocurver regimes data/ --method hmm --n-regimes 3 --out regimes.csv",
+                "cardiocurver plot test.csv --what regimes --method hmm --out regimes.png")),
   clean = c("clean <input>", "The cleaned series (time, RRi) of one recording.",
             c("--max-artifacts <p>  refuse recordings with a larger share of artifacts"),
             "cardiocurver clean participant_01.txt --out clean.csv"),
   plot = c("plot <input> --what <name> --out <file>", "A figure saved as .png, .pdf or .svg.",
-           c("--what <name>        rri, psd, ar, fit, hrr, point-process or ecg",
+           c("--what <name>        rri, psd, ar, fit, hrr, point-process, regimes or ecg",
+             "--method <name>      pelt, binseg or hmm, for regimes",
              "--from, --to <s>     time range, for ecg",
              "--width, --height    size in inches (8 x 5.5)",
              "--dpi <n>            resolution of a .png (150)"),
@@ -239,13 +265,20 @@ install_cli <- function(dir, overwrite = FALSE) {
              "cardiocurver plot holter.edf --what ecg --from 60 --to 70 --out ecg.svg")),
   report = c("report <inputs> --out <file.html | folder>", "An HTML report of each recording.",
              c("--model <name>       none, dual-logistic or hrr (none)",
+               "--regimes <method>   none, pelt, binseg or hmm (none)",
                "--title <text>       report title"),
              c("cardiocurver report test.csv --model dual-logistic --out test.html",
-               "cardiocurver report data/ --out reports/")),
-  simulate = c("simulate --model rri|ipfm", "A simulated recording, to try things out.",
+               "cardiocurver report data/ --regimes hmm --out reports/")),
+  simulate = c("simulate --model rri|ipfm | --protocol <name>",
+               "A simulated recording, to try things out or to teach.",
                c("--duration <n>       minutes for rri (20), seconds for ipfm (300)",
+                 "--protocol <name>    rest, orthostatic, paced_breathing, exercise,",
+                 "                     incremental or mental_stress (adds a phase column)",
+                 "--artifacts <share>  share of beats turned into artifacts (marked in",
+                 "                     true_artifact)",
                  "--seed <n>           random seed"),
-               "cardiocurver simulate --model rri --seed 1 --out sim.csv")
+               c("cardiocurver simulate --model rri --seed 1 --out sim.csv",
+                 "cardiocurver simulate --protocol orthostatic --artifacts 0.02 --out stand.csv"))
 )
 
 .cli_command_usage <- function(cmd) {
@@ -265,7 +298,8 @@ install_cli <- function(dir, overwrite = FALSE) {
                 "pattern", "workers", "digits", "domains", "window", "step", "model",
                 "order", "end", "what", "width", "height", "dpi", "duration", "seed",
                 "min-duration", "max-gap", "title", "channel", "fs", "from", "to",
-                .cli_flags)
+                "method", "min-length", "penalty", "n-regimes", "change-in", "signal",
+                "regimes", "protocol", "artifacts", .cli_flags)
 
 #' Split arguments into the command, positional inputs and named options.
 #' @noRd
@@ -336,7 +370,8 @@ install_cli <- function(dir, overwrite = FALSE) {
     writeLines(paste("CardioCurveR", as.character(utils::packageVersion("CardioCurveR"))))
     return(0L)
   }
-  cmds <- c("info", "quality", "hrv", "fit", "ecg", "clean", "plot", "report", "simulate")
+  cmds <- c("info", "quality", "hrv", "fit", "regimes", "ecg", "clean", "plot", "report",
+            "simulate")
   if (!cmd %in% cmds)
     .cli_abort("unknown command `", cmd, "`. Commands: ", paste(cmds, collapse = ", "), ".")
   if (cmd != "simulate" && !length(p$inputs)) .cli_abort("`", cmd, "` needs at least one input.")
@@ -349,6 +384,7 @@ install_cli <- function(dir, overwrite = FALSE) {
          report = .cli_report(p),
          hrv = .cli_hrv(p),
          fit = .cli_fit(p),
+         regimes = .cli_regimes(p),
          ecg = .cli_ecg(p),
          clean = .cli_clean(p),
          plot = .cli_plot(p),
@@ -369,6 +405,7 @@ install_cli <- function(dir, overwrite = FALSE) {
   o <- p$opts
   if (is.null(o$out)) .cli_abort("`report` needs `--out` (an .html file, or a folder for several inputs).")
   model <- .cli_choice(o, "model", c("none", "dual-logistic", "hrr"), default = "none")
+  regimes <- .cli_choice(o, "regimes", c("none", "pelt", "binseg", "hmm"), default = "none")
   read_args <- .cli_read_args(o)
   pattern <- o$pattern %||% "\\.(txt|csv|tsv|dat|rr|hrm|xlsx?|gz|fit|edf|bdf)$"
   missing <- p$inputs[!file.exists(p$inputs)]
@@ -387,7 +424,8 @@ install_cli <- function(dir, overwrite = FALSE) {
   for (id in names(items)) {
     out <- if (single) o$out else file.path(o$out, paste0(id, ".html"))
     ok <- tryCatch({
-      cardio_report(items[[id]], file = out, model = model, clean = !isTRUE(o[["no-clean"]]),
+      cardio_report(items[[id]], file = out, model = model, regimes = regimes,
+                    clean = !isTRUE(o[["no-clean"]]),
                     title = if (single) o$title else NULL, read_args = read_args,
                     quality_args = qa)
       TRUE
@@ -469,6 +507,28 @@ install_cli <- function(dir, overwrite = FALSE) {
   .cli_batch(p, fun)
 }
 
+# Arguments of detect_regimes() from the command line.
+.cli_regime_args <- function(o) {
+  pen <- o$penalty %||% "mbic"
+  if (!pen %in% c("mbic", "bic", "aic")) pen <- .cli_num(o, "penalty")
+  a <- list(method = .cli_choice(o, "method", c("pelt", "binseg", "hmm")),
+            change_in = .cli_choice(o, "change-in", c("meanvar", "mean")),
+            signal = .cli_choice(o, "signal", c("rr", "hr")),
+            penalty = pen, min_length = .cli_num(o, "min-length", 30))
+  if (!is.null(o[["n-regimes"]])) a$n_regimes <- .cli_num(o, "n-regimes", integer = TRUE)
+  if (a$min_length <= 0) .cli_abort("`--min-length` must be positive.")
+  a
+}
+
+.cli_regimes <- function(p) {
+  a <- .cli_regime_args(p$opts)
+  .cli_batch(p, function(r) {
+    s <- do.call(detect_regimes, c(list(r), a))$segments
+    s$segment <- as.character(s$segment); s$regime <- as.character(s$regime)
+    s
+  })
+}
+
 .cli_read_ecg <- function(o, f) {
   if (!file.exists(f)) .cli_abort("file not found: ", f, ".")
   ch <- o$channel
@@ -509,7 +569,8 @@ install_cli <- function(dir, overwrite = FALSE) {
   if (is.null(o$out)) .cli_abort("`plot` needs `--out` with a .png, .pdf or .svg file.")
   ext <- tolower(tools::file_ext(o$out))
   if (!ext %in% c("png", "pdf", "svg")) .cli_abort("`--out` must end in .png, .pdf or .svg.")
-  what <- .cli_choice(o, "what", c("rri", "psd", "ar", "fit", "hrr", "point-process", "ecg"), "rri")
+  what <- .cli_choice(o, "what", c("rri", "psd", "ar", "fit", "hrr", "point-process", "regimes",
+                                   "ecg"), "rri")
   f <- p$inputs
   if (!file.exists(f)) .cli_abort("file not found: ", f, ".")
   r <- if (what == "ecg") .cli_read_ecg(o, f) else do.call(read_rri, c(list(f), .cli_read_args(o)))
@@ -520,6 +581,7 @@ install_cli <- function(dir, overwrite = FALSE) {
     psd = plot(psd_rri(r)),
     ar = plot(psd_ar(r, order = order)),
     fit = plot(estimate_RRi_curve(r)),
+    regimes = plot(do.call(detect_regimes, c(list(r), .cli_regime_args(o)))),
     hrr = plot(fit_hrr(r, end = .cli_num(o, "end"))),
     "point-process" = plot(fit_pointprocess(r, order = order %||% 8, window = .cli_num(o, "window"))),
     ecg = plot_ecg(r, from = .cli_num(o, "from"), to = .cli_num(o, "to"), tachogram = TRUE))
@@ -536,14 +598,26 @@ install_cli <- function(dir, overwrite = FALSE) {
 
 .cli_simulate <- function(p) {
   o <- p$opts
-  model <- .cli_choice(o, "model", c("rri", "ipfm"), "rri")
   seed <- .cli_num(o, "seed", integer = TRUE)
-  r <- if (model == "rri") {
-    simulate_rri(duration = .cli_num(o, "duration", 20), seed = seed)
-  } else simulate_ipfm(duration = .cli_num(o, "duration", 300), seed = seed)
+  art <- .cli_num(o, "artifacts")
+  if (!is.null(o$protocol)) {
+    if (!is.null(o$model)) .cli_abort("give `--model` or `--protocol`, not both.")
+    pr <- .cli_choice(o, "protocol", names(rri_protocols()))
+    r <- tryCatch(simulate_protocol(pr, artifacts = art %||% 0, seed = seed),
+                  error = function(e) .cli_abort(conditionMessage(e)))
+  } else {
+    model <- .cli_choice(o, "model", c("rri", "ipfm"), "rri")
+    r <- tryCatch(if (model == "rri") {
+      simulate_rri(duration = .cli_num(o, "duration", 20), seed = seed, artifacts = art %||% 0.01)
+    } else add_artifacts(simulate_ipfm(duration = .cli_num(o, "duration", 300), seed = seed),
+                         rate = art %||% 0), error = function(e) .cli_abort(conditionMessage(e)))
+  }
   t <- r$time
   if (identical(attr(r, "time_unit"), "min")) t <- t * 60
-  .cli_write(data.frame(time = t, RRi = r$RRi), o)
+  out <- data.frame(time = t, RRi = r$RRi)
+  if (!is.null(r$phase)) out$phase <- as.character(r$phase)
+  if (!is.null(art)) out$true_artifact <- r$true_artifact
+  .cli_write(out, o)
   .cli_say(o, sprintf("cardiocurver: simulated %d beats (time in seconds)", nrow(r)))
   0L
 }

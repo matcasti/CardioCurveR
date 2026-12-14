@@ -47,6 +47,10 @@ parameters with confidence intervals (\code{\link[=tidy_fit]{tidy_fit()}}). Mode
 \code{dual-logistic} (\code{\link[=estimate_RRi_curve]{estimate_RRi_curve()}}), \code{hrr} (\code{\link[=fit_hrr]{fit_hrr()}}, option
 \code{--end}), \code{point-process} (\code{\link[=fit_pointprocess]{fit_pointprocess()}}, options \code{--order},
 \code{--window}), \code{ar} (\code{\link[=psd_ar]{psd_ar()}}, band powers; option \code{--order}).}
+\item{\verb{regimes <inputs>}}{Changes of regime (\code{\link[=detect_regimes]{detect_regimes()}}), one row
+per segment with its regime, start, end, beats, mean RR and RMSSD.
+Options \verb{--method pelt|binseg|hmm}, \code{--min-length} (seconds),
+\code{--n-regimes}, \verb{--penalty mbic|bic|aic|<number>}, \verb{--change-in meanvar|mean} and \verb{--signal rr|hr}.}
 \item{\verb{ecg <input>}}{Detects the R peaks of an ECG file (EDF, EDF+, BDF
 or text; \code{\link[=read_ecg]{read_ecg()}}, \code{\link[=detect_rpeaks]{detect_rpeaks()}}) and writes each beat time with
 its RR interval. Options \code{--channel} (EDF channel), \code{--fs} (sampling
@@ -55,14 +59,19 @@ rate of a text file without time) and \code{--column}.}
 recording (\code{\link[=clean_rri]{clean_rri()}}).}
 \item{\verb{plot <input> --what <name> --out <file>}}{Saves a figure (\code{.png},
 \code{.pdf} or \code{.svg}) of \code{rri} (the series), \code{psd} (Welch spectrum), \code{ar},
-\code{fit} (dual-logistic), \code{hrr}, \code{point-process} or \code{ecg} (the ECG with its
+\code{fit} (dual-logistic), \code{hrr}, \code{point-process}, \code{regimes} (with the
+options of \code{regimes}) or \code{ecg} (the ECG with its
 R peaks and RR intervals; options \code{--from}, \code{--to} in seconds). Options \code{--width},
 \code{--height} (inches) and \code{--dpi}.}
 \item{\verb{report <inputs> --out <file.html | folder>}}{Writes an HTML report
 of each recording (\code{\link[=cardio_report]{cardio_report()}}); with several inputs \code{--out} is a
-folder and each report takes the name of its file. Options \verb{--model none|dual-logistic|hrr} and \code{--title}.}
+folder and each report takes the name of its file. Options \verb{--model none|dual-logistic|hrr}, \verb{--regimes none|pelt|binseg|hmm} and \code{--title}.}
 \item{\verb{simulate --model rri|ipfm}}{Writes a simulated recording
-(\code{\link[=simulate_rri]{simulate_rri()}}, \code{\link[=simulate_ipfm]{simulate_ipfm()}}); options \code{--duration}, \code{--seed}.}
+(\code{\link[=simulate_rri]{simulate_rri()}}, \code{\link[=simulate_ipfm]{simulate_ipfm()}}); options \code{--duration}, \code{--seed}.
+With \verb{--protocol <name>} the recording follows one of the
+\code{\link[=rri_protocols]{rri_protocols()}} and has a \code{phase} column (\code{\link[=simulate_protocol]{simulate_protocol()}});
+\verb{--artifacts <share>} plants artifacts (\code{\link[=add_artifacts]{add_artifacts()}}) marked in
+\code{true_artifact}.}
 \item{\code{help}, \code{version}}{Usage, and the package version.}
 }
 }

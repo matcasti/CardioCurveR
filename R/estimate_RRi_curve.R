@@ -48,12 +48,22 @@
 #'     \item{vcov}{Sandwich (M-estimator) covariance of the parameters.}
 #'     \item{settings}{Starting values, bounds, loss and `huber_delta`, reused
 #'       by [boot_RRi_parameters()].}
+#'     \item{diagnostics}{Character vector of problems found after the fit
+#'       (empty when none); see Details.}
 #'   }
 #'   Methods: `print()`, `summary()`, `plot()`, `coef()`, `vcov()`,
 #'   `confint()`, `fitted()`, `residuals()`, `predict()` and `nobs()`; see
 #'   also [dual_logistic_features()].
 #'
 #' @details
+#' **Checks after the fit.** The model expects a rest period, a drop and a
+#' recovery. When fewer than 5% of the beats fall before \eqn{\tau}, or after
+#' \eqn{\tau + \delta}, the recording probably lacks the rest or the recovery,
+#' and the function warns. It also warns when a parameter ends at one of its
+#' bounds, which usually means that the bound, or the recording, does not fit
+#' the protocol. The same messages are kept in `$diagnostics` and shown by
+#' `print()`.
+#'
 #' The gradient of the loss is computed analytically, so the optimizer does
 #' not rely on finite differences. The covariance is the exact asymptotic
 #' covariance of an M-estimator,
@@ -76,6 +86,8 @@
 #'
 #' Huber, P. J. (1964). Robust estimation of a location parameter. *The Annals
 #' of Mathematical Statistics*, 35(1), 73-101. \doi{10.1214/aoms/1177703732}
+#'
+#' @seealso [boot_RRi_parameters()], [state_recovery()], [compare_fits()], and [fit_cohort()] for many recordings.
 #'
 #' @examples
 #' true_params <- c(alpha = 800, beta = -300, c = 0.80,
@@ -164,6 +176,10 @@ estimate_RRi_curve <- function(time, RRi,
   par <- stats::setNames(fit$par, .dl_names)
 
   fitted <- .dl_eval(time, par)
+  diagnostics <- .dl_diagnostics(time, par, lower_lim, upper_lim, bounded)
+  if (length(diagnostics))
+    warning(paste(c("The fit may not be reliable:", paste0("* ", diagnostics)), collapse = "\n"),
+            call. = FALSE)
   output <- list(
     data = data.frame(time, RRi, fitted = fitted, residual = RRi - fitted),
     method = method,
@@ -173,7 +189,8 @@ estimate_RRi_curve <- function(time, RRi,
     vcov = .dl_vcov(time, RRi, par, loss, huber_delta),
     settings = list(start_params = start_params, lower_lim = lower_lim,
                     upper_lim = upper_lim, loss = loss, huber_delta = huber_delta,
-                    time_unit = time_unit)
+                    time_unit = time_unit),
+    diagnostics = diagnostics
   )
   class(output) <- "RRi_fit"
   output
@@ -208,6 +225,8 @@ estimate_RRi_curve <- function(time, RRi,
 #'     phase, \eqn{2\ln 9/|\lambda|} and \eqn{2\ln 9/|\phi|}.}
 #' }
 #' Rates and durations are in the time unit of the fit (minutes by default).
+#'
+#' @seealso [dual_logistic()], [estimate_RRi_curve()].
 #'
 #' @examples
 #' p <- c(alpha = 800, beta = -300, c = 0.8, lambda = -3, phi = -1, tau = 6, delta = 3)
@@ -322,4 +341,26 @@ dual_logistic_features <- function(x) {
   V <- Ai %*% B %*% Ai
   dimnames(V) <- list(.dl_names, .dl_names)
   V
+}
+
+.dl_diagnostics <- function(time, par, lower, upper, bounded = TRUE) {
+  out <- character()
+  n <- length(time)
+  before <- mean(time < par[["tau"]])
+  after <- mean(time > par[["tau"]] + par[["delta"]])
+  if (before < 0.05)
+    out <- c(out, sprintf("only %.0f%% of the beats come before the drop (tau): the recording may lack a rest period.",
+                          100 * before))
+  if (after < 0.05)
+    out <- c(out, sprintf("only %.0f%% of the beats come after the recovery starts (tau + delta): the recording may lack a recovery.",
+                          100 * after))
+  if (bounded) {
+    tol <- 1e-4 * (upper - lower)
+    at <- names(par)[abs(par - lower) <= tol | abs(upper - par) <= tol]
+    at <- setdiff(at, c("tau", "delta")[c(before < 0.05, after < 0.05)])
+    if (length(at))
+      out <- c(out, sprintf("%s ended at a bound (%s); widen `lower_lim`/`upper_lim` or check the recording.",
+                            paste(at, collapse = ", "), paste(signif(par[at], 3), collapse = ", ")))
+  }
+  out
 }

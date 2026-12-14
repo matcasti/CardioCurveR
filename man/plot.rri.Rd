@@ -4,14 +4,17 @@
 \alias{plot.rri}
 \title{Plot an RR series}
 \usage{
-\method{plot}{rri}(x, y = c("rr", "hr"), ...)
+\method{plot}{rri}(x, y = c("rr", "hr"), phases = TRUE, ...)
 }
 \arguments{
 \item{x}{An \code{rri} object.}
 
 \item{y}{Plot RR intervals (\code{"rr"}, ms) or heart rate (\code{"hr"}, bpm).}
 
-\item{...}{Unused.}
+\item{phases}{Shade and name the phases or segments when the recording has
+them (default \code{TRUE}).}
+
+\item{...}{Not used; a misspelled argument gives a warning.}
 }
 \value{
 A \code{ggplot} object, drawn when printed, so it can
@@ -20,10 +23,17 @@ be modified (see \code{\link[=theme_cardio]{theme_cardio()}}).
 \description{
 Tachogram of an \link{rri} object. Beats corrected by \code{\link[=correct_artifacts]{correct_artifacts()}} or
 \code{\link[=clean_rri]{clean_rri()}} are marked: the original value as a cross and the corrected
-value as a dot.
+value as a dot. When the recording has a \code{phase} column (from
+\code{\link[=simulate_protocol]{simulate_protocol()}}) or a \code{segment} column (from \code{\link[=segment_rri]{segment_rri()}}), the
+phases are shaded and named.
 }
 \examples{
 rr <- clean_rri(as_rri(sim_RRi, time_unit = "min"), max_artifacts = 1)
 plot(rr)
 plot(rr, y = "hr")
+
+# Phases of a simulated protocol, or segments cut by segment_rri()
+plot(simulate_protocol("orthostatic", seed = 1))
+plot(segment_rri(rr, breaks = c(-Inf, 5, 10, Inf),
+                 labels = c("rest", "exercise", "recovery")))
 }

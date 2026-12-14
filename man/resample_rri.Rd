@@ -34,3 +34,6 @@ head(resample_rri(clean_rri(sim_RRi$RRi_simulated), fs = 2, method = "linear"))
 s <- stats::spectrum(stats::ts(rs$RRi - mean(rs$RRi), frequency = 4), plot = FALSE)
 s$freq[which.max(s$spec)]
 }
+\seealso{
+\code{\link[=detrend_rri]{detrend_rri()}}, \code{\link[=psd_rri]{psd_rri()}}, \code{\link[=cwt_rri]{cwt_rri()}}.
+}

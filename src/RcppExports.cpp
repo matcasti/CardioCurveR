@@ -10,6 +10,50 @@ Rcpp::Rostream<true>&  Rcpp::Rcout = Rcpp::Rcpp_cout_get();
 Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
+// regimes_pelt_cpp
+IntegerVector regimes_pelt_cpp(NumericVector y, NumericVector tb, double minlen, int minbeats, double pen, int type, double sigma2, double vfloor);
+RcppExport SEXP _CardioCurveR_regimes_pelt_cpp(SEXP ySEXP, SEXP tbSEXP, SEXP minlenSEXP, SEXP minbeatsSEXP, SEXP penSEXP, SEXP typeSEXP, SEXP sigma2SEXP, SEXP vfloorSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericVector >::type y(ySEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type tb(tbSEXP);
+    Rcpp::traits::input_parameter< double >::type minlen(minlenSEXP);
+    Rcpp::traits::input_parameter< int >::type minbeats(minbeatsSEXP);
+    Rcpp::traits::input_parameter< double >::type pen(penSEXP);
+    Rcpp::traits::input_parameter< int >::type type(typeSEXP);
+    Rcpp::traits::input_parameter< double >::type sigma2(sigma2SEXP);
+    Rcpp::traits::input_parameter< double >::type vfloor(vfloorSEXP);
+    rcpp_result_gen = Rcpp::wrap(regimes_pelt_cpp(y, tb, minlen, minbeats, pen, type, sigma2, vfloor));
+    return rcpp_result_gen;
+END_RCPP
+}
+// regimes_hmm_fb_cpp
+List regimes_hmm_fb_cpp(NumericMatrix logB, NumericMatrix logA, NumericVector logpi);
+RcppExport SEXP _CardioCurveR_regimes_hmm_fb_cpp(SEXP logBSEXP, SEXP logASEXP, SEXP logpiSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type logB(logBSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type logA(logASEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type logpi(logpiSEXP);
+    rcpp_result_gen = Rcpp::wrap(regimes_hmm_fb_cpp(logB, logA, logpi));
+    return rcpp_result_gen;
+END_RCPP
+}
+// regimes_viterbi_cpp
+IntegerVector regimes_viterbi_cpp(NumericMatrix logB, NumericMatrix logA, NumericVector logpi);
+RcppExport SEXP _CardioCurveR_regimes_viterbi_cpp(SEXP logBSEXP, SEXP logASEXP, SEXP logpiSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type logB(logBSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type logA(logASEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type logpi(logpiSEXP);
+    rcpp_result_gen = Rcpp::wrap(regimes_viterbi_cpp(logB, logA, logpi));
+    return rcpp_result_gen;
+END_RCPP
+}
 // spark_gls_cpp
 List spark_gls_cpp(NumericVector dy_, double kp, double ks, double lp, double lR, double jump_threshold, double jump_power, double lik_gate_max, bool full);
 RcppExport SEXP _CardioCurveR_spark_gls_cpp(SEXP dy_SEXP, SEXP kpSEXP, SEXP ksSEXP, SEXP lpSEXP, SEXP lRSEXP, SEXP jump_thresholdSEXP, SEXP jump_powerSEXP, SEXP lik_gate_maxSEXP, SEXP fullSEXP) {
@@ -31,6 +75,9 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
+    {"_CardioCurveR_regimes_pelt_cpp", (DL_FUNC) &_CardioCurveR_regimes_pelt_cpp, 8},
+    {"_CardioCurveR_regimes_hmm_fb_cpp", (DL_FUNC) &_CardioCurveR_regimes_hmm_fb_cpp, 3},
+    {"_CardioCurveR_regimes_viterbi_cpp", (DL_FUNC) &_CardioCurveR_regimes_viterbi_cpp, 3},
     {"_CardioCurveR_spark_gls_cpp", (DL_FUNC) &_CardioCurveR_spark_gls_cpp, 9},
     {NULL, NULL, 0}
 };

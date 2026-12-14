@@ -11,6 +11,7 @@ params:
   rec: NULL
   clean: true
   model: "none"
+  regimes: "none"
   title: "RR recording"
   source: NULL
   quality_args: !r list()
@@ -129,10 +130,40 @@ if (!is.null(fit)) plot(fit)
 if (!is.null(fit)) tab(fit_table(fit, format = "long")[, -1])
 ```
 
+```{r regimes, results = "asis"}
+reg <- if (params$regimes != "none")
+  safe(detect_regimes(rec, method = params$regimes), "Regime detection") else NULL
+if (params$regimes != "none") {
+  cat("\n## Regimes\n\n")
+  if (is.null(reg)) cat("Regimes could not be detected; see the notes at the end.\n") else
+    cat(sprintf(paste("The recording splits into %d segment(s) and %d regime(s) (%s).",
+                      "Shaded bands show the segments, coloured by regime; thick lines show",
+                      "each segment's mean and dashed lines the changes.\n"),
+                nrow(reg$segments), nrow(reg$regimes), CardioCurveR:::.regime_method_label(reg$settings)))
+}
+```
+
+```{r regimes-plot, fig.height = 3.8}
+if (!is.null(reg)) plot(reg)
+```
+
+```{r regimes-table}
+if (!is.null(reg)) {
+  st <- reg$segments
+  st[c("start", "end")] <- lapply(st[c("start", "end")], round, 2)
+  st[c("duration_s", "mean_rr", "sd_rr", "rmssd", "mean_hr")] <-
+    lapply(st[c("duration_s", "mean_rr", "sd_rr", "rmssd", "mean_hr")], round, 1)
+  names(st) <- c("Segment", "Regime", sprintf("Start (%s)", reg$settings$time_unit),
+                 sprintf("End (%s)", reg$settings$time_unit), "Duration (s)", "Beats",
+                 "Mean RR (ms)", "SD RR (ms)", "RMSSD (ms)", "Mean HR (bpm)")
+  tab(st)
+}
+```
+
 ## Methods
 
 ```{r methods, results = "asis"}
-objs <- list(if (isTRUE(params$clean)) rec, q, psd, fit)
+objs <- list(if (isTRUE(params$clean)) rec, q, psd, fit, reg)
 m <- methods_text(Filter(Negate(is.null), objs),
                   analyses = names(h),
                   format = "markdown")
@@ -149,6 +180,7 @@ cat(sprintf("Report written with CardioCurveR %s in %s on %s.\n\n",
 call <- if (is.null(params$source)) "cardio_report(x" else sprintf('cardio_report("%s"', basename(params$source$path))
 cat("To write it again: `", call,
     if (params$model != "none") sprintf(', model = "%s"', params$model) else "",
+    if (params$regimes != "none") sprintf(', regimes = "%s"', params$regimes) else "",
     if (!isTRUE(params$clean)) ", clean = FALSE" else "",
     if (isTRUE(params$clean) && length(params$clean_args)) paste0(", clean_args = ", paste(deparse(params$clean_args), collapse = "")) else "",
     ")`\n", sep = "")

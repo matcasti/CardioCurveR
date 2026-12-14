@@ -49,3 +49,6 @@ clean_rri(sim_RRi$RRi_simulated, percent = 0.3)
 rr <- simulate_rri(artifacts = 0.08, seed = 1)
 quality_rri(clean_rri(rr, max_artifacts = 0.1))
 }
+\seealso{
+\code{\link[=detect_artifacts]{detect_artifacts()}}, \code{\link[=correct_artifacts]{correct_artifacts()}}, \code{\link[=quality_rri]{quality_rri()}}, and \code{\link[=add_artifacts]{add_artifacts()}} to practise on known errors.
+}

@@ -72,10 +72,20 @@ cardio_app <- function(x = NULL, ...) {
 .app_examples <- function() {
   c("Exercise test (simulated RR)" = "sim",
     "Garmin FIT file (rest)" = "fit",
-    "ECG in an EDF file" = "edf")
+    "ECG in an EDF file" = "edf",
+    "Teaching: rest" = "p_rest",
+    "Teaching: active standing" = "p_orthostatic",
+    "Teaching: paced breathing" = "p_paced_breathing",
+    "Teaching: incremental exercise" = "p_incremental",
+    "Teaching: mental stress" = "p_mental_stress")
 }
 
 .app_example <- function(which) {
+  if (startsWith(which, "p_")) {
+    p <- sub("^p_", "", which)
+    return(list(rec = simulate_protocol(p, artifacts = 0.01, seed = 1), ecg = NULL,
+                name = paste0(gsub("_", "-", p), "-example")))
+  }
   switch(which,
          sim = list(rec = simulate_rri(seed = 1), ecg = NULL, name = "exercise-example"),
          fit = .app_read(system.file("extdata", "example_hrv.fit", package = "CardioCurveR"),
@@ -167,6 +177,23 @@ cardio_app <- function(x = NULL, ...) {
            shiny::downloadButton("dl_params", "Download parameters (CSV)", class = "btn-sm"))
     ),
     bslib::nav_panel(
+      "Regimes",
+      bslib::layout_columns(
+        fill = FALSE, col_widths = c(4, 4, 4),
+        shiny::selectInput("reg_method", "Method",
+                           c("Recurring states (hidden Markov)" = "hmm",
+                             "Exact search (PELT)" = "pelt",
+                             "Binary segmentation" = "binseg")),
+        shiny::numericInput("reg_min", "Shortest segment (s)", value = 30, min = 5, step = 5),
+        shiny::selectInput("reg_n", "Number of regimes",
+                           c("Chosen from the data" = "auto", "2" = "2", "3" = "3", "4" = "4"))
+      ),
+      shiny::checkboxInput("reg_include", "Add the regimes to the methods text and the report", FALSE),
+      card("Changes of regime", shiny::plotOutput("plot_regimes", height = "380px")),
+      card("Segments", shiny::tableOutput("regimes"),
+           shiny::downloadButton("dl_regimes", "Download segments (CSV)", class = "btn-sm"))
+    ),
+    bslib::nav_panel(
       "ECG",
       card("ECG and detected R peaks",
            shiny::sliderInput("ecg_window", "Seconds shown", min = 0, max = 30,
@@ -238,6 +265,18 @@ cardio_app <- function(x = NULL, ...) {
                error = function(e) structure(list(message = conditionMessage(e)),
                                              class = "app_error"))
     })
+    regimes <- shiny::reactive({
+      n <- input$reg_n %||% "auto"
+      m <- input$reg_min %||% 30
+      shiny::validate(shiny::need(is.numeric(m) && is.finite(m) && m > 0,
+                                  "Set a shortest segment above 0 s."))
+      # A short recording or a hint about artifacts is no reason to warn in the app
+      tryCatch(suppressWarnings(suppressMessages(
+        detect_regimes(rec(), method = input$reg_method %||% "hmm", min_length = m,
+                       n_regimes = if (n == "auto") NULL else as.integer(n)))),
+               error = function(e) structure(list(message = conditionMessage(e)),
+                                             class = "app_error"))
+    })
     params <- shiny::reactive({
       f <- fit()
       if (is.null(f) || inherits(f, "app_error")) return(NULL)
@@ -246,7 +285,8 @@ cardio_app <- function(x = NULL, ...) {
     methods <- shiny::reactive({
       f <- fit()
       objs <- list(if (!is.null(clean_args())) rec() else raw(), quality(), psd(),
-                   if (!is.null(f) && !inherits(f, "app_error")) f)
+                   if (!is.null(f) && !inherits(f, "app_error")) f,
+                   if (isTRUE(input$reg_include) && !inherits(regimes(), "app_error")) regimes())
       do.call(methods_text, Filter(Negate(is.null), objs))
     })
     name <- shiny::reactive(data()$name %||% "recording")
@@ -296,6 +336,21 @@ cardio_app <- function(x = NULL, ...) {
       p
     }, striped = TRUE, digits = 3)
 
+    output$plot_regimes <- shiny::renderPlot({
+      r <- regimes()
+      shiny::validate(shiny::need(!inherits(r, "app_error"),
+                                  paste("Regimes could not be detected:", r$message)))
+      plot(r)
+    }, res = 96)
+    regime_table <- shiny::reactive({
+      r <- regimes()
+      if (inherits(r, "app_error")) return(data.frame(note = r$message))
+      st <- r$segments
+      st$segment <- as.character(st$segment); st$regime <- as.character(st$regime)
+      st
+    })
+    output$regimes <- shiny::renderTable(regime_table(), striped = TRUE, digits = 1)
+
     shiny::observe({
       e <- data()$ecg
       if (is.null(e)) return()
@@ -325,6 +380,7 @@ cardio_app <- function(x = NULL, ...) {
       content = function(file) utils::write.csv(value(), file, row.names = FALSE))
     output$dl_clean <- csv("rr", function() as.data.frame(rec())[, c("time", "RRi")])
     output$dl_hrv <- csv("hrv", hrv)
+    output$dl_regimes <- csv("regimes", regime_table)
     output$dl_params <- csv("parameters", function() {
       p <- params()
       if (is.null(p)) data.frame(note = "No model fitted") else p
@@ -342,14 +398,15 @@ cardio_app <- function(x = NULL, ...) {
         if (inherits(fit(), "app_error")) model <- "none"
         shiny::withProgress(message = "Writing the report", value = 0.3, {
           cardio_report(raw(), file = file, model = model, clean = !is.null(clean_args()),
-                        clean_args = clean_args() %||% list(), title = name())
+                        clean_args = clean_args() %||% list(), title = name(),
+                        regimes = if (isTRUE(input$reg_include)) input$reg_method %||% "hmm" else "none")
         })
       })
     output$dl_report <- report
     output$dl_report2 <- report
 
     # values that tests (and curious users) can reach
-    invisible(list(data = data, rec = rec, fit = fit))
+    invisible(list(data = data, rec = rec, fit = fit, regimes = regimes))
   }
 }
 

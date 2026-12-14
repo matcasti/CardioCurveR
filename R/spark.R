@@ -80,6 +80,7 @@ spark_priors <- function(tau_p_bounds = c(3, 6), tau_s_bounds = c(100, 300),
 #' @rdname spark_priors
 #' @export
 print.spark_priors <- function(x, ...) {
+  .check_dots(..., .fn = "print")
   cat("SPARK priors\n")
   cat(sprintf("  tau_p (vagal-like)       : %g-%g s (log-normal, %g%% central)\n",
               x$tau_p_bounds[1], x$tau_p_bounds[2], 100 * x$ci_coverage))
@@ -112,6 +113,8 @@ print.spark_priors <- function(x, ...) {
 #' @param ... Unused.
 #'
 #' @returns A `spark_control` object.
+#' @seealso [fit_spark()], [spark_priors()].
+#'
 #' @examples
 #' spark_control(jump_threshold = 0.2)
 #'
@@ -141,6 +144,7 @@ spark_control <- function(jump_threshold = 0.25, jump_power = 10, lik_gate_max =
 #' @rdname spark_control
 #' @export
 print.spark_control <- function(x, ...) {
+  .check_dots(..., .fn = "print")
   cat("SPARK control\n")
   for (nm in names(x)) cat(sprintf("  %-15s: %s\n", nm, format(x[[nm]])))
   invisible(x)
@@ -507,6 +511,7 @@ NULL
 #' @rdname spark_fit-methods
 #' @export
 print.spark_fit <- function(x, ...) {
+  .check_dots(..., .fn = "print")
   p <- x$params
   cat(sprintf("<spark_fit> %d beats, %.1f s\n", length(x$dy), sum(x$dy)))
   cat(sprintf("  tau_p (vagal-like)       : %.2f s\n", 1 / p$kp))
@@ -530,6 +535,7 @@ coef.spark_fit <- function(object, ...) {
 #' @rdname spark_fit-methods
 #' @export
 summary.spark_fit <- function(object, ...) {
+  .check_dots(..., .fn = "summary")
   p <- object$params
   ll <- .spark_ll_fun(object$dy, p$lp, object$control, "cpp")
   obj <- function(th) .spark_neg_log_post(.spark_theta_to_par(th), object$dy, object$priors, ll)
@@ -568,6 +574,7 @@ summary.spark_fit <- function(object, ...) {
 
 #' @export
 print.summary.spark_fit <- function(x, ...) {
+  .check_dots(..., .fn = "print")
   cat("SPARK fit (reconstructed vagal-like and sympathetic-like drives)\n\n")
   y <- as.data.frame(unclass(x))[, c("parameter", "estimate", "se", "lower", "upper", "status")]
   print(.round_df(y, 5), row.names = FALSE)
@@ -585,6 +592,8 @@ print.summary.spark_fit <- function(x, ...) {
 #'   `rr_filtered` (ms) with `rr_lower`/`rr_upper`, the vagal-like drive `x_p`
 #'   and the sympathetic-like drive `x_s` (Hz) with their bands, the
 #'   standardized innovation and the artifact gate multiplier.
+#'
+#' @seealso [fit_spark()], [spark_diagnostics()].
 #'
 #' @examples
 #' fit <- fit_spark(simulate_spark(300, seed = 1))
@@ -612,6 +621,7 @@ spark_states <- function(fit, level = 0.95) {
 #' @rdname spark_fit-methods
 #' @export
 plot.spark_fit <- function(x, which = c("fit", "drives", "phase"), ...) {
+  .check_dots(..., .fn = "plot")
   which <- match.arg(which, several.ok = TRUE)
   col <- cardio_colors()
   s <- spark_states(x)
@@ -690,6 +700,8 @@ plot.spark_fit <- function(x, which = c("fit", "drives", "phase"), ...) {
 #'   outside it. `plot()` draws a Q-Q plot, the KS plot, the PACF and a
 #'   histogram.
 #'
+#' @seealso [fit_spark()], [spark_states()].
+#'
 #' @examples
 #' \donttest{
 #' fit <- fit_spark(simulate_spark(300, seed = 1))
@@ -719,6 +731,7 @@ spark_diagnostics <- function(fit) {
 #' @rdname spark_diagnostics
 #' @export
 print.spark_diagnostics <- function(x, ...) {
+  .check_dots(..., .fn = "print")
   cat(sprintf("SPARK innovation diagnostics (%d of %d beats)\n", x$N, x$N_total))
   cat(sprintf("  KS vs Uniform: D = %.3f, p = %.3g (95%% bound %.3f)\n",
               as.numeric(x$ks$statistic), x$ks$p.value, x$ks_bound))
@@ -729,6 +742,7 @@ print.spark_diagnostics <- function(x, ...) {
 #' @rdname spark_diagnostics
 #' @export
 plot.spark_diagnostics <- function(x, ...) {
+  .check_dots(..., .fn = "plot")
   col <- cardio_colors()
   dz <- data.frame(z = x$z)
   cdf <- data.frame(U = sort(x$U), F = stats::ecdf(x$U)(sort(x$U)))
@@ -784,6 +798,8 @@ plot.spark_diagnostics <- function(x, ...) {
 #' @returns An [rri] object with `time` (s, beat times), `RRi` (ms) and the
 #'   true drives at each beat (`x_p`, `x_s`, Hz). The true parameters are in
 #'   `attr(, "truth")`.
+#'
+#' @seealso [fit_spark()], [simulate_protocol()].
 #'
 #' @examples
 #' sim <- simulate_spark(120, seed = 42)

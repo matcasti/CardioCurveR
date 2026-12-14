@@ -74,7 +74,7 @@ test_that("model fits refuse data that cannot identify them", {
   expect_error(estimate_RRi_curve(time = 1:10, RRi = 1:9), "same length")
   expect_error(estimate_RRi_curve(time = letters, RRi = 1:26), "numeric")
   short <- as_rri(sim_rr(30, seed = 2), unit = "ms")
-  expect_error(fit_band(short), "at least 50")
+  expect_error(suppressWarnings(fit_band(short)), "at least 50")
   expect_error(fit_spark(short), "at least 50")
 })
 

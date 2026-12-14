@@ -14,18 +14,21 @@
 #' `delta`, `tau`, `horizon` and `q` before looking at the outcome.
 #'
 #' @param x An `rri` object, a data frame with time and RR columns, a numeric
-#'   vector of values (with `time`), or a `spark_fit`. For a `spark_fit` the
+#'   vector of values (with `time`), an `RRi_fit` from [estimate_RRi_curve()],
+#'   or a `spark_fit`. For a `spark_fit` the
 #'   signal is the distance of the reconstructed state from the origin,
 #'   \eqn{\sqrt{x_p^2 + x_s^2}}.
 #' @param rest_end,challenge_end End of the resting segment and of the
-#'   challenge, in seconds.
+#'   challenge, in seconds. When both are left out for an RR series (or given
+#'   an `RRi_fit`), they are taken from the dual-logistic fit as \eqn{\tau}
+#'   and \eqn{\tau + \delta}, with a message saying so.
 #' @param horizon Length of the recovery window after `challenge_end`, in
 #'   seconds. Defaults to the rest of the recording.
 #' @param tau Dwell time in seconds that the signal must stay inside the band.
 #' @param q Coverage of the tolerance band under the resting Gaussian.
 #' @param delta Tolerance, in the units of the signal. Overrides `q`.
 #' @param time Sample times in seconds when `x` is a numeric vector.
-#' @param ... Unused.
+#' @param ... Not used; a misspelled argument gives a warning.
 #'
 #' @returns A one-row data frame of class `state_recovery` with `rest_mean`,
 #'   `rest_sd`, `delta`, `D_max` (largest distance during the challenge),
@@ -36,12 +39,17 @@
 #'   systems theory of cardiac-autonomic trajectories and equilibria. *bioRxiv*
 #'   (preprint). \doi{10.64898/2026.11.02.763675}
 #'
+#' @seealso [estimate_RRi_curve()], [simulate_state()], [state_params()].
+#'
 #' @examples
 #' set.seed(1)
 #' t <- seq(0, 600, by = 0.8)
 #' rr <- 800 + rnorm(length(t), 0, 20) +
 #'   ifelse(t >= 300 & t <= 420, -250, ifelse(t > 420, -250 * exp(-(t - 420) / 10), 0))
 #' state_recovery(rr, time = t, rest_end = 300, challenge_end = 420, horizon = 120)
+#'
+#' # Without the windows, they come from the dual-logistic fit
+#' state_recovery(as_rri(sim_RRi, time_unit = "min"))
 #'
 #' @export
 state_recovery <- function(x, ...) UseMethod("state_recovery")
@@ -50,23 +58,57 @@ state_recovery <- function(x, ...) UseMethod("state_recovery")
 #' @export
 state_recovery.default <- function(x, rest_end, challenge_end, horizon = NULL, tau = 5,
                                    q = 0.999, delta = NULL, time, ...) {
+  .check_dots(..., .fn = "state_recovery")
   if (missing(time)) stop("`time` is required when `x` is a numeric vector.", call. = FALSE)
-  .state_recovery(time, x, rest_end, challenge_end, horizon, tau, q, delta)
+  w <- .state_windows(time, x, rest_end, challenge_end)
+  .state_recovery(time, x, w[[1]], w[[2]], horizon, tau, q, delta)
 }
 
 #' @rdname state_recovery
 #' @export
 state_recovery.data.frame <- function(x, rest_end, challenge_end, horizon = NULL, tau = 5,
                                       q = 0.999, delta = NULL, ...) {
+  .check_dots(..., .fn = "state_recovery")
   x <- .as_rri_input(x)
   ok <- is.finite(x$RRi)
-  .state_recovery(.time_s(x)[ok], x$RRi[ok], rest_end, challenge_end, horizon, tau, q, delta)
+  w <- .state_windows(.time_s(x)[ok], x$RRi[ok], rest_end, challenge_end)
+  .state_recovery(.time_s(x)[ok], x$RRi[ok], w[[1]], w[[2]], horizon, tau, q, delta)
+}
+
+#' @rdname state_recovery
+#' @export
+state_recovery.RRi_fit <- function(x, rest_end, challenge_end, horizon = NULL, tau = 5,
+                                   q = 0.999, delta = NULL, ...) {
+  .check_dots(..., .fn = "state_recovery")
+  t <- x$data$time * 60
+  w <- .state_windows(t, x$data$RRi, rest_end, challenge_end, fit = x)
+  .state_recovery(t, x$data$RRi, w[[1]], w[[2]], horizon, tau, q, delta)
+}
+
+#' Fill in rest_end / challenge_end from a dual-logistic fit when both are missing.
+#' @noRd
+.state_windows <- function(t, rr, rest_end, challenge_end, fit = NULL) {
+  m <- c(missing(rest_end), missing(challenge_end))
+  if (all(!m)) return(list(rest_end, challenge_end))
+  if (any(!m))
+    stop("Give both `rest_end` and `challenge_end` (seconds), or neither to take them from a dual-logistic fit.",
+         call. = FALSE)
+  if (is.null(fit)) fit <- estimate_RRi_curve(t / 60, rr)
+  p <- fit$parameters; k <- 60
+  w <- c(p[["tau"]], p[["tau"]] + p[["delta"]]) * k
+  message(sprintf("Using the dual-logistic fit: rest_end = %.0f s (tau), challenge_end = %.0f s (tau + delta).",
+                  w[1], w[2]))
+  list(w[1], w[2])
 }
 
 #' @rdname state_recovery
 #' @export
 state_recovery.spark_fit <- function(x, rest_end, challenge_end, horizon = NULL, tau = 5,
                                      q = 0.999, delta = NULL, ...) {
+  .check_dots(..., .fn = "state_recovery")
+  if (missing(rest_end) || missing(challenge_end))
+    stop("For a SPARK fit, give `rest_end` and `challenge_end` in seconds (the end of the rest and of the challenge).",
+         call. = FALSE)
   s <- spark_states(x)
   .state_recovery(s$time, sqrt(s$x_p^2 + s$x_s^2), rest_end, challenge_end, horizon, tau, q, delta)
 }
@@ -114,6 +156,7 @@ state_recovery.spark_fit <- function(x, rest_end, challenge_end, horizon = NULL,
 #' @rdname state_recovery
 #' @export
 plot.state_recovery <- function(x, ...) {
+  .check_dots(..., .fn = "plot")
   tr <- attr(x, "trace"); w <- attr(x, "window"); col <- cardio_colors()
   p <- ggplot2::ggplot(tr, ggplot2::aes(.data$time, .data$distance)) +
     ggplot2::annotate("rect", xmin = w[["rest_end"]], xmax = w[["challenge_end"]],
@@ -141,6 +184,8 @@ plot.state_recovery <- function(x, ...) {
 #'
 #' @param ... Values that replace the defaults, by name.
 #' @returns A named list of class `state_params`.
+#' @seealso [simulate_state()], [state_recovery()].
+#'
 #' @examples
 #' state_params(sigma = 0.15)
 #'
@@ -164,6 +209,7 @@ state_params <- function(...) {
 
 #' @export
 print.state_params <- function(x, ...) {
+  .check_dots(..., .fn = "print")
   cat("<state_params>\n")
   v <- unlist(unclass(x))
   print(v, digits = 4)
@@ -184,16 +230,22 @@ print.state_params <- function(x, ...) {
 #' @param S Grid of the resting coordinate.
 #' @param sigma Process noise.
 #' @param q Coverage of the tolerance.
-#' @returns `state_landscape()`: a data frame with `S`, `drift`, `slope` and
-#'   `potential`. `state_exact()`: a list.
+#' @returns `state_landscape()`: a data frame of class `state_landscape` with
+#'   `S`, `drift`, `slope` and `potential`, which has a `plot()` method.
+#'   `state_exact()`: a list.
+#' @seealso [state_params()], [simulate_state()].
+#'
 #' @examples
 #' p <- state_params()
 #' head(state_landscape(p))
+#' plot(state_landscape(p))
 #' state_exact(p)
 #' @export
 state_landscape <- function(p = state_params(), S = seq(-0.5, 1.6, length.out = 401)) {
-  data.frame(S = S, drift = .state_drift(S, p), slope = .state_slope(S, p),
-             potential = .state_pot(S, p))
+  out <- data.frame(S = S, drift = .state_drift(S, p), slope = .state_slope(S, p),
+                    potential = .state_pot(S, p))
+  class(out) <- c("state_landscape", "data.frame")
+  out
 }
 
 #' @rdname state_landscape
@@ -264,6 +316,8 @@ state_exact <- function(p = state_params(), sigma = p$sigma, q = 0.999) {
 #'   per-replicate descriptors of the manuscript; `plot()` draws the median and
 #'   the 10-90% band of the distance.
 #'
+#' @seealso [state_recovery()], [state_params()], [state_landscape()].
+#'
 #' @examples
 #' sim <- simulate_state(n = 20, seed = 1)
 #' summary(sim)
@@ -303,6 +357,7 @@ simulate_state <- function(n = 1L, p = state_params(), sigma = p$sigma, u_scale 
 
 #' @export
 print.state_sim <- function(x, ...) {
+  .check_dots(..., .fn = "print")
   cat(sprintf("<state_sim> %d replicate(s), %.0f s, systems: %s\n",
               ncol(x$systems[[1]]$S), max(x$time), paste(names(x$systems), collapse = ", ")))
   invisible(x)
@@ -314,6 +369,7 @@ print.state_sim <- function(x, ...) {
 #' @rdname simulate_state
 #' @export
 summary.state_sim <- function(object, delta = NULL, ...) {
+  .check_dots(..., .fn = "summary")
   p <- object$params; t <- object$time
   delta <- delta %||% .state_delta(p, object$sigma)
   res <- lapply(names(object$systems), function(s) {
@@ -358,6 +414,7 @@ summary.state_sim <- function(object, delta = NULL, ...) {
 #' @rdname simulate_state
 #' @export
 plot.state_sim <- function(x, ...) {
+  .check_dots(..., .fn = "plot")
   p <- x$params; col <- cardio_colors()
   df <- do.call(rbind, lapply(names(x$systems), function(s) {
     d <- x$systems[[s]]$distance

@@ -1,0 +1,197 @@
+---
+title: "Changes of regime"
+description: "Find where the heart rhythm changes, without protocol times, and which stretches of a recording share the same state."
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  fig.asp = NULL, # pkgdown sets an aspect ratio that would override fig.height
+  collapse = TRUE, comment = "#>", dev = "svg", fig.ext = "svg",
+  out.width = "100%", fig.width = 8, fig.height = 4.2, message = FALSE
+)
+library(CardioCurveR)
+```
+
+A recording often holds more than one state: rest, exercise and recovery in a
+test, or sleep stages, posture changes and stress episodes in a long
+recording. The marks of the protocol are not always at hand, and in daily-life
+recordings there are none. `detect_regimes()` finds the moments where the RR
+intervals change level or variability and returns the segments in between,
+ready for HRV per segment, figures and reports.
+
+| Question | Method | What you get |
+|---|---|---|
+| Where does the rhythm change? | `"pelt"` (default) | The exact best segmentation for a penalty, in about linear time |
+| The same, with a cap on the number of changes | `"binseg"` | A fast approximation, stopped after `max_changes` |
+| Which stretches are the same state? | `"hmm"` | A hidden Markov model whose states can recur, such as a first and a second rest |
+
+## A first look
+
+`sim_RRi` is a simulated exercise test, with times in minutes. Clean the
+artifacts first: an ectopic beat that stays in the series looks like a short
+burst of variability, and the search will report it as a regime.
+
+```{r first}
+rr <- clean_rri(as_rri(sim_RRi, time_unit = "min"))
+reg <- detect_regimes(rr)
+reg
+```
+
+```{r first-plot}
+plot(reg)
+```
+
+Each segment has its own level (the thick line) and its own variability.
+PELT models a segment as a constant level, so the gradual fall of the RR
+intervals at the start of exercise appears as a few short steps. That is a
+faithful description of a ramp, and the next two sections show how to get a
+coarser picture.
+
+## Recurring states with a hidden Markov model
+
+`method = "hmm"` fits a Markov-switching autoregression: each state has its
+own level and variability, and a shared AR(1) term carries the beat-to-beat
+memory. A state can come back, so the rest before exercise and the recovery
+after it can share a regime. Without `n_regimes`, one to four states are
+compared by BIC, so a recording without changes keeps a single regime.
+
+```{r hmm}
+hmm <- detect_regimes(rr, method = "hmm")
+hmm$segments[, c("segment", "regime", "start", "end", "mean_rr", "rmssd")]
+plot(hmm)
+```
+
+When you know how many states to expect, give them:
+
+```{r hmm3}
+three <- detect_regimes(rr, method = "hmm", n_regimes = 3)
+summary(three)
+```
+
+The transition matrix tells how likely each state is to follow another from
+one beat to the next; the diagonal is the chance of staying.
+
+## How many changes?
+
+Three settings control the detail:
+
+- `min_length`: the shortest segment, in seconds (30 by default). Set it to
+  the shortest stretch that matters for your question.
+- `penalty`: the cost of each change. `"mbic"` (default) is the strictest of
+  the three rules, `"aic"` the most lenient, and a number sets the cost
+  directly.
+- `adjust_autocorrelation`: RR intervals are autocorrelated, and a likelihood
+  that ignores it sees change in slow drift. The penalty is multiplied by
+  \((1 + \phi)/(1 - \phi)\), where \(\phi\) is the lag-one autocorrelation
+  left after a running median. Keep it on.
+
+```{r detail}
+sapply(c(15, 30, 60, 120, 240), function(m)
+  length(detect_regimes(rr, min_length = m)$changepoints))
+```
+
+PELT segments can also be grouped into a few regimes after the search, by
+their mean RR:
+
+```{r grouped}
+grouped <- detect_regimes(rr, min_length = 60, n_regimes = 3)
+plot(grouped, y = "hr")
+```
+
+## How well does it work?
+
+On simulated series with known changes the answer can be checked. Here are
+thirty series with two steps and autocorrelated noise (AR coefficient 0.6),
+the hardest case for a plain likelihood:
+
+```{r validate}
+set.seed(1)
+one <- function() {
+  noise <- 25 * as.numeric(stats::arima.sim(list(ar = 0.6), 900))
+  rr <- c(rep(900, 300), rep(700, 300), rep(800, 300)) + noise
+  ch <- detect_regimes(rr, method = "pelt")$changepoints
+  c(found = length(ch), error_s = if (length(ch) == 2) mean(abs(ch - cumsum(rr)[c(300, 600)] / 1000)) else NA)
+}
+res <- t(replicate(30, one()))
+table(changes_found = res[, "found"])
+median(res[, "error_s"], na.rm = TRUE)
+```
+
+And on series without any change:
+
+```{r null}
+set.seed(2)
+false <- replicate(30, {
+  rr <- 800 + 25 * as.numeric(stats::arima.sim(list(ar = 0.6), 900))
+  length(detect_regimes(rr)$changepoints)
+})
+table(false_changes = false)
+```
+
+## HRV for each segment or regime
+
+`reg$data` is the recording with three new columns: `segment`, `regime` and
+`level`. Any function that takes `by` works on it.
+
+```{r hrv}
+hrv_metrics(three$data, by = "regime", domains = "time")[, c("regime", "n_beats", "mean_rr", "rmssd", "sdnn")]
+```
+
+`segment_rri()` cuts the recording at the changes found:
+
+```{r cut}
+pieces <- segment_rri(rr, breaks = reg)
+table(pieces$segment)
+```
+
+`tidy_fit()` gives the level of every segment with a confidence interval
+corrected for autocorrelation, in the same format as the models:
+
+```{r tidy}
+head(tidy_fit(three))
+```
+
+## Methods text, report and command line
+
+`methods_text()` writes the paragraph for your paper, with references:
+
+```{r methods}
+cat(methods_text(three)$text)
+```
+
+`cardio_report()` adds a regimes section with the figure and the table:
+
+```{r report, eval = FALSE}
+cardio_report(rr, file = "test_report.html", regimes = "hmm")
+```
+
+From a terminal, for one file or a whole folder:
+
+```sh
+cardiocurver regimes data/ --method hmm --n-regimes 3 --out regimes.csv
+cardiocurver plot data/s01.csv --what regimes --out s01_regimes.png
+cardiocurver report data/ --regimes pelt --out reports/
+```
+
+In the app (`cardio_app()`), the Regimes tab draws the segments and adds them
+to the methods text and the report when you ask.
+
+## References
+
+- Killick R, Fearnhead P, Eckley IA (2012). Optimal detection of changepoints
+  with a linear computational cost. *Journal of the American Statistical
+  Association*, 107, 1590-1598.
+  [doi:10.1080/01621459.2012.737745](https://doi.org/10.1080/01621459.2012.737745)
+- Scott AJ, Knott M (1974). A cluster analysis method for grouping means in
+  the analysis of variance. *Biometrics*, 30, 507-512.
+  [doi:10.2307/2529204](https://doi.org/10.2307/2529204)
+- Zhang NR, Siegmund DO (2007). A modified Bayes information criterion with
+  applications to the analysis of comparative genomic hybridization data.
+  *Biometrics*, 63, 22-32.
+  [doi:10.1111/j.1541-0420.2006.00662.x](https://doi.org/10.1111/j.1541-0420.2006.00662.x)
+- Hamilton JD (1989). A new approach to the economic analysis of
+  nonstationary time series and the business cycle. *Econometrica*, 57,
+  357-384. [doi:10.2307/1912559](https://doi.org/10.2307/1912559)
+- Rabiner LR (1989). A tutorial on hidden Markov models and selected
+  applications in speech recognition. *Proceedings of the IEEE*, 77, 257-286.
+  [doi:10.1109/5.18626](https://doi.org/10.1109/5.18626)

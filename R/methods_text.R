@@ -11,6 +11,7 @@
 #'   a [quality_rri()] result, a spectrum from [psd_rri()] or [psd_ar()], and
 #'   fits from [estimate_RRi_curve()], [boot_RRi_parameters()], [fit_band()],
 #'   [fit_spark()], [state_recovery()], [fit_hrr()] or [fit_pointprocess()],
+#'   changes of regime from [detect_regimes()],
 #'   R peaks from [detect_rpeaks()] (or RR intervals from [ecg_to_rri()]),
 #'   and the group analyses of [fit_cohort()], [compare_groups()] and
 #'   [fit_mixed_curve()]. A list of such objects is accepted too.
@@ -83,6 +84,7 @@ methods_text <- function(..., analyses = character(), software = TRUE,
 
 #' @export
 print.cardio_methods <- function(x, ...) {
+  .check_dots(..., .fn = "print")
   cat(strwrap(x$text, width = getOption("width", 80L) - 2L), sep = "\n")
   cat("\nReferences\n")
   for (r in x$references)
@@ -124,6 +126,40 @@ as.character.cardio_methods <- function(x, ...) {
 #' One or two sentences for one object.
 #' @noRd
 .describe <- function(o, cite, em) {
+  if (inherits(o, "rri_study"))
+    return(.describe_study(o, cite))
+  if (inherits(o, "rri_hrv"))
+    return(.describe_hrv(o, cite))
+  if (inherits(o, "cohort_summary"))
+    return(.describe_analysis("cohort", cite))
+  if (inherits(o, "rri_cwt"))
+    return(sprintf(paste("Time-frequency power was estimated with a continuous Morlet wavelet",
+                         "transform of the %s series resampled at %s Hz %s; power outside the",
+                         "cone of influence was not interpreted."),
+                   if (identical(o$signal, "hr")) "heart rate" else "RR interval",
+                   format(o$fs), cite("torrence")))
+  if (inherits(o, "spark_diagnostics"))
+    return(sprintf(paste("The SPARK fit %s was checked by the time-rescaling theorem: its",
+                         "innovations were compared with a uniform distribution by a",
+                         "Kolmogorov-Smirnov test (D = %.3f, 95%% bound %.3f), and their",
+                         "partial autocorrelation with a 95%% band (%d of %d lags outside)."),
+                   cite("spark"), unname(o$ks$statistic), o$ks_bound, o$pacf_violations,
+                   length(o$pacf)))
+  if (inherits(o, "state_sim"))
+    return(sprintf(paste("Recovery was simulated from the STATE model %s for %d replicate%s of",
+                         "System%s %s over %.0f s, with process noise %s."),
+                   cite("state"), ncol(o$systems[[1]]$S), if (ncol(o$systems[[1]]$S) > 1L) "s" else "",
+                   if (length(o$systems) > 1L) "s" else "",
+                   paste(names(o$systems), collapse = " and "), max(o$time), format(o$sigma)))
+  if (inherits(o, "rri") && !is.null(attr(o, "truth")$protocol)) {
+    first <- .describe_protocol(o, cite)
+    attr(o, "truth") <- NULL
+    rest <- if (is.null(attr(o, "cleaning")) && is.null(attr(o, "rpeaks"))) "" else
+      .describe(o, cite, em)
+    return(trimws(paste(first, rest)))
+  }
+  if (inherits(o, "rri_regimes"))
+    return(.describe_regimes(o, cite))
   if (inherits(o, "rri_quality") && !is.null(attr(o, "limits"))) {
     lim <- attr(o, "limits")
     return(sprintf(paste("Recordings were accepted for analysis when they lasted at least %s s %s,",
@@ -292,6 +328,101 @@ as.character.cardio_methods <- function(x, ...) {
   paste0(r$authors, " (", r$year, "). ", r$title, ". ", src, r$where, ".", doi, url)
 }
 
+.describe_hrv <- function(o, cite) {
+  dom <- c(time = "rmssd", frequency = "hf_power", nonlinear = "sd1")
+  dom <- names(dom)[dom %in% names(o) | (names(dom) == "nonlinear" & "sampen" %in% names(o))]
+  parts <- vapply(dom, .describe_analysis, character(1), cite = cite)
+  lead <- NULL
+  if (inherits(o, "rri_hrv_windowed")) {
+    win <- attr(o, "window"); st <- attr(o, "step")
+    lead <- if (!is.null(win))
+      sprintf("HRV was followed over time in sliding windows of %s s moved by %s s.",
+              format(win), format(st)) else "HRV was followed over time in sliding windows."
+  } else if (nrow(o) > 1L && !is.numeric(o[[1]])) {
+    lev <- as.character(o[[1]])
+    lead <- sprintf("HRV was computed separately for each %s (%s).", names(o)[1],
+                    paste(lev, collapse = ", "))
+  }
+  c(lead, unname(parts))
+}
+
+.describe_protocol <- function(o, cite) {
+  tr <- attr(o, "truth")
+  pr <- tr$protocol
+  phases <- sprintf("%s (%s min, %s bpm)", pr$phase, vapply(pr$minutes, format, ""),
+                    vapply(pr$hr, format, ""))
+  ts <- range(pr$transition_s)
+  ts <- if (ts[1] == ts[2]) sprintf("a time constant of %s s", format(ts[1])) else
+    sprintf("time constants between %s and %s s", format(ts[1]), format(ts[2]))
+  nm <- gsub("_", " ", tr$name %||% "custom")
+  phases <- if (length(phases) > 1L)
+    paste(paste(phases[-length(phases)], collapse = ", "), "and", phases[length(phases)]) else phases
+  txt <- sprintf(paste("RR intervals were simulated with the SPARK model %s for %s %s protocol",
+                       "of %d phase%s: %s. Heart rate and variability moved toward each phase's",
+                       "level with %s."),
+                 cite("spark"), if (grepl("^[aeiou]", nm)) "an" else "a", nm, nrow(pr),
+                 if (nrow(pr) > 1L) "s" else "", phases, ts)
+  pl <- attr(o, "planted_artifacts")
+  if (!is.null(pl) && nrow(pl))
+    txt <- paste(txt, sprintf("Known artifacts were then planted in %d beats (%s).", nrow(pl),
+                              paste(sprintf("%d %s", as.vector(table(pl$type)),
+                                            names(table(pl$type))), collapse = ", ")))
+  txt
+}
+
+.describe_study <- function(o, cite) {
+  s <- o$settings
+  eff <- s$effects
+  eff_txt <- if (!length(eff)) "with no true difference between groups or sessions" else
+    paste("with true changes at the last session of", paste(vapply(names(eff), function(g)
+      paste(sprintf("%s %+g", names(eff[[g]]), eff[[g]]), collapse = ", "), character(1)),
+      sprintf("in %s", names(eff)), collapse = "; "))
+  sprintf(paste("A study of %d participant%s per group (%s), each recorded at %s, was simulated",
+                "from the dual-logistic model %s with SPARK beat-to-beat variability %s, %s,",
+                "and between-participant variation in the curve parameters; each recording",
+                "lasted %s min."),
+          s$n_per_group, if (s$n_per_group == 1L) "" else "s", paste(s$groups, collapse = ", "),
+          if (length(s$sessions) > 1L) sprintf("%d sessions (%s)", length(s$sessions),
+            paste(s$sessions, collapse = ", ")) else "one session",
+          cite("dual_logistic"), cite("spark"), eff_txt, format(s$duration))
+}
+
+.describe_regimes <- function(o, cite) {
+  st <- o$settings
+  what <- if (st$change_in == "mean") "the mean" else "the mean and the variance"
+  sig <- if (st$signal == "hr") "heart rate" else "RR interval"
+  res <- sprintf("The recording was split into %d segment(s) and %d regime(s).",
+                 nrow(o$segments), nrow(o$regimes))
+  if (st$method == "hmm") {
+    return(paste(sprintf(paste("Changes of regime in the %s series were detected with a Markov-switching",
+                               "autoregressive model %s, a hidden Markov model %s whose states differ in %s",
+                               "and share an AR(1) term, fitted by expectation-maximisation and decoded with",
+                               "the Viterbi algorithm; %s, and segments shorter than %g s were merged with",
+                               "their closest neighbour."),
+                         sig, cite("hamilton"), cite("rabiner"), what,
+                         if (isTRUE(o$hmm$chosen_by_bic))
+                           sprintf("the number of states (%d) was chosen by BIC among %s",
+                                   length(o$hmm$mean), paste(o$hmm$bic$n_regimes, collapse = ", ")) else
+                           sprintf("the number of states was set to %d", length(o$hmm$mean)),
+                         st$min_length), res))
+  }
+  meth <- if (st$method == "pelt")
+    sprintf("the pruned exact linear time (PELT) algorithm %s", cite("pelt")) else
+    sprintf("binary segmentation %s", cite("binseg"))
+  pen <- switch(st$penalty,
+                mbic = sprintf("the modified Bayesian information criterion %s", cite("mbic")),
+                bic = "the Bayesian information criterion", aic = "the Akaike information criterion",
+                user = sprintf("a penalty of %.1f per change", st$penalty_value))
+  ac <- if (st$autocorrelation_factor > 1)
+    sprintf(", multiplied by (1 + phi)/(1 - phi) = %.2f to allow for the autocorrelation of the series",
+            st$autocorrelation_factor) else ""
+  grp <- if (nrow(o$regimes) < nrow(o$segments))
+    " Segments were grouped into regimes by one-dimensional k-means on their means." else ""
+  paste0(sprintf(paste("Changes in %s of the %s series were detected with %s and a Gaussian cost,",
+                       "using %s as the penalty%s and a minimum segment length of %g s."),
+                 what, sig, meth, pen, ac, st$min_length), grp, " ", res)
+}
+
 #' References used by methods_text(); every DOI is also cited in the help pages.
 #' @noRd
 .refs <- list(
@@ -315,6 +446,25 @@ as.character.cardio_methods <- function(x, ...) {
     title = paste("SPARK: physiology-informed inference of latent cardiac autonomic dynamics",
                   "from RR intervals"),
     source = "bioRxiv", where = " (preprint)", doi = "10.64898/2026.11.06.764976"),
+  pelt = list(cite = "Killick et al., 2012",
+    authors = "Killick, R., Fearnhead, P., & Eckley, I. A.", year = 2012,
+    title = "Optimal detection of changepoints with a linear computational cost",
+    source = "Journal of the American Statistical Association", where = ", 107(500), 1590-1598",
+    doi = "10.1080/01621459.2012.737745"),
+  binseg = list(cite = "Scott & Knott, 1974", authors = "Scott, A. J., & Knott, M.", year = 1974,
+    title = "A cluster analysis method for grouping means in the analysis of variance",
+    source = "Biometrics", where = ", 30(3), 507-512", doi = "10.2307/2529204"),
+  mbic = list(cite = "Zhang & Siegmund, 2007", authors = "Zhang, N. R., & Siegmund, D. O.", year = 2007,
+    title = paste("A modified Bayes information criterion with applications to the analysis of",
+                  "comparative genomic hybridization data"),
+    source = "Biometrics", where = ", 63(1), 22-32", doi = "10.1111/j.1541-0420.2006.00662.x"),
+  hamilton = list(cite = "Hamilton, 1989", authors = "Hamilton, J. D.", year = 1989,
+    title = paste("A new approach to the economic analysis of nonstationary time series and the",
+                  "business cycle"),
+    source = "Econometrica", where = ", 57(2), 357-384", doi = "10.2307/1912559"),
+  rabiner = list(cite = "Rabiner, 1989", authors = "Rabiner, L. R.", year = 1989,
+    title = "A tutorial on hidden Markov models and selected applications in speech recognition",
+    source = "Proceedings of the IEEE", where = ", 77(2), 257-286", doi = "10.1109/5.18626"),
   state = list(cite = "Castillo-Aguilar et al., 2026c",
     authors = "Castillo-Aguilar, M., Mabe-Castro, D., & N\u00fa\u00f1ez-Espinosa, C.", year = "2026c",
     title = "A systems theory of cardiac-autonomic trajectories and equilibria",

@@ -41,7 +41,9 @@
 #' @param ... Further arguments passed to [data.table::fread()].
 #'
 #' @returns An [rri] object. The attribute `source` holds the file path and, when
-#'   the file had date-time stamps, `start_time` holds the first one.
+#'   the file had date-time stamps, `start_time` holds the first one. Columns
+#'   named `phase`, `segment`, `regime` or `true_artifact` (as written by
+#'   [simulate_protocol()], [segment_rri()] or [detect_regimes()]) are kept.
 #'
 #' @seealso [rri_batch()] for many files, [clean_rri()] to correct artifacts.
 #'
@@ -104,11 +106,23 @@ read_rri <- function(file, column = NULL, time_column = NULL,
   } else if (!is.null(tm)) {
     rr_s <- switch(if (unit == "auto") .guess_unit(v) else unit,
                    ms = v / 1000, s = v, bpm = 60 / v)
+    if (is.numeric(df[[time_column]]) && is.null(.time_unit_from_name(time_column)))
+      tm <- tm * switch(.guess_time_unit(tm, rr_s * 1000), min = 60, ms = 1 / 1000, 1)
     tm <- tm - tm[1] + rr_s[1]
   }
   if (!is.null(tm) && time_unit == "min") tm <- tm / 60
 
   out <- as_rri(v, time = tm, unit = unit, time_unit = time_unit)
+  if (type == "rr") {
+    # Labels written by simulate_protocol(), segment_rri() or detect_regimes() come back
+    for (nm in intersect(c("phase", "segment", "regime", "true_artifact"),
+                         setdiff(names(df), c(column, time_column)))) {
+      val <- df[[nm]][keep]
+      if (nm == "true_artifact") val <- as.logical(val)
+      else val <- factor(val, levels = unique(val[!is.na(val)]))
+      out[[nm]] <- val
+    }
+  }
   attr(out, "source") <- normalizePath(file)
   attr(out, "start_time") <- attr(df, "start_time")
   if (!is.null(time_column) && inherits(df[[time_column]], "POSIXct"))
@@ -176,9 +190,10 @@ read_rri <- function(file, column = NULL, time_column = NULL,
 #' @noRd
 .as_seconds <- function(x, name) {
   if (inherits(x, "POSIXt")) return(as.numeric(x))
-  if (is.numeric(x)) return(if (identical(.unit_from_name(name), "ms")) x / 1000 else x)
+  k <- switch(.time_unit_from_name(name) %||% "s", min = 60, ms = 1 / 1000, 1)
+  if (is.numeric(x)) return(x * k)
   num <- .as_num(x)
-  if (mean(is.finite(num)) > 0.9) return(if (identical(.unit_from_name(name), "ms")) num / 1000 else num)
+  if (mean(is.finite(num)) > 0.9) return(num * k)
   tt <- tryCatch(as.POSIXct(as.character(x), tz = "UTC",
                             tryFormats = c("%Y-%m-%dT%H:%M:%OS", "%Y-%m-%d %H:%M:%OS",
                                            "%Y/%m/%d %H:%M:%OS", "%d-%m-%Y %H:%M:%OS",
