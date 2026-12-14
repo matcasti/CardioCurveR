@@ -19,6 +19,7 @@ Description: Tools to analyse beat-to-beat R-R interval (RRi) recordings
     object.
 License: MIT + file LICENSE
 Suggests: 
+    biwavelet,
     knitr,
     learnr,
     readxl,
