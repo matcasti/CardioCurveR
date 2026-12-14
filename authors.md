@@ -2,9 +2,7 @@
 
 ## Authors
 
-- **[Matías
-  Castillo-Aguilar](https://www.bayesically-speaking.com/cv)**. Author,
-  maintainer, copyright holder.
+- **Matías Castillo-Aguilar**. Author, maintainer, copyright holder.
   [](https://orcid.org/0000-0001-7291-247X)
 
 ## Citation

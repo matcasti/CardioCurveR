@@ -78,7 +78,7 @@ those rows at the end instead of babysitting the run:
 
 res[res$status == "error", c("id", "source", "message")]
 #>    id                        source                            message
-#> 7 S07 /tmp/RtmpXIl2to/study/S07.txt No numeric RR column found in `x`.
+#> 7 S07 /tmp/RtmpLKIhUR/study/S07.txt No numeric RR column found in `x`.
 ```
 
 The bookkeeping columns come first:
@@ -164,12 +164,12 @@ fits <- rri_batch(dir, fun = function(x) {
 }, read_args = list(time_unit = "min"))
 fits[fits$status == "ok", c("id", "alpha", "beta", "c", "tau", "delta", "R2")]
 #>    id    alpha      beta         c      tau    delta        R2
-#> 1 S01 759.1933 -341.9406 0.8528177 6.004128 2.985854 0.8947348
-#> 2 S02 791.1397 -356.0329 0.8466444 6.000087 2.998340 0.9019483
-#> 3 S03 820.7550 -370.1028 0.8490381 6.006298 3.001877 0.9072995
-#> 4 S04 858.6288 -382.8469 0.8512488 6.015968 2.987923 0.9160466
-#> 5 S05 880.8757 -396.0679 0.8450643 6.022966 3.007096 0.9190363
-#> 6 S06 899.2045 -406.3068 0.8525751 6.017478 2.970854 0.9229123
+#> 1 S01 759.1881 -341.9339 0.8528334 6.004165 2.985811 0.8947348
+#> 2 S02 791.1415 -356.0402 0.8466426 6.000094 2.998325 0.9019483
+#> 3 S03 820.7567 -369.9239 0.8489431 6.005879 3.003064 0.9072999
+#> 4 S04 858.6259 -382.8325 0.8512437 6.015936 2.988002 0.9160466
+#> 5 S05 880.8769 -396.0974 0.8450780 6.023016 3.006950 0.9190363
+#> 6 S06 899.2051 -406.3035 0.8525682 6.017475 2.970844 0.9229123
 ```
 
 Your own summaries work the same way:
