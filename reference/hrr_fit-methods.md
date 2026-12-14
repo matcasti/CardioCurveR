@@ -58,9 +58,9 @@ nobs(object, ...)
 ``` r
 rec <- fit_hrr(clean_rri(simulate_rri(seed = 1), max_artifacts = 1), end = 7.5)
 coef(rec)
-#>    hr_inf    hr_amp       tau 
-#>  72.84985  73.71324 100.46743 
+#>   hr_inf   hr_amp      tau 
+#> 72.77238 74.67275 98.57709 
 predict(rec, newdata = c(0, 60, 120))
-#> [1] 146.56309 113.41762  95.17615
+#> [1] 147.44512 113.40026  94.87716
 plot(rec, which = "fit")
 ```

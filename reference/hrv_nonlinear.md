@@ -75,19 +75,18 @@ nonstationary heartbeat time series. *Chaos*, 5(1), 82-87.
 
 ``` r
 rr <- clean_rri(sim_RRi$RRi_simulated)
-#> Warning: 13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.
 hrv_nonlinear(rr)
-#>        sd1      sd2   sd1_sd2 ellipse_area   sampen dfa_alpha1 dfa_alpha2
-#> 1 39.14575 162.6416 0.2406871     20001.67 1.345763  0.8299088  0.7790728
+#>        sd1      sd2   sd1_sd2 ellipse_area    sampen dfa_alpha1 dfa_alpha2
+#> 1 20.43497 177.7563 0.1149606     11411.66 0.5566725  0.7875932  0.9087715
 
 # Sample entropy with m = 1 and a tolerance of 0.15 SD
 hrv_nonlinear(rr, m = 1, r = 0.15)[, "sampen"]
-#> [1] 1.681465
+#> [1] 0.9584638
 
 # DFA over other scales
 hrv_nonlinear(rr, dfa_short = c(4, 11), dfa_long = c(12, 48))[, c("dfa_alpha1", "dfa_alpha2")]
 #>   dfa_alpha1 dfa_alpha2
-#> 1  0.8788024  0.7317048
+#> 1  0.8620457  0.7514966
 
 # The Poincare plot behind SD1 and SD2
 plot_poincare(rr)

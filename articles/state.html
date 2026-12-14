@@ -152,7 +152,7 @@ recovery. Times are in seconds.</p>
 <span><span class="va">rec</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/state_recovery.html">state_recovery</a></span><span class="op">(</span><span class="va">x</span>, rest_end <span class="op">=</span> <span class="fl">300</span>, challenge_end <span class="op">=</span> <span class="fl">540</span><span class="op">)</span></span>
 <span><span class="va">rec</span></span>
 <span><span class="co">#&gt;   rest_mean  rest_sd    delta    D_max returned    T_rec  horizon censored</span></span>
-<span><span class="co">#&gt; 1  796.9414 38.51442 126.7327 404.6376     TRUE 51.90925 659.3347    FALSE</span></span></code></pre></div>
+<span><span class="co">#&gt; 1  794.1962 35.08072 115.4341 405.1349     TRUE 83.42151 658.6748    FALSE</span></span></code></pre></div>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">rec</span><span class="op">)</span></span></code></pre></div>
 <p><img src="state_files/figure-html/state-recovery-1.svg" class="r-plt" alt="" width="100%"></p>
@@ -173,12 +173,12 @@ show:</p>
 <span>  <span class="va">grid</span><span class="op">$</span><span class="va">tau</span>, <span class="va">grid</span><span class="op">$</span><span class="va">q</span><span class="op">)</span></span>
 <span><span class="va">grid</span></span>
 <span><span class="co">#&gt;   tau     q     T_rec</span></span>
-<span><span class="co">#&gt; 1   2 0.990  44.24337</span></span>
-<span><span class="co">#&gt; 2   5 0.990  71.63945</span></span>
-<span><span class="co">#&gt; 3  15 0.990 139.52883</span></span>
-<span><span class="co">#&gt; 4   2 0.999  28.09221</span></span>
-<span><span class="co">#&gt; 5   5 0.999  51.90925</span></span>
-<span><span class="co">#&gt; 6  15 0.999 119.41386</span></span></code></pre></div>
+<span><span class="co">#&gt; 1   2 0.990  75.25743</span></span>
+<span><span class="co">#&gt; 2   5 0.990 103.56101</span></span>
+<span><span class="co">#&gt; 3  15 0.990 432.63335</span></span>
+<span><span class="co">#&gt; 4   2 0.999  56.78031</span></span>
+<span><span class="co">#&gt; 5   5 0.999  83.42151</span></span>
+<span><span class="co">#&gt; 6  15 0.999  91.97049</span></span></code></pre></div>
 <p><code><a href="../reference/state_recovery.html">state_recovery()</a></code> also takes a numeric vector with
 <code>time</code>, a data frame, or a <code>spark_fit</code>. With a
 SPARK fit, the signal is the distance of the reconstructed drives from

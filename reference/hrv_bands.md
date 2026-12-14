@@ -76,8 +76,7 @@ hrv_bands(ulf = c(0, 0.0033))
 
 # Use them in the spectrum and in the metrics
 rr <- clean_rri(as_rri(sim_RRi, time_unit = "min"))
-#> Warning: 13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.
 hrv_frequency(rr, bands = hrv_bands(hf = c(0.15, 0.6)))[, c("lf_power", "hf_power")]
 #>   lf_power hf_power
-#> 1 555.1917 1052.206
+#> 1 248.3792 646.8636
 ```

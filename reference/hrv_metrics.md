@@ -62,40 +62,38 @@ to mark phases.
 
 ``` r
 rr <- clean_rri(sim_RRi$RRi_simulated)
-#> Warning: 13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.
 hrv_metrics(rr)
-#>   n_beats  mean_rr median_rr     sdnn    rmssd     sdsd nn50 pnn50 nn20 pnn20
-#> 1    2001 681.7331       702 118.2892 55.34661 55.36045  739 36.95 1415 70.75
-#>       cvnn  mean_hr    sd_hr   min_hr max_hr      hti vlf_power vlf_log vlf_rel
-#> 1 17.35125 91.46221 20.53861 65.21739  187.5 27.41096  417.9996 6.03548 21.5632
-#>      vlf_peak lf_power   lf_log   lf_rel   lf_peak hf_power   hf_log   hf_rel
-#> 1 0.008333333 593.1153 6.385389 30.59683 0.1083333 825.1899 6.715613 42.56878
-#>     hf_peak total_power   lf_nu   hf_nu     lf_hf      sd1      sd2   sd1_sd2
-#> 1 0.1916667    1938.486 41.8186 58.1814 0.7187622 39.14575 162.6416 0.2406871
-#>   ellipse_area   sampen dfa_alpha1 dfa_alpha2
-#> 1     20001.67 1.345763  0.8299088  0.7790728
+#>   n_beats  mean_rr median_rr     sdnn    rmssd    sdsd nn50    pnn50 nn20
+#> 1    1760 675.0357  701.9667 126.5205 28.89124 28.8994  137 7.788516  909
+#>      pnn20     cvnn  mean_hr    sd_hr   min_hr   max_hr      hti vlf_power
+#> 1 51.67709 18.74279 92.82716 21.44631 64.47453 150.8296 22.27848  395.0653
+#>    vlf_log  vlf_rel    vlf_peak lf_power   lf_log   lf_rel lf_peak hf_power
+#> 1 5.979051 30.19644 0.008333333 251.6168 5.527907 19.23209     0.1 635.2626
+#>     hf_log   hf_rel hf_peak total_power    lf_nu    hf_nu     lf_hf      sd1
+#> 1 6.454038 48.55569    0.25    1308.317 28.37103 71.62897 0.3960832 20.43497
+#>        sd2   sd1_sd2 ellipse_area    sampen dfa_alpha1 dfa_alpha2
+#> 1 177.7563 0.1149606     11411.66 0.5566725  0.7875932  0.9087715
 
 # Only the time domain, the fastest
 hrv_metrics(rr, domains = "time")
-#>   n_beats  mean_rr median_rr     sdnn    rmssd     sdsd nn50 pnn50 nn20 pnn20
-#> 1    2001 681.7331       702 118.2892 55.34661 55.36045  739 36.95 1415 70.75
-#>       cvnn  mean_hr    sd_hr   min_hr max_hr      hti
-#> 1 17.35125 91.46221 20.53861 65.21739  187.5 27.41096
+#>   n_beats  mean_rr median_rr     sdnn    rmssd    sdsd nn50    pnn50 nn20
+#> 1    1760 675.0357  701.9667 126.5205 28.89124 28.8994  137 7.788516  909
+#>      pnn20     cvnn  mean_hr    sd_hr   min_hr   max_hr      hti
+#> 1 51.67709 18.74279 92.82716 21.44631 64.47453 150.8296 22.27848
 
 # Lomb-Scargle spectrum and a shorter entropy embedding
 hrv_metrics(rr, frequency_args = list(method = "lomb"),
             nonlinear_args = list(m = 1))[, c("lf_hf", "sampen")]
 #>       lf_hf   sampen
-#> 1 0.8162595 1.400997
+#> 1 0.4429716 0.756564
 
 # One row per phase: rest, exercise and recovery (time in minutes here)
 rr <- as_rri(sim_RRi$RRi_simulated, time = sim_RRi$time, time_unit = "min")
 phases <- segment_rri(clean_rri(rr), breaks = c(0, 5, 10, Inf),
                       labels = c("rest", "exercise", "recovery"))
-#> Warning: 13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.
 hrv_metrics(phases, domains = "time", by = "segment")[, c("segment", "mean_rr", "rmssd")]
 #>    segment  mean_rr    rmssd
-#> 1     rest 798.2956 61.40000
-#> 2 exercise 539.2336 46.52449
-#> 3 recovery 694.6887 56.21789
+#> 1     rest 816.2973 38.02305
+#> 2 exercise 532.2911 16.52490
+#> 3 recovery 708.9366 30.72147
 ```

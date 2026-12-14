@@ -123,13 +123,13 @@ cannot be computed get <code>NA</code>.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">rr</span> <span class="op">&lt;-</span> <span class="fu"><a href="as_rri.html">as_rri</a></span><span class="op">(</span><span class="va">sim_RRi</span><span class="op">$</span><span class="va">RRi_simulated</span>, time <span class="op">=</span> <span class="va">sim_RRi</span><span class="op">$</span><span class="va">time</span>, time_unit <span class="op">=</span> <span class="st">"min"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">w</span> <span class="op">&lt;-</span> <span class="fu">hrv_windowed</span><span class="op">(</span><span class="va">rr</span>, window <span class="op">=</span> <span class="fl">60</span>, step <span class="op">=</span> <span class="fl">30</span>, domains <span class="op">=</span> <span class="st">"time"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">w</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mid"</span>, <span class="st">"rmssd"</span>, <span class="st">"sdnn"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   mid     rmssd      sdnn</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 0.5  83.57244  68.08831</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 1.0 129.64018  88.84836</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 1.5 206.61307 140.46355</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 2.0 232.18220 158.14266</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 2.5 218.99121 153.41433</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6 3.0 175.96263 124.87315</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   mid    rmssd      sdnn</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 0.5 103.8487  69.08385</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 1.0 105.0828  71.08273</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 1.5 126.9937  93.01357</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 2.0 156.9316 106.63577</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 2.5 169.8423 117.40963</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 3.0 169.8035 117.94304</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Plot RMSSD across rest, exercise and recovery</span></span></span>
 <span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span></span>
@@ -139,15 +139,14 @@ cannot be computed get <code>NA</code>.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Two-minute windows with the frequency domain</span></span></span>
 <span class="r-in"><span><span class="va">w2</span> <span class="op">&lt;-</span> <span class="fu">hrv_windowed</span><span class="op">(</span><span class="fu"><a href="clean_rri.html">clean_rri</a></span><span class="op">(</span><span class="va">rr</span><span class="op">)</span>, window <span class="op">=</span> <span class="fl">120</span>, step <span class="op">=</span> <span class="fl">60</span>, domains <span class="op">=</span> <span class="st">"frequency"</span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">w2</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mid"</span>, <span class="st">"lf_nu"</span>, <span class="st">"hf_nu"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   mid    lf_nu    hf_nu</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1   1 26.54388 73.45612</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2   2 21.47912 78.52088</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3   3 23.83341 76.16659</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4   4 32.52114 67.47886</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5   5 29.82150 70.17850</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6   6 53.43641 46.56359</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1   1 35.29944 64.70056</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   2 22.20865 77.79135</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3   3 29.52815 70.47185</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4   4 16.03361 83.96639</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5   5 23.90590 76.09410</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6   6 38.40052 61.59948</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

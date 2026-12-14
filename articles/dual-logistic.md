@@ -69,22 +69,22 @@ summary(fit)
 #> Optimization Method: L-BFGS-B 
 #> Estimated Parameters:
 #>          Estimate Std. Error z value Pr(>|z|)    
-#> alpha   8.009e+02  2.183e+00  366.90   <2e-16 ***
-#> beta   -3.800e+02  4.966e+00  -76.52   <2e-16 ***
-#> c       8.474e-01  6.505e-03  130.27   <2e-16 ***
-#> lambda -2.971e+00  1.163e-01  -25.56   <2e-16 ***
-#> phi    -2.013e+00  9.319e-02  -21.60   <2e-16 ***
-#> tau     5.993e+00  1.351e-02  443.48   <2e-16 ***
-#> delta   3.005e+00  2.932e-02  102.50   <2e-16 ***
+#> alpha   8.004e+02  1.995e+00  401.24   <2e-16 ***
+#> beta   -3.910e+02  4.864e+00  -80.39   <2e-16 ***
+#> c       8.360e-01  5.875e-03  142.29   <2e-16 ***
+#> lambda -2.890e+00  1.086e-01  -26.62   <2e-16 ***
+#> phi    -1.879e+00  7.987e-02  -23.52   <2e-16 ***
+#> tau     5.973e+00  1.275e-02  468.58   <2e-16 ***
+#> delta   3.040e+00  3.040e-02  100.01   <2e-16 ***
 #> (Sandwich standard errors; they ignore autocorrelation, see boot_RRi_parameters())
 #> 
-#> Objective Value (Huber loss): 1042503
-#> Residual Sum of Squares (RSS): 2224043 
-#> Total Sum of Squares (TSS): 25947250 
-#> R-squared: 0.9143 
-#> Root Mean Squared Error (RMSE): 35.9  ms 
-#> Mean Absolute Percentage Error (MAPE): 4.1  % 
-#> Number of observations: 1727 
+#> Objective Value (Huber loss): 876644.6
+#> Residual Sum of Squares (RSS): 1811711 
+#> Total Sum of Squares (TSS): 26965798 
+#> R-squared: 0.9328 
+#> Root Mean Squared Error (RMSE): 32.2  ms 
+#> Mean Absolute Percentage Error (MAPE): 3.8  % 
+#> Number of observations: 1742 
 #> Convergence Code: 0
 ```
 
@@ -117,7 +117,7 @@ fit_long <- estimate_RRi_curve(rr, upper_lim = c(alpha = 1500, beta = 0, c = 2,
                                                  lambda = 0, phi = 0, tau = 20, delta = 20))
 round(coef(fit_long), 3)
 #>    alpha     beta        c   lambda      phi      tau    delta 
-#>  800.908 -379.980    0.847   -2.972   -2.014    5.993    3.005
+#>  800.393 -390.997    0.836   -2.892   -1.880    5.973    3.040
 ```
 
 ## Features for reporting
@@ -131,20 +131,20 @@ the maximum rates of change.
 
 t(round(dual_logistic_features(fit), 2))
 #>                       [,1]
-#> baseline_rr         800.92
-#> exercise_rr         420.89
-#> recovery_rr         742.94
-#> nadir_rr            438.74
-#> nadir_time            7.32
-#> drop_amplitude     -380.03
-#> recovery_amplitude  322.05
-#> recovery_fraction     0.85
-#> drop_time             5.99
-#> recovery_time         9.00
-#> max_drop_rate      -282.28
-#> max_recovery_rate   162.09
-#> drop_duration         1.48
-#> recovery_duration     2.18
+#> baseline_rr         800.37
+#> exercise_rr         409.33
+#> recovery_rr         736.24
+#> nadir_rr            430.18
+#> nadir_time            7.31
+#> drop_amplitude     -391.05
+#> recovery_amplitude  326.91
+#> recovery_fraction     0.84
+#> drop_time             5.97
+#> recovery_time         9.01
+#> max_drop_rate      -282.58
+#> max_recovery_rate   153.54
+#> drop_duration         1.52
+#> recovery_duration     2.34
 ```
 
 ``` r
@@ -174,14 +174,14 @@ boot <- boot_RRi_parameters(fit, nboot = 200, type = "block")
 summary(boot)
 #> Summary of Bootstrap RRi Parameter Estimates
 #> 
-#>   Parameter Estimate   SE            95% CI
-#> 1     alpha   800.97 1.63  [797.67, 804.64]
-#> 2      beta  -380.31 3.54 [-391.94, -367.6]
-#> 3         c     0.85 0.01      [0.84, 0.86]
-#> 4    lambda    -2.96 0.13    [-3.23, -2.73]
-#> 5       phi       -2 0.08    [-2.22, -1.84]
-#> 6       tau        6 0.02      [5.96, 6.03]
-#> 7     delta        3 0.04      [2.93, 3.08]
+#>   Parameter Estimate   SE             95% CI
+#> 1     alpha   800.13 2.29   [795.26, 804.62]
+#> 2      beta  -391.17 9.08 [-407.64, -376.72]
+#> 3         c     0.84 0.01       [0.82, 0.85]
+#> 4    lambda    -2.91 0.18     [-3.27, -2.58]
+#> 5       phi    -1.87 0.12     [-2.11, -1.68]
+#> 6       tau     5.97 0.02       [5.93, 6.02]
+#> 7     delta     3.04 0.06       [2.92, 3.15]
 #> 
 #> Note: Estimates and SE correspond to median and median absolute deviation
 #> 95% confidence intervals are quantile-based
@@ -209,10 +209,10 @@ estimates <- rri_batch(subjects, fun = function(x) coef(estimate_RRi_curve(x)),
                        clean = FALSE)
 estimates[, c("id", "alpha", "beta", "c", "tau", "delta")]
 #>   id    alpha      beta         c      tau    delta
-#> 1 S1 798.2499 -377.1183 0.8530009 5.974940 3.000035
-#> 2 S2 800.3287 -381.3824 0.8496882 6.001159 2.997308
-#> 3 S3 799.0689 -375.8009 0.8513116 5.982703 3.031140
-#> 4 S4 801.6261 -385.5643 0.8443262 6.025818 2.966272
+#> 1 S1 799.8979 -377.7021 0.8908522 5.993084 2.873617
+#> 2 S2 801.4835 -417.2723 0.8577562 6.123119 2.637192
+#> 3 S3 788.9545 -351.1874 0.8760183 5.978845 3.038799
+#> 4 S4 808.5654 -377.5686 0.8240244 5.998875 3.038100
 ```
 
 ## Reference

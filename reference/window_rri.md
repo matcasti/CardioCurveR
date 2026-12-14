@@ -46,35 +46,34 @@ extra factor column `segment` for `segment_rri()` (beats outside
 ``` r
 rr <- as_rri(sim_RRi$RRi_simulated, time = sim_RRi$time, time_unit = "min")
 window_rri(rr, from = 0, to = 5)
-#> <rri> 501 beats over 5.00 min
-#>   RR  : mean 800.1 ms (SD 122.2), range 224-1500 ms
-#>   HR  : mean 78.0 bpm
-#>  time  RRi
-#>  0.00 1312
-#>  0.01  788
-#>  0.02  878
-#>  0.03  804
-#>  0.04  806
-#>  0.05  886
-#>   ... 495 more rows
+#> <rri> 364 beats over 4.99 min
+#>   RR  : mean 825.0 ms (SD 108.7), range 458-1777 ms
+#>   HR  : mean 73.7 bpm
+#>        time   RRi
+#>  0.00000000 848.3
+#>  0.01413878 869.1
+#>  0.02862318 835.1
+#>  0.04254165 785.5
+#>  0.05563299 758.0
+#>  0.06826688 757.6
+#>   ... 358 more rows
 seg <- segment_rri(rr, breaks = c(0, 5, 10, 20),
                    labels = c("rest", "exercise", "recovery"))
 table(seg$segment)
 #> 
 #>     rest exercise recovery 
-#>      500      500     1001 
+#>      364      559      837 
 
 # Use -Inf and Inf so no beat is left without a phase
 seg <- segment_rri(clean_rri(rr), breaks = c(-Inf, 5, 10, Inf),
                    labels = c("rest", "exercise", "recovery"))
-#> Warning: 13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.
 
 # HRV of each phase
 hrv_metrics(seg, domains = "time", by = "segment")[, c("segment", "mean_rr", "rmssd")]
 #>    segment  mean_rr    rmssd
-#> 1     rest 798.2956 61.40000
-#> 2 exercise 539.2336 46.52449
-#> 3 recovery 694.6887 56.21789
+#> 1     rest 816.2973 38.02305
+#> 2 exercise 532.2911 16.52490
+#> 3 recovery 708.9366 30.72147
 
 # Colour the phases on the plot
 plot(seg) + ggplot2::aes(colour = segment)

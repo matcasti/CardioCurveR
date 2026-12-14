@@ -129,7 +129,6 @@ issued, because heavy correction changes HRV indices (default 0.05).</p></dd>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">clean</span> <span class="op">&lt;-</span> <span class="fu">clean_rri</span><span class="op">(</span><span class="va">sim_RRi</span><span class="op">$</span><span class="va">RRi_simulated</span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">clean</span>, <span class="st">"cleaning"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $detect</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "range"   "percent" "mad"    </span>
@@ -138,17 +137,17 @@ issued, because heavy correction changes HRV indices (default 0.05).</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "spline"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $n_beats</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 2001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1760</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $n_flagged</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 263</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 54</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $share_flagged</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.1314343</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.03068182</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $by_method</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   range percent     mad </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      50     262      95 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       4      53      53 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">clean</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="clean_rri-1.png" alt="" width="768" height="528"></span>
@@ -156,44 +155,43 @@ issued, because heavy correction changes HRV indices (default 0.05).</p></dd>
 <span class="r-in"><span><span class="co"># Detect with the MAD rule only and drop the flagged beats instead of</span></span></span>
 <span class="r-in"><span><span class="co"># interpolating them</span></span></span>
 <span class="r-in"><span><span class="fu">clean_rri</span><span class="op">(</span><span class="va">sim_RRi</span><span class="op">$</span><span class="va">RRi_simulated</span>, detect <span class="op">=</span> <span class="st">"mad"</span>, correct <span class="op">=</span> <span class="st">"remove"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 1906 beats over 1372.16 s</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 687.2 ms (SD 120.0), range 307-1312 ms</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 90.8 bpm</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 1707 beats over 1198.48 s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 675.4 ms (SD 126.2), range 398-994 ms</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 92.7 bpm</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Artifacts flagged: 0 (0.0%)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   time  RRi RRi_raw artifact</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1.312 1312    1312    FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2.100  788     788    FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2.978  878     878    FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  3.782  804     804    FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4.588  806     806    FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  5.474  886     886    FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ... 1900 more rows</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    time   RRi RRi_raw artifact</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.8483 848.3   848.3    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1.7174 869.1   869.1    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2.5525 835.1   835.1    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3.3380 785.5   785.5    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4.0960 758.0   758.0    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4.8536 757.6   757.6    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ... 1701 more rows</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Thresholds go to detect_artifacts(): accept 30% beat-to-beat changes</span></span></span>
 <span class="r-in"><span><span class="fu">clean_rri</span><span class="op">(</span><span class="va">sim_RRi</span><span class="op">$</span><span class="va">RRi_simulated</span>, percent <span class="op">=</span> <span class="fl">0.3</span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>6.6% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 2001 beats over 1372.16 s</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 684.4 ms (SD 119.1), range 307-920 ms</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 91.2 bpm</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Artifacts flagged: 132 (6.6%)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   time RRi RRi_raw artifact</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1.312 698    1312     TRUE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2.100 788     788    FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2.978 878     878    FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  3.782 804     804    FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4.588 806     806    FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  5.474 886     886    FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ... 1995 more rows</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 1760 beats over 1198.48 s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 675.0 ms (SD 126.5), range 398-931 ms</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 92.8 bpm</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Artifacts flagged: 54 (3.1%)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    time   RRi RRi_raw artifact</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.8483 848.3   848.3    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1.7174 869.1   869.1    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2.5525 835.1   835.1    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3.3380 785.5   785.5    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4.0960 758.0   758.0    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4.8536 757.6   757.6    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ... 1754 more rows</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># A noisy recording passes with a higher limit on artifacts (no warning)</span></span></span>
 <span class="r-in"><span><span class="va">rr</span> <span class="op">&lt;-</span> <span class="fu"><a href="simulate_rri.html">simulate_rri</a></span><span class="op">(</span>artifacts <span class="op">=</span> <span class="fl">0.08</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="quality_rri.html">quality_rri</a></span><span class="op">(</span><span class="fu">clean_rri</span><span class="op">(</span><span class="va">rr</span>, max_artifacts <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>11.2% of beats were flagged as artifacts (above 10.0%); HRV indices from this recording may be unreliable.</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>10.7% of beats were flagged as artifacts (above 10.0%); HRV indices from this recording may be unreliable.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri_quality&gt; check the failed items</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ok   duration       1199 s (at least 300 s)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   FAIL artifacts      11.2% (at most 5.0%)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ok   longest gap    1.71 s (at most 3.0 s)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        beats          1673 (0 missing), mean HR 90.3 bpm</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   FAIL artifacts      10.7% (at most 5.0%)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ok   longest gap    1.69 s (at most 3.0 s)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        beats          1679 (0 missing), mean HR 90.4 bpm</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

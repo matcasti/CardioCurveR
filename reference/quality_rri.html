@@ -145,39 +145,39 @@ standards of measurement, physiological interpretation and clinical use.
 <span class="r-in"><span><span class="fu">quality_rri</span><span class="op">(</span><span class="va">rr</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri_quality&gt; passed all checks</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ok   duration       1199 s (at least 300 s)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ok   artifacts      4.4% (at most 5.0%)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ok   artifacts      4.5% (at most 5.0%)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ok   longest gap    1.62 s (at most 3.0 s)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        beats          1710 (0 missing), mean HR 90.1 bpm</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        beats          1713 (0 missing), mean HR 90.3 bpm</span>
 <span class="r-in"><span><span class="fu">quality_rri</span><span class="op">(</span><span class="fu"><a href="clean_rri.html">clean_rri</a></span><span class="op">(</span><span class="va">rr</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri_quality&gt; passed all checks</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ok   duration       1199 s (at least 300 s)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ok   artifacts      4.4% (at most 5.0%)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ok   artifacts      4.5% (at most 5.0%)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ok   longest gap    1.62 s (at most 3.0 s)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        beats          1710 (0 missing), mean HR 90.2 bpm</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        beats          1713 (0 missing), mean HR 90.4 bpm</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># a stricter limit on artifacts</span></span></span>
 <span class="r-in"><span><span class="fu">quality_rri</span><span class="op">(</span><span class="va">rr</span>, max_artifacts <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri_quality&gt; check the failed items</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ok   duration       1199 s (at least 300 s)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   FAIL artifacts      4.4% (at most 1.0%)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   FAIL artifacts      4.5% (at most 1.0%)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ok   longest gap    1.62 s (at most 3.0 s)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        beats          1710 (0 missing), mean HR 90.1 bpm</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        beats          1713 (0 missing), mean HR 90.3 bpm</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Short-term (5 min) recordings: accept 4 min and gaps up to 2 s</span></span></span>
 <span class="r-in"><span><span class="fu">quality_rri</span><span class="op">(</span><span class="fu"><a href="window_rri.html">window_rri</a></span><span class="op">(</span><span class="va">rr</span>, to <span class="op">=</span> <span class="fl">5</span><span class="op">)</span>, min_duration <span class="op">=</span> <span class="fl">240</span>, max_gap <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri_quality&gt; passed all checks</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ok   duration       299 s (at least 240 s)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ok   artifacts      4.0% (at most 5.0%)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ok   duration       300 s (at least 240 s)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ok   artifacts      4.5% (at most 5.0%)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ok   longest gap    1.62 s (at most 2.0 s)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        beats          371 (0 missing), mean HR 75.2 bpm</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        beats          376 (0 missing), mean HR 76.1 bpm</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Screen many recordings at once</span></span></span>
 <span class="r-in"><span><span class="va">recs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, <span class="kw">function</span><span class="op">(</span><span class="va">s</span><span class="op">)</span> <span class="fu"><a href="simulate_rri.html">simulate_rri</a></span><span class="op">(</span>artifacts <span class="op">=</span> <span class="fl">0.02</span> <span class="op">*</span> <span class="va">s</span>, seed <span class="op">=</span> <span class="va">s</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">recs</span>, <span class="kw">function</span><span class="op">(</span><span class="va">r</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="fu">quality_rri</span><span class="op">(</span><span class="va">r</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   duration_s n_beats n_missing artifact_pct longest_gap_s  mean_hr ok_duration</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1   1199.463    1718         0     3.026775      1.747084 90.15610        TRUE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2   1199.213    1702         0     6.051704      1.647903 90.05793        TRUE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3   1199.324    1690         0     8.047337      1.623124 89.94809        TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1   1198.541    1721         0     2.963393      1.683212 90.33637        TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   1199.190    1723         0     5.861869      1.670272 90.89570        TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3   1199.050    1704         0     8.274648      1.726149 90.95166        TRUE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ok_artifacts ok_gap    ok</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1         TRUE   TRUE  TRUE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2        FALSE   TRUE FALSE</span>

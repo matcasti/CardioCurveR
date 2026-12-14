@@ -70,41 +70,41 @@ marking the corrected beats and `RRi_raw` with the original values.
 rr <- as_rri(sim_RRi$RRi_simulated)
 fixed <- correct_artifacts(rr, method = "spline")
 fixed
-#> <rri> 2001 beats over 1372.16 s
-#>   RR  : mean 681.7 ms (SD 118.3), range 320-920 ms
-#>   HR  : mean 91.5 bpm
-#>   Artifacts flagged: 263 (13.1%)
-#>   time RRi RRi_raw artifact
-#>  1.312 698    1312     TRUE
-#>  2.100 788     788    FALSE
-#>  2.978 878     878    FALSE
-#>  3.782 804     804    FALSE
-#>  4.588 806     806    FALSE
-#>  5.474 886     886    FALSE
-#>   ... 1995 more rows
+#> <rri> 1760 beats over 1198.48 s
+#>   RR  : mean 675.0 ms (SD 126.5), range 398-931 ms
+#>   HR  : mean 92.8 bpm
+#>   Artifacts flagged: 54 (3.1%)
+#>    time   RRi RRi_raw artifact
+#>  0.8483 848.3   848.3    FALSE
+#>  1.7174 869.1   869.1    FALSE
+#>  2.5525 835.1   835.1    FALSE
+#>  3.3380 785.5   785.5    FALSE
+#>  4.0960 758.0   758.0    FALSE
+#>  4.8536 757.6   757.6    FALSE
+#>   ... 1754 more rows
 
 # Flags from your own rule: anything under 400 ms
 flags <- rr$RRi < 400
 sum(flags)
-#> [1] 93
+#> [1] 6
 correct_artifacts(rr, flags = flags, method = "linear")
-#> <rri> 2001 beats over 1372.16 s
-#>   RR  : mean 700.6 ms (SD 137.8), range 402-1500 ms
-#>   HR  : mean 89.1 bpm
-#>   Artifacts flagged: 93 (4.6%)
-#>   time  RRi RRi_raw artifact
-#>  1.312 1312    1312    FALSE
-#>  2.100  788     788    FALSE
-#>  2.978  878     878    FALSE
-#>  3.782  804     804    FALSE
-#>  4.588  806     806    FALSE
-#>  5.474  886     886    FALSE
-#>   ... 1995 more rows
+#> <rri> 1760 beats over 1198.48 s
+#>   RR  : mean 682.3 ms (SD 148.6), range 402-1777 ms
+#>   HR  : mean 92.4 bpm
+#>   Artifacts flagged: 6 (0.3%)
+#>    time   RRi RRi_raw artifact
+#>  0.8483 848.3   848.3    FALSE
+#>  1.7174 869.1   869.1    FALSE
+#>  2.5525 835.1   835.1    FALSE
+#>  3.3380 785.5   785.5    FALSE
+#>  4.0960 758.0   758.0    FALSE
+#>  4.8536 757.6   757.6    FALSE
+#>   ... 1754 more rows
 
 # Compare the methods on the same flags
 f <- detect_artifacts(rr)
 sapply(c("spline", "linear", "median"), function(m)
   mean(correct_artifacts(rr, flags = f, method = m)$RRi))
 #>   spline   linear   median 
-#> 681.7331 682.3493 683.7761 
+#> 675.0357 675.0847 675.1641 
 ```

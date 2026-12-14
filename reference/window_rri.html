@@ -124,35 +124,34 @@ outside <code>breaks</code> get <code>NA</code>).</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">rr</span> <span class="op">&lt;-</span> <span class="fu"><a href="as_rri.html">as_rri</a></span><span class="op">(</span><span class="va">sim_RRi</span><span class="op">$</span><span class="va">RRi_simulated</span>, time <span class="op">=</span> <span class="va">sim_RRi</span><span class="op">$</span><span class="va">time</span>, time_unit <span class="op">=</span> <span class="st">"min"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">window_rri</span><span class="op">(</span><span class="va">rr</span>, from <span class="op">=</span> <span class="fl">0</span>, to <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 501 beats over 5.00 min</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 800.1 ms (SD 122.2), range 224-1500 ms</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 78.0 bpm</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  time  RRi</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.00 1312</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.01  788</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.02  878</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.03  804</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.04  806</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.05  886</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ... 495 more rows</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 364 beats over 4.99 min</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 825.0 ms (SD 108.7), range 458-1777 ms</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 73.7 bpm</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        time   RRi</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.00000000 848.3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.01413878 869.1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.02862318 835.1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.04254165 785.5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.05563299 758.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.06826688 757.6</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ... 358 more rows</span>
 <span class="r-in"><span><span class="va">seg</span> <span class="op">&lt;-</span> <span class="fu">segment_rri</span><span class="op">(</span><span class="va">rr</span>, breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">5</span>, <span class="fl">10</span>, <span class="fl">20</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                   labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"rest"</span>, <span class="st">"exercise"</span>, <span class="st">"recovery"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">seg</span><span class="op">$</span><span class="va">segment</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     rest exercise recovery </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      500      500     1001 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      364      559      837 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Use -Inf and Inf so no beat is left without a phase</span></span></span>
 <span class="r-in"><span><span class="va">seg</span> <span class="op">&lt;-</span> <span class="fu">segment_rri</span><span class="op">(</span><span class="fu"><a href="clean_rri.html">clean_rri</a></span><span class="op">(</span><span class="va">rr</span><span class="op">)</span>, breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="cn">Inf</span>, <span class="fl">5</span>, <span class="fl">10</span>, <span class="cn">Inf</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                   labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"rest"</span>, <span class="st">"exercise"</span>, <span class="st">"recovery"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># HRV of each phase</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="hrv_metrics.html">hrv_metrics</a></span><span class="op">(</span><span class="va">seg</span>, domains <span class="op">=</span> <span class="st">"time"</span>, by <span class="op">=</span> <span class="st">"segment"</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"segment"</span>, <span class="st">"mean_rr"</span>, <span class="st">"rmssd"</span><span class="op">)</span><span class="op">]</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    segment  mean_rr    rmssd</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1     rest 798.2956 61.40000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 exercise 539.2336 46.52449</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 recovery 694.6887 56.21789</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     rest 816.2973 38.02305</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 exercise 532.2911 16.52490</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 recovery 708.9366 30.72147</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Colour the phases on the plot</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">seg</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="va">segment</span><span class="op">)</span></span></span>

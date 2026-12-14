@@ -27,17 +27,17 @@ clean.
 
 rr <- simulate_rri(seed = 2025)
 rr
-#> <rri> 1727 beats over 19.99 min
-#>   RR  : mean 694.9 ms (SD 136.6), range 298-1619 ms
-#>   HR  : mean 90.3 bpm
-#>        time      RRi RRi_mean RRi_sd true_artifact
-#>  0.00000000 797.8847      800     40         FALSE
-#>  0.01329808 771.2020      800     40         FALSE
-#>  0.02615144 795.1931      800     40         FALSE
-#>  0.03940466 838.3300      800     40         FALSE
-#>  0.05337683 838.1445      800     40         FALSE
-#>  0.06734590 784.2054      800     40         FALSE
-#>   ... 1721 more rows
+#> <rri> 1731 beats over 19.98 min
+#>   RR  : mean 693.0 ms (SD 129.6), range 278-1539 ms
+#>   HR  : mean 90.2 bpm
+#>        time      RRi RRi_mean RRi_sd true_artifact       x_p          x_s
+#>  0.00000000 848.9865      800     40         FALSE 0.4260271 -0.006695148
+#>  0.01414978 848.2155      800     40         FALSE 0.4846745 -0.008930301
+#>  0.02828670 794.2010      800     40         FALSE 0.4410533  0.000687969
+#>  0.04152338 754.3550      800     40         FALSE 0.3464275  0.016284655
+#>  0.05409597 774.7655      800     40         FALSE 0.3573318  0.035860195
+#>  0.06700873 815.5803      800     40         FALSE 0.4421148  0.045490837
+#>   ... 1725 more rows
 plot(rr)
 ```
 
@@ -64,8 +64,8 @@ plot(rr_clean)
 
 rest <- window_rri(rr_clean, from = 0, to = 5)  # first 5 minutes
 hrv_metrics(rest)[, c("mean_rr", "sdnn", "rmssd", "lf_nu", "hf_nu", "sd1", "dfa_alpha1")]
-#>    mean_rr     sdnn    rmssd    lf_nu    hf_nu      sd1 dfa_alpha1
-#> 1 799.5292 38.61853 38.12855 36.18639 63.81361 26.99703  0.7260266
+#>   mean_rr     sdnn    rmssd    lf_nu    hf_nu      sd1 dfa_alpha1
+#> 1 787.151 34.62836 34.71087 27.21997 72.78003 24.57539  0.6806767
 ```
 
 The spectrum and the Poincaré plot of the resting segment:
@@ -107,11 +107,11 @@ fit
 #> RRi_fit Object
 #> Optimization Method: L-BFGS-B 
 #> Estimated Parameters:
-#>        alpha         beta            c       lambda          phi          tau 
-#>  800.8406585 -377.3548548    0.8453356   -3.0148144   -2.1085452    5.9852058 
-#>        delta 
-#>    3.0254858 
-#> Objective Value (Huber loss): 1055918
+#>       alpha        beta           c      lambda         phi         tau 
+#>  787.976480 -370.727486    0.879369   -2.591967   -1.922126    6.019090 
+#>       delta 
+#>    2.991737 
+#> Objective Value (Huber loss): 874344.5
 #> Convergence Code: 0
 plot(fit)
 ```

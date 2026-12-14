@@ -134,35 +134,35 @@ report or print with <code>cat(sep = "\n")</code>).</p></dd>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">fits</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Participant 1"</span>, <span class="st">"Participant 2"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">fit_table</span><span class="op">(</span><span class="va">fits</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     term        Participant 1        Participant 2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  alpha       799 [795, 803]       801 [796, 806]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2   beta    -380 [-389, -370]    -381 [-391, -370]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3      c 0.852 [0.839, 0.866]  0.847 [0.833, 0.86]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 lambda    -3 [-3.23, -2.76] -2.97 [-3.25, -2.69]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5    phi -2.02 [-2.19, -1.85]    -2 [-2.16, -1.83]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6    tau       6 [5.97, 6.03]    5.99 [5.96, 6.03]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  delta    2.99 [2.92, 3.05]       3 [2.93, 3.06]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  alpha       790 [786, 793]       779 [775, 782]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   beta    -364 [-372, -356]    -362 [-371, -353]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3      c 0.875 [0.863, 0.888] 0.883 [0.871, 0.895]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 lambda -2.94 [-3.17, -2.72] -2.86 [-3.07, -2.65]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5    phi -2.26 [-2.44, -2.08]    -2 [-2.17, -1.82]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6    tau    5.95 [5.92, 5.97]       5.97 [5.95, 6]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  delta        3.05 [3, 3.1]    2.97 [2.92, 3.03]</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu">fit_table</span><span class="op">(</span><span class="va">fits</span>, format <span class="op">=</span> <span class="st">"markdown"</span><span class="op">)</span>, sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> | Parameter | Participant 1 | Participant 2 |</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> |---|---|---|</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> | alpha | 799 [795, 803] | 801 [796, 806] |</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> | beta | -380 [-389, -370] | -381 [-391, -370] |</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> | c | 0.852 [0.839, 0.866] | 0.847 [0.833, 0.86] |</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> | lambda | -3 [-3.23, -2.76] | -2.97 [-3.25, -2.69] |</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> | phi | -2.02 [-2.19, -1.85] | -2 [-2.16, -1.83] |</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> | tau | 6 [5.97, 6.03] | 5.99 [5.96, 6.03] |</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> | delta | 2.99 [2.92, 3.05] | 3 [2.93, 3.06] |</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> | alpha | 790 [786, 793] | 779 [775, 782] |</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> | beta | -364 [-372, -356] | -362 [-371, -353] |</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> | c | 0.875 [0.863, 0.888] | 0.883 [0.871, 0.895] |</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> | lambda | -2.94 [-3.17, -2.72] | -2.86 [-3.07, -2.65] |</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> | phi | -2.26 [-2.44, -2.08] | -2 [-2.17, -1.82] |</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> | tau | 5.95 [5.92, 5.97] | 5.97 [5.95, 6] |</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> | delta | 3.05 [3, 3.1] | 2.97 [2.92, 3.03] |</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Values are estimate [95% CI].</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># long format, for a group analysis</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu">fit_table</span><span class="op">(</span><span class="va">fits</span>, format <span class="op">=</span> <span class="st">"long"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           model   term     estimate   std_error     conf_low    conf_high</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 Participant 1  alpha  799.0597421 2.244649890  794.6603091  803.4591750</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 Participant 1   beta -379.7817318 4.763216265 -389.1174641 -370.4459994</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 Participant 1      c    0.8524229 0.006794671    0.8391056    0.8657402</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 Participant 1 lambda   -2.9956729 0.118825729   -3.2285670   -2.7627788</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 Participant 1    phi   -2.0153414 0.086902890   -2.1856679   -1.8450149</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6 Participant 1    tau    5.9982736 0.014497033    5.9698600    6.0266873</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           model   term     estimate   std_error     conf_low   conf_high</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 Participant 1  alpha  789.5485428 1.889454831  785.8452794  793.251806</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 Participant 1   beta -364.0032748 3.848178349 -371.5455657 -356.460984</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 Participant 1      c    0.8752946 0.006321233    0.8629052    0.887684</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 Participant 1 lambda   -2.9432492 0.115768169   -3.1701506   -2.716348</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 Participant 1    phi   -2.2629645 0.091584866   -2.4424675   -2.083461</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 Participant 1    tau    5.9458840 0.014526287    5.9174130    5.974355</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -117,7 +117,7 @@ cardiocurver simulate --seed 2 --out exercise.csv
 cardiocurver("info", "rest.csv", "exercise.csv", "--digits", "4", "--quiet")
 #> "id","source","status","message","n_total","artifact_pct","beats","duration_s","mean_rr","sd_rr","mean_hr"
 #> "rest","rest.csv","ok","",374,0,374,298.5,800.3,31.6,75.09
-#> "exercise","exercise.csv","ok","",1727,1.506,1727,1199,691.7,122.4,90.24
+#> "exercise","exercise.csv","ok","",1746,1.718,1746,1199,683.5,117.4,91.12
 ```
 
 ### Quality checks
@@ -132,7 +132,7 @@ share):
 cardiocurver("quality", ".", "--min-duration", "300", "--digits", "3", "--format", "md", "--quiet")
 #> | id | source | status | message | n_total | duration_s | n_beats | n_missing | artifact_pct | longest_gap_s | mean_hr | ok_duration | ok_artifacts | ok_gap | ok |
 #> |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-#> | exercise | ./exercise.csv | ok |  | 1727 | 1200 | 1727 | 0 | 1.51 | 1.64 | 90.2 | TRUE | TRUE | TRUE | TRUE |
+#> | exercise | ./exercise.csv | ok |  | 1746 | 1200 | 1746 | 0 | 1.72 | 1.55 | 91.1 | TRUE | TRUE | TRUE | TRUE |
 #> | rest | ./rest.csv | ok |  | 374 | 299 | 374 | 0 | 0 | 0.881 | 75.1 | FALSE | TRUE | TRUE | FALSE |
 ```
 
@@ -146,7 +146,7 @@ Markdown table:
 cardiocurver("hrv", ".", "--domains", "time", "--digits", "3", "--format", "md", "--quiet")
 #> | id | source | status | message | n_total | artifact_pct | n_beats | mean_rr | median_rr | sdnn | rmssd | sdsd | nn50 | pnn50 | nn20 | pnn20 | cvnn | mean_hr | sd_hr | min_hr | max_hr | hti |
 #> |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-#> | exercise | ./exercise.csv | ok |  | 1727 | 1.51 | 1727 | 692 | 731 | 122 | 31.7 | 31.8 | 198 | 11.5 | 965 | 55.9 | 17.7 | 90.2 | 20.1 | 65.2 | 147 | 21.9 |
+#> | exercise | ./exercise.csv | ok |  | 1746 | 1.72 | 1746 | 684 | 726 | 117 | 29.5 | 29.5 | 162 | 9.28 | 925 | 53 | 17.2 | 91.1 | 19.7 | 68.4 | 146 | 17.3 |
 #> | rest | ./rest.csv | ok |  | 374 | 0 | 374 | 800 | 799 | 31.6 | 29.6 | 29.7 | 35 | 9.38 | 210 | 56.3 | 3.95 | 75.1 | 2.96 | 68.1 | 82.3 | 9.35 |
 ```
 
@@ -166,13 +166,13 @@ for `dual-logistic`, `hrr`, `point-process` or `ar`:
 
 cardiocurver("fit", "exercise.csv", "--model", "dual-logistic", "--digits", "4", "--quiet")
 #> "id","source","status","message","n_total","artifact_pct","term","estimate","std_error","conf_low","conf_high"
-#> "exercise","exercise.csv","ok","",1727,1.506,"alpha",800.9,2.436,796.1,805.7
-#> "exercise","exercise.csv","ok","",1727,1.506,"beta",-380.8,5.354,-391.3,-370.3
-#> "exercise","exercise.csv","ok","",1727,1.506,"c",0.847,0.006889,0.8335,0.8605
-#> "exercise","exercise.csv","ok","",1727,1.506,"lambda",-2.969,0.1429,-3.249,-2.689
-#> "exercise","exercise.csv","ok","",1727,1.506,"phi",-1.998,0.08495,-2.164,-1.831
-#> "exercise","exercise.csv","ok","",1727,1.506,"tau",6.008,0.01706,5.975,6.041
-#> "exercise","exercise.csv","ok","",1727,1.506,"delta",2.995,0.03371,2.929,3.062
+#> "exercise","exercise.csv","ok","",1746,1.718,"alpha",778.7,1.902,774.9,782.4
+#> "exercise","exercise.csv","ok","",1746,1.718,"beta",-361.9,4.747,-371.2,-352.6
+#> "exercise","exercise.csv","ok","",1746,1.718,"c",0.8834,0.006127,0.8713,0.8954
+#> "exercise","exercise.csv","ok","",1746,1.718,"lambda",-2.86,0.108,-3.072,-2.648
+#> "exercise","exercise.csv","ok","",1746,1.718,"phi",-1.995,0.08963,-2.171,-1.819
+#> "exercise","exercise.csv","ok","",1746,1.718,"tau",5.988,0.01336,5.961,6.014
+#> "exercise","exercise.csv","ok","",1746,1.718,"delta",2.974,0.02818,2.919,3.029
 cardiocurver("fit", "rest.csv", "--model", "ar", "--digits", "3", "--quiet")
 #> "id","source","status","message","n_total","artifact_pct","term","estimate"
 #> "rest","rest.csv","ok","",374,0,"vlf_power",3.48
@@ -260,7 +260,7 @@ status <- cardio_cli(c("info", ".", "--quiet"))
 #> "id","source","status","message","n_total","artifact_pct","beats","duration_s","mean_rr","sd_rr","mean_hr"
 #> "beats","./beats.csv","ok","",32,3.125,32,27.876,897.625,38.5393,66.9621
 #> "broken","./broken.csv","error","The file holds no data.",,,,,,,
-#> "exercise","./exercise.csv","ok","",1727,1.5055,1727,1199.21,691.729,122.45,90.2435
+#> "exercise","./exercise.csv","ok","",1746,1.71821,1746,1199.19,683.536,117.403,91.1249
 #> "rest","./rest.csv","ok","",374,0,374,298.541,800.296,31.604,75.0888
 status
 #> [1] 3

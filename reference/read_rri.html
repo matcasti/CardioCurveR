@@ -176,16 +176,16 @@ header (<code>[ms]</code>, <code>(s)</code>, <code>bpm</code>) is used when <cod
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">path</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".txt"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/writeLines.html" class="external-link">writeLines</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">sim_RRi</span><span class="op">$</span><span class="va">RRi_simulated</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">200</span><span class="op">]</span><span class="op">)</span><span class="op">)</span>, <span class="va">path</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">read_rri</span><span class="op">(</span><span class="va">path</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 200 beats over 156.83 s</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 790.7 ms (SD 111.8), range 224-1318 ms</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 79.3 bpm</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   time  RRi</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1.312 1312</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2.100  788</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2.978  878</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  3.782  804</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4.588  806</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  5.474  886</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 200 beats over 163.05 s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 819.5 ms (SD 79.8), range 476-1522 ms</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 73.8 bpm</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   time RRi</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.848 848</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1.717 869</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2.552 835</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3.338 786</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4.096 758</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4.854 758</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ... 194 more rows</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Semicolon table with a header unit and decimal commas</span></span></span>

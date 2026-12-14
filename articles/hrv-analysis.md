@@ -17,45 +17,45 @@ indices. Use `domains` to pick what you need.
 m <- hrv_metrics(rest)
 t(round(m, 3))
 #>                  [,1]
-#> n_beats       375.000
-#> mean_rr       798.013
-#> median_rr     798.681
-#> sdnn           39.922
-#> rmssd          38.130
-#> sdsd           38.181
-#> nn50           80.000
-#> pnn50          21.390
-#> nn20          275.000
-#> pnn20          73.529
-#> cvnn            5.003
-#> mean_hr        75.375
-#> sd_hr           3.785
-#> min_hr         66.114
-#> max_hr         86.076
-#> hti            12.931
-#> vlf_power      24.110
-#> vlf_log         3.183
-#> vlf_rel         1.598
+#> n_beats       373.000
+#> mean_rr       799.922
+#> median_rr     796.503
+#> sdnn           38.415
+#> rmssd          36.370
+#> sdsd           36.419
+#> nn50           69.000
+#> pnn50          18.548
+#> nn20          265.000
+#> pnn20          71.237
+#> cvnn            4.802
+#> mean_hr        75.179
+#> sd_hr           3.601
+#> min_hr         64.745
+#> max_hr         85.317
+#> hti            10.657
+#> vlf_power      82.303
+#> vlf_log         4.410
+#> vlf_rel         7.244
 #> vlf_peak        0.008
-#> lf_power      546.134
-#> lf_log          6.303
-#> lf_rel         36.196
+#> lf_power      287.124
+#> lf_log          5.660
+#> lf_rel         25.271
 #> lf_peak         0.100
-#> hf_power      912.358
-#> hf_log          6.816
-#> hf_rel         60.468
-#> hf_peak         0.250
-#> total_power  1508.818
-#> lf_nu          37.445
-#> hf_nu          62.555
-#> lf_hf           0.599
-#> sd1            26.998
-#> sd2            49.584
-#> sd1_sd2         0.544
-#> ellipse_area 4205.585
-#> sampen          1.069
-#> dfa_alpha1      0.813
-#> dfa_alpha2      0.233
+#> hf_power      745.531
+#> hf_log          6.614
+#> hf_rel         65.617
+#> hf_peak         0.258
+#> total_power  1136.190
+#> lf_nu          27.804
+#> hf_nu          72.196
+#> lf_hf           0.385
+#> sd1            25.752
+#> sd2            47.836
+#> sd1_sd2         0.538
+#> ellipse_area 3870.119
+#> sampen          1.539
+#> dfa_alpha1      0.682
+#> dfa_alpha2      0.560
 ```
 
 | Domain | Function | Main indices |
@@ -73,7 +73,7 @@ animals, children or controlled breathing with
 
 hrv_frequency(rest, bands = hrv_bands(hf = c(0.15, 0.5)))[, c("lf_nu", "hf_nu", "lf_hf")]
 #>      lf_nu    hf_nu     lf_hf
-#> 1 37.40756 62.59244 0.5976371
+#> 1 27.68801 72.31199 0.3828965
 ```
 
 ## Spectrum
@@ -147,10 +147,10 @@ phases <- segment_rri(rr, breaks = c(-Inf, 6, 9, Inf),
                       labels = c("rest", "exercise", "recovery"))
 hrv_metrics(phases, domains = c("time", "nonlinear"), by = "segment")[
   , c("segment", "n_beats", "mean_rr", "rmssd", "sd1", "dfa_alpha1")]
-#>    segment n_beats  mean_rr    rmssd       sd1 dfa_alpha1
-#> 1     rest     457 782.6602 36.71013 25.983504  0.8785040
-#> 2 exercise     373 481.1856 10.90681  7.722581  1.3709435
-#> 3 recovery     897 732.8053 34.85372 24.658548  0.8494608
+#>    segment n_beats  mean_rr     rmssd       sd1 dfa_alpha1
+#> 1     rest     458 781.8999 34.854294 24.670957  0.6848458
+#> 2 exercise     381 470.0472  9.828345  6.958842  1.2167270
+#> 3 recovery     907 724.4052 31.930757 22.590310  0.7739705
 ```
 
 ## Indices over time
@@ -164,12 +164,12 @@ to plot. Window and step are in seconds.
 win <- hrv_windowed(rr, window = 60, step = 15, domains = c("time", "nonlinear"))
 head(win[, c("start", "mid", "rmssd", "sdnn", "sd1", "dfa_alpha1")])
 #>   start  mid    rmssd     sdnn      sd1 dfa_alpha1
-#> 1  0.00 0.50 39.18843 41.53003 27.89948  0.9402012
-#> 2  0.25 0.75 38.51341 41.45758 27.40896  0.8491896
-#> 3  0.50 1.00 38.66079 40.16806 27.52117  0.9158399
-#> 4  0.75 1.25 39.54119 40.69759 28.12546  0.7640572
-#> 5  1.00 1.50 39.14025 40.30469 27.86300  0.8427258
-#> 6  1.25 1.75 38.76959 41.20728 27.59140  0.7144370
+#> 1  0.00 0.50 39.94877 40.69760 28.44350  0.7669666
+#> 2  0.25 0.75 37.03511 37.78775 26.36223  0.7238502
+#> 3  0.50 1.00 35.40731 32.70568 25.20391  0.6044997
+#> 4  0.75 1.25 35.80564 29.36187 25.49095  0.3940844
+#> 5  1.00 1.50 35.06506 30.28647 24.94982  0.4800789
+#> 6  1.25 1.75 34.80856 34.91533 24.76776  0.7869886
 ```
 
 ``` r
@@ -203,9 +203,9 @@ phase_metrics <- lapply(list(rest = c(0, 5), exercise = c(6, 9), recovery = c(14
                                                 domains = c("time", "nonlinear")))
 round(do.call(rbind, phase_metrics)[, c("mean_rr", "rmssd", "sdnn", "sd1", "dfa_alpha1")], 2)
 #>          mean_rr rmssd  sdnn   sd1 dfa_alpha1
-#> rest      798.01 38.13 39.92 27.00       0.81
-#> exercise  481.19 10.91 49.08  7.72       1.37
-#> recovery  744.37 35.42 38.17 25.07       0.77
+#> rest      799.92 36.37 38.42 25.75       0.68
+#> exercise  470.05  9.83 47.36  6.96       1.22
+#> recovery  733.95 33.17 34.06 23.49       0.64
 ```
 
 ## Good practice

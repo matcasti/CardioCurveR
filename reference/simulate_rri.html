@@ -3,17 +3,13 @@
 analyses. The mean follows the dual-logistic model (dual_logistic()) and
 the beat-to-beat variability follows the BAND standard-deviation model, so a
 recording can be fitted with estimate_RRi_curve() or fit_band() and the
-estimates compared with the truth. Variability mixes a respiratory
-oscillation (HF) with a slower, irregular rhythm around lf_freq (an AR(2)
-resonance in time, like Mayer waves in the LF band), and a share of beats
-can be replaced by ectopic or missed beats to practise cleaning."><meta property="og:description" content="Generates a realistic RR-interval series for teaching, examples and power
+estimates compared with the truth. A share of beats can be replaced by
+ectopic or missed beats to practise cleaning."><meta property="og:description" content="Generates a realistic RR-interval series for teaching, examples and power
 analyses. The mean follows the dual-logistic model (dual_logistic()) and
 the beat-to-beat variability follows the BAND standard-deviation model, so a
 recording can be fitted with estimate_RRi_curve() or fit_band() and the
-estimates compared with the truth. Variability mixes a respiratory
-oscillation (HF) with a slower, irregular rhythm around lf_freq (an AR(2)
-resonance in time, like Mayer waves in the LF band), and a share of beats
-can be replaced by ectopic or missed beats to practise cleaning."><meta property="og:image" content="https://matcasti.github.io/CardioCurveR/logo.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@matias_science"><meta name="twitter:site" content="@nimach_group"><link href="./logo.png" rel="icon" type="image/png"><link href="./logo.png" rel="icon" type="image/png" sizes="16x16"><link href="./logo.png" rel="icon" type="image/png" sizes="32x32"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script></head><body>
+estimates compared with the truth. A share of beats can be replaced by
+ectopic or missed beats to practise cleaning."><meta property="og:image" content="https://matcasti.github.io/CardioCurveR/logo.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@matias_science"><meta name="twitter:site" content="@nimach_group"><link href="./logo.png" rel="icon" type="image/png"><link href="./logo.png" rel="icon" type="image/png" sizes="16x16"><link href="./logo.png" rel="icon" type="image/png" sizes="32x32"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -91,10 +87,8 @@ can be replaced by ectopic or missed beats to practise cleaning."><meta property
 analyses. The mean follows the dual-logistic model (<code><a href="dual_logistic.html">dual_logistic()</a></code>) and
 the beat-to-beat variability follows the BAND standard-deviation model, so a
 recording can be fitted with <code><a href="estimate_RRi_curve.html">estimate_RRi_curve()</a></code> or <code><a href="fit_band.html">fit_band()</a></code> and the
-estimates compared with the truth. Variability mixes a respiratory
-oscillation (HF) with a slower, irregular rhythm around <code>lf_freq</code> (an AR(2)
-resonance in time, like Mayer waves in the LF band), and a share of beats
-can be replaced by ectopic or missed beats to practise cleaning.</p>
+estimates compared with the truth. A share of beats can be replaced by
+ectopic or missed beats to practise cleaning.</p>
     </div>
 
     <div class="section level2">
@@ -108,7 +102,9 @@ can be replaced by ectopic or missed beats to practise cleaning.</p>
 <span>  lf_freq <span class="op">=</span> <span class="fl">0.1</span>,</span>
 <span>  hf_share <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.6</span>, <span class="fl">0.3</span><span class="op">)</span>,</span>
 <span>  artifacts <span class="op">=</span> <span class="fl">0.01</span>,</span>
-<span>  seed <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  seed <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  engine <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"spark"</span>, <span class="st">"gaussian"</span><span class="op">)</span>,</span>
+<span>  spark <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -141,10 +137,10 @@ in ms), <code>f_s</code> (relative change during exercise, between -1 and 1) and
 
 <dt id="arg-hf-share">hf_share<a class="anchor" aria-label="anchor" href="#arg-hf-share"></a></dt>
 <dd><p>Share of the variance carried by the respiratory oscillation
-(HF); the rest is carried by the slower rhythm (LF). One value keeps it
-constant; two values, <code>c(rest, exercise)</code> (default <code>c(0.6, 0.3)</code>), let it
-change with the BAND coupling \(C(t) = D_1(t)\{1 - D_2(t)\}\), which is 0
-at rest and after full recovery and close to 1 during exercise.</p></dd>
+(HF); the rest is carried by the slower rhythms (LF and below). One value
+keeps it constant; two values, <code>c(rest, exercise)</code> (default <code>c(0.6, 0.3)</code>),
+let it change with the BAND coupling \(C(t) = D_1(t)\{1 - D_2(t)\}\),
+which is 0 at rest and after full recovery and close to 1 during exercise.</p></dd>
 
 
 <dt id="arg-artifacts">artifacts<a class="anchor" aria-label="anchor" href="#arg-artifacts"></a></dt>
@@ -156,33 +152,67 @@ beats (two intervals merged).</p></dd>
 <dt id="arg-seed">seed<a class="anchor" aria-label="anchor" href="#arg-seed"></a></dt>
 <dd><p>Optional random seed.</p></dd>
 
+
+<dt id="arg-engine">engine<a class="anchor" aria-label="anchor" href="#arg-engine"></a></dt>
+<dd><p><code>"spark"</code> (default) to generate the beats with the SPARK
+model, or <code>"gaussian"</code> for the earlier generator.</p></dd>
+
+
+<dt id="arg-spark">spark<a class="anchor" aria-label="anchor" href="#arg-spark"></a></dt>
+<dd><p>Settings of the SPARK engine: a list with any of <code>vagal</code>
+(resting vagal brake on the rate, Hz, default 0.4), <code>kp</code> and <code>ks</code>
+(clearance rates of the vagal-like and sympathetic-like noise, 1/s,
+defaults 1/4 and 1/150), <code>lR</code> (threshold jitter, default 0.02) and <code>h</code>
+(integration step in seconds, default 0.02).</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>An <a href="as_rri.html">rri</a> object with time in minutes, the true mean and
-SDNN (<code>RRi_mean</code>, <code>RRi_sd</code>), a logical <code>true_artifact</code> column marking the planted artifacts, and the true
-parameters in <code>attr(x, "truth")</code>.</p>
+SDNN (<code>RRi_mean</code>, <code>RRi_sd</code>), a logical <code>true_artifact</code> column marking the
+planted artifacts and, with the SPARK engine, the vagal-like and
+sympathetic-like drives at each beat (<code>x_p</code>, <code>x_s</code>, Hz). The true
+parameters are in <code>attr(x, "truth")</code>.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>By default (<code>engine = "spark"</code>) the beats come from the SPARK generative
+model (<code><a href="simulate_spark.html">simulate_spark()</a></code>): a pacemaker integrates its rate
+\(\nu_0 - x_p(t) + x_s(t)\) and fires each time the accumulated phase
+reaches 1 (integral pulse frequency modulation). The vagal-like drive
+\(x_p\) carries the resting vagal brake, its withdrawal during exercise
+and the respiratory sinus arrhythmia, with a breathing rate that drifts
+slowly; the sympathetic-like drive \(x_s\) carries the rise in rate once
+vagal withdrawal is spent and a slower rhythm around <code>lf_freq</code> (like Mayer
+waves). Each drive also has its own Ornstein-Uhlenbeck noise. The beat times
+are produced by this mechanism rather than added to a smooth curve, so the
+series behaves like a real recording. The drives at each beat are returned
+(<code>x_p</code>, <code>x_s</code>, in Hz). <code>engine = "gaussian"</code> keeps the earlier generator,
+which adds a respiratory sine and an AR(2) rhythm directly to the RR
+intervals.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="as_rri.html">as_rri()</a></code>, <code><a href="clean_rri.html">clean_rri()</a></code>, <code><a href="estimate_RRi_curve.html">estimate_RRi_curve()</a></code>, <code><a href="fit_band.html">fit_band()</a></code>.</p></div>
+    <div class="dont-index"><p><code><a href="as_rri.html">as_rri()</a></code>, <code><a href="clean_rri.html">clean_rri()</a></code>, <code><a href="estimate_RRi_curve.html">estimate_RRi_curve()</a></code>, <code><a href="fit_band.html">fit_band()</a></code>,
+<code><a href="simulate_spark.html">simulate_spark()</a></code> for resting SPARK recordings, and <a href="sim_RRi.html">sim_RRi</a> and
+<a href="sim_cohort.html">sim_cohort</a> for ready-made datasets.</p></div>
     </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">rr</span> <span class="op">&lt;-</span> <span class="fu">simulate_rri</span><span class="op">(</span>seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">rr</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 1727 beats over 19.99 min</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 694.9 ms (SD 136.4), range 289-1747 ms</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 90.3 bpm</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        time      RRi RRi_mean RRi_sd true_artifact</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.00000000 803.7622      800     40         FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.01339604 856.0300      800     40         FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.02766320 868.8940      800     40         FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.04214477 823.2111      800     40         FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.05586495 779.3850      800     40         FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.06885470 788.9324      800     40         FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ... 1721 more rows</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 1730 beats over 19.98 min</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 693.2 ms (SD 134.7), range 258-1683 ms</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 90.4 bpm</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        time      RRi RRi_mean RRi_sd true_artifact       x_p          x_s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.00000000 825.6383      800     40         FALSE 0.4328445  0.019640831</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.01376064 813.0405      800     40         FALSE 0.4411992  0.004321906</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.02731131 767.2658      800     40         FALSE 0.3736520 -0.002057555</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.04009908 759.6140      800     40         FALSE 0.3277480 -0.002532190</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.05275931 788.9517      800     40         FALSE 0.3557160  0.003013275</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.06590851 822.9774      800     40         FALSE 0.4381278  0.011615752</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ... 1724 more rows</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">rr</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="simulate_rri-1.png" alt="" width="768" height="528"></span>
 <span class="r-in"><span></span></span>
@@ -191,7 +221,22 @@ parameters in <code>attr(x, "truth")</code>.</p>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span>truth <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">rr</span>, <span class="st">"truth"</span><span class="op">)</span><span class="op">$</span><span class="va">params</span>, estimate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>             alpha      beta         c    lambda       phi      tau    delta</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> truth    800.0000 -380.0000 0.8500000 -3.000000 -2.000000 6.000000 3.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> estimate 799.0597 -379.7817 0.8524229 -2.995673 -2.015341 5.998274 2.985363</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> estimate 789.5485 -364.0033 0.8752946 -2.943249 -2.262964 5.945884 3.052286</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># The two autonomic drives that produced the beats</span></span></span>
+<span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">rr</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">time</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">x_p</span>, colour <span class="op">=</span> <span class="st">"vagal-like"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">x_s</span>, colour <span class="op">=</span> <span class="st">"sympathetic-like"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Time (min)"</span>, y <span class="op">=</span> <span class="st">"Drive (Hz)"</span>, colour <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="theme_cardio.html">theme_cardio</a></span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="simulate_rri-2.png" alt="" width="768" height="528"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># A fitter participant: more vagal tone, a larger drop and a faster recovery</span></span></span>
+<span class="r-in"><span><span class="va">fitter</span> <span class="op">&lt;-</span> <span class="fu">simulate_rri</span><span class="op">(</span>params <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">950</span>, beta <span class="op">=</span> <span class="op">-</span><span class="fl">500</span>, c <span class="op">=</span> <span class="fl">0.95</span>, lambda <span class="op">=</span> <span class="op">-</span><span class="fl">3</span>,</span></span>
+<span class="r-in"><span>                                  phi <span class="op">=</span> <span class="op">-</span><span class="fl">3</span>, tau <span class="op">=</span> <span class="fl">6</span>, delta <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                       spark <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>vagal <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span>, seed <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fitter</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="simulate_rri-3.png" alt="" width="768" height="528"></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

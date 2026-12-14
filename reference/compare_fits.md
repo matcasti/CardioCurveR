@@ -60,7 +60,7 @@ compare_fits(order_2 = fit_pointprocess(rr, order = 2, burn_in = 8),
 # Huber versus least squares for the dual-logistic curve
 x <- clean_rri(simulate_rri(seed = 1))
 compare_fits(huber = estimate_RRi_curve(x), l2 = estimate_RRi_curve(x, loss = "l2"))
-#>   model nobs df    logLik      AIC      BIC  delta_AIC    weight     rmse
-#> 1    l2 1727  8 -8629.745 17275.49 17319.12 0.00000000 0.5068271 35.80252
-#> 2 huber 1727  8 -8629.772 17275.54 17319.18 0.05462023 0.4931729 35.80309
+#>   model nobs df    logLik      AIC      BIC delta_AIC    weight     rmse
+#> 1    l2 1730  8 -8532.711 17081.42 17125.07  0.000000 0.7009984 33.55764
+#> 2 huber 1730  8 -8533.563 17083.13 17126.77  1.704113 0.2990016 33.57417
 ```

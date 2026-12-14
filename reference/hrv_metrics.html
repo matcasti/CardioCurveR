@@ -131,42 +131,40 @@ phases.</p></div>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">rr</span> <span class="op">&lt;-</span> <span class="fu"><a href="clean_rri.html">clean_rri</a></span><span class="op">(</span><span class="va">sim_RRi</span><span class="op">$</span><span class="va">RRi_simulated</span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.</span>
 <span class="r-in"><span><span class="fu">hrv_metrics</span><span class="op">(</span><span class="va">rr</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   n_beats  mean_rr median_rr     sdnn    rmssd     sdsd nn50 pnn50 nn20 pnn20</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1    2001 681.7331       702 118.2892 55.34661 55.36045  739 36.95 1415 70.75</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       cvnn  mean_hr    sd_hr   min_hr max_hr      hti vlf_power vlf_log vlf_rel</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 17.35125 91.46221 20.53861 65.21739  187.5 27.41096  417.9996 6.03548 21.5632</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      vlf_peak lf_power   lf_log   lf_rel   lf_peak hf_power   hf_log   hf_rel</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 0.008333333 593.1153 6.385389 30.59683 0.1083333 825.1899 6.715613 42.56878</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     hf_peak total_power   lf_nu   hf_nu     lf_hf      sd1      sd2   sd1_sd2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 0.1916667    1938.486 41.8186 58.1814 0.7187622 39.14575 162.6416 0.2406871</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ellipse_area   sampen dfa_alpha1 dfa_alpha2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1     20001.67 1.345763  0.8299088  0.7790728</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   n_beats  mean_rr median_rr     sdnn    rmssd    sdsd nn50    pnn50 nn20</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1    1760 675.0357  701.9667 126.5205 28.89124 28.8994  137 7.788516  909</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      pnn20     cvnn  mean_hr    sd_hr   min_hr   max_hr      hti vlf_power</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 51.67709 18.74279 92.82716 21.44631 64.47453 150.8296 22.27848  395.0653</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    vlf_log  vlf_rel    vlf_peak lf_power   lf_log   lf_rel lf_peak hf_power</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 5.979051 30.19644 0.008333333 251.6168 5.527907 19.23209     0.1 635.2626</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     hf_log   hf_rel hf_peak total_power    lf_nu    hf_nu     lf_hf      sd1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 6.454038 48.55569    0.25    1308.317 28.37103 71.62897 0.3960832 20.43497</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        sd2   sd1_sd2 ellipse_area    sampen dfa_alpha1 dfa_alpha2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 177.7563 0.1149606     11411.66 0.5566725  0.7875932  0.9087715</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Only the time domain, the fastest</span></span></span>
 <span class="r-in"><span><span class="fu">hrv_metrics</span><span class="op">(</span><span class="va">rr</span>, domains <span class="op">=</span> <span class="st">"time"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   n_beats  mean_rr median_rr     sdnn    rmssd     sdsd nn50 pnn50 nn20 pnn20</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1    2001 681.7331       702 118.2892 55.34661 55.36045  739 36.95 1415 70.75</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       cvnn  mean_hr    sd_hr   min_hr max_hr      hti</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 17.35125 91.46221 20.53861 65.21739  187.5 27.41096</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   n_beats  mean_rr median_rr     sdnn    rmssd    sdsd nn50    pnn50 nn20</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1    1760 675.0357  701.9667 126.5205 28.89124 28.8994  137 7.788516  909</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      pnn20     cvnn  mean_hr    sd_hr   min_hr   max_hr      hti</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 51.67709 18.74279 92.82716 21.44631 64.47453 150.8296 22.27848</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Lomb-Scargle spectrum and a shorter entropy embedding</span></span></span>
 <span class="r-in"><span><span class="fu">hrv_metrics</span><span class="op">(</span><span class="va">rr</span>, frequency_args <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"lomb"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>            nonlinear_args <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>m <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"lf_hf"</span>, <span class="st">"sampen"</span><span class="op">)</span><span class="op">]</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       lf_hf   sampen</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 0.8162595 1.400997</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 0.4429716 0.756564</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># One row per phase: rest, exercise and recovery (time in minutes here)</span></span></span>
 <span class="r-in"><span><span class="va">rr</span> <span class="op">&lt;-</span> <span class="fu"><a href="as_rri.html">as_rri</a></span><span class="op">(</span><span class="va">sim_RRi</span><span class="op">$</span><span class="va">RRi_simulated</span>, time <span class="op">=</span> <span class="va">sim_RRi</span><span class="op">$</span><span class="va">time</span>, time_unit <span class="op">=</span> <span class="st">"min"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">phases</span> <span class="op">&lt;-</span> <span class="fu"><a href="window_rri.html">segment_rri</a></span><span class="op">(</span><span class="fu"><a href="clean_rri.html">clean_rri</a></span><span class="op">(</span><span class="va">rr</span><span class="op">)</span>, breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">5</span>, <span class="fl">10</span>, <span class="cn">Inf</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                      labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"rest"</span>, <span class="st">"exercise"</span>, <span class="st">"recovery"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.</span>
 <span class="r-in"><span><span class="fu">hrv_metrics</span><span class="op">(</span><span class="va">phases</span>, domains <span class="op">=</span> <span class="st">"time"</span>, by <span class="op">=</span> <span class="st">"segment"</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"segment"</span>, <span class="st">"mean_rr"</span>, <span class="st">"rmssd"</span><span class="op">)</span><span class="op">]</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    segment  mean_rr    rmssd</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1     rest 798.2956 61.40000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 exercise 539.2336 46.52449</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 recovery 694.6887 56.21789</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     rest 816.2973 38.02305</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 exercise 532.2911 16.52490</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 recovery 708.9366 30.72147</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

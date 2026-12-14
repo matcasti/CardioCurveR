@@ -49,13 +49,13 @@ cannot be computed get `NA`.
 rr <- as_rri(sim_RRi$RRi_simulated, time = sim_RRi$time, time_unit = "min")
 w <- hrv_windowed(rr, window = 60, step = 30, domains = "time")
 head(w[, c("mid", "rmssd", "sdnn")])
-#>   mid     rmssd      sdnn
-#> 1 0.5  83.57244  68.08831
-#> 2 1.0 129.64018  88.84836
-#> 3 1.5 206.61307 140.46355
-#> 4 2.0 232.18220 158.14266
-#> 5 2.5 218.99121 153.41433
-#> 6 3.0 175.96263 124.87315
+#>   mid    rmssd      sdnn
+#> 1 0.5 103.8487  69.08385
+#> 2 1.0 105.0828  71.08273
+#> 3 1.5 126.9937  93.01357
+#> 4 2.0 156.9316 106.63577
+#> 5 2.5 169.8423 117.40963
+#> 6 3.0 169.8035 117.94304
 
 # Plot RMSSD across rest, exercise and recovery
 library(ggplot2)
@@ -65,13 +65,12 @@ ggplot(w, aes(mid, rmssd)) + geom_line() +
 
 # Two-minute windows with the frequency domain
 w2 <- hrv_windowed(clean_rri(rr), window = 120, step = 60, domains = "frequency")
-#> Warning: 13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.
 head(w2[, c("mid", "lf_nu", "hf_nu")])
 #>   mid    lf_nu    hf_nu
-#> 1   1 26.54388 73.45612
-#> 2   2 21.47912 78.52088
-#> 3   3 23.83341 76.16659
-#> 4   4 32.52114 67.47886
-#> 5   5 29.82150 70.17850
-#> 6   6 53.43641 46.56359
+#> 1   1 35.29944 64.70056
+#> 2   2 22.20865 77.79135
+#> 3   3 29.52815 70.47185
+#> 4   4 16.03361 83.96639
+#> 5   5 23.90590 76.09410
+#> 6   6 38.40052 61.59948
 ```

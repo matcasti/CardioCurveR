@@ -228,9 +228,9 @@ recording and the longest gap, and says whether each check passes.</p>
 <span><span class="fu"><a href="../reference/quality_rri.html">quality_rri</a></span><span class="op">(</span><span class="fu"><a href="../reference/clean_rri.html">clean_rri</a></span><span class="op">(</span><span class="va">rr</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; &lt;rri_quality&gt; passed all checks</span></span>
 <span><span class="co">#&gt;   ok   duration       1199 s (at least 300 s)</span></span>
-<span><span class="co">#&gt;   ok   artifacts      4.4% (at most 5.0%)</span></span>
+<span><span class="co">#&gt;   ok   artifacts      4.5% (at most 5.0%)</span></span>
 <span><span class="co">#&gt;   ok   longest gap    1.62 s (at most 3.0 s)</span></span>
-<span><span class="co">#&gt;        beats          1710 (0 missing), mean HR 90.2 bpm</span></span></code></pre></div>
+<span><span class="co">#&gt;        beats          1713 (0 missing), mean HR 90.4 bpm</span></span></code></pre></div>
 For exercise tests a higher share is common; raise the limit knowingly
 with <code>clean_rri(x, max_artifacts = 0.1)</code> and report it
 (<code><a href="../reference/methods_text.html">methods_text()</a></code> does).
@@ -269,9 +269,9 @@ left out.</p>
 <span>                  labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"rest"</span>, <span class="st">"exercise"</span>, <span class="st">"recovery"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/hrv_metrics.html">hrv_metrics</a></span><span class="op">(</span><span class="va">ph</span>, domains <span class="op">=</span> <span class="st">"time"</span>, by <span class="op">=</span> <span class="st">"segment"</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"segment"</span>, <span class="st">"mean_rr"</span>, <span class="st">"sdnn"</span>, <span class="st">"rmssd"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;    segment  mean_rr      sdnn    rmssd</span></span>
-<span><span class="co">#&gt; 1     rest 798.2956  47.39379 61.40000</span></span>
-<span><span class="co">#&gt; 2 exercise 539.2336 120.76850 46.52449</span></span>
-<span><span class="co">#&gt; 3 recovery 694.6887  49.71351 56.21789</span></span></code></pre></div>
+<span><span class="co">#&gt; 1     rest 816.2973  38.58961 38.02305</span></span>
+<span><span class="co">#&gt; 2 exercise 532.2911 111.85001 16.52490</span></span>
+<span><span class="co">#&gt; 3 recovery 708.9366  34.93019 30.72147</span></span></code></pre></div>
 <code>window_rri(x, from, to)</code> keeps a single stretch.
 </details><details><summary>
 How do I follow HRV over time?
@@ -282,12 +282,12 @@ time unit of the recording.</p>
 <code class="sourceCode R"><span><span class="va">w</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/hrv_windowed.html">hrv_windowed</a></span><span class="op">(</span><span class="va">rr</span>, window <span class="op">=</span> <span class="fl">60</span>, step <span class="op">=</span> <span class="fl">30</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">w</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mid"</span>, <span class="st">"rmssd"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   mid    rmssd</span></span>
-<span><span class="co">#&gt; 1 0.5 61.13034</span></span>
-<span><span class="co">#&gt; 2 1.0 62.97194</span></span>
-<span><span class="co">#&gt; 3 1.5 58.97978</span></span>
-<span><span class="co">#&gt; 4 2.0 51.59389</span></span>
-<span><span class="co">#&gt; 5 2.5 58.22755</span></span>
-<span><span class="co">#&gt; 6 3.0 65.36049</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 0.5 36.41946</span></span>
+<span><span class="co">#&gt; 2 1.0 38.11637</span></span>
+<span><span class="co">#&gt; 3 1.5 37.27178</span></span>
+<span><span class="co">#&gt; 4 2.0 35.95973</span></span>
+<span><span class="co">#&gt; 5 2.5 38.84303</span></span>
+<span><span class="co">#&gt; 6 3.0 39.92246</span></span></code></pre></div>
 </details><details><summary>
 Which spectrum should I use?
 </summary>

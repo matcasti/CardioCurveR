@@ -98,18 +98,17 @@ characterizing RR interval fluctuations in exercise and recovery.
 
 ``` r
 fit <- fit_band(clean_rri(as_rri(sim_RRi, time_unit = "min")))
-#> Warning: 13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.
 fit
 #> <band_fit> BAND model, two-stage maximum likelihood
 #> 
-#> Timing   : tau = 5.943 min, delta = 3.112 min, lambda = -3.421 , phi = -1.911 
-#> Mean RR  : alpha = 798.99 , beta = -394.06 , c = 0.7404 
-#> SDNN     : alpha_s = 47.6 ms, f_s = -0.0339 , c_s = 2 
-#> Coupling : c_c = 0.836 , R2 of shares = 0.305 
+#> Timing   : tau = 5.988 min, delta = 2.981 min, lambda = -3.352 , phi = -2.233 
+#> Mean RR  : alpha = 815.3 , beta = -404.16 , c = 0.7406 
+#> SDNN     : alpha_s = 39.68 ms, f_s = -0.686 , c_s = 0.811 
+#> Coupling : c_c = 0.812 , R2 of shares = 0.055 
 #> 
 #>  band baseline perturbation
-#>    lf    0.368        0.737
-#>    hf    0.632        0.263
+#>    lf    0.286        0.383
+#>    hf    0.714        0.617
 plot(fit)
 
 
@@ -117,25 +116,24 @@ plot(fit)
 # \donttest{
 fit2 <- fit_band(clean_rri(as_rri(sim_RRi, time_unit = "min")),
                  bands = hrv_bands(vlf = NULL, hf = c(0.15, 0.6)))
-#> Warning: 13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.
 coef(fit2)
-#>         alpha          beta             c        lambda           phi 
-#>  798.98618557 -394.05579939    0.74042627   -3.42100372   -1.91078434 
-#>           tau         delta       alpha_s           f_s           c_s 
-#>    5.94301199    3.11171375   47.60445644   -0.03390125    2.00000000 
+#>        alpha         beta            c       lambda          phi          tau 
+#>  815.2958970 -404.1592098    0.7405813   -3.3517692   -2.2329018    5.9875081 
+#>        delta      alpha_s          f_s          c_s 
+#>    2.9812450   39.6849017   -0.6856589    0.8112010 
 # }
 
 # The parameters with confidence intervals, as a table
 tidy_fit(fit)
-#>       term      estimate  std_error      conf_low     conf_high
-#> 1    alpha  798.98618557 2.16209989  794.74854765  803.22382349
-#> 2     beta -394.05579939 7.89664767 -409.53294442 -378.57865435
-#> 3        c    0.74042627 0.00758147    0.72556686    0.75528567
-#> 4   lambda   -3.42100372 0.21887176   -3.84998449   -2.99202294
-#> 5      phi   -1.91078434 0.13057216   -2.16670106   -1.65486761
-#> 6      tau    5.94301199 0.02193029    5.90002941    5.98599457
-#> 7    delta    3.11171375 0.06202793    2.99014125    3.23328625
-#> 8  alpha_s   47.60445644 1.18842406   45.27518808   49.93372480
-#> 9      f_s   -0.03390125 0.03333397   -0.09923464    0.03143213
-#> 10     c_s    2.00000000 1.40767989   -0.75900189    4.75900189
+#>       term     estimate  std_error     conf_low    conf_high
+#> 1    alpha  815.2958970 2.08692314  811.2056029  819.3861912
+#> 2     beta -404.1592098 3.39866617 -410.8204731 -397.4979465
+#> 3        c    0.7405813 0.00506557    0.7306530    0.7505096
+#> 4   lambda   -3.3517692 0.10805372   -3.5635506   -3.1399878
+#> 5      phi   -2.2329018 0.07935266   -2.3884301   -2.0773734
+#> 6      tau    5.9875081 0.01054253    5.9668451    6.0081711
+#> 7    delta    2.9812450 0.01999247    2.9420604    3.0204295
+#> 8  alpha_s   39.6849017 1.35537896   37.0284078   42.3413957
+#> 9      f_s   -0.6856589 0.02151967   -0.7278366   -0.6434811
+#> 10     c_s    0.8112010 0.04954429    0.7140960    0.9083060
 ```

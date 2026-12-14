@@ -95,8 +95,8 @@ methods_text(rr, quality_rri(rr), fit, analyses = c("time", "frequency"))
 #> CardioCurveR package version 2.0.0 (Castillo-Aguilar et al., 2025). Artifacts
 #> and ectopic beats were detected with an absolute range of plausible intervals
 #> (Task Force, 1996), the relative change from the last accepted beat and a
-#> Hampel filter on a running median (Hampel, 1974); the 27 flagged beats (1.6%
-#> of 1727) were replaced by cubic-spline interpolation. Recordings were
+#> Hampel filter on a running median (Hampel, 1974); the 26 flagged beats (1.5%
+#> of 1730) were replaced by cubic-spline interpolation. Recordings were
 #> accepted for analysis when they lasted at least 300 s (Task Force, 1996), had
 #> no more than 5.0% of beats flagged as artifacts and no gap longer than 3 s
 #> between beats. RR-interval kinetics across rest, exercise and recovery were

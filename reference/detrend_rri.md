@@ -67,20 +67,19 @@ Transactions on Biomedical Engineering*, 49(2), 172-175.
 
 ``` r
 rr <- clean_rri(sim_RRi$RRi_simulated)
-#> Warning: 13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.
 dt <- detrend_rri(rr, lambda = 500)
 head(dt)
-#> <rri> 6 beats over 4.16 s
-#>   RR  : mean 692.4 ms (SD 68.5), range 580-768 ms
-#>   HR  : mean 87.4 bpm
-#>   Artifacts flagged: 1 (16.7%)
-#>   time      RRi RRi_raw artifact    trend
-#>  1.312 580.4118    1312     TRUE 799.3213
-#>  2.100 670.4080     788    FALSE 799.3251
-#>  2.978 760.4045     878    FALSE 799.3286
-#>  3.782 686.4019     804    FALSE 799.3312
-#>  4.588 688.4003     806    FALSE 799.3328
-#>  5.474 768.3998     886    FALSE 799.3333
+#> <rri> 6 beats over 4.01 s
+#>   RR  : mean 667.8 ms (SD 48.6), range 616-728 ms
+#>   HR  : mean 90.2 bpm
+#>   Artifacts flagged: 0 (0.0%)
+#>    time      RRi RRi_raw artifact    trend
+#>  0.8483 707.7184   848.3    FALSE 815.6173
+#>  1.7174 728.3179   869.1    FALSE 815.8179
+#>  2.5525 694.1172   835.1    FALSE 816.0185
+#>  3.3380 644.3161   785.5    FALSE 816.2197
+#>  4.0960 616.6140   758.0    FALSE 816.4217
+#>  4.8536 616.0108   757.6    FALSE 816.6249
 
 # A smaller lambda removes more of the slow trend
 plot(detrend_rri(rr, lambda = 50))
@@ -88,27 +87,27 @@ plot(detrend_rri(rr, lambda = 50))
 
 # Polynomial and loess trends
 head(detrend_rri(rr, method = "polynomial", degree = 3))
-#> <rri> 6 beats over 4.16 s
-#>   RR  : mean 563.1 ms (SD 69.8), range 449-641 ms
-#>   HR  : mean 108.0 bpm
-#>   Artifacts flagged: 1 (16.7%)
-#>   time      RRi RRi_raw artifact    trend
-#>  1.312 448.7651    1312     TRUE 930.9680
-#>  2.100 539.7126     788    FALSE 930.0205
-#>  2.978 630.6584     878    FALSE 929.0747
-#>  3.782 557.6025     804    FALSE 928.1306
-#>  4.588 560.5449     806    FALSE 927.1882
-#>  5.474 641.4856     886    FALSE 926.2475
+#> <rri> 6 beats over 4.01 s
+#>   RR  : mean 500.6 ms (SD 45.6), range 452-559 ms
+#>   HR  : mean 120.7 bpm
+#>   Artifacts flagged: 0 (0.0%)
+#>    time      RRi RRi_raw artifact    trend
+#>  0.8483 536.2019   848.3    FALSE 987.1338
+#>  1.7174 558.5191   869.1    FALSE 985.6167
+#>  2.5525 526.0329   835.1    FALSE 984.1028
+#>  3.3380 477.9434   785.5    FALSE 982.5923
+#>  4.0960 451.9506   758.0    FALSE 981.0851
+#>  4.8536 453.0545   757.6    FALSE 979.5812
 head(detrend_rri(rr, method = "loess", span = 0.2))
-#> <rri> 6 beats over 4.16 s
-#>   RR  : mean 689.1 ms (SD 68.7), range 577-765 ms
-#>   HR  : mean 87.8 bpm
-#>   Artifacts flagged: 1 (16.7%)
-#>   time      RRi RRi_raw artifact    trend
-#>  1.312 576.8045    1312     TRUE 802.9286
-#>  2.100 666.9382     788    FALSE 802.7949
-#>  2.978 757.0710     878    FALSE 802.6622
-#>  3.782 683.2028     804    FALSE 802.5303
-#>  4.588 685.3337     806    FALSE 802.3994
-#>  5.474 765.4637     886    FALSE 802.2694
+#> <rri> 6 beats over 4.01 s
+#>   RR  : mean 659.2 ms (SD 48.0), range 608-719 ms
+#>   HR  : mean 91.4 bpm
+#>   Artifacts flagged: 0 (0.0%)
+#>    time      RRi RRi_raw artifact    trend
+#>  0.8483 698.3008   848.3    FALSE 825.0349
+#>  1.7174 719.2121   869.1    FALSE 824.9236
+#>  2.5525 685.3228   835.1    FALSE 824.8130
+#>  3.3380 635.8329   785.5    FALSE 824.7029
+#>  4.0960 608.4424   758.0    FALSE 824.5934
+#>  4.8536 608.1513   757.6    FALSE 824.4845
 ```

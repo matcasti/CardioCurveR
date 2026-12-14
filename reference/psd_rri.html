@@ -163,7 +163,6 @@ data. <em>Astrophysics and Space Science</em>, 39, 447-462. <a href="https://doi
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">rr</span> <span class="op">&lt;-</span> <span class="fu"><a href="clean_rri.html">clean_rri</a></span><span class="op">(</span><span class="va">sim_RRi</span><span class="op">$</span><span class="va">RRi_simulated</span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.</span>
 <span class="r-in"><span><span class="va">psd</span> <span class="op">&lt;-</span> <span class="fu">psd_rri</span><span class="op">(</span><span class="va">rr</span>, method <span class="op">=</span> <span class="st">"welch"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">psd</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="psd_rri-1.png" alt="" width="768" height="528"></span>
@@ -174,11 +173,10 @@ data. <em>Astrophysics and Space Science</em>, 39, 447-462. <a href="https://doi
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># The rest period only, with 60 s Welch windows</span></span></span>
 <span class="r-in"><span><span class="va">rest</span> <span class="op">&lt;-</span> <span class="fu"><a href="clean_rri.html">clean_rri</a></span><span class="op">(</span><span class="fu"><a href="window_rri.html">window_rri</a></span><span class="op">(</span><span class="fu"><a href="as_rri.html">as_rri</a></span><span class="op">(</span><span class="va">sim_RRi</span>, time_unit <span class="op">=</span> <span class="st">"min"</span><span class="op">)</span>, to <span class="op">=</span> <span class="fl">5</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>6.2% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.</span>
 <span class="r-in"><span><span class="va">psd5</span> <span class="op">&lt;-</span> <span class="fu">psd_rri</span><span class="op">(</span><span class="va">rest</span>, window <span class="op">=</span> <span class="fl">60</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">psd5</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html" class="external-link">which.max</a></span><span class="op">(</span><span class="va">psd5</span><span class="op">$</span><span class="va">power</span><span class="op">)</span>, <span class="op">]</span>   <span class="co"># dominant frequency</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    freq    power</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10 0.15 6080.778</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16 0.25 24747.58</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

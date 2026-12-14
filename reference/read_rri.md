@@ -117,16 +117,16 @@ to correct artifacts.
 path <- tempfile(fileext = ".txt")
 writeLines(as.character(round(sim_RRi$RRi_simulated[1:200])), path)
 read_rri(path)
-#> <rri> 200 beats over 156.83 s
-#>   RR  : mean 790.7 ms (SD 111.8), range 224-1318 ms
-#>   HR  : mean 79.3 bpm
-#>   time  RRi
-#>  1.312 1312
-#>  2.100  788
-#>  2.978  878
-#>  3.782  804
-#>  4.588  806
-#>  5.474  886
+#> <rri> 200 beats over 163.05 s
+#>   RR  : mean 819.5 ms (SD 79.8), range 476-1522 ms
+#>   HR  : mean 73.8 bpm
+#>   time RRi
+#>  0.848 848
+#>  1.717 869
+#>  2.552 835
+#>  3.338 786
+#>  4.096 758
+#>  4.854 758
 #>   ... 194 more rows
 
 # Semicolon table with a header unit and decimal commas

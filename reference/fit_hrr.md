@@ -88,12 +88,12 @@ rr <- clean_rri(simulate_rri(seed = 1), max_artifacts = 1)
 rec <- fit_hrr(rr, end = 7.5)   # exercise ended at minute 7.5
 rec
 #> Heart rate recovery
-#>   End of exercise : 7.5 min, heart rate 136.5 bpm
-#>   HRR30 / HRR60 / HRR120 : 2.6 / 17.3 / 43.6 bpm
-#>   T30 (Imai)      : 649.5 s
-#>   Exponential fit : tau 100.5 s, asymptote 72.8 bpm, R-squared 0.926
+#>   End of exercise : 7.5 min, heart rate 134.8 bpm
+#>   HRR30 / HRR60 / HRR120 : 5.7 / 16.7 / 44.6 bpm
+#>   T30 (Imai)      : 814.7 s
+#>   Exponential fit : tau 98.6 s, asymptote 72.8 bpm, R-squared 0.929
 plot(rec)
 
 fit_hrr(rr)$end                 # or let it find the end of exercise
-#> [1] 7.169525
+#> [1] 7.78571
 ```

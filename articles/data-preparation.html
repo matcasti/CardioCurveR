@@ -198,9 +198,9 @@ with the same call.</p>
 <span><span class="va">files</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files</a></span><span class="op">(</span><span class="va">dir</span>, full.names <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/setNames.html" class="external-link">setNames</a></span><span class="op">(</span><span class="va">files</span>, <span class="fu"><a href="https://rdrr.io/r/base/basename.html" class="external-link">basename</a></span><span class="op">(</span><span class="va">files</span><span class="op">)</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">f</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="fu"><a href="../reference/read_rri.html">read_rri</a></span><span class="op">(</span><span class="va">f</span><span class="op">)</span><span class="op">$</span><span class="va">RRi</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; excel_export.csv       logger.csv        peaks.txt        plain.txt </span></span>
-<span><span class="co">#&gt;            799.9            799.9            800.0            799.9 </span></span>
+<span><span class="co">#&gt;            796.6            796.6            796.7            796.6 </span></span>
 <span><span class="co">#&gt;      session.hrm </span></span>
-<span><span class="co">#&gt;            799.9</span></span></code></pre></div>
+<span><span class="co">#&gt;            796.6</span></span></code></pre></div>
 <p>The five files give the same series (the peak file has one interval
 fewer, because the first peak has no interval before it). Things
 <code><a href="../reference/read_rri.html">read_rri()</a></code> handles for you:</p>
@@ -282,7 +282,7 @@ drops them (<code>"remove"</code>).</li>
 <span><span class="co">#&gt; [6,] FALSE   FALSE FALSE</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html" class="external-link">colSums</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">flags</span>, <span class="st">"by_method"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   range percent     mad </span></span>
-<span><span class="co">#&gt;       2      51      47</span></span></code></pre></div>
+<span><span class="co">#&gt;       3      51      50</span></span></code></pre></div>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">rr_clean</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/clean_rri.html">clean_rri</a></span><span class="op">(</span><span class="va">rr</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">rr_clean</span><span class="op">)</span></span></code></pre></div>
@@ -293,7 +293,7 @@ done:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">rr_clean</span>, <span class="st">"cleaning"</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"share_flagged"</span>, <span class="st">"detect"</span>, <span class="st">"correct"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt; $share_flagged</span></span>
-<span><span class="co">#&gt; [1] 0.02968568</span></span>
+<span><span class="co">#&gt; [1] 0.02954809</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $detect</span></span>
 <span><span class="co">#&gt; [1] "range"   "percent" "mad"    </span></span>
@@ -312,7 +312,7 @@ can have RR intervals above 1500 ms, and a child during exercise below
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">athlete</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/clean_rri.html">clean_rri</a></span><span class="op">(</span><span class="va">rr</span>, range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">300</span>, <span class="fl">2200</span><span class="op">)</span>, percent <span class="op">=</span> <span class="fl">0.25</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">athlete</span><span class="op">$</span><span class="va">artifact</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.02968568</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 0.02954809</span></span></code></pre></div>
 <p>For recordings with large, fast changes (sprints, tilt tests) prefer
 <code>detect = c("range", "mad")</code>, which follows the local level
 instead of the previous beat.</p>
@@ -343,12 +343,12 @@ rate (4 Hz by default), which is what Welch and wavelet methods need.
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/resample_rri.html">resample_rri</a></span><span class="op">(</span><span class="va">seg</span>, fs <span class="op">=</span> <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;       time      RRi</span></span>
-<span><span class="co">#&gt; 1 480.2212 463.7623</span></span>
-<span><span class="co">#&gt; 2 480.4712 455.8422</span></span>
-<span><span class="co">#&gt; 3 480.7212 448.0058</span></span>
-<span><span class="co">#&gt; 4 480.9712 440.0369</span></span>
-<span><span class="co">#&gt; 5 481.2212 433.4582</span></span>
-<span><span class="co">#&gt; 6 481.4712 428.6966</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 480.4142 472.9354</span></span>
+<span><span class="co">#&gt; 2 480.6642 476.2976</span></span>
+<span><span class="co">#&gt; 3 480.9142 478.2198</span></span>
+<span><span class="co">#&gt; 4 481.1642 477.8850</span></span>
+<span><span class="co">#&gt; 5 481.4142 475.3162</span></span>
+<span><span class="co">#&gt; 6 481.6642 462.7032</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="cutting-segments">Cutting segments<a class="anchor" aria-label="anchor" href="#cutting-segments"></a>
@@ -363,14 +363,14 @@ here).</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">phases</span><span class="op">$</span><span class="va">segment</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;     rest exercise recovery </span></span>
-<span><span class="co">#&gt;      374      545      799</span></span>
+<span><span class="co">#&gt;      384      540      802</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/split.html" class="external-link">split</a></span><span class="op">(</span><span class="va">phases</span>, <span class="va">phases</span><span class="op">$</span><span class="va">segment</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">s</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="../reference/hrv_time.html">hrv_time</a></span><span class="op">(</span><span class="fu"><a href="../reference/as_rri.html">as_rri</a></span><span class="op">(</span><span class="va">s</span>, time_unit <span class="op">=</span> <span class="st">"min"</span><span class="op">)</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mean_rr"</span>, <span class="st">"sdnn"</span>, <span class="st">"rmssd"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;           mean_rr      sdnn    rmssd</span></span>
-<span><span class="co">#&gt; rest     797.1519  39.83411 38.14422</span></span>
-<span><span class="co">#&gt; exercise 546.0302 107.52467 17.41893</span></span>
-<span><span class="co">#&gt; recovery 741.2306  38.89863 34.98619</span></span></code></pre></div>
+<span><span class="co">#&gt; rest     774.6037  36.05146 33.80120</span></span>
+<span><span class="co">#&gt; exercise 548.5174 108.25319 17.44614</span></span>
+<span><span class="co">#&gt; recovery 741.5304  36.66958 33.44157</span></span></code></pre></div>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">phases</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">RRi</span>, colour <span class="op">=</span> <span class="va">segment</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>

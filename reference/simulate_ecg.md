@@ -72,7 +72,7 @@ plot_ecg(e, to = 10)
 rr <- simulate_rri(duration = 2, seed = 1, artifacts = 0)
 e2 <- simulate_ecg(rr, fs = 130, seed = 1)
 head(attr(e2, "r_peaks"))   # the true peak times
-#> [1] 0.500000 1.302701 2.107580 2.964440 3.849303 4.695609
+#> [1] 0.500000 1.368101 2.236820 3.037267 3.838807 4.676195
 
 # A hard signal: inverted, with baseline wander and mains noise
 plot_ecg(simulate_ecg(invert = TRUE, baseline = 0.5, powerline = 0.1, seed = 3), to = 5)

@@ -140,9 +140,9 @@ Research</em>, 33(2), 261-304. <a href="https://doi.org/10.1177/0049124104268644
 <span class="r-in"><span><span class="co"># Huber versus least squares for the dual-logistic curve</span></span></span>
 <span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="clean_rri.html">clean_rri</a></span><span class="op">(</span><span class="fu"><a href="simulate_rri.html">simulate_rri</a></span><span class="op">(</span>seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">compare_fits</span><span class="op">(</span>huber <span class="op">=</span> <span class="fu"><a href="estimate_RRi_curve.html">estimate_RRi_curve</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, l2 <span class="op">=</span> <span class="fu"><a href="estimate_RRi_curve.html">estimate_RRi_curve</a></span><span class="op">(</span><span class="va">x</span>, loss <span class="op">=</span> <span class="st">"l2"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   model nobs df    logLik      AIC      BIC  delta_AIC    weight     rmse</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1    l2 1727  8 -8629.745 17275.49 17319.12 0.00000000 0.5068271 35.80252</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 huber 1727  8 -8629.772 17275.54 17319.18 0.05462023 0.4931729 35.80309</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   model nobs df    logLik      AIC      BIC delta_AIC    weight     rmse</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1    l2 1730  8 -8532.711 17081.42 17125.07  0.000000 0.7009984 33.55764</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 huber 1730  8 -8533.563 17083.13 17126.77  1.704113 0.2990016 33.57417</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

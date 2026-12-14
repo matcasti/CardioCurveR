@@ -22,9 +22,9 @@ next to the quality checks:
 
     <rri_quality> passed all checks
       ok   duration       1199 s (at least 300 s)
-      ok   artifacts      1.6% (at most 5.0%)
-      ok   longest gap    1.75 s (at most 3.0 s)
-           beats          1727 (0 missing), mean HR 90.3 bpm
+      ok   artifacts      1.5% (at most 5.0%)
+      ok   longest gap    1.68 s (at most 3.0 s)
+           beats          1730 (0 missing), mean HR 90.4 bpm
 
 ## What you can do
 

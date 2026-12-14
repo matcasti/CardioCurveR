@@ -168,33 +168,29 @@ for the two-stage analysis.
 
 ``` r
 # \donttest{
-set.seed(1)
-grp <- rep(c("Control", "Training"), each = 5)
-recs <- lapply(grp, function(g) simulate_rri(duration = 15, artifacts = 0,
-  params = c(alpha = rnorm(1, 820, 30), beta = rnorm(1, -330, 25), c = 0.85,
-             lambda = -3, phi = if (g == "Training") -3 else -1.5, tau = 6, delta = 3)))
-names(recs) <- paste0("P", 1:10)
-mm <- fit_mixed_curve(recs, data.frame(id = names(recs), group = grp), ~ group,
+# Post-training recordings of the example study
+post <- subset(sim_cohort, session == "post")
+mm <- fit_mixed_curve(post, unique(post[c("id", "group")]), ~ group,
                       progress = FALSE)
 mm
 #> <mixed_curve> dual-logistic mixed model, 10 recordings, fixed ~group
 #>   random effects on: alpha, beta, c, lambda, phi, tau, delta
-#>   1800 bins of 5 s, residual SD 16.8 ms
-#>  term                 estimate 95% CI            p     
-#>  alpha.(Intercept)    822      [795, 849]        <0.001
-#>  alpha.groupTraining  7.08     [-31.2, 45.3]     0.681 
-#>  beta.(Intercept)     -313     [-334, -291]      <0.001
-#>  beta.groupTraining   -13.0    [-41.3, 15.4]     0.322 
-#>  c.(Intercept)        0.848    [0.835, 0.861]    <0.001
-#>  c.groupTraining      -0.00453 [-0.0210, 0.0120] 0.544 
-#>  lambda.(Intercept)   -2.98    [-3.24, -2.72]    <0.001
-#>  lambda.groupTraining 0.0436   [-0.294, 0.381]   0.774 
-#>  phi.(Intercept)      -1.51    [-1.65, -1.36]    <0.001
-#>  phi.groupTraining    -1.47    [-1.77, -1.17]    <0.001
-#>  tau.(Intercept)      5.99     [5.96, 6.03]      <0.001
-#>  tau.groupTraining    0.00676  [-0.0407, 0.0542] 0.751 
-#>  delta.(Intercept)    3.02     [2.90, 3.13]      <0.001
-#>  delta.groupTraining  -0.00595 [-0.135, 0.123]   0.918 
+#>   1800 bins of 5 s, residual SD 15.0 ms
+#>  term                 estimate 95% CI          p     
+#>  alpha.(Intercept)    862      [828, 897]      <0.001
+#>  alpha.groupTraining  10.4     [-38.3, 59.1]   0.635 
+#>  beta.(Intercept)     -405     [-445, -364]    <0.001
+#>  beta.groupTraining   32.1     [-22.9, 87.0]   0.215 
+#>  c.(Intercept)        0.792    [0.770, 0.814]  <0.001
+#>  c.groupTraining      0.125    [0.0951, 0.154] <0.001
+#>  lambda.(Intercept)   -2.64    [-3.10, -2.18]  <0.001
+#>  lambda.groupTraining -0.855   [-1.52, -0.194] 0.017 
+#>  phi.(Intercept)      -1.43    [-1.64, -1.22]  <0.001
+#>  phi.groupTraining    -1.14    [-1.45, -0.820] <0.001
+#>  tau.(Intercept)      5.01     [4.75, 5.26]    <0.001
+#>  tau.groupTraining    -0.240   [-0.599, 0.118] 0.161 
+#>  delta.(Intercept)    2.79     [2.55, 3.03]    <0.001
+#>  delta.groupTraining  0.136    [-0.183, 0.455] 0.355 
 plot(mm)
 
 # }

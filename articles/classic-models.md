@@ -29,10 +29,10 @@ rr <- clean_rri(simulate_rri(seed = 1), max_artifacts = 1)
 rec <- fit_hrr(rr, end = 7.5)   # the protocol stopped the load at minute 7.5
 rec
 #> Heart rate recovery
-#>   End of exercise : 7.5 min, heart rate 136.5 bpm
-#>   HRR30 / HRR60 / HRR120 : 2.6 / 17.3 / 43.6 bpm
-#>   T30 (Imai)      : 649.5 s
-#>   Exponential fit : tau 100.5 s, asymptote 72.8 bpm, R-squared 0.926
+#>   End of exercise : 7.5 min, heart rate 134.8 bpm
+#>   HRR30 / HRR60 / HRR120 : 5.7 / 16.7 / 44.6 bpm
+#>   T30 (Imai)      : 814.7 s
+#>   Exponential fit : tau 98.6 s, asymptote 72.8 bpm, R-squared 0.929
 plot(rec)
 ```
 
@@ -145,13 +145,13 @@ fits <- list(`Participant 1` = estimate_RRi_curve(clean_rri(simulate_rri(seed = 
              `Participant 2` = estimate_RRi_curve(clean_rri(simulate_rri(seed = 2))))
 fit_table(fits)
 #>     term        Participant 1        Participant 2
-#> 1  alpha       799 [795, 803]       801 [796, 806]
-#> 2   beta    -380 [-389, -370]    -381 [-391, -370]
-#> 3      c 0.852 [0.839, 0.866]  0.847 [0.833, 0.86]
-#> 4 lambda    -3 [-3.23, -2.76] -2.97 [-3.25, -2.69]
-#> 5    phi -2.02 [-2.19, -1.85]    -2 [-2.16, -1.83]
-#> 6    tau       6 [5.97, 6.03]    5.99 [5.96, 6.03]
-#> 7  delta    2.99 [2.92, 3.05]       3 [2.93, 3.06]
+#> 1  alpha       790 [786, 793]       779 [775, 782]
+#> 2   beta    -364 [-372, -356]    -362 [-371, -353]
+#> 3      c 0.875 [0.863, 0.888] 0.883 [0.871, 0.895]
+#> 4 lambda -2.94 [-3.17, -2.72] -2.86 [-3.07, -2.65]
+#> 5    phi -2.26 [-2.44, -2.08]    -2 [-2.17, -1.82]
+#> 6    tau    5.95 [5.92, 5.97]       5.97 [5.95, 6]
+#> 7  delta        3.05 [3, 3.1]    2.97 [2.92, 3.03]
 ```
 
 ``` r
@@ -159,12 +159,12 @@ fit_table(fits)
 cat(fit_table(fits, format = "markdown", terms = c("alpha", "beta", "c", "tau")), sep = "\n")
 ```
 
-| Parameter | Participant 1          | Participant 2         |
-|-----------|------------------------|-----------------------|
-| alpha     | 799 \[795, 803\]       | 801 \[796, 806\]      |
-| beta      | -380 \[-389, -370\]    | -381 \[-391, -370\]   |
-| c         | 0.852 \[0.839, 0.866\] | 0.847 \[0.833, 0.86\] |
-| tau       | 6 \[5.97, 6.03\]       | 5.99 \[5.96, 6.03\]   |
+| Parameter | Participant 1          | Participant 2          |
+|-----------|------------------------|------------------------|
+| alpha     | 790 \[786, 793\]       | 779 \[775, 782\]       |
+| beta      | -364 \[-372, -356\]    | -362 \[-371, -353\]    |
+| c         | 0.875 \[0.863, 0.888\] | 0.883 \[0.871, 0.895\] |
+| tau       | 5.95 \[5.92, 5.97\]    | 5.97 \[5.95, 6\]       |
 
 Values are estimate \[95% CI\].
 

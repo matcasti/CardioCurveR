@@ -81,9 +81,9 @@ writeLines(c("[Params]", "Version=106", "", "[HRData]", as.character(beats)),
 files <- list.files(dir, full.names = TRUE)
 sapply(setNames(files, basename(files)), function(f) round(mean(read_rri(f)$RRi), 1))
 #> excel_export.csv       logger.csv        peaks.txt        plain.txt 
-#>            799.9            799.9            800.0            799.9 
+#>            796.6            796.6            796.7            796.6 
 #>      session.hrm 
-#>            799.9
+#>            796.6
 ```
 
 The five files give the same series (the peak file has one interval
@@ -133,7 +133,7 @@ head(attr(flags, "by_method"))   # which rule flagged each beat
 #> [6,] FALSE   FALSE FALSE
 colSums(attr(flags, "by_method"))
 #>   range percent     mad 
-#>       2      51      47
+#>       3      51      50
 ```
 
 ``` r
@@ -151,7 +151,7 @@ The cleaned object keeps the original values in `RRi_raw`, a logical
 
 attr(rr_clean, "cleaning")[c("share_flagged", "detect", "correct")]
 #> $share_flagged
-#> [1] 0.02968568
+#> [1] 0.02954809
 #> 
 #> $detect
 #> [1] "range"   "percent" "mad"    
@@ -174,7 +174,7 @@ can have RR intervals above 1500 ms, and a child during exercise below
 
 athlete <- clean_rri(rr, range = c(300, 2200), percent = 0.25)
 mean(athlete$artifact)
-#> [1] 0.02968568
+#> [1] 0.02954809
 ```
 
 For recordings with large, fast changes (sprints, tilt tests) prefer
@@ -217,12 +217,12 @@ call it for you.
 
 head(resample_rri(seg, fs = 4))
 #>       time      RRi
-#> 1 480.2212 463.7623
-#> 2 480.4712 455.8422
-#> 3 480.7212 448.0058
-#> 4 480.9712 440.0369
-#> 5 481.2212 433.4582
-#> 6 481.4712 428.6966
+#> 1 480.4142 472.9354
+#> 2 480.6642 476.2976
+#> 3 480.9142 478.2198
+#> 4 481.1642 477.8850
+#> 5 481.4142 475.3162
+#> 6 481.6642 462.7032
 ```
 
 ## Cutting segments
@@ -240,14 +240,14 @@ phases <- segment_rri(rr_clean, breaks = c(0, 5, 10, 20),
 table(phases$segment)
 #> 
 #>     rest exercise recovery 
-#>      374      545      799
+#>      384      540      802
 
 do.call(rbind, lapply(split(phases, phases$segment), function(s)
   hrv_time(as_rri(s, time_unit = "min"))[, c("mean_rr", "sdnn", "rmssd")]))
 #>           mean_rr      sdnn    rmssd
-#> rest     797.1519  39.83411 38.14422
-#> exercise 546.0302 107.52467 17.41893
-#> recovery 741.2306  38.89863 34.98619
+#> rest     774.6037  36.05146 33.80120
+#> exercise 548.5174 108.25319 17.44614
+#> recovery 741.5304  36.66958 33.44157
 ```
 
 ``` r

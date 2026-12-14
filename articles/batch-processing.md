@@ -48,9 +48,9 @@ Three different first lines, no configuration needed:
 
 for (f in c("S01.txt", "S03.csv", "S05.csv"))
   cat(f, ":", readLines(file.path(dir, f), n = 2), sep = "  ", fill = TRUE)
-#> S01.txt  :  762  813
-#> S03.csv  :  beat;RR-interval [s]  1;0,877
-#> S05.csv  :  time,HR  0.93,64.5
+#> S01.txt  :  784  777
+#> S03.csv  :  beat;RR-interval [s]  1;0,851
+#> S05.csv  :  time,HR  0.917,65.4
 ```
 
 ## One call, one table
@@ -60,12 +60,12 @@ for (f in c("S01.txt", "S03.csv", "S05.csv"))
 res <- rri_batch(dir, hrv_metrics, domains = c("time", "nonlinear"))
 res[, c("id", "status", "n_total", "artifact_pct", "mean_rr", "rmssd", "sd1")]
 #>    id status n_total artifact_pct  mean_rr    rmssd      sd1
-#> 1 S01     ok    1799     1.500834 663.9315 30.65070 21.67927
-#> 2 S02     ok    1731     1.502022 690.2845 31.61728 22.36325
-#> 3 S03     ok    1668     1.798561 716.4954 32.73716 23.15558
-#> 4 S04     ok    1591     1.445632 751.3614 33.88323 23.96659
-#> 5 S05     ok    1554     1.480051 768.7261 34.66736 24.52140
-#> 6 S06     ok    1520     1.513158 786.5881 35.20445 24.90150
+#> 1 S01     ok    1802     1.609323 662.2495 28.57184 20.20893
+#> 2 S02     ok    1750     1.542857 681.9169 29.47604 20.84866
+#> 3 S03     ok    1682     1.545779 709.6102 30.13975 21.31836
+#> 4 S04     ok    1609     1.553760 741.9005 31.13563 22.02307
+#> 5 S05     ok    1565     1.533546 762.9351 31.62152 22.36691
+#> 6 S06     ok    1524     1.377953 783.3510 32.19120 22.77010
 #> 7 S07  error      NA           NA       NA       NA       NA
 ```
 
@@ -78,7 +78,7 @@ those rows at the end instead of babysitting the run:
 
 res[res$status == "error", c("id", "source", "message")]
 #>    id                        source                            message
-#> 7 S07 /tmp/RtmpEHaiNS/study/S07.txt No numeric RR column found in `x`.
+#> 7 S07 /tmp/Rtmpft9b6G/study/S07.txt No numeric RR column found in `x`.
 ```
 
 The bookkeeping columns come first:
@@ -106,8 +106,8 @@ participants <- data.frame(id = sprintf("S%02d", 1:6),
 study <- merge(participants, res[res$status == "ok", ], by = "id")
 aggregate(cbind(mean_rr, rmssd) ~ group, data = study, FUN = mean)
 #>     group  mean_rr    rmssd
-#> 1 control 690.2371 31.66838
-#> 2 trained 768.8919 34.58501
+#> 1 control 684.5922 29.39587
+#> 2 trained 762.7289 31.64945
 ```
 
 ## Every beat of every recording
@@ -164,12 +164,12 @@ fits <- rri_batch(dir, fun = function(x) {
 }, read_args = list(time_unit = "min"))
 fits[fits$status == "ok", c("id", "alpha", "beta", "c", "tau", "delta", "R2")]
 #>    id    alpha      beta         c      tau    delta        R2
-#> 1 S01 759.1881 -341.9339 0.8528334 6.004165 2.985811 0.8947348
-#> 2 S02 791.1415 -356.0402 0.8466426 6.000094 2.998325 0.9019483
-#> 3 S03 820.7567 -369.9239 0.8489431 6.005879 3.003064 0.9072999
-#> 4 S04 858.6259 -382.8325 0.8512437 6.015936 2.988002 0.9160466
-#> 5 S05 880.8769 -396.0974 0.8450780 6.023016 3.006950 0.9190363
-#> 6 S06 899.2051 -406.3035 0.8525682 6.017475 2.970844 0.9229123
+#> 1 S01 749.2433 -325.5163 0.8788041 5.952029 3.059457 0.9049445
+#> 2 S02 768.8063 -337.8628 0.8852815 5.984133 2.969380 0.9122522
+#> 3 S03 820.3651 -380.5480 0.8354028 5.982453 3.038916 0.9279479
+#> 4 S04 856.0242 -447.7268 0.8691015 6.055561 2.772323 0.9329350
+#> 5 S05 859.1417 -381.3637 0.9245860 5.995480 3.167442 0.9395960
+#> 6 S06 891.0304 -409.5361 0.8825483 6.017950 3.004037 0.9369817
 ```
 
 Your own summaries work the same way:
@@ -180,12 +180,12 @@ rri_batch(dir, function(x) c(minutes = diff(range(x$time)) / 60,
                              min_hr = min(60000 / x$RRi),
                              max_hr = max(60000 / x$RRi)))[1:6, -(2:4)]
 #>    id n_total artifact_pct  minutes   min_hr   max_hr
-#> 1 S01    1799     1.500834 19.99427 69.44444 150.0000
-#> 2 S02    1731     1.502022 19.98752 65.78947 141.8440
-#> 3 S03    1668     1.798561 19.99600 65.86169 137.2998
-#> 4 S04    1591     1.445632 19.99522 62.37006 134.8315
-#> 5 S05    1554     1.480051 19.98380 61.80000 127.4000
-#> 6 S06    1520     1.513158 19.99510 60.30000 124.9000
+#> 1 S01    1802     1.609323 19.97715 70.09346 148.5149
+#> 2 S02    1750     1.542857 19.98350 69.36416 141.5094
+#> 3 S03    1682     1.545779 19.98305 63.89776 141.5094
+#> 4 S04    1609     1.553760 19.98295 63.15789 135.7466
+#> 5 S05    1565     1.533546 19.98273 64.00000 128.7000
+#> 6 S06    1524     1.377953 19.97793 59.90000 123.5000
 ```
 
 ## Recordings already in memory
@@ -199,8 +199,8 @@ s1 <- clean_rri(recs[[1]])
 mem <- list(rest = s1[s1$time < 5, ], recovery = s1[s1$time > 12, ])
 rri_batch(mem, hrv_metrics, domains = "time", clean = FALSE)[, c("id", "n_beats", "mean_rr", "rmssd")]
 #>         id n_beats  mean_rr    rmssd
-#> 1     rest     393 758.0971 36.44484
-#> 2 recovery     677 708.3332 34.76141
+#> 1     rest     397 749.3333 32.09771
+#> 2 recovery     670 711.5959 32.76863
 ```
 
 ## Controlling the run

@@ -93,7 +93,6 @@ for band powers.
 
 ``` r
 rr <- clean_rri(sim_RRi$RRi_simulated)
-#> Warning: 13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.
 psd <- psd_rri(rr, method = "welch")
 plot(psd)
 
@@ -104,9 +103,8 @@ plot(psd_rri(rr, method = "lomb"))
 
 # The rest period only, with 60 s Welch windows
 rest <- clean_rri(window_rri(as_rri(sim_RRi, time_unit = "min"), to = 5))
-#> Warning: 6.2% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.
 psd5 <- psd_rri(rest, window = 60)
 psd5[which.max(psd5$power), ]   # dominant frequency
 #>    freq    power
-#> 10 0.15 6080.778
+#> 16 0.25 24747.58
 ```

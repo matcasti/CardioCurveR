@@ -256,7 +256,7 @@ the rate of the Polar H10:</p>
 <span><span class="va">sim</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/simulate_ecg.html">simulate_ecg</a></span><span class="op">(</span><span class="va">truth</span>, fs <span class="op">=</span> <span class="fl">130</span>, noise <span class="op">=</span> <span class="fl">0.08</span>, baseline <span class="op">=</span> <span class="fl">0.3</span>, powerline <span class="op">=</span> <span class="fl">0.05</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/rpeak_agreement.html">rpeak_agreement</a></span><span class="op">(</span><span class="fu"><a href="../reference/detect_rpeaks.html">detect_rpeaks</a></span><span class="op">(</span><span class="va">sim</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">sim</span>, <span class="st">"r_peaks"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   n_reference n_detected  tp fp fn sensitivity ppv f1 mean_abs_error_ms</span></span>
-<span><span class="co">#&gt; 1         460        460 460  0  0           1   1  1          2.040727</span></span></code></pre></div>
+<span><span class="co">#&gt; 1         449        449 449  0  0           1   1  1          2.017863</span></span></code></pre></div>
 <p>Use <code><a href="../reference/rpeak_agreement.html">rpeak_agreement()</a></code> the same way with peaks annotated
 by hand or by another program, for example on the <a href="https://physionet.org/content/mitdb/" class="external-link">MIT-BIH Arrhythmia
 Database</a>.</p>

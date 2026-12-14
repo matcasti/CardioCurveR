@@ -108,7 +108,6 @@ centred on the mean RR.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Clean first, then hide the SD1/SD2 ellipse</span></span></span>
 <span class="r-in"><span><span class="va">rr</span> <span class="op">&lt;-</span> <span class="fu"><a href="clean_rri.html">clean_rri</a></span><span class="op">(</span><span class="fu"><a href="as_rri.html">as_rri</a></span><span class="op">(</span><span class="va">sim_RRi</span>, time_unit <span class="op">=</span> <span class="st">"min"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.</span>
 <span class="r-in"><span><span class="fu">plot_poincare</span><span class="op">(</span><span class="va">rr</span>, ellipse <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plot_poincare-2.png" alt="" width="768" height="528"></span>
 <span class="r-in"><span></span></span>

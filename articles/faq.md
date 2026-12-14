@@ -143,9 +143,9 @@ rr <- simulate_rri(artifacts = 0.03, seed = 1)
 quality_rri(clean_rri(rr))
 #> <rri_quality> passed all checks
 #>   ok   duration       1199 s (at least 300 s)
-#>   ok   artifacts      4.4% (at most 5.0%)
+#>   ok   artifacts      4.5% (at most 5.0%)
 #>   ok   longest gap    1.62 s (at most 3.0 s)
-#>        beats          1710 (0 missing), mean HR 90.2 bpm
+#>        beats          1713 (0 missing), mean HR 90.4 bpm
 ```
 
 For exercise tests a higher share is common; raise the limit knowingly
@@ -195,9 +195,9 @@ ph <- segment_rri(rr, breaks = c(-Inf, 5, 10, Inf),
                   labels = c("rest", "exercise", "recovery"))
 hrv_metrics(ph, domains = "time", by = "segment")[, c("segment", "mean_rr", "sdnn", "rmssd")]
 #>    segment  mean_rr      sdnn    rmssd
-#> 1     rest 798.2956  47.39379 61.40000
-#> 2 exercise 539.2336 120.76850 46.52449
-#> 3 recovery 694.6887  49.71351 56.21789
+#> 1     rest 816.2973  38.58961 38.02305
+#> 2 exercise 532.2911 111.85001 16.52490
+#> 3 recovery 708.9366  34.93019 30.72147
 ```
 
 `window_rri(x, from, to)` keeps a single stretch.
@@ -213,12 +213,12 @@ seconds, whatever the time unit of the recording.
 w <- hrv_windowed(rr, window = 60, step = 30)
 head(w[, c("mid", "rmssd")])
 #>   mid    rmssd
-#> 1 0.5 61.13034
-#> 2 1.0 62.97194
-#> 3 1.5 58.97978
-#> 4 2.0 51.59389
-#> 5 2.5 58.22755
-#> 6 3.0 65.36049
+#> 1 0.5 36.41946
+#> 2 1.0 38.11637
+#> 3 1.5 37.27178
+#> 4 2.0 35.95973
+#> 5 2.5 38.84303
+#> 6 3.0 39.92246
 ```
 
 Which spectrum should I use?

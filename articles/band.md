@@ -33,14 +33,14 @@ band <- fit_band(rr)
 band
 #> <band_fit> BAND model, two-stage maximum likelihood
 #> 
-#> Timing   : tau = 6.008 min, delta = 2.988 min, lambda = -2.939 , phi = -1.958 
-#> Mean RR  : alpha = 803.64 , beta = -385.4 , c = 0.8378 
-#> SDNN     : alpha_s = 45.05 ms, f_s = -0.719 , c_s = 0.896 
-#> Coupling : c_c = 1 , R2 of shares = 0.488 
+#> Timing   : tau = 6.016 min, delta = 3.001 min, lambda = -2.697 , phi = -1.484 
+#> Mean RR  : alpha = 802.15 , beta = -405.01 , c = 0.8598 
+#> SDNN     : alpha_s = 40.36 ms, f_s = -0.771 , c_s = 0.986 
+#> Coupling : c_c = 0.925 , R2 of shares = 0.419 
 #> 
 #>  band baseline perturbation
-#>    lf      0.3        0.722
-#>    hf      0.7        0.278
+#>    lf    0.205        0.597
+#>    hf    0.795        0.403
 ```
 
 ``` r
@@ -69,20 +69,20 @@ summary(band)
 #> BAND model: stage 1 (mean and SDNN)
 #> 
 #>            Estimate  Std. Error z value
-#> alpha    8.0364e+02  2.3550e+00 341.252
-#> beta    -3.8540e+02  4.6215e+00 -83.394
-#> c        8.3778e-01  6.5773e-03 127.374
-#> lambda  -2.9393e+00  1.1068e-01 -26.557
-#> phi     -1.9581e+00  7.5966e-02 -25.776
-#> tau      6.0081e+00  1.3700e-02 438.556
-#> delta    2.9883e+00  2.7738e-02 107.734
-#> alpha_s  4.5051e+01  1.4589e+00  30.879
-#> f_s     -7.1864e-01  2.1202e-02 -33.894
-#> c_s      8.9617e-01  5.0733e-02  17.665
+#> alpha    8.0215e+02  2.1587e+00 371.590
+#> beta    -4.0501e+02  6.4976e+00 -62.333
+#> c        8.5980e-01  6.2043e-03 138.581
+#> lambda  -2.6966e+00  1.0101e-01 -26.698
+#> phi     -1.4841e+00  5.8936e-02 -25.182
+#> tau      6.0165e+00  1.2836e-02 468.707
+#> delta    3.0005e+00  3.6426e-02  82.372
+#> alpha_s  4.0361e+01  1.3227e+00  30.514
+#> f_s     -7.7123e-01  2.2409e-02 -34.416
+#> c_s      9.8589e-01  5.1108e-02  19.291
 #> 
-#> log-likelihood: -8573.34 on 1727 beats
+#> log-likelihood: -8443.51 on 1731 beats
 #> 
-#> Stage 2 (spectral coupling): c_c = 1.000, R2 = 0.488, 4524 time points
+#> Stage 2 (spectral coupling): c_c = 0.925, R2 = 0.419, 4524 time points
 ```
 
 The estimates are close to the values used in the simulation (`alpha_s`
@@ -101,10 +101,10 @@ moments of the protocol:
 
 predict(band, newdata = c(2, 7.5, 12, 18))
 #>   time     mean       sd        lf        hf
-#> 1  2.0 803.6325 45.05064 0.2996987 0.7003013
-#> 2  7.5 439.3400 14.54446 0.6960628 0.3039372
-#> 3 12.0 740.2144 41.60847 0.3009000 0.6991000
-#> 4 18.0 741.1131 41.68923 0.2997234 0.7002766
+#> 1  2.0 802.1526 40.36115 0.2049850 0.7950150
+#> 2  7.5 437.5826 12.71532 0.5558234 0.4441766
+#> 3 12.0 741.2553 39.55923 0.2387743 0.7612257
+#> 4 18.0 745.3665 39.92154 0.2344975 0.7655025
 ```
 
 ``` r

@@ -170,18 +170,17 @@ characterizing RR interval fluctuations in exercise and recovery.
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu">fit_band</span><span class="op">(</span><span class="fu"><a href="clean_rri.html">clean_rri</a></span><span class="op">(</span><span class="fu"><a href="as_rri.html">as_rri</a></span><span class="op">(</span><span class="va">sim_RRi</span>, time_unit <span class="op">=</span> <span class="st">"min"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.</span>
 <span class="r-in"><span><span class="va">fit</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;band_fit&gt; BAND model, two-stage maximum likelihood</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Timing   : tau = 5.943 min, delta = 3.112 min, lambda = -3.421 , phi = -1.911 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Mean RR  : alpha = 798.99 , beta = -394.06 , c = 0.7404 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> SDNN     : alpha_s = 47.6 ms, f_s = -0.0339 , c_s = 2 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Coupling : c_c = 0.836 , R2 of shares = 0.305 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Timing   : tau = 5.988 min, delta = 2.981 min, lambda = -3.352 , phi = -2.233 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Mean RR  : alpha = 815.3 , beta = -404.16 , c = 0.7406 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> SDNN     : alpha_s = 39.68 ms, f_s = -0.686 , c_s = 0.811 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Coupling : c_c = 0.812 , R2 of shares = 0.055 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  band baseline perturbation</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    lf    0.368        0.737</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    hf    0.632        0.263</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    lf    0.286        0.383</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    hf    0.714        0.617</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="fit_band-1.png" alt="" width="768" height="528"></span>
 <span class="r-in"><span></span></span>
@@ -189,27 +188,26 @@ characterizing RR interval fluctuations in exercise and recovery.
 <span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="va">fit2</span> <span class="op">&lt;-</span> <span class="fu">fit_band</span><span class="op">(</span><span class="fu"><a href="clean_rri.html">clean_rri</a></span><span class="op">(</span><span class="fu"><a href="as_rri.html">as_rri</a></span><span class="op">(</span><span class="va">sim_RRi</span>, time_unit <span class="op">=</span> <span class="st">"min"</span><span class="op">)</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                 bands <span class="op">=</span> <span class="fu"><a href="hrv_bands.html">hrv_bands</a></span><span class="op">(</span>vlf <span class="op">=</span> <span class="cn">NULL</span>, hf <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.15</span>, <span class="fl">0.6</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">fit2</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         alpha          beta             c        lambda           phi </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  798.98618557 -394.05579939    0.74042627   -3.42100372   -1.91078434 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           tau         delta       alpha_s           f_s           c_s </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    5.94301199    3.11171375   47.60445644   -0.03390125    2.00000000 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        alpha         beta            c       lambda          phi          tau </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  815.2958970 -404.1592098    0.7405813   -3.3517692   -2.2329018    5.9875081 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        delta      alpha_s          f_s          c_s </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    2.9812450   39.6849017   -0.6856589    0.8112010 </span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># The parameters with confidence intervals, as a table</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="tidy_fit.html">tidy_fit</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       term      estimate  std_error      conf_low     conf_high</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1    alpha  798.98618557 2.16209989  794.74854765  803.22382349</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2     beta -394.05579939 7.89664767 -409.53294442 -378.57865435</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3        c    0.74042627 0.00758147    0.72556686    0.75528567</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4   lambda   -3.42100372 0.21887176   -3.84998449   -2.99202294</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5      phi   -1.91078434 0.13057216   -2.16670106   -1.65486761</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6      tau    5.94301199 0.02193029    5.90002941    5.98599457</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7    delta    3.11171375 0.06202793    2.99014125    3.23328625</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8  alpha_s   47.60445644 1.18842406   45.27518808   49.93372480</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9      f_s   -0.03390125 0.03333397   -0.09923464    0.03143213</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10     c_s    2.00000000 1.40767989   -0.75900189    4.75900189</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       term     estimate  std_error     conf_low    conf_high</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1    alpha  815.2958970 2.08692314  811.2056029  819.3861912</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     beta -404.1592098 3.39866617 -410.8204731 -397.4979465</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3        c    0.7405813 0.00506557    0.7306530    0.7505096</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4   lambda   -3.3517692 0.10805372   -3.5635506   -3.1399878</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5      phi   -2.2329018 0.07935266   -2.3884301   -2.0773734</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6      tau    5.9875081 0.01054253    5.9668451    6.0081711</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7    delta    2.9812450 0.01999247    2.9420604    3.0204295</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  alpha_s   39.6849017 1.35537896   37.0284078   42.3413957</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9      f_s   -0.6856589 0.02151967   -0.7278366   -0.6434811</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10     c_s    0.8112010 0.04954429    0.7140960    0.9083060</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

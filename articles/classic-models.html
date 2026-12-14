@@ -177,10 +177,10 @@ mono-exponential fit
 <span><span class="va">rec</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fit_hrr.html">fit_hrr</a></span><span class="op">(</span><span class="va">rr</span>, end <span class="op">=</span> <span class="fl">7.5</span><span class="op">)</span>   <span class="co"># the protocol stopped the load at minute 7.5</span></span>
 <span><span class="va">rec</span></span>
 <span><span class="co">#&gt; Heart rate recovery</span></span>
-<span><span class="co">#&gt;   End of exercise : 7.5 min, heart rate 136.5 bpm</span></span>
-<span><span class="co">#&gt;   HRR30 / HRR60 / HRR120 : 2.6 / 17.3 / 43.6 bpm</span></span>
-<span><span class="co">#&gt;   T30 (Imai)      : 649.5 s</span></span>
-<span><span class="co">#&gt;   Exponential fit : tau 100.5 s, asymptote 72.8 bpm, R-squared 0.926</span></span>
+<span><span class="co">#&gt;   End of exercise : 7.5 min, heart rate 134.8 bpm</span></span>
+<span><span class="co">#&gt;   HRR30 / HRR60 / HRR120 : 5.7 / 16.7 / 44.6 bpm</span></span>
+<span><span class="co">#&gt;   T30 (Imai)      : 814.7 s</span></span>
+<span><span class="co">#&gt;   Exponential fit : tau 98.6 s, asymptote 72.8 bpm, R-squared 0.929</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">rec</span><span class="op">)</span></span></code></pre></div>
 <p><img src="classic-models_files/figure-html/unnamed-chunk-2-1.svg" class="r-plt" alt="" width="100%"></p>
 <p>When the end of exercise is not known, <code><a href="../reference/fit_hrr.html">fit_hrr()</a></code>
@@ -273,13 +273,13 @@ by side as “estimate [95% CI]”, or in Markdown for a report.</p>
 <span>             `Participant 2` <span class="op">=</span> <span class="fu"><a href="../reference/estimate_RRi_curve.html">estimate_RRi_curve</a></span><span class="op">(</span><span class="fu"><a href="../reference/clean_rri.html">clean_rri</a></span><span class="op">(</span><span class="fu"><a href="../reference/simulate_rri.html">simulate_rri</a></span><span class="op">(</span>seed <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/fit_table.html">fit_table</a></span><span class="op">(</span><span class="va">fits</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     term        Participant 1        Participant 2</span></span>
-<span><span class="co">#&gt; 1  alpha       799 [795, 803]       801 [796, 806]</span></span>
-<span><span class="co">#&gt; 2   beta    -380 [-389, -370]    -381 [-391, -370]</span></span>
-<span><span class="co">#&gt; 3      c 0.852 [0.839, 0.866]  0.847 [0.833, 0.86]</span></span>
-<span><span class="co">#&gt; 4 lambda    -3 [-3.23, -2.76] -2.97 [-3.25, -2.69]</span></span>
-<span><span class="co">#&gt; 5    phi -2.02 [-2.19, -1.85]    -2 [-2.16, -1.83]</span></span>
-<span><span class="co">#&gt; 6    tau       6 [5.97, 6.03]    5.99 [5.96, 6.03]</span></span>
-<span><span class="co">#&gt; 7  delta    2.99 [2.92, 3.05]       3 [2.93, 3.06]</span></span></code></pre></div>
+<span><span class="co">#&gt; 1  alpha       790 [786, 793]       779 [775, 782]</span></span>
+<span><span class="co">#&gt; 2   beta    -364 [-372, -356]    -362 [-371, -353]</span></span>
+<span><span class="co">#&gt; 3      c 0.875 [0.863, 0.888] 0.883 [0.871, 0.895]</span></span>
+<span><span class="co">#&gt; 4 lambda -2.94 [-3.17, -2.72] -2.86 [-3.07, -2.65]</span></span>
+<span><span class="co">#&gt; 5    phi -2.26 [-2.44, -2.08]    -2 [-2.17, -1.82]</span></span>
+<span><span class="co">#&gt; 6    tau    5.95 [5.92, 5.97]       5.97 [5.95, 6]</span></span>
+<span><span class="co">#&gt; 7  delta        3.05 [3, 3.1]    2.97 [2.92, 3.03]</span></span></code></pre></div>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="../reference/fit_table.html">fit_table</a></span><span class="op">(</span><span class="va">fits</span>, format <span class="op">=</span> <span class="st">"markdown"</span>, terms <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"alpha"</span>, <span class="st">"beta"</span>, <span class="st">"c"</span>, <span class="st">"tau"</span><span class="op">)</span><span class="op">)</span>, sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span></code></pre></div>
 <table class="table">
@@ -291,23 +291,23 @@ by side as “estimate [95% CI]”, or in Markdown for a report.</p>
 <tbody>
 <tr class="odd">
 <td>alpha</td>
-<td>799 [795, 803]</td>
-<td>801 [796, 806]</td>
+<td>790 [786, 793]</td>
+<td>779 [775, 782]</td>
 </tr>
 <tr class="even">
 <td>beta</td>
-<td>-380 [-389, -370]</td>
-<td>-381 [-391, -370]</td>
+<td>-364 [-372, -356]</td>
+<td>-362 [-371, -353]</td>
 </tr>
 <tr class="odd">
 <td>c</td>
-<td>0.852 [0.839, 0.866]</td>
-<td>0.847 [0.833, 0.86]</td>
+<td>0.875 [0.863, 0.888]</td>
+<td>0.883 [0.871, 0.895]</td>
 </tr>
 <tr class="even">
 <td>tau</td>
-<td>6 [5.97, 6.03]</td>
-<td>5.99 [5.96, 6.03]</td>
+<td>5.95 [5.92, 5.97]</td>
+<td>5.97 [5.95, 6]</td>
 </tr>
 </tbody>
 </table>

@@ -14,27 +14,35 @@ data frame, plus a design table with one row per recording.
 
 ## A small study
 
-Here twelve participants did the same exercise test, six in a control
-group and six after a training programme that speeds up recovery (a
-steeper `phi`).
+The package ships a simulated study, `sim_cohort`: ten participants did
+the same exercise test before and after eight weeks, five as controls
+and five in a training programme. Each recording was generated beat by
+beat with the SPARK model, and training gave a longer resting RR
+interval and a faster, fuller recovery. It is a long data frame, one row
+per beat, with the design next to the beats.
 
 ``` r
 
-set.seed(1)
-group <- rep(c("Control", "Training"), each = 6)
-recs <- lapply(seq_along(group), function(i) {
-  simulate_rri(duration = 15, seed = i, artifacts = 0.005,
-               params = c(alpha = rnorm(1, 820, 30), beta = rnorm(1, -330, 25), c = 0.85,
-                          lambda = -3, phi = if (group[i] == "Training") -3 else -1.6,
-                          tau = 6, delta = 3))
-})
-names(recs) <- sprintf("P%02d", seq_along(recs))
-design <- data.frame(id = names(recs), group = group, age = round(runif(12, 55, 75)))
-head(design, 3)
-#>    id   group age
-#> 1 P01 Control  58
-#> 2 P02 Control  61
-#> 3 P03 Control  72
+head(sim_cohort, 3)
+#>        id participant   group session age  time   RRi
+#> 1 P01_pre         P01 Control     pre  23 0.000 846.4
+#> 2 P01_pre         P01 Control     pre  23 0.846 875.6
+#> 3 P01_pre         P01 Control     pre  23 1.722 919.6
+design <- unique(sim_cohort[c("id", "participant", "group", "session", "age")])
+head(design, 4)
+#>            id participant   group session age
+#> 1     P01_pre         P01 Control     pre  23
+#> 1280 P01_post         P01 Control    post  23
+#> 2549  P02_pre         P02 Control     pre  26
+#> 3820 P02_post         P02 Control    post  26
+```
+
+We start with the recordings after the programme.
+
+``` r
+
+post <- subset(sim_cohort, session == "post")
+post_design <- subset(design, session == "post")
 ```
 
 ## Step 1: fit every recording
@@ -46,20 +54,20 @@ is reported, not fatal.
 
 ``` r
 
-cf <- fit_cohort(recs, design, progress = FALSE)
+cf <- fit_cohort(post, post_design, progress = FALSE)
 cf
-#> <cohort_fit> dual-logistic model on 12 recordings (12 fitted)
-#>   design:    group, age
-#>   mean (SD): alpha 824 (29.1), beta -343 (21.7), c 0.849 (0.00509), lambda -3.02 (0.0762), phi -2.36 (0.803), tau 6.00 (0.00837), delta 2.99 (0.0159)
+#> <cohort_fit> dual-logistic model on 10 recordings (10 fitted)
+#>   design:    participant, group, session, age
+#>   mean (SD): alpha 867 (35.7), beta -398 (55.7), c 0.858 (0.0695), lambda -3.07 (0.705), phi -2.00 (0.662), tau 4.90 (0.276), delta 2.80 (0.336)
 head(as.data.frame(cf), 3)
-#>    id   group age    alpha      beta         c    lambda       phi      tau
-#> 1 P01 Control  58 800.3662 -326.7556 0.8554947 -2.968131 -1.596930 5.998774
-#> 2 P02 Control  61 835.4890 -342.9689 0.8448234 -2.913286 -1.602493 5.992067
-#> 3 P03 Control  72 852.5519 -376.9389 0.8490298 -2.994922 -1.613366 5.995693
-#>      delta
-#> 1 2.974908
-#> 2 2.982487
-#> 3 2.999067
+#>         id participant   group session age    alpha      beta         c
+#> 1 P01_post         P01 Control    post  23 854.1331 -430.4104 0.7855071
+#> 2 P02_post         P02 Control    post  26 849.9675 -371.4387 0.7608625
+#> 3 P03_post         P03 Control    post  24 809.1849 -432.5932 0.8478464
+#>      lambda       phi      tau    delta
+#> 1 -3.246149 -1.422394 4.738186 2.741051
+#> 2 -3.263094 -1.845257 5.502434 3.211716
+#> 3 -1.870193 -1.277269 5.012631 2.337371
 ```
 
 Two figures show what was fitted: the mean curve of each group, and
@@ -70,14 +78,14 @@ every parameter with one point per participant.
 plot(cf, group = "group")
 ```
 
-![](group-comparisons_files/figure-html/unnamed-chunk-4-1.svg)
+![](group-comparisons_files/figure-html/unnamed-chunk-5-1.svg)
 
 ``` r
 
 plot_parameters(cf, group = "group")
 ```
 
-![](group-comparisons_files/figure-html/unnamed-chunk-5-1.svg)
+![](group-comparisons_files/figure-html/unnamed-chunk-6-1.svg)
 
 Other models work the same way: `model = "hrr"` gives the classic heart
 rate recovery indices, `model = "band"` the BAND parameters, and any
@@ -97,21 +105,21 @@ go in the formula.
 cmp <- compare_groups(cf, ~ group + age)
 cmp
 #> <group_comparison> linear model: value ~group + age
-#>  parameter term          estimate  95% CI                p      p (holm)
-#>  alpha     groupTraining 13.8      [-35.3, 62.9]         0.541  1.000   
-#>  alpha     age           -0.0357   [-3.38, 3.31]         0.981  1.000   
-#>  beta      groupTraining 28.3      [-2.25, 58.9]         0.066  0.394   
-#>  beta      age           -0.677    [-2.76, 1.40]         0.480  1.000   
-#>  c         groupTraining -0.000544 [-0.00908, 0.00799]   0.888  1.000   
-#>  c         age           -0.000151 [-0.000732, 0.000431] 0.572  1.000   
-#>  lambda    groupTraining -0.0724   [-0.192, 0.0476]      0.205  1.000   
-#>  lambda    age           0.00181   [-0.00637, 0.00998]   0.629  1.000   
-#>  phi       groupTraining -1.55     [-1.70, -1.40]        <0.001 <0.001  
-#>  phi       age           0.00309   [-0.00720, 0.0134]    0.514  1.000   
-#>  tau       groupTraining -0.00431  [-0.0182, 0.00954]    0.499  1.000   
-#>  tau       age           0.000387  [-0.000556, 0.00133]  0.377  1.000   
-#>  delta     groupTraining 0.0130    [-0.00962, 0.0355]    0.226  1.000   
-#>  delta     age           0.000453  [-0.00109, 0.00199]   0.522  1.000
+#>  parameter term          estimate  95% CI              p     p (holm)
+#>  alpha     groupTraining -2.94     [-71.7, 65.9]       0.922 0.922   
+#>  alpha     age           2.81      [-5.20, 10.8]       0.434 1.000   
+#>  beta      groupTraining 96.5      [29.3, 164]         0.011 0.057   
+#>  beta      age           -9.76     [-17.6, -1.94]      0.021 0.150   
+#>  c         groupTraining 0.110     [0.0496, 0.170]     0.004 0.021   
+#>  c         age           0.00186   [-0.00516, 0.00888] 0.552 1.000   
+#>  lambda    groupTraining -0.943    [-2.08, 0.189]      0.090 0.358   
+#>  lambda    age           0.0293    [-0.103, 0.161]     0.615 1.000   
+#>  phi       groupTraining -1.06     [-1.59, -0.539]     0.002 0.014   
+#>  phi       age           -0.0186   [-0.0796, 0.0423]   0.493 1.000   
+#>  tau       groupTraining -0.259    [-0.748, 0.230]     0.250 0.700   
+#>  tau       age           -0.000399 [-0.0574, 0.0566]   0.987 1.000   
+#>  delta     groupTraining 0.340     [-0.276, 0.957]     0.233 0.700   
+#>  delta     age           -0.0235   [-0.0954, 0.0483]   0.464 1.000
 ```
 
 The forest plot puts every difference on its own scale; filled points
@@ -122,7 +130,7 @@ are those that remain significant after adjustment.
 plot(cmp)
 ```
 
-![](group-comparisons_files/figure-html/unnamed-chunk-7-1.svg)
+![](group-comparisons_files/figure-html/unnamed-chunk-8-1.svg)
 
 ### Repeated measures
 
@@ -130,24 +138,26 @@ When each participant is recorded more than once (before and after a
 programme, or on several days), give the participant as a random effect.
 The model is then fitted with
 [`nlme::lme()`](https://rdrr.io/pkg/nlme/man/lme.html) (Pinheiro and
-Bates, 2000).
+Bates, 2000). Here the training effect is the `group:session`
+interaction: how much more the Training group changed from `pre` to
+`post` than the controls did.
 
 ``` r
 
-pre_post <- c(recs[1:6], lapply(1:6, function(i) simulate_rri(
-  duration = 15, seed = 100 + i, artifacts = 0.005,
-  params = c(alpha = 820, beta = -330, c = 0.85, lambda = -3, phi = -2.8, tau = 6, delta = 3))))
-names(pre_post) <- sprintf("R%02d", 1:12)
-pp_design <- data.frame(id = names(pre_post), participant = rep(sprintf("S%d", 1:6), 2),
-                        session = rep(c("pre", "post"), each = 6))
-pp_design$session <- factor(pp_design$session, levels = c("pre", "post"))
-pp <- fit_cohort(pre_post, pp_design, progress = FALSE)
-compare_groups(pp, ~ session, random = ~ 1 | participant, parameters = c("phi", "tau", "delta"))
-#> <group_comparison> linear mixed model: value ~session, random ~1 | participant
-#>  parameter term        estimate 95% CI             p      p (holm)
-#>  phi       sessionpost -1.19    [-1.27, -1.11]     <0.001 <0.001  
-#>  tau       sessionpost -0.00423 [-0.0206, 0.0121]  0.535  0.535   
-#>  delta     sessionpost 0.0181   [-0.00618, 0.0423] 0.114  0.227
+study <- fit_cohort(sim_cohort, design, progress = FALSE)
+compare_groups(study, ~ group * session, random = ~ 1 | participant,
+               parameters = c("alpha", "c", "phi"))
+#> <group_comparison> linear mixed model: value ~group * session, random ~1 | participant
+#>  parameter term                      estimate 95% CI           p      p (holm)
+#>  alpha     groupTraining             -7.73    [-69.4, 54.0]    0.780  0.780   
+#>  alpha     sessionpost               11.5     [-5.86, 28.9]    0.165  0.440   
+#>  alpha     groupTraining:sessionpost 18.3     [-6.31, 42.9]    0.125  0.249   
+#>  c         groupTraining             0.0398   [-0.0547, 0.134] 0.360  0.720   
+#>  c         sessionpost               0.00650  [-0.0872, 0.100] 0.877  0.877   
+#>  c         groupTraining:sessionpost 0.0790   [-0.0534, 0.211] 0.206  0.249   
+#>  phi       groupTraining             0.508    [0.0305, 0.986]  0.040  0.119   
+#>  phi       sessionpost               0.306    [-0.133, 0.744]  0.147  0.440   
+#>  phi       groupTraining:sessionpost -1.66    [-2.28, -1.04]   <0.001 <0.001
 ```
 
 ## One mixed model for the whole study
@@ -157,31 +167,31 @@ fits the dual-logistic curve to all recordings at once, as a nonlinear
 mixed model (Lindstrom and Bates, 1990): each parameter has a fixed
 effect for the design and a random effect per participant. Weak
 recordings borrow strength from the rest, and the group difference is
-estimated on the curve itself rather than on twelve separate fits. Beats
+estimated on the curve itself rather than on ten separate fits. Beats
 are averaged into 5-second bins first to keep it fast.
 
 ``` r
 
-mm <- fit_mixed_curve(recs, design, fixed = ~ group, progress = FALSE)
+mm <- fit_mixed_curve(post, post_design, fixed = ~ group, progress = FALSE)
 mm
-#> <mixed_curve> dual-logistic mixed model, 12 recordings, fixed ~group
+#> <mixed_curve> dual-logistic mixed model, 10 recordings, fixed ~group
 #>   random effects on: alpha, beta, c, lambda, phi, tau, delta
-#>   2160 bins of 5 s, residual SD 17.1 ms
-#>  term                 estimate 95% CI            p     
-#>  alpha.(Intercept)    818      [793, 843]        <0.001
-#>  alpha.groupTraining  13.5     [-21.8, 48.7]     0.414 
-#>  beta.(Intercept)     -355     [-375, -335]      <0.001
-#>  beta.groupTraining   23.5     [-2.44, 49.4]     0.071 
-#>  c.(Intercept)        0.851    [0.841, 0.861]    <0.001
-#>  c.groupTraining      -0.00154 [-0.0148, 0.0117] 0.801 
-#>  lambda.(Intercept)   -2.99    [-3.19, -2.78]    <0.001
-#>  lambda.groupTraining -0.0678  [-0.352, 0.216]   0.607 
-#>  phi.(Intercept)      -1.58    [-1.70, -1.46]    <0.001
-#>  phi.groupTraining    -1.54    [-1.81, -1.28]    <0.001
-#>  tau.(Intercept)      6.00     [5.97, 6.03]      <0.001
-#>  tau.groupTraining    -0.00390 [-0.0423, 0.0345] 0.825 
-#>  delta.(Intercept)    2.98     [2.89, 3.07]      <0.001
-#>  delta.groupTraining  0.0192   [-0.0794, 0.118]  0.673
+#>   1800 bins of 5 s, residual SD 15.0 ms
+#>  term                 estimate 95% CI          p     
+#>  alpha.(Intercept)    862      [828, 897]      <0.001
+#>  alpha.groupTraining  10.4     [-38.3, 59.1]   0.635 
+#>  beta.(Intercept)     -405     [-445, -364]    <0.001
+#>  beta.groupTraining   32.1     [-22.9, 87.0]   0.215 
+#>  c.(Intercept)        0.792    [0.770, 0.814]  <0.001
+#>  c.groupTraining      0.125    [0.0951, 0.154] <0.001
+#>  lambda.(Intercept)   -2.64    [-3.10, -2.18]  <0.001
+#>  lambda.groupTraining -0.855   [-1.52, -0.194] 0.017 
+#>  phi.(Intercept)      -1.43    [-1.64, -1.22]  <0.001
+#>  phi.groupTraining    -1.14    [-1.45, -0.820] <0.001
+#>  tau.(Intercept)      5.01     [4.75, 5.26]    <0.001
+#>  tau.groupTraining    -0.240   [-0.599, 0.118] 0.161 
+#>  delta.(Intercept)    2.79     [2.55, 3.03]    <0.001
+#>  delta.groupTraining  0.136    [-0.183, 0.455] 0.355
 ```
 
 ``` r
@@ -189,7 +199,7 @@ mm
 plot(mm)
 ```
 
-![](group-comparisons_files/figure-html/unnamed-chunk-10-1.svg)
+![](group-comparisons_files/figure-html/unnamed-chunk-11-1.svg)
 
 ## For the paper
 
@@ -203,7 +213,7 @@ methods_text(cf, cmp)
 #> Analyses were performed in R version 4.6.2 (R Core Team, 2026) with the
 #> CardioCurveR package version 2.0.0 (Castillo-Aguilar et al., 2025). Each
 #> recording was fitted separately with the dual-logistic model
-#> (Castillo-Aguilar et al., 2025); 12 of 12 recordings were fitted, and their
+#> (Castillo-Aguilar et al., 2025); 10 of 10 recordings were fitted, and their
 #> parameters were carried to a second-stage analysis. Each of the 7 parameters
 #> was regressed on the design with a linear model on group and age, and
 #> p-values were adjusted across parameters with the Holm method (Holm, 1979).

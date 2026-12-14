@@ -128,7 +128,7 @@ truth <- simulate_rri(duration = 6, seed = 3, artifacts = 0)
 sim <- simulate_ecg(truth, fs = 130, noise = 0.08, baseline = 0.3, powerline = 0.05, seed = 1)
 rpeak_agreement(detect_rpeaks(sim), attr(sim, "r_peaks"))
 #>   n_reference n_detected  tp fp fn sensitivity ppv f1 mean_abs_error_ms
-#> 1         460        460 460  0  0           1   1  1          2.040727
+#> 1         449        449 449  0  0           1   1  1          2.017863
 ```
 
 Use

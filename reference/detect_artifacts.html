@@ -185,10 +185,10 @@ Methods in Science and Technology</em>, 11(1), 39-48.
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">flags</span> <span class="op">&lt;-</span> <span class="fu">detect_artifacts</span><span class="op">(</span><span class="va">sim_RRi</span><span class="op">$</span><span class="va">RRi_simulated</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">flags</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 263</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 54</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">flags</span>, <span class="st">"by_method"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      range percent   mad</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] FALSE    TRUE FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] FALSE   FALSE FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [2,] FALSE   FALSE FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [3,] FALSE   FALSE FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [4,] FALSE   FALSE FALSE</span>
@@ -198,27 +198,27 @@ Methods in Science and Technology</em>, 11(1), 39-48.
 <span class="r-in"><span><span class="co"># Which rule caught what</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html" class="external-link">colSums</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">flags</span>, <span class="st">"by_method"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   range percent     mad </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      50     262      95 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       4      53      53 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Stricter rules for a recording at rest</span></span></span>
 <span class="r-in"><span><span class="va">strict</span> <span class="op">&lt;-</span> <span class="fu">detect_artifacts</span><span class="op">(</span><span class="va">sim_RRi</span><span class="op">$</span><span class="va">RRi_simulated</span>, methods <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"range"</span>, <span class="st">"percent"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                           range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">400</span>, <span class="fl">1600</span><span class="op">)</span>, percent <span class="op">=</span> <span class="fl">0.15</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">strict</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 428</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 54</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># The flagged beats themselves</span></span></span>
 <span class="r-in"><span><span class="va">rr</span> <span class="op">&lt;-</span> <span class="fu"><a href="as_rri.html">as_rri</a></span><span class="op">(</span><span class="va">sim_RRi</span><span class="op">$</span><span class="va">RRi_simulated</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">rr</span><span class="op">[</span><span class="va">flags</span>, <span class="op">]</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 6 beats over 108.03 s</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 917.8 ms (SD 388.3), range 262-1318 ms</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 87.8 bpm</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     time  RRi</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    1.312 1312</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   35.833  908</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   59.112  850</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   99.514 1318</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  105.386  262</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  109.344  857</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 6 beats over 127.47 s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 1075.3 ms (SD 498.9), range 476-1636 ms</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 71.6 bpm</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      time    RRi</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   38.0681  480.5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   39.2540 1185.9</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   95.9700 1521.5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  136.0848  476.1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  137.2369 1152.1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  165.5339 1635.9</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

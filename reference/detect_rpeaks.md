@@ -61,40 +61,40 @@ Pan, J., & Tompkins, W. J. (1985). A real-time QRS detection algorithm.
 e <- simulate_ecg(fs = 250, seed = 1)
 pk <- detect_rpeaks(e)
 pk
-#> <rpeaks> 71 R peaks at 250 Hz, mean HR 70.6 bpm
+#> <rpeaks> 72 R peaks at 250 Hz, mean HR 73 bpm
 #>   time index amplitude
-#>  0.500   126  1.161127
-#>  1.352   339  1.267824
-#>  2.220   556  1.249767
-#>  3.148   788  1.103368
-#>  4.076  1020  1.100722
-#>  4.944  1237  1.196781
+#>  0.500   126  1.295819
+#>  1.316   330  1.216789
+#>  2.092   524  1.077822
+#>  2.884   722  1.105614
+#>  3.732   934  1.254687
+#>  4.568  1143  1.251295
 rpeak_agreement(pk, attr(e, "r_peaks"))
 #>   n_reference n_detected tp fp fn sensitivity ppv f1 mean_abs_error_ms
-#> 1          71         71 71  0  0           1   1  1          1.114073
+#> 1          72         72 72  0  0           1   1  1         0.9975603
 
 # An inverted lead with baseline wander and mains noise
 bad <- simulate_ecg(fs = 250, invert = TRUE, baseline = 0.4, powerline = 0.1, seed = 2)
 detect_rpeaks(bad)
-#> <rpeaks> 71 R peaks at 250 Hz, mean HR 70.6 bpm
+#> <rpeaks> 70 R peaks at 250 Hz, mean HR 70.5 bpm
 #>   time index  amplitude
-#>  0.500   126 -0.9246170
-#>  1.408   353 -1.5091087
-#>  2.276   570 -1.4279829
-#>  3.064   767 -1.1911292
-#>  3.844   962 -0.8892618
-#>  4.672  1169 -0.9327777
+#>  0.500   126 -0.8748333
+#>  1.308   328 -1.3378008
+#>  2.164   542 -1.6778767
+#>  3.076   770 -1.1294550
+#>  3.968   993 -0.8583500
+#>  4.796  1200 -0.9227033
 
 # A plain vector needs its sampling rate
 detect_rpeaks(e$ecg, fs = 250)
-#> <rpeaks> 71 R peaks at 250 Hz, mean HR 70.6 bpm
+#> <rpeaks> 72 R peaks at 250 Hz, mean HR 73 bpm
 #>   time index amplitude
-#>  0.500   126  1.161127
-#>  1.352   339  1.267824
-#>  2.220   556  1.249767
-#>  3.148   788  1.103368
-#>  4.076  1020  1.100722
-#>  4.944  1237  1.196781
+#>  0.500   126  1.295819
+#>  1.316   330  1.216789
+#>  2.092   524  1.077822
+#>  2.884   722  1.105614
+#>  3.732   934  1.254687
+#>  4.568  1143  1.251295
 
 # Look at the peaks, and the RR intervals under them
 plot_ecg(e, pk, tachogram = TRUE)

@@ -146,40 +146,40 @@ intervals with <code><a href="ecg_to_rri.html">ecg_to_rri()</a></code>.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">e</span> <span class="op">&lt;-</span> <span class="fu"><a href="simulate_ecg.html">simulate_ecg</a></span><span class="op">(</span>fs <span class="op">=</span> <span class="fl">250</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">pk</span> <span class="op">&lt;-</span> <span class="fu">detect_rpeaks</span><span class="op">(</span><span class="va">e</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">pk</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rpeaks&gt; 71 R peaks at 250 Hz, mean HR 70.6 bpm</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rpeaks&gt; 72 R peaks at 250 Hz, mean HR 73 bpm</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   time index amplitude</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.500   126  1.161127</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1.352   339  1.267824</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2.220   556  1.249767</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  3.148   788  1.103368</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4.076  1020  1.100722</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4.944  1237  1.196781</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.500   126  1.295819</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1.316   330  1.216789</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2.092   524  1.077822</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2.884   722  1.105614</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3.732   934  1.254687</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4.568  1143  1.251295</span>
 <span class="r-in"><span><span class="fu"><a href="rpeak_agreement.html">rpeak_agreement</a></span><span class="op">(</span><span class="va">pk</span>, <span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">e</span>, <span class="st">"r_peaks"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   n_reference n_detected tp fp fn sensitivity ppv f1 mean_abs_error_ms</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1          71         71 71  0  0           1   1  1          1.114073</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1          72         72 72  0  0           1   1  1         0.9975603</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># An inverted lead with baseline wander and mains noise</span></span></span>
 <span class="r-in"><span><span class="va">bad</span> <span class="op">&lt;-</span> <span class="fu"><a href="simulate_ecg.html">simulate_ecg</a></span><span class="op">(</span>fs <span class="op">=</span> <span class="fl">250</span>, invert <span class="op">=</span> <span class="cn">TRUE</span>, baseline <span class="op">=</span> <span class="fl">0.4</span>, powerline <span class="op">=</span> <span class="fl">0.1</span>, seed <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">detect_rpeaks</span><span class="op">(</span><span class="va">bad</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rpeaks&gt; 71 R peaks at 250 Hz, mean HR 70.6 bpm</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rpeaks&gt; 70 R peaks at 250 Hz, mean HR 70.5 bpm</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   time index  amplitude</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.500   126 -0.9246170</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1.408   353 -1.5091087</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2.276   570 -1.4279829</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  3.064   767 -1.1911292</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  3.844   962 -0.8892618</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4.672  1169 -0.9327777</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.500   126 -0.8748333</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1.308   328 -1.3378008</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2.164   542 -1.6778767</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3.076   770 -1.1294550</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3.968   993 -0.8583500</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4.796  1200 -0.9227033</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># A plain vector needs its sampling rate</span></span></span>
 <span class="r-in"><span><span class="fu">detect_rpeaks</span><span class="op">(</span><span class="va">e</span><span class="op">$</span><span class="va">ecg</span>, fs <span class="op">=</span> <span class="fl">250</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rpeaks&gt; 71 R peaks at 250 Hz, mean HR 70.6 bpm</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rpeaks&gt; 72 R peaks at 250 Hz, mean HR 73 bpm</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   time index amplitude</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.500   126  1.161127</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1.352   339  1.267824</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2.220   556  1.249767</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  3.148   788  1.103368</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4.076  1020  1.100722</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4.944  1237  1.196781</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.500   126  1.295819</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1.316   330  1.216789</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2.092   524  1.077822</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2.884   722  1.105614</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3.732   934  1.254687</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4.568  1143  1.251295</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Look at the peaks, and the RR intervals under them</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="plot_ecg.html">plot_ecg</a></span><span class="op">(</span><span class="va">e</span>, <span class="va">pk</span>, tachogram <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>

@@ -146,19 +146,18 @@ heartbeat time series. <em>Chaos</em>, 5(1), 82-87. <a href="https://doi.org/10.
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">rr</span> <span class="op">&lt;-</span> <span class="fu"><a href="clean_rri.html">clean_rri</a></span><span class="op">(</span><span class="va">sim_RRi</span><span class="op">$</span><span class="va">RRi_simulated</span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.</span>
 <span class="r-in"><span><span class="fu">hrv_nonlinear</span><span class="op">(</span><span class="va">rr</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        sd1      sd2   sd1_sd2 ellipse_area   sampen dfa_alpha1 dfa_alpha2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 39.14575 162.6416 0.2406871     20001.67 1.345763  0.8299088  0.7790728</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        sd1      sd2   sd1_sd2 ellipse_area    sampen dfa_alpha1 dfa_alpha2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 20.43497 177.7563 0.1149606     11411.66 0.5566725  0.7875932  0.9087715</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Sample entropy with m = 1 and a tolerance of 0.15 SD</span></span></span>
 <span class="r-in"><span><span class="fu">hrv_nonlinear</span><span class="op">(</span><span class="va">rr</span>, m <span class="op">=</span> <span class="fl">1</span>, r <span class="op">=</span> <span class="fl">0.15</span><span class="op">)</span><span class="op">[</span>, <span class="st">"sampen"</span><span class="op">]</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1.681465</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.9584638</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># DFA over other scales</span></span></span>
 <span class="r-in"><span><span class="fu">hrv_nonlinear</span><span class="op">(</span><span class="va">rr</span>, dfa_short <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">11</span><span class="op">)</span>, dfa_long <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">12</span>, <span class="fl">48</span><span class="op">)</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dfa_alpha1"</span>, <span class="st">"dfa_alpha2"</span><span class="op">)</span><span class="op">]</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   dfa_alpha1 dfa_alpha2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  0.8788024  0.7317048</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  0.8620457  0.7514966</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># The Poincare plot behind SD1 and SD2</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="plot_poincare.html">plot_poincare</a></span><span class="op">(</span><span class="va">rr</span><span class="op">)</span></span></span>

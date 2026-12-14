@@ -28,15 +28,15 @@ rr <- simulate_rri(seed = 1, artifacts = 0.03)
 quality_rri(rr)
 #> <rri_quality> passed all checks
 #>   ok   duration       1199 s (at least 300 s)
-#>   ok   artifacts      4.4% (at most 5.0%)
+#>   ok   artifacts      4.5% (at most 5.0%)
 #>   ok   longest gap    1.62 s (at most 3.0 s)
-#>        beats          1710 (0 missing), mean HR 90.1 bpm
+#>        beats          1713 (0 missing), mean HR 90.3 bpm
 quality_rri(rr[1:150, ])   # the first two minutes only
 #> <rri_quality> check the failed items
-#>   FAIL duration       120 s (at least 300 s)
-#>   ok   artifacts      3.3% (at most 5.0%)
-#>   ok   longest gap    1.61 s (at most 3.0 s)
-#>        beats          150 (0 missing), mean HR 75.4 bpm
+#>   FAIL duration       119 s (at least 300 s)
+#>   FAIL artifacts      5.3% (at most 5.0%)
+#>   ok   longest gap    1.62 s (at most 3.0 s)
+#>        beats          150 (0 missing), mean HR 76.3 bpm
 ```
 
 On a whole study, run it through
@@ -50,9 +50,9 @@ recs <- list(P01 = simulate_rri(seed = 1), P02 = simulate_rri(seed = 2)[1:200, ]
 screen <- rri_batch(recs, fun = quality_rri, clean = FALSE, progress = FALSE)
 screen[, c("id", "duration_s", "artifact_pct", "longest_gap_s", "ok")]
 #>    id duration_s artifact_pct longest_gap_s    ok
-#> 1 P01  1199.4635     1.563405      1.747084  TRUE
-#> 2 P02   160.4458     2.500000      1.533091 FALSE
-#> 3 P03  1199.3242    10.614192      1.715853 FALSE
+#> 1 P01  1198.5409      1.50289      1.683212  TRUE
+#> 2 P02   156.3143      1.50000      1.544843 FALSE
+#> 3 P03  1199.0495     10.39575      1.726149 FALSE
 ```
 
 ## Group curves
@@ -60,19 +60,14 @@ screen[, c("id", "duration_s", "artifact_pct", "longest_gap_s", "ok")]
 [`plot_cohort()`](https://matcasti.github.io/CardioCurveR/reference/cohort_summary.md)
 puts every recording on a common time grid, averages them per group and
 draws each participant as a thin line under the group mean and its 95%
-confidence interval. Here, eight simulated participants: the trained
-group recovers faster after exercise.
+confidence interval. Here, the ten participants of the example study
+`sim_cohort` after their programme: the trained group recovers faster.
 
 ``` r
 
-set.seed(1)
-grp <- rep(c("Control", "Training"), each = 4)
-cohort <- lapply(grp, function(g) {
-  p <- c(alpha = rnorm(1, 820, 30), beta = rnorm(1, -330, 25), c = 0.85, lambda = -3,
-         phi = if (g == "Training") -3 else -1.2, tau = 6, delta = 3)
-  simulate_rri(duration = 15, params = p, artifacts = 0)
-})
-names(cohort) <- paste0("P", 1:8)
+post <- subset(sim_cohort, session == "post")
+cohort <- lapply(split(post[c("time", "RRi")], post$id), as_rri, column = "RRi")
+grp <- as.character(post$group[match(names(cohort), post$id)])
 
 plot_cohort(cohort, group = grp)
 ```
@@ -97,15 +92,15 @@ or statistics:
 
 ``` r
 
-s <- cohort_summary(cohort, group = grp, step = 1)
+s <- cohort_summary(cohort, group = grp, step = 30)   # every 30 s
 head(s$summary)
 #>     group time n     mean       sd    lower    upper
-#> 1 Control    0 4 816.9591 10.08558 800.9107 833.0075
-#> 2 Control    1 4 813.6343 15.24155 789.3816 837.8870
-#> 3 Control    2 4 814.5032 12.10270 795.2451 833.7613
-#> 4 Control    3 4 814.4357 11.21460 796.5908 832.2806
-#> 5 Control    4 4 816.8739 13.00572 796.1789 837.5689
-#> 6 Control    5 4 796.6010 10.40844 780.0389 813.1632
+#> 1 Control    0 5 866.9650 41.41061 815.5469 918.3831
+#> 2 Control   30 5 874.9766 47.09583 816.4994 933.4538
+#> 3 Control   60 5 863.3500 43.39650 809.4662 917.2339
+#> 4 Control   90 5 868.1424 44.99286 812.2764 924.0084
+#> 5 Control  120 5 872.0814 40.29845 822.0443 922.1185
+#> 6 Control  150 5 862.2654 46.10155 805.0228 919.5080
 ```
 
 A long data frame with one row per beat and an id column works as well:
@@ -130,8 +125,8 @@ methods_text(clean, quality_rri(clean), psd_rri(clean), fit,
 #> CardioCurveR package version 2.0.0 (Castillo-Aguilar et al., 2025). Artifacts
 #> and ectopic beats were detected with an absolute range of plausible intervals
 #> (Task Force, 1996), the relative change from the last accepted beat and a
-#> Hampel filter on a running median (Hampel, 1974); the 75 flagged beats (4.4%
-#> of 1710) were replaced by cubic-spline interpolation. Recordings were
+#> Hampel filter on a running median (Hampel, 1974); the 77 flagged beats (4.5%
+#> of 1713) were replaced by cubic-spline interpolation. Recordings were
 #> accepted for analysis when they lasted at least 300 s (Task Force, 1996), had
 #> no more than 5.0% of beats flagged as artifacts and no gap longer than 3 s
 #> between beats. Power spectral density was estimated with Welch's method on

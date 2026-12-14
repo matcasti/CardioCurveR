@@ -144,20 +144,19 @@ Biomedical Engineering</em>, 49(2), 172-175. <a href="https://doi.org/10.1109/10
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">rr</span> <span class="op">&lt;-</span> <span class="fu"><a href="clean_rri.html">clean_rri</a></span><span class="op">(</span><span class="va">sim_RRi</span><span class="op">$</span><span class="va">RRi_simulated</span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.</span>
 <span class="r-in"><span><span class="va">dt</span> <span class="op">&lt;-</span> <span class="fu">detrend_rri</span><span class="op">(</span><span class="va">rr</span>, lambda <span class="op">=</span> <span class="fl">500</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">dt</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 6 beats over 4.16 s</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 692.4 ms (SD 68.5), range 580-768 ms</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 87.4 bpm</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Artifacts flagged: 1 (16.7%)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   time      RRi RRi_raw artifact    trend</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1.312 580.4118    1312     TRUE 799.3213</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2.100 670.4080     788    FALSE 799.3251</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2.978 760.4045     878    FALSE 799.3286</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  3.782 686.4019     804    FALSE 799.3312</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4.588 688.4003     806    FALSE 799.3328</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  5.474 768.3998     886    FALSE 799.3333</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 6 beats over 4.01 s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 667.8 ms (SD 48.6), range 616-728 ms</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 90.2 bpm</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Artifacts flagged: 0 (0.0%)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    time      RRi RRi_raw artifact    trend</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.8483 707.7184   848.3    FALSE 815.6173</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1.7174 728.3179   869.1    FALSE 815.8179</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2.5525 694.1172   835.1    FALSE 816.0185</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3.3380 644.3161   785.5    FALSE 816.2197</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4.0960 616.6140   758.0    FALSE 816.4217</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4.8536 616.0108   757.6    FALSE 816.6249</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># A smaller lambda removes more of the slow trend</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu">detrend_rri</span><span class="op">(</span><span class="va">rr</span>, lambda <span class="op">=</span> <span class="fl">50</span><span class="op">)</span><span class="op">)</span></span></span>
@@ -165,29 +164,29 @@ Biomedical Engineering</em>, 49(2), 172-175. <a href="https://doi.org/10.1109/10
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Polynomial and loess trends</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu">detrend_rri</span><span class="op">(</span><span class="va">rr</span>, method <span class="op">=</span> <span class="st">"polynomial"</span>, degree <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 6 beats over 4.16 s</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 563.1 ms (SD 69.8), range 449-641 ms</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 108.0 bpm</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Artifacts flagged: 1 (16.7%)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   time      RRi RRi_raw artifact    trend</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1.312 448.7651    1312     TRUE 930.9680</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2.100 539.7126     788    FALSE 930.0205</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2.978 630.6584     878    FALSE 929.0747</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  3.782 557.6025     804    FALSE 928.1306</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4.588 560.5449     806    FALSE 927.1882</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  5.474 641.4856     886    FALSE 926.2475</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 6 beats over 4.01 s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 500.6 ms (SD 45.6), range 452-559 ms</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 120.7 bpm</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Artifacts flagged: 0 (0.0%)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    time      RRi RRi_raw artifact    trend</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.8483 536.2019   848.3    FALSE 987.1338</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1.7174 558.5191   869.1    FALSE 985.6167</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2.5525 526.0329   835.1    FALSE 984.1028</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3.3380 477.9434   785.5    FALSE 982.5923</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4.0960 451.9506   758.0    FALSE 981.0851</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4.8536 453.0545   757.6    FALSE 979.5812</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu">detrend_rri</span><span class="op">(</span><span class="va">rr</span>, method <span class="op">=</span> <span class="st">"loess"</span>, span <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 6 beats over 4.16 s</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 689.1 ms (SD 68.7), range 577-765 ms</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 87.8 bpm</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Artifacts flagged: 1 (16.7%)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   time      RRi RRi_raw artifact    trend</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1.312 576.8045    1312     TRUE 802.9286</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2.100 666.9382     788    FALSE 802.7949</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2.978 757.0710     878    FALSE 802.6622</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  3.782 683.2028     804    FALSE 802.5303</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4.588 685.3337     806    FALSE 802.3994</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  5.474 765.4637     886    FALSE 802.2694</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 6 beats over 4.01 s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 659.2 ms (SD 48.0), range 608-719 ms</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 91.4 bpm</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Artifacts flagged: 0 (0.0%)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    time      RRi RRi_raw artifact    trend</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.8483 698.3008   848.3    FALSE 825.0349</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1.7174 719.2121   869.1    FALSE 824.9236</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2.5525 685.3228   835.1    FALSE 824.8130</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3.3380 635.8329   785.5    FALSE 824.7029</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4.0960 608.4424   758.0    FALSE 824.5934</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4.8536 608.1513   757.6    FALSE 824.4845</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

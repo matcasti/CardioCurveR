@@ -238,33 +238,29 @@ recovery. <em>Scientific Reports</em>, 15, 8628. <a href="https://doi.org/10.103
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">grp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Control"</span>, <span class="st">"Training"</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">recs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">grp</span>, <span class="kw">function</span><span class="op">(</span><span class="va">g</span><span class="op">)</span> <span class="fu"><a href="simulate_rri.html">simulate_rri</a></span><span class="op">(</span>duration <span class="op">=</span> <span class="fl">15</span>, artifacts <span class="op">=</span> <span class="fl">0</span>,</span></span>
-<span class="r-in"><span>  params <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">820</span>, <span class="fl">30</span><span class="op">)</span>, beta <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">1</span>, <span class="op">-</span><span class="fl">330</span>, <span class="fl">25</span><span class="op">)</span>, c <span class="op">=</span> <span class="fl">0.85</span>,</span></span>
-<span class="r-in"><span>             lambda <span class="op">=</span> <span class="op">-</span><span class="fl">3</span>, phi <span class="op">=</span> <span class="kw">if</span> <span class="op">(</span><span class="va">g</span> <span class="op">==</span> <span class="st">"Training"</span><span class="op">)</span> <span class="op">-</span><span class="fl">3</span> <span class="kw">else</span> <span class="op">-</span><span class="fl">1.5</span>, tau <span class="op">=</span> <span class="fl">6</span>, delta <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">recs</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"P"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">10</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">mm</span> <span class="op">&lt;-</span> <span class="fu">fit_mixed_curve</span><span class="op">(</span><span class="va">recs</span>, <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">recs</span><span class="op">)</span>, group <span class="op">=</span> <span class="va">grp</span><span class="op">)</span>, <span class="op">~</span> <span class="va">group</span>,</span></span>
+<span class="r-in"><span><span class="co"># Post-training recordings of the example study</span></span></span>
+<span class="r-in"><span><span class="va">post</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">sim_cohort</span>, <span class="va">session</span> <span class="op">==</span> <span class="st">"post"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">mm</span> <span class="op">&lt;-</span> <span class="fu">fit_mixed_curve</span><span class="op">(</span><span class="va">post</span>, <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">post</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"group"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span>, <span class="op">~</span> <span class="va">group</span>,</span></span>
 <span class="r-in"><span>                      progress <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">mm</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;mixed_curve&gt; dual-logistic mixed model, 10 recordings, fixed ~group</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   random effects on: alpha, beta, c, lambda, phi, tau, delta</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   1800 bins of 5 s, residual SD 16.8 ms</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  term                 estimate 95% CI            p     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  alpha.(Intercept)    822      [795, 849]        &lt;0.001</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  alpha.groupTraining  7.08     [-31.2, 45.3]     0.681 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  beta.(Intercept)     -313     [-334, -291]      &lt;0.001</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  beta.groupTraining   -13.0    [-41.3, 15.4]     0.322 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  c.(Intercept)        0.848    [0.835, 0.861]    &lt;0.001</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  c.groupTraining      -0.00453 [-0.0210, 0.0120] 0.544 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  lambda.(Intercept)   -2.98    [-3.24, -2.72]    &lt;0.001</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  lambda.groupTraining 0.0436   [-0.294, 0.381]   0.774 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  phi.(Intercept)      -1.51    [-1.65, -1.36]    &lt;0.001</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  phi.groupTraining    -1.47    [-1.77, -1.17]    &lt;0.001</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  tau.(Intercept)      5.99     [5.96, 6.03]      &lt;0.001</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  tau.groupTraining    0.00676  [-0.0407, 0.0542] 0.751 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  delta.(Intercept)    3.02     [2.90, 3.13]      &lt;0.001</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  delta.groupTraining  -0.00595 [-0.135, 0.123]   0.918 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   1800 bins of 5 s, residual SD 15.0 ms</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  term                 estimate 95% CI          p     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  alpha.(Intercept)    862      [828, 897]      &lt;0.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  alpha.groupTraining  10.4     [-38.3, 59.1]   0.635 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  beta.(Intercept)     -405     [-445, -364]    &lt;0.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  beta.groupTraining   32.1     [-22.9, 87.0]   0.215 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  c.(Intercept)        0.792    [0.770, 0.814]  &lt;0.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  c.groupTraining      0.125    [0.0951, 0.154] &lt;0.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  lambda.(Intercept)   -2.64    [-3.10, -2.18]  &lt;0.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  lambda.groupTraining -0.855   [-1.52, -0.194] 0.017 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  phi.(Intercept)      -1.43    [-1.64, -1.22]  &lt;0.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  phi.groupTraining    -1.14    [-1.45, -0.820] &lt;0.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  tau.(Intercept)      5.01     [4.75, 5.26]    &lt;0.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  tau.groupTraining    -0.240   [-0.599, 0.118] 0.161 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  delta.(Intercept)    2.79     [2.55, 3.03]    &lt;0.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  delta.groupTraining  0.136    [-0.183, 0.455] 0.355 </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">mm</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="fit_mixed_curve-1.png" alt="" width="768" height="528"></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>

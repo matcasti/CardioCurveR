@@ -90,11 +90,11 @@ dual_logistic_features(p)
 fit <- estimate_RRi_curve(as_rri(sim_RRi, time_unit = "min"))
 dual_logistic_features(coef(fit))
 #>   baseline_rr exercise_rr recovery_rr nadir_rr nadir_time drop_amplitude
-#> 1    800.2678    400.1683     703.231 420.2719   7.258009      -400.0996
+#> 1    816.6582    411.0821     709.952 423.9461   7.343708      -405.5761
 #>   recovery_amplitude recovery_fraction drop_time recovery_time max_drop_rate
-#> 1           303.0627         0.7574683  5.975045      8.993538     -311.4204
+#> 1           298.8699         0.7369021  5.978652      8.962903     -321.0189
 #>   max_recovery_rate drop_duration recovery_duration
-#> 1          136.0235       1.41145          2.447727
+#> 1          168.5591       1.38799          1.947935
 
 # Compare two people: a deeper drop and a slower recovery
 p2 <- replace(p, c("beta", "phi"), c(-400, -0.5))

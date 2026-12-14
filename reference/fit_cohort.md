@@ -106,33 +106,54 @@ for a one-stage mixed model.
 ## Examples
 
 ``` r
-set.seed(1)
-grp <- rep(c("Control", "Training"), each = 3)
-recs <- lapply(grp, function(g) simulate_rri(duration = 15, artifacts = 0,
-  params = c(alpha = rnorm(1, 820, 30), beta = rnorm(1, -330, 25), c = 0.85,
-             lambda = -3, phi = if (g == "Training") -3 else -1.5, tau = 6, delta = 3)))
-names(recs) <- paste0("P", 1:6)
-design <- data.frame(id = names(recs), group = grp)
+# Four post-training recordings of the example study (one row per beat)
+post <- subset(sim_cohort, session == "post" &
+                 participant %in% c("P01", "P02", "P06", "P07"))
+design <- unique(post[c("id", "participant", "group", "age")])
 
-cf <- fit_cohort(recs, design, progress = FALSE)
+cf <- fit_cohort(post, design, progress = FALSE)
 cf
-#> <cohort_fit> dual-logistic model on 6 recordings (6 fitted)
-#>   design:    group
-#>   mean (SD): alpha 822 (15.3), beta -319 (22.7), c 0.849 (0.00715), lambda -2.98 (0.0663), phi -2.24 (0.836), tau 6.00 (0.00712), delta 3.00 (0.0141)
+#> <cohort_fit> dual-logistic model on 4 recordings (4 fitted)
+#>   design:    participant, group, age
+#>   mean (SD): alpha 856 (28.9), beta -387 (31.4), c 0.847 (0.0856), lambda -3.50 (0.392), phi -2.06 (0.549), tau 4.90 (0.403), delta 3.02 (0.218)
 head(as.data.frame(cf))
-#>   id    group    alpha      beta         c    lambda       phi      tau
-#> 1 P1  Control 800.5131 -325.3306 0.8541924 -2.985995 -1.521331 5.993425
-#> 2 P2  Control 842.8891 -343.3509 0.8512674 -2.863338 -1.451116 5.988324
-#> 3 P3  Control 810.0378 -308.0934 0.8511061 -2.993473 -1.479106 6.006310
-#> 4 P4 Training 823.0514 -282.5474 0.8562170 -2.937805 -2.933466 6.002077
-#> 5 P5 Training 832.7590 -314.3318 0.8380683 -3.050004 -3.160950 5.999837
-#> 6 P6 Training 824.7194 -340.9393 0.8420714 -3.020353 -2.909850 5.990241
-#>      delta
-#> 1 2.986985
-#> 2 2.994794
-#> 3 2.987357
-#> 4 3.012908
-#> 5 3.021731
-#> 6 3.001090
-plot_parameters(cf, group = "group", parameters = c("lambda", "phi"))
+#>         id participant    group age    alpha      beta         c    lambda
+#> 1 P01_post         P01  Control  23 854.1331 -430.4104 0.7855071 -3.246149
+#> 2 P02_post         P02  Control  26 849.9675 -371.4387 0.7608625 -3.263094
+#> 3 P06_post         P06 Training  25 894.0689 -358.1443 0.9136208 -3.403922
+#> 4 P07_post         P07 Training  32 824.0825 -388.9717 0.9265804 -4.075153
+#>         phi      tau    delta
+#> 1 -1.422394 4.738186 2.741051
+#> 2 -1.845257 5.502434 3.211716
+#> 3 -2.271419 4.637097 2.966289
+#> 4 -2.696922 4.727525 3.179340
+plot_parameters(cf, group = "group", parameters = c("c", "phi"))
+
+
+# \donttest{
+# A named list of recordings works too
+recs <- list(a = simulate_rri(duration = 15, seed = 1),
+             b = simulate_rri(duration = 15, seed = 2))
+as.data.frame(fit_cohort(recs, progress = FALSE))
+#>   id    alpha      beta         c    lambda       phi      tau    delta
+#> 1  a 782.4588 -377.3814 0.8935697 -2.727086 -1.962295 5.943961 2.930385
+#> 2  b 801.4614 -373.4220 0.7985959 -2.965216 -2.406179 5.985056 2.881742
+
+# The whole study: 10 participants before and after training
+design <- unique(sim_cohort[c("id", "participant", "group", "session", "age")])
+study <- fit_cohort(sim_cohort, design, progress = FALSE)
+compare_groups(study, ~ group * session, random = ~ 1 | participant,
+               parameters = c("alpha", "c", "phi"))
+#> <group_comparison> linear mixed model: value ~group * session, random ~1 | participant
+#>  parameter term                      estimate 95% CI           p      p (holm)
+#>  alpha     groupTraining             -7.73    [-69.4, 54.0]    0.780  0.780   
+#>  alpha     sessionpost               11.5     [-5.86, 28.9]    0.165  0.440   
+#>  alpha     groupTraining:sessionpost 18.3     [-6.31, 42.9]    0.125  0.249   
+#>  c         groupTraining             0.0398   [-0.0547, 0.134] 0.360  0.720   
+#>  c         sessionpost               0.00650  [-0.0872, 0.100] 0.877  0.877   
+#>  c         groupTraining:sessionpost 0.0790   [-0.0534, 0.211] 0.206  0.249   
+#>  phi       groupTraining             0.508    [0.0305, 0.986]  0.040  0.119   
+#>  phi       sessionpost               0.306    [-0.133, 0.744]  0.147  0.440   
+#>  phi       groupTraining:sessionpost -1.66    [-2.28, -1.04]   <0.001 <0.001  
+# }
 ```

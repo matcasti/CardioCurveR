@@ -115,17 +115,17 @@ as_rri(c(75, 74, 76, 75), unit = "bpm")
 
 # From a data frame
 as_rri(sim_RRi, time = sim_RRi$time, time_unit = "min")
-#> <rri> 2001 beats over 20.00 min
-#>   RR  : mean 686.4 ms (SD 160.2), range 102-1500 ms
-#>   HR  : mean 95.1 bpm
-#>  time  RRi
-#>  0.00 1312
-#>  0.01  788
-#>  0.02  878
-#>  0.03  804
-#>  0.04  806
-#>  0.05  886
-#>   ... 1995 more rows
+#> <rri> 1760 beats over 19.98 min
+#>   RR  : mean 681.4 ms (SD 150.0), range 243-1777 ms
+#>   HR  : mean 92.8 bpm
+#>        time   RRi
+#>  0.00000000 848.3
+#>  0.01413878 869.1
+#>  0.02862318 835.1
+#>  0.04254165 785.5
+#>  0.05563299 758.0
+#>  0.06826688 757.6
+#>   ... 1754 more rows
 
 # Name the column when it is not obvious
 d <- data.frame(beat = 1:4, ibi_ms = c(812, 798, 805, 820))

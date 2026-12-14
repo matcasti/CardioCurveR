@@ -139,43 +139,43 @@ valid beats (the default, as in most HRV software).</p></dd>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">rr</span> <span class="op">&lt;-</span> <span class="fu"><a href="as_rri.html">as_rri</a></span><span class="op">(</span><span class="va">sim_RRi</span><span class="op">$</span><span class="va">RRi_simulated</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">fixed</span> <span class="op">&lt;-</span> <span class="fu">correct_artifacts</span><span class="op">(</span><span class="va">rr</span>, method <span class="op">=</span> <span class="st">"spline"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">fixed</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 2001 beats over 1372.16 s</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 681.7 ms (SD 118.3), range 320-920 ms</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 91.5 bpm</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Artifacts flagged: 263 (13.1%)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   time RRi RRi_raw artifact</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1.312 698    1312     TRUE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2.100 788     788    FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2.978 878     878    FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  3.782 804     804    FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4.588 806     806    FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  5.474 886     886    FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ... 1995 more rows</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 1760 beats over 1198.48 s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 675.0 ms (SD 126.5), range 398-931 ms</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 92.8 bpm</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Artifacts flagged: 54 (3.1%)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    time   RRi RRi_raw artifact</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.8483 848.3   848.3    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1.7174 869.1   869.1    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2.5525 835.1   835.1    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3.3380 785.5   785.5    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4.0960 758.0   758.0    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4.8536 757.6   757.6    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ... 1754 more rows</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Flags from your own rule: anything under 400 ms</span></span></span>
 <span class="r-in"><span><span class="va">flags</span> <span class="op">&lt;-</span> <span class="va">rr</span><span class="op">$</span><span class="va">RRi</span> <span class="op">&lt;</span> <span class="fl">400</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">flags</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 93</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 6</span>
 <span class="r-in"><span><span class="fu">correct_artifacts</span><span class="op">(</span><span class="va">rr</span>, flags <span class="op">=</span> <span class="va">flags</span>, method <span class="op">=</span> <span class="st">"linear"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 2001 beats over 1372.16 s</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 700.6 ms (SD 137.8), range 402-1500 ms</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 89.1 bpm</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Artifacts flagged: 93 (4.6%)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   time  RRi RRi_raw artifact</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1.312 1312    1312    FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2.100  788     788    FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2.978  878     878    FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  3.782  804     804    FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4.588  806     806    FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  5.474  886     886    FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ... 1995 more rows</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 1760 beats over 1198.48 s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 682.3 ms (SD 148.6), range 402-1777 ms</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 92.4 bpm</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Artifacts flagged: 6 (0.3%)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    time   RRi RRi_raw artifact</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.8483 848.3   848.3    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1.7174 869.1   869.1    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2.5525 835.1   835.1    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3.3380 785.5   785.5    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4.0960 758.0   758.0    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4.8536 757.6   757.6    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ... 1754 more rows</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Compare the methods on the same flags</span></span></span>
 <span class="r-in"><span><span class="va">f</span> <span class="op">&lt;-</span> <span class="fu"><a href="detect_artifacts.html">detect_artifacts</a></span><span class="op">(</span><span class="va">rr</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"spline"</span>, <span class="st">"linear"</span>, <span class="st">"median"</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">m</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="fu">correct_artifacts</span><span class="op">(</span><span class="va">rr</span>, flags <span class="op">=</span> <span class="va">f</span>, method <span class="op">=</span> <span class="va">m</span><span class="op">)</span><span class="op">$</span><span class="va">RRi</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   spline   linear   median </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 681.7331 682.3493 683.7761 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 675.0357 675.0847 675.1641 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

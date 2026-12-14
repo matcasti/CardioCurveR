@@ -295,4 +295,6 @@ report per recording.
 - [`simulate_rri()`](https://matcasti.github.io/CardioCurveR/reference/simulate_rri.md)
   : Simulate a beat-by-beat RR recording around exercise
 - [`sim_RRi`](https://matcasti.github.io/CardioCurveR/reference/sim_RRi.md)
-  : Simulated RR Interval (RRi) Data with Ectopic Beats
+  : Simulated RR recording: rest, exercise and recovery
+- [`sim_cohort`](https://matcasti.github.io/CardioCurveR/reference/sim_cohort.md)
+  : Simulated study: two groups, before and after training

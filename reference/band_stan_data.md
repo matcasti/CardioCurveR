@@ -47,15 +47,15 @@ A named list ready for Stan.
 d <- band_stan_data(as_rri(sim_RRi, time_unit = "min"), n_sin = 10)
 str(d, max.level = 1)
 #> List of 9
-#>  $ N        : int 2001
-#>  $ t        : num [1:2001] 0 0.01 0.02 0.03 0.04 0.05 0.06 0.07 0.08 0.09 ...
-#>  $ RR       : num [1:2001] 1312 788 878 804 806 ...
+#>  $ N        : int 1760
+#>  $ t        : num [1:1760] 0 0.0141 0.0286 0.0425 0.0556 ...
+#>  $ RR       : num [1:1760] 848 869 835 786 758 ...
 #>  $ N_sin    : int 10
 #>  $ freqs    :List of 3
 #>  $ tau_mu   : num 5.98
-#>  $ delta_mu : num 3.02
-#>  $ lambda_mu: num 3.11
-#>  $ phi_mu   : num 1.8
+#>  $ delta_mu : num 2.98
+#>  $ lambda_mu: num 3.17
+#>  $ phi_mu   : num 2.26
 if (FALSE) { # \dontrun{
 mod <- cmdstanr::cmdstan_model(system.file("stan", "band.stan", package = "CardioCurveR"))
 fit <- mod$sample(data = d, init = 0)

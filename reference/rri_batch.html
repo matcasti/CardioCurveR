@@ -182,9 +182,9 @@ cleaned beats of every recording are returned in long format.</p>
 <span class="r-in"><span><span class="co"># Standard HRV indices for every file</span></span></span>
 <span class="r-in"><span><span class="fu">rri_batch</span><span class="op">(</span><span class="va">dir</span>, <span class="va">hrv_metrics</span>, domains <span class="op">=</span> <span class="st">"time"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>           id                                  source status message n_total</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 subject_01 /tmp/RtmpyiMvRk/rr_batch/subject_01.txt     ok             400</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 subject_02 /tmp/RtmpyiMvRk/rr_batch/subject_02.txt     ok             400</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 subject_03 /tmp/RtmpyiMvRk/rr_batch/subject_03.txt     ok             400</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 subject_01 /tmp/RtmpCIKtrp/rr_batch/subject_01.txt     ok             400</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 subject_02 /tmp/RtmpCIKtrp/rr_batch/subject_02.txt     ok             400</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 subject_03 /tmp/RtmpCIKtrp/rr_batch/subject_03.txt     ok             400</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   artifact_pct n_beats  mean_rr median_rr     sdnn    rmssd     sdsd nn50</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1         0.50     400 800.8484     798.5 38.65326 54.70055 54.76902  143</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2         1.25     400 796.3097     795.0 43.20244 59.24429 59.31726  174</span>
@@ -197,9 +197,9 @@ cleaned beats of every recording are returned in long format.</p>
 <span class="r-in"><span><span class="co"># Any custom summary</span></span></span>
 <span class="r-in"><span><span class="fu">rri_batch</span><span class="op">(</span><span class="va">dir</span>, <span class="kw">function</span><span class="op">(</span><span class="va">r</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>mean_hr <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="fl">60000</span> <span class="op">/</span> <span class="va">r</span><span class="op">$</span><span class="va">RRi</span><span class="op">)</span>, n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">r</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>           id                                  source status message n_total</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 subject_01 /tmp/RtmpyiMvRk/rr_batch/subject_01.txt     ok             400</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 subject_02 /tmp/RtmpyiMvRk/rr_batch/subject_02.txt     ok             400</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 subject_03 /tmp/RtmpyiMvRk/rr_batch/subject_03.txt     ok             400</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 subject_01 /tmp/RtmpCIKtrp/rr_batch/subject_01.txt     ok             400</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 subject_02 /tmp/RtmpCIKtrp/rr_batch/subject_02.txt     ok             400</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 subject_03 /tmp/RtmpCIKtrp/rr_batch/subject_03.txt     ok             400</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   artifact_pct  mean_hr   n</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1         0.50 75.09668 400</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2         1.25 75.57013 400</span>
@@ -208,15 +208,15 @@ cleaned beats of every recording are returned in long format.</p>
 <span class="r-in"><span><span class="co"># Recordings already in memory, e.g. split by subject</span></span></span>
 <span class="r-in"><span><span class="va">recs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/split.html" class="external-link">split</a></span><span class="op">(</span><span class="va">sim_RRi</span><span class="op">$</span><span class="va">RRi_simulated</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span>, length.out <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">sim_RRi</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">rri_batch</span><span class="op">(</span><span class="va">recs</span>, <span class="va">hrv_metrics</span>, domains <span class="op">=</span> <span class="st">"time"</span>, clean <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   id source status message n_total n_beats mean_rr median_rr     sdnn    rmssd</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  1   &lt;NA&gt;     ok            1001    1001 687.986     706.0 163.5810 173.3272</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  2   &lt;NA&gt;     ok            1000    1000 684.798     708.5 156.7889 163.2173</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       sdsd nn50    pnn50 nn20    pnn20     cvnn  mean_hr    sd_hr   min_hr</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 173.4128  531 53.10000  795 79.50000 23.77678 95.55336 44.32403 40.00000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 163.2990  546 54.65465  809 80.98098 22.89564 94.71159 36.38751 41.60888</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     max_hr      hti</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 588.2353 23.27907</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 419.5804 23.80952</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   id source status message n_total n_beats  mean_rr median_rr     sdnn    rmssd</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  1   &lt;NA&gt;     ok             880     880 682.9553    701.60 153.4460 127.4453</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  2   &lt;NA&gt;     ok             880     880 679.9206    702.75 146.5816 115.3458</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       sdsd nn50    pnn50 nn20   pnn20     cvnn  mean_hr    sd_hr   min_hr</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 127.5178  338 38.45279  620 70.5347 22.46794 92.66435 23.26612 36.67706</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 115.4114  354 40.27304  623 70.8760 21.55864 92.83993 22.91220 33.76097</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    max_hr hti</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 246.812  22</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 232.288  20</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

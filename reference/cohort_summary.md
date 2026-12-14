@@ -93,28 +93,26 @@ to read a folder of recordings,
 ## Examples
 
 ``` r
-# eight simulated participants; the trained group recovers faster
-set.seed(1)
-grp <- rep(c("Control", "Training"), each = 4)
-recs <- lapply(grp, function(g) {
-  p <- c(alpha = rnorm(1, 820, 30), beta = rnorm(1, -330, 25), c = 0.85,
-         lambda = -3, phi = if (g == "Training") -3 else -1.2, tau = 6, delta = 3)
-  simulate_rri(duration = 15, params = p, artifacts = 0)
-})
-names(recs) <- paste0("S", 1:8)
+# The example study after training: the trained group recovers faster
+post <- subset(sim_cohort, session == "post")
+plot_cohort(post, group = "group")
 
-plot_cohort(recs, group = grp)
-
-plot_cohort(recs, group = grp, y = "hr", individual = FALSE)
+plot_cohort(post, group = "group", y = "hr", individual = FALSE)
 
 
-s <- cohort_summary(recs, group = grp)
+s <- cohort_summary(post, group = "group")
 head(s$summary)
-#>     group       time n     mean        sd    lower    upper
-#> 1 Control 0.00000000 4 820.1902 15.725720 795.1670 845.2133
-#> 2 Control 0.09998232 4 822.6923 25.984816 781.3447 864.0400
-#> 3 Control 0.19996465 4 807.3428  8.176065 794.3329 820.3528
-#> 4 Control 0.29994697 4 815.2486 23.535874 777.7977 852.6994
-#> 5 Control 0.39992929 4 824.0513  4.553776 816.8053 831.2974
-#> 6 Control 0.49991162 4 814.0137 24.138744 775.6036 852.4238
+#>     group      time n     mean       sd    lower    upper
+#> 1 Control  0.000000 5 866.5200 41.32713 815.2056 917.8344
+#> 2 Control  5.994687 5 868.7595 49.10354 807.7894 929.7296
+#> 3 Control 11.989373 5 866.0386 38.54269 818.1815 913.8956
+#> 4 Control 17.984060 5 882.8586 59.09713 809.4798 956.2374
+#> 5 Control 23.978747 5 894.7638 67.83118 810.5403 978.9873
+#> 6 Control 29.973433 5 870.1757 49.76386 808.3857 931.9657
+
+# A list of recordings and a vector of groups
+recs <- lapply(1:4, function(s) simulate_rri(duration = 15, seed = s))
+names(recs) <- paste0("S", 1:4)
+plot_cohort(recs, group = c("A", "A", "B", "B"))
+
 ```

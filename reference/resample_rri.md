@@ -35,29 +35,27 @@ A data frame with columns `time` (seconds, evenly spaced) and `RRi`
 
 ``` r
 rs <- resample_rri(clean_rri(sim_RRi$RRi_simulated), fs = 4)
-#> Warning: 13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.
 head(rs)
-#>    time      RRi
-#> 1 1.312 698.0000
-#> 2 1.562 726.8703
-#> 3 1.812 755.7854
-#> 4 2.062 783.8614
-#> 5 2.312 814.2223
-#> 6 2.562 847.1689
+#>     time      RRi
+#> 1 0.8483 848.3000
+#> 2 1.0983 855.9390
+#> 3 1.3483 864.2152
+#> 4 1.5983 869.1165
+#> 5 1.8483 866.9733
+#> 6 2.0983 858.2939
 
 # Linear interpolation at 2 Hz
 head(resample_rri(clean_rri(sim_RRi$RRi_simulated), fs = 2, method = "linear"))
-#> Warning: 13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.
-#>    time      RRi
-#> 1 1.312 698.0000
-#> 2 1.812 755.1066
-#> 3 2.312 809.7312
-#> 4 2.812 860.9841
-#> 5 3.312 847.2587
-#> 6 3.812 804.0744
+#>     time      RRi
+#> 1 0.8483 848.3000
+#> 2 1.3483 860.2664
+#> 3 1.8483 863.7706
+#> 4 2.3483 843.4137
+#> 5 2.8483 816.4219
+#> 6 3.3483 785.1263
 
 # An evenly spaced series for other tools, e.g. stats::spectrum()
 s <- stats::spectrum(stats::ts(rs$RRi - mean(rs$RRi), frequency = 4), plot = FALSE)
 s$freq[which.max(s$spec)]
-#> [1] 0.001422222
+#> [1] 0.0008333333
 ```

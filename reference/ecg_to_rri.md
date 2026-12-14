@@ -51,17 +51,17 @@ does the same in one step for EDF files.
 ``` r
 rr <- ecg_to_rri(simulate_ecg(seed = 1))
 rr
-#> <rri> 70 beats over 58.61 s
-#>   RR  : mean 849.4 ms (SD 40.9), range 760-928 ms
-#>   HR  : mean 70.8 bpm
+#> <rri> 71 beats over 57.53 s
+#>   RR  : mean 821.7 ms (SD 34.8), range 752-904 ms
+#>   HR  : mean 73.1 bpm
 #>   time RRi
-#>  1.352 852
-#>  2.220 868
-#>  3.148 928
-#>  4.076 928
-#>  4.944 868
-#>  5.764 820
-#>   ... 64 more rows
+#>  1.316 816
+#>  2.092 776
+#>  2.884 792
+#>  3.732 848
+#>  4.568 836
+#>  5.352 784
+#>   ... 65 more rows
 
 # From an EDF file, ready for HRV
 f <- system.file("extdata", "example_ecg.edf", package = "CardioCurveR")
@@ -73,27 +73,27 @@ hrv_time(rr)[, c("mean_rr", "sdnn", "rmssd")]
 # Times in minutes, as the curve models expect
 head(ecg_to_rri(simulate_ecg(seed = 1), time_unit = "min"))
 #> <rri> 6 beats over 0.07 min
-#>   RR  : mean 877.3 ms (SD 43.0), range 820-928 ms
-#>   HR  : mean 68.5 bpm
+#>   RR  : mean 808.7 ms (SD 29.3), range 776-848 ms
+#>   HR  : mean 74.3 bpm
 #>        time RRi
-#>  0.02253333 852
-#>  0.03700000 868
-#>  0.05246667 928
-#>  0.06793333 928
-#>  0.08240000 868
-#>  0.09606667 820
+#>  0.02193333 816
+#>  0.03486667 776
+#>  0.04806667 792
+#>  0.06220000 848
+#>  0.07613333 836
+#>  0.08920000 784
 
 # Arguments of detect_rpeaks() pass through
 ecg_to_rri(simulate_ecg(seed = 1)$ecg, fs = 250, min_rr = 0.3)
-#> <rri> 70 beats over 58.61 s
-#>   RR  : mean 849.4 ms (SD 40.9), range 760-928 ms
-#>   HR  : mean 70.8 bpm
+#> <rri> 71 beats over 57.53 s
+#>   RR  : mean 821.7 ms (SD 34.8), range 752-904 ms
+#>   HR  : mean 73.1 bpm
 #>   time RRi
-#>  1.352 852
-#>  2.220 868
-#>  3.148 928
-#>  4.076 928
-#>  4.944 868
-#>  5.764 820
-#>   ... 64 more rows
+#>  1.316 816
+#>  2.092 776
+#>  2.884 792
+#>  3.732 848
+#>  4.568 836
+#>  5.352 784
+#>   ... 65 more rows
 ```

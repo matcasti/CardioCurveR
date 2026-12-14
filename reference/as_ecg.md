@@ -68,23 +68,23 @@ e
 sim <- simulate_ecg(seed = 1)
 d <- data.frame(t = sim$time, lead_ii = sim$ecg)
 as_ecg(d, column = "lead_ii")
-#> <ecg> 15205 samples at 250 Hz (60.8 s), lead_ii
-#>   time         ecg
-#>  0.000 -0.09126196
-#>  0.004 -0.06501174
-#>  0.008 -0.09244037
-#>  0.012 -0.10486906
-#>  0.016 -0.07985244
-#>  0.020 -0.13436685
+#> <ecg> 14922 samples at 250 Hz (59.7 s), lead_ii
+#>   time        ecg
+#>  0.000 0.06432768
+#>  0.004 0.08832938
+#>  0.008 0.09280241
+#>  0.012 0.10365318
+#>  0.016 0.11165566
+#>  0.020 0.08382708
 
 # The result goes straight to the detector
 detect_rpeaks(as_ecg(d, column = "lead_ii"))
-#> <rpeaks> 71 R peaks at 250 Hz, mean HR 70.6 bpm
+#> <rpeaks> 72 R peaks at 250 Hz, mean HR 73 bpm
 #>   time index amplitude
-#>  0.500   126  1.161127
-#>  1.352   339  1.267824
-#>  2.220   556  1.249767
-#>  3.148   788  1.103368
-#>  4.076  1020  1.100722
-#>  4.944  1237  1.196781
+#>  0.500   126  1.295819
+#>  1.316   330  1.216789
+#>  2.092   524  1.077822
+#>  2.884   722  1.105614
+#>  3.732   934  1.254687
+#>  4.568  1143  1.251295
 ```

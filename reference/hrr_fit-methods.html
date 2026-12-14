@@ -129,10 +129,10 @@ numeric vector (bpm); <code><a href="https://rdrr.io/r/graphics/plot.default.htm
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">rec</span> <span class="op">&lt;-</span> <span class="fu"><a href="fit_hrr.html">fit_hrr</a></span><span class="op">(</span><span class="fu"><a href="clean_rri.html">clean_rri</a></span><span class="op">(</span><span class="fu"><a href="simulate_rri.html">simulate_rri</a></span><span class="op">(</span>seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>, max_artifacts <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>, end <span class="op">=</span> <span class="fl">7.5</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">rec</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    hr_inf    hr_amp       tau </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  72.84985  73.71324 100.46743 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   hr_inf   hr_amp      tau </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 72.77238 74.67275 98.57709 </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">rec</span>, newdata <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">60</span>, <span class="fl">120</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 146.56309 113.41762  95.17615</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 147.44512 113.40026  94.87716</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">rec</span>, which <span class="op">=</span> <span class="st">"fit"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="hrr_fit-methods-1.png" alt="" width="768" height="528"></span>
 </code></pre></div>

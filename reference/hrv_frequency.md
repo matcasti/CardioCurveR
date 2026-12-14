@@ -60,29 +60,27 @@ standards of measurement, physiological interpretation and clinical use.
 
 ``` r
 rr <- clean_rri(sim_RRi$RRi_simulated)
-#> Warning: 13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.
 hrv_frequency(rr)
-#>   vlf_power vlf_log vlf_rel    vlf_peak lf_power   lf_log   lf_rel   lf_peak
-#> 1  417.9996 6.03548 21.5632 0.008333333 593.1153 6.385389 30.59683 0.1083333
-#>   hf_power   hf_log   hf_rel   hf_peak total_power   lf_nu   hf_nu     lf_hf
-#> 1 825.1899 6.715613 42.56878 0.1916667    1938.486 41.8186 58.1814 0.7187622
+#>   vlf_power  vlf_log  vlf_rel    vlf_peak lf_power   lf_log   lf_rel lf_peak
+#> 1  395.0653 5.979051 30.19644 0.008333333 251.6168 5.527907 19.23209     0.1
+#>   hf_power   hf_log   hf_rel hf_peak total_power    lf_nu    hf_nu     lf_hf
+#> 1 635.2626 6.454038 48.55569    0.25    1308.317 28.37103 71.62897 0.3960832
 hrv_frequency(rr, method = "lomb")
-#>   vlf_power  vlf_log  vlf_rel   vlf_peak lf_power   lf_log   lf_rel    lf_peak
-#> 1   1935.63 7.568188 54.22786 0.00365992  729.606 6.592505 20.44036 0.09745647
+#>   vlf_power  vlf_log  vlf_rel    vlf_peak lf_power  lf_log   lf_rel   lf_peak
+#> 1  1456.182 7.283573 64.12743 0.003764911 249.1262 5.51796 10.97103 0.1034027
 #>   hf_power   hf_log  hf_rel   hf_peak total_power    lf_nu    hf_nu     lf_hf
-#> 1 893.8407 6.795528 25.0415 0.1746432    3569.438 44.94179 55.05821 0.8162595
+#> 1 562.3977 6.332209 24.7669 0.2528593    2270.763 30.69857 69.30143 0.4429716
 
 # Short recordings: the 5 min at rest
 rest <- window_rri(as_rri(sim_RRi, time_unit = "min"), from = 0, to = 5)
 hrv_frequency(clean_rri(rest))[, c("lf_nu", "hf_nu", "lf_hf")]
-#> Warning: 6.2% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.
-#>      lf_nu    hf_nu     lf_hf
-#> 1 26.24246 73.75754 0.3557937
+#>      lf_nu    hf_nu    lf_hf
+#> 1 29.53375 70.46625 0.419119
 
 # Exercise HF band and shorter Welch windows (passed to psd_rri())
 hrv_frequency(rr, bands = hrv_bands(hf = c(0.15, 0.6)), window = 60)
-#>   vlf_power  vlf_log  vlf_rel   vlf_peak lf_power   lf_log   lf_rel lf_peak
-#> 1   153.636 5.034586 8.042034 0.01666667 493.3284 6.201175 25.82314     0.1
-#>   hf_power   hf_log  hf_rel   hf_peak total_power    lf_nu    hf_nu     lf_hf
-#> 1 1075.912 6.980924 56.3183 0.1833333    1910.412 31.43741 68.56259 0.4585214
+#>   vlf_power vlf_log  vlf_rel   vlf_peak lf_power   lf_log  lf_rel lf_peak
+#> 1   118.719 4.77676 11.24649 0.01666667 229.0081 5.433758 21.6944     0.1
+#>   hf_power   hf_log   hf_rel hf_peak total_power    lf_nu    hf_nu     lf_hf
+#> 1 648.8176 6.475152 61.46379    0.25     1055.61 26.08811 73.91189 0.3529623
 ```

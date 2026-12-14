@@ -190,17 +190,17 @@ kept. The attribute <code>time_unit</code> records the time unit.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># From a data frame</span></span></span>
 <span class="r-in"><span><span class="fu">as_rri</span><span class="op">(</span><span class="va">sim_RRi</span>, time <span class="op">=</span> <span class="va">sim_RRi</span><span class="op">$</span><span class="va">time</span>, time_unit <span class="op">=</span> <span class="st">"min"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 2001 beats over 20.00 min</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 686.4 ms (SD 160.2), range 102-1500 ms</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 95.1 bpm</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  time  RRi</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.00 1312</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.01  788</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.02  878</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.03  804</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.04  806</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.05  886</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ... 1995 more rows</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 1760 beats over 19.98 min</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 681.4 ms (SD 150.0), range 243-1777 ms</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 92.8 bpm</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        time   RRi</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.00000000 848.3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.01413878 869.1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.02862318 835.1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.04254165 785.5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.05563299 758.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.06826688 757.6</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ... 1754 more rows</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Name the column when it is not obvious</span></span></span>
 <span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>beat <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">4</span>, ibi_ms <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">812</span>, <span class="fl">798</span>, <span class="fl">805</span>, <span class="fl">820</span><span class="op">)</span><span class="op">)</span></span></span>

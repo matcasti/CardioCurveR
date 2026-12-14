@@ -26,7 +26,7 @@ x <- clean_rri(simulate_rri(seed = 4))
 rec <- state_recovery(x, rest_end = 300, challenge_end = 540)
 rec
 #>   rest_mean  rest_sd    delta    D_max returned    T_rec  horizon censored
-#> 1  796.9414 38.51442 126.7327 404.6376     TRUE 51.90925 659.3347    FALSE
+#> 1  794.1962 35.08072 115.4341 405.1349     TRUE 83.42151 658.6748    FALSE
 ```
 
 ``` r
@@ -53,12 +53,12 @@ grid$T_rec <- mapply(function(tau, q)
   grid$tau, grid$q)
 grid
 #>   tau     q     T_rec
-#> 1   2 0.990  44.24337
-#> 2   5 0.990  71.63945
-#> 3  15 0.990 139.52883
-#> 4   2 0.999  28.09221
-#> 5   5 0.999  51.90925
-#> 6  15 0.999 119.41386
+#> 1   2 0.990  75.25743
+#> 2   5 0.990 103.56101
+#> 3  15 0.990 432.63335
+#> 4   2 0.999  56.78031
+#> 5   5 0.999  83.42151
+#> 6  15 0.999  91.97049
 ```
 
 [`state_recovery()`](https://matcasti.github.io/CardioCurveR/reference/state_recovery.md)
