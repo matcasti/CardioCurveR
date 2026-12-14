@@ -652,7 +652,7 @@ plot.spark_fit <- function(x, which = c("fit", "drives", "phase"), ...) {
                            linewidth = 0.3) +
         ggplot2::scale_fill_viridis_c(option = "mako", name = "Energy") +
         ggplot2::scale_colour_viridis_c(option = "plasma", guide = "none") +
-        ggplot2::labs(title = "State space and stationary energy",
+        ggplot2::labs(title = "State space and energy",
                       x = "Vagal-like drive (Hz)", y = "Sympathetic-like drive (Hz)") +
         .cardio_theme()
     }

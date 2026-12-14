@@ -120,9 +120,10 @@ plot.state_recovery <- function(x, ...) {
                       ymin = -Inf, ymax = Inf, fill = col[["band"]], alpha = 0.25) +
     ggplot2::geom_line(colour = col[["signal"]], linewidth = 0.4) +
     ggplot2::geom_hline(yintercept = x$delta, colour = col[["fit"]], linetype = 2) +
-    ggplot2::labs(title = "Distance from rest", x = "Time (s)", y = "|x - rest mean|",
-                  subtitle = if (x$returned) sprintf("Recovered %.1f s after the challenge", x$T_rec)
-                             else "No sustained return within the horizon (censored)") +
+    ggplot2::labs(title = "Distance from rest", x = "Time (s)", y = "Distance from resting mean",
+                  subtitle = paste0(if (x$returned) sprintf("Recovered %.1f s after the challenge", x$T_rec)
+                                    else "No sustained return within the horizon (censored)",
+                                    ". Shaded: challenge; dashed: recovery threshold")) +
     .cardio_theme()
   if (x$returned) p <- p + ggplot2::geom_vline(xintercept = w[["challenge_end"]] + x$T_rec,
                                                colour = col[["vagal"]])

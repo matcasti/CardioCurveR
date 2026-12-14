@@ -44,7 +44,7 @@ the SDNN and the band shares at each time; \code{plot()} returns a
 Methods for BAND fits
 }
 \examples{
-fit <- fit_band(as_rri(sim_RRi, time_unit = "min"))
+fit <- fit_band(clean_rri(as_rri(sim_RRi, time_unit = "min")))
 fit
 summary(fit)
 head(predict(fit, newdata = seq(0, 20, by = 2)))

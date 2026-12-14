@@ -5,6 +5,7 @@ description: "Adjust any CardioCurveR plot, set a house style once, combine pane
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
+  fig.asp = NULL, # pkgdown sets an aspect ratio that would override fig.height
   collapse = TRUE, comment = "#>", dev = "svg", fig.ext = "svg",
   out.width = "100%", fig.width = 8, fig.height = 3.8, message = FALSE
 )
@@ -99,11 +100,10 @@ spectrum at rest and the Poincaré plot:
 ```{r pub-compose, fig.height = 5.5}
 rest <- x[x$time < 5, ]
 p1 <- plot(x) + labs(title = "Recording")
-p2 <- plot(psd_rri(rest), log = TRUE) + coord_cartesian(xlim = c(0, 0.5)) +
-  labs(title = "Spectrum at rest")
+p2 <- plot(psd_rri(rest), log = TRUE) + labs(title = "Spectrum at rest")
 p3 <- plot_poincare(rest) + labs(title = "Poincaré plot at rest")
 
-p1 / (p2 | p3) +
+p1 / ((p2 | p3) + plot_layout(widths = c(1.6, 1))) +
   plot_annotation(tag_levels = "A") &
   theme_cardio(base_size = 9)
 ```

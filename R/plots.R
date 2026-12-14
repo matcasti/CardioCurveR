@@ -32,13 +32,22 @@ plot.rri <- function(x, y = c("rr", "hr"), ...) {
     a <- x[x$artifact, ]
     fl <- data.frame(time = a$time, corrected = tr(a$RRi),
                      raw = if (is.null(a$RRi_raw)) NA_real_ else tr(a$RRi_raw))
+    # Keep the axis on the corrected signal; originals beyond it sit on the edge as triangles
+    lim <- range(d$value, na.rm = TRUE); lim <- lim + c(-1, 1) * 0.08 * diff(lim)
+    fl$off <- ifelse(fl$raw > lim[2], "up", ifelse(fl$raw < lim[1], "down", "in"))
+    fl$raw_y <- pmin(pmax(fl$raw, lim[1]), lim[2])
+    n_off <- sum(fl$off != "in", na.rm = TRUE)
     p <- p +
-      ggplot2::geom_point(data = fl, ggplot2::aes(.data$time, .data$raw), shape = 4,
-                          colour = col[["artifact"]], size = 1.6, na.rm = TRUE) +
+      ggplot2::geom_point(data = fl, ggplot2::aes(.data$time, .data$raw_y, shape = .data$off),
+                          colour = col[["artifact"]], fill = col[["artifact"]], size = 1.3,
+                          alpha = 0.8, na.rm = TRUE, show.legend = FALSE) +
+      ggplot2::scale_shape_manual(values = c(`in` = 4, up = 24, down = 25)) +
       ggplot2::geom_point(data = fl, ggplot2::aes(.data$time, .data$corrected),
                           colour = col[["artifact"]], size = 1.2) +
-      ggplot2::labs(subtitle = sprintf("%d corrected beat(s): original (x) and corrected (dot)",
-                                       nrow(fl)))
+      ggplot2::coord_cartesian(ylim = lim) +
+      ggplot2::labs(subtitle = paste0(
+        sprintf("%d corrected beat(s): original (x) and corrected (dot)", nrow(fl)),
+        if (n_off) sprintf("; %d original(s) off the scale (triangles)", n_off) else ""))
   }
   .draw(p)
 }
@@ -111,27 +120,40 @@ plot.rri_psd <- function(x, bands = hrv_bands(), log = FALSE, max_freq = NULL, .
 #' plot(w)
 #' @export
 plot.rri_cwt <- function(x, bands = hrv_bands(), log = TRUE, ...) {
-  col <- cardio_colors()
-  # Thin the time axis for drawing; the analysis keeps every sample.
-  keep <- seq(1L, length(x$time), by = max(1L, ceiling(length(x$time) / 1200)))
-  pw <- x$power[, keep, drop = FALSE]
-  d <- data.frame(time = rep(x$time[keep], each = length(x$freq)),
-                  freq = rep(x$freq, length(keep)),
+  # Show the frequencies of the bands (if any); thin the time axis for drawing
+  fr <- range(x$freq)
+  if (length(bands)) fr <- c(max(fr[1], min(unlist(bands))), min(fr[2], max(unlist(bands))))
+  fi <- x$freq >= fr[1] & x$freq <= fr[2]
+  keep <- seq(1L, length(x$time), by = max(1L, ceiling(length(x$time) / 600)))
+  pw <- x$power[fi, keep, drop = FALSE]
+  d <- data.frame(time = rep(x$time[keep], each = sum(fi)),
+                  freq = rep(x$freq[fi], length(keep)),
                   power = as.vector(if (log) log10(pw + .Machine$double.eps) else pw))
-  coi <- data.frame(time = x$time[keep], freq = pmin(pmax(1 / x$coi[keep], min(x$freq)), max(x$freq)))
+  coi <- data.frame(time = x$time[keep], freq = pmin(pmax(1 / x$coi[keep], fr[1]), fr[2]))
+  # Fade the cone of influence inside the raster itself: an alpha layer drawn
+  # over a raster (or an interpolated raster) makes the svg device cut the
+  # image into strips with visible seams.
+  d$alpha <- ifelse(d$freq < rep(1 / x$coi[keep], each = sum(fi)), 0.45, 1)
   p <- ggplot2::ggplot(d, ggplot2::aes(.data$time, .data$freq)) +
-    ggplot2::geom_raster(ggplot2::aes(fill = .data$power), interpolate = TRUE) +
+    ggplot2::geom_raster(ggplot2::aes(fill = .data$power, alpha = .data$alpha)) +
+    ggplot2::scale_alpha_identity() +
     ggplot2::scale_fill_viridis_c(name = if (log) "log10 power" else "Power") +
-    ggplot2::geom_ribbon(data = coi, inherit.aes = FALSE, fill = "white", alpha = 0.45,
-                         ggplot2::aes(x = .data$time, ymin = min(x$freq), ymax = .data$freq)) +
+    ggplot2::geom_line(data = coi, inherit.aes = FALSE, colour = "white", linewidth = 0.4,
+                       ggplot2::aes(x = .data$time, y = .data$freq)) +
     ggplot2::scale_y_log10(expand = c(0, 0)) + ggplot2::scale_x_continuous(expand = c(0, 0)) +
     ggplot2::labs(title = sprintf("Wavelet power of %s", if (x$signal == "hr") "heart rate" else "RR"),
+                  subtitle = "Shaded: cone of influence (edge effects)",
                   x = "Time (s)", y = "Frequency (Hz)") +
-    .cardio_theme() + ggplot2::theme(legend.position = "right")
+    .cardio_theme() + ggplot2::theme(legend.position = "right", panel.grid.major = ggplot2::element_blank(),
+                                     panel.grid.minor = ggplot2::element_blank())
   if (length(bands)) {
-    lim <- unique(unlist(bands))
-    lim <- lim[lim >= min(x$freq) & lim <= max(x$freq)]
-    p <- p + ggplot2::geom_hline(yintercept = lim, colour = "white", linetype = 2, linewidth = 0.3)
+    lim <- unique(unlist(bands)); lim <- lim[lim > fr[1] & lim < fr[2]]
+    lab <- data.frame(band = toupper(names(bands)),
+                      y = vapply(bands, function(b) sqrt(max(b[1], fr[1]) * min(b[2], fr[2])), 0))
+    p <- p + ggplot2::geom_hline(yintercept = lim, colour = "white", linetype = 2, linewidth = 0.3) +
+      ggplot2::geom_text(data = lab, inherit.aes = FALSE, colour = "white", fontface = "bold",
+                         size = 3, hjust = 0, ggplot2::aes(x = min(d$time) + 0.01 * diff(range(d$time)),
+                                                          y = .data$y, label = .data$band))
   }
   .draw(p)
 }

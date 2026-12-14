@@ -57,7 +57,7 @@
 #'   *Scientific Reports*, 15, 8628. \doi{10.1038/s41598-025-93654-6}
 #'
 #' @examples
-#' fit <- fit_band(as_rri(sim_RRi, time_unit = "min"))
+#' fit <- fit_band(clean_rri(as_rri(sim_RRi, time_unit = "min")))
 #' fit
 #' plot(fit)
 #'
@@ -219,7 +219,7 @@ fit_band <- function(x, bands = hrv_bands(vlf = NULL), fs = 4, inside_coi = TRUE
 #'   `ggplot`/`patchwork` object (drawn when printed).
 #'
 #' @examples
-#' fit <- fit_band(as_rri(sim_RRi, time_unit = "min"))
+#' fit <- fit_band(clean_rri(as_rri(sim_RRi, time_unit = "min")))
 #' fit
 #' summary(fit)
 #' head(predict(fit, newdata = seq(0, 20, by = 2)))
@@ -309,6 +309,7 @@ plot.band_fit <- function(x, which = c("mean", "sd", "shares"), ...) {
     sd = if ("sd" %in% which) {
       ggplot2::ggplot(d, ggplot2::aes(.data$time, .data$sd)) +
         ggplot2::geom_line(colour = col[["fit"]], linewidth = 0.7) +
+        ggplot2::scale_y_continuous(n.breaks = 4) +
         ggplot2::labs(title = "Time-varying SDNN", x = "Time (min)", y = "SDNN (ms)") +
         .cardio_theme()
     },

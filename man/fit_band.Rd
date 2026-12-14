@@ -62,7 +62,7 @@ amplitudes) ships with the package as a Stan program; see \code{\link[=band_stan
 structure, not a replacement for the posterior.
 }
 \examples{
-fit <- fit_band(as_rri(sim_RRi, time_unit = "min"))
+fit <- fit_band(clean_rri(as_rri(sim_RRi, time_unit = "min")))
 fit
 plot(fit)
 

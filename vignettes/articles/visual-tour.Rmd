@@ -5,6 +5,7 @@ description: "One recording from raw file to models, one picture per step."
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
+  fig.asp = NULL, # pkgdown sets an aspect ratio that would override fig.height
   collapse = TRUE, comment = "#>", dev = "svg", fig.ext = "svg",
   out.width = "100%", fig.width = 8, fig.height = 4, message = FALSE
 )
@@ -82,7 +83,7 @@ plot(fit)
 BAND extends it to the variability: the SDNN and the spectral composition follow
 the same timing as the mean.
 
-```{r, fig.height = 6}
+```{r, fig.height = 7}
 band <- fit_band(fit)
 plot(band)
 ```

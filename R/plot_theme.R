@@ -42,6 +42,7 @@ theme_cardio <- function(base_size = 11, base_family = "") {
     ggplot2::theme(
       plot.title = ggplot2::element_text(face = "bold"),
       plot.title.position = "plot",
+      plot.background = ggplot2::element_rect(fill = "white", colour = NA), # readable on dark pages
       panel.grid.minor = ggplot2::element_blank(),
       strip.text = ggplot2::element_text(face = "bold", hjust = 0),
       legend.position = "bottom",

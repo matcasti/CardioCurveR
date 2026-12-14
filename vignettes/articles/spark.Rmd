@@ -5,6 +5,7 @@ description: "Reconstruct vagal-like and sympathetic-like drives of the pacemake
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
+  fig.asp = NULL, # pkgdown sets an aspect ratio that would override fig.height
   collapse = TRUE, comment = "#>", dev = "svg", fig.ext = "svg",
   out.width = "100%", fig.width = 8, fig.height = 3.8, message = FALSE
 )

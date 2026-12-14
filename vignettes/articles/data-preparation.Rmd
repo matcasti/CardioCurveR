@@ -5,6 +5,7 @@ description: "Read any RR export, fix units, clean artifacts, remove trends and 
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
+  fig.asp = NULL, # pkgdown sets an aspect ratio that would override fig.height
   collapse = TRUE, comment = "#>", dev = "svg", fig.ext = "svg",
   out.width = "100%", fig.width = 8, fig.height = 3.5, message = FALSE
 )
@@ -184,8 +185,9 @@ do.call(rbind, lapply(split(phases, phases$segment), function(s)
 ```{r, fig.height = 3.2}
 ggplot(phases, aes(time, RRi, colour = segment)) +
   geom_line() +
-  scale_colour_manual(values = unname(cardio_colors()[c("hf", "sympathetic", "fit")])) +
-  labs(x = "Time (min)", y = "RR interval (ms)", colour = NULL) +
+  scale_colour_manual(values = c(rest = "#0072B2", exercise = "#D55E00", recovery = "#009E73")) +
+  labs(title = "Phases from segment_rri()", x = "Time (min)", y = "RR interval (ms)",
+       colour = NULL) +
   theme_cardio()
 ```
 

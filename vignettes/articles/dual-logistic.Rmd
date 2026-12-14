@@ -5,6 +5,7 @@ description: "What each parameter does, how to fit it robustly, and how to repor
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
+  fig.asp = NULL, # pkgdown sets an aspect ratio that would override fig.height
   collapse = TRUE, comment = "#>", dev = "svg", fig.ext = "svg",
   out.width = "100%", fig.width = 8, fig.height = 3.8, message = FALSE
 )
@@ -45,18 +46,21 @@ curves <- do.call(rbind, lapply(names(vary), function(nm) {
   do.call(rbind, lapply(vary[[nm]], function(v) {
     p <- ref; p[[nm]] <- v
     data.frame(t = t, RRi = dual_logistic(t, p), parameter = nm,
-               value = format(v), level = if (v == vary[[nm]][1]) "low" else "high")
+               value = format(v),
+               level = if (v == vary[[nm]][1]) "smaller |value|" else "larger |value|")
   }))
 }))
 curves$parameter <- factor(curves$parameter, names(vary))
+curves$level <- factor(curves$level, c("smaller |value|", "larger |value|"))
 reference <- data.frame(t = t, RRi = dual_logistic(t, ref))
 
 ggplot(curves, aes(t, RRi)) +
   geom_line(data = reference, colour = "black", linewidth = 0.4) +
   geom_line(aes(colour = level), linewidth = 0.9) +
-  facet_wrap(~parameter, ncol = 3, labeller = label_both) +
+  facet_wrap(~parameter, ncol = 3, labeller = label_parsed) +
   scale_colour_manual(values = unname(cardio_colors()[c("hf", "sympathetic")])) +
-  labs(x = "Time (min)", y = "RR interval (ms)", colour = NULL) +
+  labs(subtitle = "Black: reference curve", x = "Time (min)", y = "RR interval (ms)",
+       colour = NULL) +
   theme_cardio()
 ```
 

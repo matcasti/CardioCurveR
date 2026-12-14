@@ -5,6 +5,7 @@ description: "Read, clean and analyse a whole study folder with mixed formats an
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
+  fig.asp = NULL, # pkgdown sets an aspect ratio that would override fig.height
   collapse = TRUE, comment = "#>", dev = "svg", fig.ext = "svg",
   out.width = "100%", fig.width = 8, fig.height = 4, message = FALSE
 )
