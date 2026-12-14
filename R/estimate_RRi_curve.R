@@ -108,7 +108,9 @@ estimate_RRi_curve <- function(time, RRi,
                                loss = c("huber", "l2"),
                                huber_delta = 50,
                                n_starts = 10L) {
+  time_unit <- NULL
   if (missing(RRi) && is.data.frame(time)) {
+    time_unit <- "min"
     rri <- .as_rri_input(time)
     RRi <- rri$RRi
     time <- .time_s(rri) / 60
@@ -169,7 +171,8 @@ estimate_RRi_curve <- function(time, RRi,
     convergence = fit$convergence,
     vcov = .dl_vcov(time, RRi, par, loss, huber_delta),
     settings = list(start_params = start_params, lower_lim = lower_lim,
-                    upper_lim = upper_lim, loss = loss, huber_delta = huber_delta)
+                    upper_lim = upper_lim, loss = loss, huber_delta = huber_delta,
+                    time_unit = time_unit)
   )
   class(output) <- "RRi_fit"
   output

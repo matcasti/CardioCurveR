@@ -70,6 +70,16 @@ cardiocurver simulate --seed 2 --out exercise.csv
 cardiocurver("info", "rest.csv", "exercise.csv", "--digits", "4", "--quiet")
 ```
 
+### Quality checks
+
+Screen recordings before analysing them: duration, share of artifacts and the
+longest gap between beats, each with a pass/fail column (`--min-duration`,
+`--max-gap` in seconds, `--max-artifacts` as a share):
+
+```{r}
+cardiocurver("quality", ".", "--min-duration", "300", "--digits", "3", "--format", "md", "--quiet")
+```
+
 ### Heart rate variability
 
 Every recording in a folder, one row each, time domain only, as a Markdown
@@ -106,6 +116,18 @@ cardiocurver("plot", "exercise.csv", "--what", "fit", "--out", "fit.png",
 ```bash
 cardiocurver plot exercise.csv --what fit --out fit.png --width 8 --height 5
 cardiocurver plot rest.csv --what point-process --order 8 --out pp.pdf
+```
+
+### Reports
+
+One HTML report per recording, with the quality checks, plots, HRV tables,
+an optional model fit and a draft methods paragraph (see
+[Reports and reproducibility](reports.html)). With several inputs `--out` is
+a folder:
+
+```bash
+cardiocurver report exercise.csv --model dual-logistic --title "Participant 01" --out p01.html
+cardiocurver report recordings/ --out reports/
 ```
 
 ### The cleaned series

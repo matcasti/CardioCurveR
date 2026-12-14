@@ -11,6 +11,8 @@ navbar:
       menu:
       - text: Visual tour
         href: articles/visual-tour.html
+      - text: Which function do I need?
+        href: articles/function-guide.html
       - text: -------
       - text: "Data and HRV"
       - text: Data preparation
@@ -34,9 +36,11 @@ navbar:
       - text: "Classic models, tables and model comparison"
         href: articles/classic-models.html
       - text: -------
-      - text: "Figures"
+      - text: "Figures and reports"
       - text: Figures for publication
         href: articles/publication-plots.html
+      - text: Reports and reproducibility
+        href: articles/reports.html
       - text: -------
       - text: "External"
       - text: Dual-logistic paper (Scientific Reports)
@@ -93,6 +97,10 @@ reference:
       - read_rri
       - as_rri
       - import_RRi_txt
+  - title: "Check quality"
+    desc: "Duration, artifacts and gaps of each recording, against limits you set."
+    contents:
+      - quality_rri
   - title: "Prepare"
     desc: "Detect and correct artifacts, filter, detrend, resample and split recordings."
     contents:
@@ -162,6 +170,12 @@ reference:
       - tidy_fit
       - fit_table
       - compare_fits
+  - title: "Group curves and reports"
+    desc: "Mean curves per group, a methods paragraph with references, and an HTML report per recording."
+    contents:
+      - cohort_summary
+      - methods_text
+      - cardio_report
   - title: "Batch processing and command line"
     contents:
       - rri_batch

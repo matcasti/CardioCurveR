@@ -1,0 +1,155 @@
+---
+title: "Reports and reproducibility"
+description: "Quality checks, group curves, a methods paragraph with references, and an HTML report per recording."
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  fig.asp = NULL, # pkgdown sets an aspect ratio that would override fig.height
+  collapse = TRUE, comment = "#>", dev = "svg", fig.ext = "svg",
+  out.width = "100%", fig.width = 8, fig.height = 4.2, message = FALSE
+)
+library(CardioCurveR)
+```
+
+The last steps of a study are the ones that end up in the paper: deciding
+which recordings are usable, showing how groups behave, describing the
+methods and keeping a record of what was done to each file. CardioCurveR has
+one function for each.
+
+| Step | Function | Command line |
+|---|---|---|
+| Decide which recordings are usable | `quality_rri()` | `cardiocurver quality` |
+| Show each group's mean curve | `plot_cohort()`, `cohort_summary()` | |
+| Draft the methods paragraph with references | `methods_text()` | |
+| Keep a full report of each recording | `cardio_report()` | `cardiocurver report` |
+
+## Quality checks
+
+`quality_rri()` checks the three things that most often make a recording
+unusable: it is too short, it has too many artifacts, or it has gaps where
+beats were lost. The limits are yours; the defaults follow the 5-minute
+short-term standard of the Task Force (1996), at most 5% artifacts and no
+gap longer than 3 s.
+
+```{r}
+rr <- simulate_rri(seed = 1, artifacts = 0.03)
+quality_rri(rr)
+quality_rri(rr[1:150, ])   # the first two minutes only
+```
+
+On a whole study, run it through `rri_batch()` and keep the rows where `ok`
+is `TRUE`:
+
+```{r}
+recs <- list(P01 = simulate_rri(seed = 1), P02 = simulate_rri(seed = 2)[1:200, ],
+             P03 = simulate_rri(seed = 3, artifacts = 0.08))
+screen <- rri_batch(recs, fun = quality_rri, clean = FALSE, progress = FALSE)
+screen[, c("id", "duration_s", "artifact_pct", "longest_gap_s", "ok")]
+```
+
+## Group curves
+
+`plot_cohort()` puts every recording on a common time grid, averages them
+per group and draws each participant as a thin line under the group mean and
+its 95% confidence interval. Here, eight simulated participants: the trained
+group recovers faster after exercise.
+
+```{r, fig.height = 4.6}
+set.seed(1)
+grp <- rep(c("Control", "Training"), each = 4)
+cohort <- lapply(grp, function(g) {
+  p <- c(alpha = rnorm(1, 820, 30), beta = rnorm(1, -330, 25), c = 0.85, lambda = -3,
+         phi = if (g == "Training") -3 else -1.2, tau = 6, delta = 3)
+  simulate_rri(duration = 15, params = p, artifacts = 0)
+})
+names(cohort) <- paste0("P", 1:8)
+
+plot_cohort(cohort, group = grp)
+```
+
+It accepts fitted models too, which gives smooth group curves, and heart
+rate instead of RR intervals:
+
+```{r, fig.height = 4.2}
+fits <- lapply(cohort, function(r) estimate_RRi_curve(clean_rri(r)))
+plot_cohort(fits, group = grp, y = "hr")
+```
+
+`cohort_summary()` returns the same numbers as tables, one row per
+participant and time (`curves`) and one per group and time (`summary`), for
+your own figures or statistics:
+
+```{r}
+s <- cohort_summary(cohort, group = grp, step = 1)
+head(s$summary)
+```
+
+A long data frame with one row per beat and an id column works as well:
+`plot_cohort(beats, id = "participant", group = "arm")`.
+
+## The methods paragraph
+
+`methods_text()` drafts the paragraph that describes what you did, reading
+the settings from your own objects: the cleaning rules and how many beats
+they changed, the quality limits, the spectral method and the models with
+their fitting choices. Analyses that leave no object behind, such as the HRV
+indices, are named in `analyses`. Each reference comes with its DOI.
+
+```{r}
+clean <- clean_rri(rr)
+fit <- estimate_RRi_curve(clean)
+methods_text(clean, quality_rri(clean), psd_rri(clean), fit,
+             analyses = c("time", "frequency", "nonlinear"))
+```
+
+For an R Markdown or Quarto manuscript, ask for Markdown and print it in a
+chunk with `results = "asis"`:
+
+```r
+cat(as.character(methods_text(fit, format = "markdown")))
+```
+
+It is a draft: it states what the objects record, not why you chose it, so
+read it before it goes into a manuscript.
+
+## An HTML report per recording
+
+`cardio_report()` writes one self-contained HTML file per recording, which
+opens in any browser and can be shared or archived with the data. It
+contains:
+
+- **Data:** the source file, its MD5 checksum (to show the report belongs to
+  that exact file), the number of beats and the cleaning used.
+- **Quality:** the checks of `quality_rri()` with pass or fail.
+- **Tachogram:** the series with corrected beats marked.
+- **Heart rate variability:** time, frequency and nonlinear indices with
+  their units, the power spectrum and the Poincaré plot.
+- **Model** (optional): the dual-logistic or heart rate recovery fit, its
+  diagnostic plots and the parameter table.
+- **Methods:** the paragraph and references from `methods_text()`.
+- **Reproducibility:** the R and package versions and the call that writes
+  the report again.
+
+```r
+cardio_report("data/P01.csv", file = "reports/P01.html",
+              model = "dual-logistic", title = "Participant 01")
+```
+
+From a terminal, one report per file of a folder:
+
+```bash
+cardiocurver report data/ --model dual-logistic --out reports/
+```
+
+A section that cannot be computed, for instance the spectrum of a very
+short recording, says why instead of stopping the report. Reports need
+pandoc, which comes with RStudio.
+
+## References
+
+Task Force of the European Society of Cardiology and the North American
+Society of Pacing and Electrophysiology (1996). Heart rate variability:
+standards of measurement, physiological interpretation and clinical use.
+*Circulation*, 93(5), 1043-1065.
+[doi:10.1161/01.CIR.93.5.1043](https://doi.org/10.1161/01.CIR.93.5.1043)

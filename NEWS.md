@@ -2,6 +2,14 @@
 
 ## New features
 
+* Quality, groups and reports: `quality_rri()` checks duration, artifacts
+  and gaps against limits you set; `plot_cohort()` and `cohort_summary()`
+  average recordings or fitted curves per group with confidence intervals;
+  `methods_text()` drafts the methods paragraph from your objects, with
+  references and DOIs; `cardio_report()` writes a self-contained HTML report
+  of a recording (data checksum, quality, plots, HRV tables, optional model,
+  methods and versions). The command line gains `quality` and `report`. New
+  articles "Reports and reproducibility" and "Which function do I need?".
 * Classic models of RR intervals: heart rate recovery (`fit_hrr()`: HRR30,
   HRR60, HRR120, Imai's T30 and a mono-exponential time constant, with the
   end of exercise found automatically), autoregressive spectra (`psd_ar()`,

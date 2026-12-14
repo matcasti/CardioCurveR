@@ -129,8 +129,11 @@ rri_batch <- function(x, fun = hrv_metrics, ..., pattern = "\\.(txt|csv|tsv|dat|
                      message = if (res$ok) paste(warns, collapse = " | ") else res$msg)
   if (!res$ok) return(head)
   val <- res$val
+  info <- res$info[, setdiff(names(res$info), names(val)), drop = FALSE]  # fun's columns win
+  if (!ncol(info)) info <- NULL
   if (!nrow(val)) return(cbind(head, res$info))
-  cbind(head[rep(1L, nrow(val)), , drop = FALSE], res$info[rep(1L, nrow(val)), , drop = FALSE],
+  if (is.null(info)) return(cbind(head[rep(1L, nrow(val)), , drop = FALSE], val, row.names = NULL))
+  cbind(head[rep(1L, nrow(val)), , drop = FALSE], info[rep(1L, nrow(val)), , drop = FALSE],
         val, row.names = NULL)
 }
 

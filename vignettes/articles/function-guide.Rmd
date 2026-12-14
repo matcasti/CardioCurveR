@@ -1,0 +1,66 @@
+---
+title: "Which function do I need?"
+description: "Every CardioCurveR function, listed by the task it solves."
+---
+
+Find your task in the left column; the function links to its help page and
+the last column to the article with worked examples.
+
+## Get data in
+
+| I want to… | Function | Article |
+|---|---|---|
+| read a file in any common format or unit | [`read_rri()`](../reference/read_rri.html) | [Data preparation](data-preparation.html) |
+| turn a vector or data frame into a recording | [`as_rri()`](../reference/as_rri.html) | [Data preparation](data-preparation.html) |
+| practise on realistic data with a known truth | [`simulate_rri()`](../reference/simulate_rri.html), [`simulate_ipfm()`](../reference/simulate_ipfm.html) | [Visual tour](visual-tour.html) |
+
+## Check and clean
+
+| I want to… | Function | Article |
+|---|---|---|
+| see whether a recording is usable | [`quality_rri()`](../reference/quality_rri.html) | [Reports](reports.html) |
+| remove artifacts and ectopic beats in one step | [`clean_rri()`](../reference/clean_rri.html) | [Data preparation](data-preparation.html) |
+| choose the detection and correction rules myself | [`detect_artifacts()`](../reference/detect_artifacts.html), [`correct_artifacts()`](../reference/correct_artifacts.html) | [Data preparation](data-preparation.html) |
+| cut rest, exercise and recovery phases | [`window_rri()`, `segment_rri()`](../reference/window_rri.html) | [Data preparation](data-preparation.html) |
+| remove slow trends or resample evenly | [`detrend_rri()`](../reference/detrend_rri.html), [`resample_rri()`](../reference/resample_rri.html) | [HRV analysis](hrv-analysis.html) |
+
+## Heart rate variability
+
+| I want to… | Function | Article |
+|---|---|---|
+| all standard indices at once | [`hrv_metrics()`](../reference/hrv_metrics.html) | [HRV analysis](hrv-analysis.html) |
+| only time, frequency or nonlinear indices | [`hrv_time()`](../reference/hrv_time.html), [`hrv_frequency()`](../reference/hrv_frequency.html), [`hrv_nonlinear()`](../reference/hrv_nonlinear.html) | [HRV analysis](hrv-analysis.html) |
+| indices over sliding windows | [`hrv_windowed()`](../reference/hrv_windowed.html) | [HRV analysis](hrv-analysis.html) |
+| a spectrum (Welch, Lomb-Scargle or autoregressive) | [`psd_rri()`](../reference/psd_rri.html), [`psd_ar()`](../reference/psd_ar.html) | [HRV analysis](hrv-analysis.html), [Classic models](classic-models.html) |
+| how the spectrum changes over time | [`cwt_rri()`](../reference/cwt_rri.html) | [HRV analysis](hrv-analysis.html) |
+
+## Model the response to exercise
+
+| I want to… | Function | Article |
+|---|---|---|
+| describe the RR curve of rest, exercise and recovery | [`estimate_RRi_curve()`](../reference/estimate_RRi_curve.html) | [Dual-logistic model](dual-logistic.html) |
+| report drop and recovery in physiological units | [`dual_logistic_features()`](../reference/dual_logistic_features.html) | [Dual-logistic model](dual-logistic.html) |
+| uncertainty of the curve parameters | [`boot_RRi_parameters()`](../reference/boot_RRi_parameters.html) | [Dual-logistic model](dual-logistic.html) |
+| model the variability and the LF/HF shares over time | [`fit_band()`](../reference/fit_band.html) | [BAND](band.html) |
+| separate vagal-like and sympathetic-like drives | [`fit_spark()`](../reference/fit_spark.html) | [SPARK](spark.html) |
+| measure leaving and returning to rest | [`state_recovery()`](../reference/state_recovery.html) | [STATE](state.html) |
+| classic heart rate recovery (HRR60, T30, tau) | [`fit_hrr()`](../reference/fit_hrr.html) | [Classic models](classic-models.html) |
+| beat-by-beat heart rate with a point process | [`fit_pointprocess()`](../reference/fit_pointprocess.html) | [Classic models](classic-models.html) |
+
+## Report
+
+| I want to… | Function | Article |
+|---|---|---|
+| a parameter table for a paper | [`fit_table()`](../reference/fit_table.html), [`tidy_fit()`](../reference/tidy_fit.html) | [Classic models](classic-models.html#tables-for-papers-and-model-comparison) |
+| compare models with AIC, BIC and weights | [`compare_fits()`](../reference/compare_fits.html) | [Classic models](classic-models.html#tables-for-papers-and-model-comparison) |
+| group mean curves with confidence intervals | [`plot_cohort()`, `cohort_summary()`](../reference/cohort_summary.html) | [Reports](reports.html) |
+| a methods paragraph with references and DOIs | [`methods_text()`](../reference/methods_text.html) | [Reports](reports.html) |
+| an HTML report of one recording | [`cardio_report()`](../reference/cardio_report.html) | [Reports](reports.html) |
+| figures styled for a journal | [`theme_cardio()`](../reference/theme_cardio.html) | [Figures for publication](publication-plots.html) |
+
+## Work at scale
+
+| I want to… | Function | Article |
+|---|---|---|
+| run any analysis over a folder of files | [`rri_batch()`](../reference/rri_batch.html) | [Batch processing](batch-processing.html) |
+| run it from a terminal, a script or a cluster | [`cardio_cli()`](../reference/cardio_cli.html), [`install_cli()`](../reference/install_cli.html) | [Command line](command-line.html) |

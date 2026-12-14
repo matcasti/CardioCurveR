@@ -30,7 +30,8 @@ prepare, describe and model.</figcaption>
 | Describe       | Time, frequency (Welch, Lomb-Scargle, wavelet) and nonlinear HRV, in windows                          | `hrv_metrics()`, `psd_rri()`, `cwt_rri()`, `hrv_windowed()`             |
 | Model          | Dual-logistic curve, BAND, SPARK and STATE                                                            | `estimate_RRi_curve()`, `fit_band()`, `fit_spark()`, `state_recovery()` |
 | Classic models | Heart rate recovery, autoregressive spectra, IPFM, point process                                      | `fit_hrr()`, `psd_ar()`, `simulate_ipfm()`, `fit_pointprocess()`        |
-| Report         | Parameters of any model, tables for papers, model comparison                                          | `tidy_fit()`, `fit_table()`, `compare_fits()`                           |
+| Check          | Duration, artifacts and gaps of each recording, pass or fail | `quality_rri()` |
+| Report         | Parameters of any model, tables for papers, model comparison, group curves, a methods paragraph and an HTML report per recording | `fit_table()`, `compare_fits()`, `plot_cohort()`, `methods_text()`, `cardio_report()` |
 | Scale up       | Whole folders in mixed formats, in parallel, without stopping on broken files, from R or the terminal | `rri_batch()`, `cardio_cli()`                                           |
 
 ## Installation
@@ -150,6 +151,11 @@ Every plot is a [`ggplot`](https://ggplot2.tidyverse.org), so
   [STATE](https://matcasti.github.io/CardioCurveR/articles/state.html)
 - [Classic models, tables and model
   comparison](https://matcasti.github.io/CardioCurveR/articles/classic-models.html)
+- [Reports and
+  reproducibility](https://matcasti.github.io/CardioCurveR/articles/reports.html):
+  quality checks, group curves, the methods paragraph and HTML reports
+- [Which function do I
+  need?](https://matcasti.github.io/CardioCurveR/articles/function-guide.html)
 - [Batch
   processing](https://matcasti.github.io/CardioCurveR/articles/batch-processing.html),
   the [command

@@ -1,0 +1,151 @@
+---
+title: "`r params$title`"
+subtitle: "CardioCurveR report"
+date: "`r format(Sys.time(), '%Y-%m-%d %H:%M %Z')`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+    self_contained: true
+params:
+  rec: NULL
+  clean: true
+  model: "none"
+  title: "RR recording"
+  source: NULL
+  quality_args: !r list()
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE,
+                      fig.width = 8, fig.height = 3.6, dpi = 110, fig.align = "center")
+library(CardioCurveR)
+raw <- params$rec
+notes <- character()
+safe <- function(expr, what) {
+  tryCatch(expr, error = function(e) {
+    notes <<- c(notes, sprintf("%s was not computed: %s", what, conditionMessage(e)))
+    NULL
+  })
+}
+tab <- function(d, digits = 3) knitr::kable(d, digits = digits, row.names = FALSE)
+rec <- if (isTRUE(params$clean)) {
+  withCallingHandlers(clean_rri(raw, max_artifacts = 1), warning = function(w) invokeRestart("muffleWarning"))
+} else raw
+unit <- attr(rec, "time_unit") %||% "s"
+`%||%` <- function(a, b) if (is.null(a)) b else a
+```
+
+## Data
+
+```{r data}
+src <- params$source
+info <- data.frame(
+  item = c("Source", "File checksum (MD5)", "Beats", "Time unit", "Cleaning"),
+  value = c(if (is.null(src)) "data passed from R" else src$path,
+            if (is.null(src)) "-" else src$md5,
+            format(nrow(raw)), unit,
+            if (isTRUE(params$clean)) "clean_rri() defaults" else "none"))
+tab(info)
+```
+
+## Quality
+
+```{r quality}
+q <- do.call(quality_rri, c(list(rec), params$quality_args))
+lim <- attr(q, "limits")
+qt <- data.frame(
+  check = c("Duration", "Artifacts", "Longest gap between beats"),
+  value = c(sprintf("%.0f s", q$duration_s), sprintf("%.1f%%", q$artifact_pct),
+            sprintf("%.2f s", q$longest_gap_s)),
+  limit = c(sprintf("at least %g s", lim$min_duration), sprintf("at most %.1f%%", 100 * lim$max_artifacts),
+            sprintf("at most %g s", lim$max_gap)),
+  result = ifelse(c(q$ok_duration, q$ok_artifacts, q$ok_gap), "pass", "FAIL"))
+tab(qt)
+```
+
+`r if (q$ok) "The recording passed every check." else "**At least one check failed; read the results below with care.**"`
+
+## Tachogram
+
+```{r tachogram}
+plot(rec)
+```
+
+`r if (isTRUE(params$clean)) { cl <- attr(rec, "cleaning"); sprintf("Cleaning flagged %d of %d beats (%.1f%%); crosses mark original values and dots their corrections.", cl$n_flagged, cl$n_beats, 100 * cl$share_flagged) } else ""`
+
+## Heart rate variability
+
+```{r hrv, results = "asis"}
+unit_of <- function(n) {
+  u <- ifelse(grepl("_power$", n), "ms\u00b2", ifelse(grepl("_log$", n), "ln(ms\u00b2)",
+       ifelse(grepl("_rel$|^pnn|^cvnn$", n), "%", ifelse(grepl("_peak$", n), "Hz",
+       ifelse(grepl("_nu$", n), "n.u.", ifelse(grepl("_hr$", n), "bpm",
+       ifelse(n %in% c("mean_rr", "median_rr", "sdnn", "rmssd", "sdsd", "sd1", "sd2"), "ms",
+       ifelse(n == "ellipse_area", "ms\u00b2", ""))))))))
+  u
+}
+domains <- list(time = hrv_time, frequency = hrv_frequency, nonlinear = hrv_nonlinear)
+h <- list()
+for (d in names(domains)) {
+  v <- safe(domains[[d]](rec), sprintf("The %s-domain HRV", d))
+  if (is.null(v)) next
+  h[[d]] <- v
+  v <- v[, vapply(v, is.numeric, logical(1)), drop = FALSE]
+  cat("\n### ", tools::toTitleCase(d), " domain\n\n", sep = "")
+  print(knitr::kable(data.frame(index = names(v),
+                                value = format(signif(unlist(v[1, ]), 4), drop0trailing = TRUE,
+                                               scientific = FALSE, trim = TRUE),
+                                unit = unit_of(names(v))),
+                     row.names = FALSE, align = c("l", "r", "l")))
+}
+```
+
+```{r spectrum, fig.height = 3.6}
+psd <- safe(psd_rri(rec), "The power spectrum")
+pp <- safe(plot_poincare(rec), "The Poincare plot")
+plots <- Filter(Negate(is.null), list(if (!is.null(psd)) plot(psd), pp))
+if (length(plots) == 2L) patchwork::wrap_plots(plots, widths = c(1.6, 1)) else if (length(plots)) plots[[1]]
+```
+
+```{r model-fit, results = "asis"}
+fit <- switch(params$model,
+  "dual-logistic" = safe(estimate_RRi_curve(rec), "The dual-logistic fit"),
+  "hrr" = safe(fit_hrr(rec), "The heart rate recovery fit"),
+  NULL)
+if (params$model != "none") {
+  cat("\n## Model:", if (params$model == "hrr") "heart rate recovery" else "dual-logistic", "\n\n")
+  if (is.null(fit)) cat("The model could not be fitted; see the notes at the end.\n")
+}
+```
+
+```{r model-plot, fig.height = 4.2}
+if (!is.null(fit)) plot(fit)
+```
+
+```{r model-table}
+if (!is.null(fit)) tab(fit_table(fit, format = "long")[, -1])
+```
+
+## Methods
+
+```{r methods, results = "asis"}
+objs <- list(if (isTRUE(params$clean)) rec, q, psd, fit)
+m <- methods_text(Filter(Negate(is.null), objs),
+                  analyses = names(h),
+                  format = "markdown")
+cat(as.character(m))
+```
+
+## Reproducibility
+
+```{r repro, results = "asis"}
+if (length(notes)) cat(paste0("- ", notes, collapse = "\n"), "\n\n")
+cat(sprintf("Report written with CardioCurveR %s in %s on %s.\n\n",
+            as.character(utils::packageVersion("CardioCurveR")), R.version.string,
+            utils::sessionInfo()$running %||% R.version$platform))
+call <- if (is.null(params$source)) "cardio_report(x" else sprintf('cardio_report("%s"', basename(params$source$path))
+cat("To write it again: `", call,
+    if (params$model != "none") sprintf(', model = "%s"', params$model) else "",
+    if (!isTRUE(params$clean)) ", clean = FALSE" else "", ")`\n", sep = "")
+```

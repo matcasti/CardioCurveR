@@ -23,9 +23,12 @@ Description: Tools to analyse beat-to-beat R-R interval (RRi) recordings
     <doi:10.1109/10.855925>) and the inverse Gaussian point-process model of
     heartbeats (Barbieri et al., 2005 <doi:10.1152/ajpheart.00482.2003>).
     Parameters of every model come in one tidy format, with tables for
-    publication and model comparison by information criteria. Whole studies
-    can be processed in batch from R or from the command line, and every
-    figure is a customisable 'ggplot2' object.
+    publication and model comparison by information criteria. Recordings are
+    screened with quality checks, groups are summarised with mean curves and
+    confidence intervals, a methods paragraph with references is drafted from
+    the analysis objects, and each recording can get a self-contained HTML
+    report. Whole studies can be processed in batch from R or from the
+    command line, and every figure is a customisable 'ggplot2' object.
 License: MIT + file LICENSE
 Suggests: 
     biwavelet,

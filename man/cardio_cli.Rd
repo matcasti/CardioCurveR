@@ -34,6 +34,10 @@ or, with no installation, through \code{Rscript}:
 \describe{
 \item{\verb{info <inputs>}}{Beats, duration, mean RR and heart rate, and the
 share of artifacts of each recording.}
+\item{\verb{quality <inputs>}}{Quality checks of each recording
+(\code{\link[=quality_rri]{quality_rri()}}): duration, artifacts and the longest gap, with
+pass/fail columns. Options \code{--min-duration} and \code{--max-gap} (seconds)
+and \code{--max-artifacts}.}
 \item{\verb{hrv <inputs>}}{Heart rate variability (\code{\link[=hrv_metrics]{hrv_metrics()}}); with
 \code{--window} and \code{--step} (seconds), over sliding windows
 (\code{\link[=hrv_windowed]{hrv_windowed()}}). \verb{--domains time,frequency,nonlinear} picks the
@@ -49,6 +53,9 @@ recording (\code{\link[=clean_rri]{clean_rri()}}).}
 \code{.pdf} or \code{.svg}) of \code{rri} (the series), \code{psd} (Welch spectrum), \code{ar},
 \code{fit} (dual-logistic), \code{hrr} or \code{point-process}. Options \code{--width},
 \code{--height} (inches) and \code{--dpi}.}
+\item{\verb{report <inputs> --out <file.html | folder>}}{Writes an HTML report
+of each recording (\code{\link[=cardio_report]{cardio_report()}}); with several inputs \code{--out} is a
+folder and each report takes the name of its file. Options \verb{--model none|dual-logistic|hrr} and \code{--title}.}
 \item{\verb{simulate --model rri|ipfm}}{Writes a simulated recording
 (\code{\link[=simulate_rri]{simulate_rri()}}, \code{\link[=simulate_ipfm]{simulate_ipfm()}}); options \code{--duration}, \code{--seed}.}
 \item{\code{help}, \code{version}}{Usage, and the package version.}

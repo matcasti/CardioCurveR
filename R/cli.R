@@ -19,6 +19,10 @@
 #' \describe{
 #'   \item{`info <inputs>`}{Beats, duration, mean RR and heart rate, and the
 #'     share of artifacts of each recording.}
+#'   \item{`quality <inputs>`}{Quality checks of each recording
+#'     ([quality_rri()]): duration, artifacts and the longest gap, with
+#'     pass/fail columns. Options `--min-duration` and `--max-gap` (seconds)
+#'     and `--max-artifacts`.}
 #'   \item{`hrv <inputs>`}{Heart rate variability ([hrv_metrics()]); with
 #'     `--window` and `--step` (seconds), over sliding windows
 #'     ([hrv_windowed()]). `--domains time,frequency,nonlinear` picks the
@@ -34,6 +38,10 @@
 #'     `.pdf` or `.svg`) of `rri` (the series), `psd` (Welch spectrum), `ar`,
 #'     `fit` (dual-logistic), `hrr` or `point-process`. Options `--width`,
 #'     `--height` (inches) and `--dpi`.}
+#'   \item{`report <inputs> --out <file.html | folder>`}{Writes an HTML report
+#'     of each recording ([cardio_report()]); with several inputs `--out` is a
+#'     folder and each report takes the name of its file. Options `--model
+#'     none|dual-logistic|hrr` and `--title`.}
 #'   \item{`simulate --model rri|ipfm`}{Writes a simulated recording
 #'     ([simulate_rri()], [simulate_ipfm()]); options `--duration`, `--seed`.}
 #'   \item{`help`, `version`}{Usage, and the package version.}
@@ -157,12 +165,15 @@ install_cli <- function(dir, overwrite = FALSE) {
     "",
     "Commands:",
     "  info <inputs>                   Beats, duration, mean RR and HR, artifacts",
+    "  quality <inputs>                Quality checks (--min-duration, --max-gap)",
     "  hrv <inputs>                    HRV metrics (--domains, --window, --step)",
     "  fit <inputs> --model <name>     Parameters of dual-logistic, hrr,",
     "                                  point-process or ar (--order, --end)",
     "  clean <input>                   Cleaned series (time, RRi)",
     "  plot <input> --what <name> --out fig.png",
     "                                  rri, psd, ar, fit, hrr, point-process",
+    "  report <inputs> --out <html|folder>",
+    "                                  HTML report (--model none|dual-logistic|hrr)",
     "  simulate --model rri|ipfm       Simulated recording (--duration, --seed)",
     "  help | version",
     "",
@@ -184,6 +195,7 @@ install_cli <- function(dir, overwrite = FALSE) {
 .cli_known <- c("out", "format", "unit", "type", "column", "time-unit", "max-artifacts",
                 "pattern", "workers", "digits", "domains", "window", "step", "model",
                 "order", "end", "what", "width", "height", "dpi", "duration", "seed",
+                "min-duration", "max-gap", "title",
                 .cli_flags)
 
 #' Split arguments into the command, positional inputs and named options.
@@ -252,7 +264,7 @@ install_cli <- function(dir, overwrite = FALSE) {
     writeLines(paste("CardioCurveR", as.character(utils::packageVersion("CardioCurveR"))))
     return(0L)
   }
-  cmds <- c("info", "hrv", "fit", "clean", "plot", "simulate")
+  cmds <- c("info", "quality", "hrv", "fit", "clean", "plot", "report", "simulate")
   if (!cmd %in% cmds)
     .cli_abort("unknown command `", cmd, "`. Commands: ", paste(cmds, collapse = ", "), ".")
   if (cmd != "simulate" && !length(p$inputs)) .cli_abort("`", cmd, "` needs at least one input.")
@@ -261,11 +273,58 @@ install_cli <- function(dir, overwrite = FALSE) {
   if (cmd == "simulate" && length(p$inputs)) .cli_abort("`simulate` takes no inputs.")
   switch(cmd,
          info = .cli_batch(p, function(r) .cli_info_row(r)),
+         quality = .cli_quality(p),
+         report = .cli_report(p),
          hrv = .cli_hrv(p),
          fit = .cli_fit(p),
          clean = .cli_clean(p),
          plot = .cli_plot(p),
          simulate = .cli_simulate(p))
+}
+
+.cli_quality <- function(p) {
+  o <- p$opts
+  lim <- list(min_duration = .cli_num(o, "min-duration", 300),
+              max_artifacts = .cli_num(o, "max-artifacts", 0.05),
+              max_gap = .cli_num(o, "max-gap", 3))
+  q <- function(r) do.call(quality_rri, c(list(r), lim))
+  tryCatch(q(c(800, 810, 790)), error = function(e) .cli_abort(conditionMessage(e)))
+  .cli_batch(p, q)
+}
+
+.cli_report <- function(p) {
+  o <- p$opts
+  if (is.null(o$out)) .cli_abort("`report` needs `--out` (an .html file, or a folder for several inputs).")
+  model <- .cli_choice(o, "model", c("none", "dual-logistic", "hrr"), default = "none")
+  read_args <- .cli_read_args(o)
+  pattern <- o$pattern %||% "\\.(txt|csv|tsv|dat|rr|hrm|xlsx?|gz)$"
+  missing <- p$inputs[!file.exists(p$inputs)]
+  if (length(missing)) .cli_abort("file not found: ", paste(missing, collapse = ", "), ".")
+  items <- .batch_items(p$inputs, pattern, isTRUE(o$recursive))
+  if (!length(items)) .cli_abort("no recordings found in the inputs.")
+  single <- length(items) == 1L && grepl("\\.html?$", o$out, ignore.case = TRUE)
+  if (!single && grepl("\\.html?$", o$out, ignore.case = TRUE))
+    .cli_abort("with several recordings `--out` must be a folder, not an .html file.")
+  if (!single && !dir.exists(o$out)) dir.create(o$out, recursive = TRUE)
+  qa <- list()
+  if (!is.null(o[["min-duration"]])) qa$min_duration <- .cli_num(o, "min-duration")
+  if (!is.null(o[["max-gap"]])) qa$max_gap <- .cli_num(o, "max-gap")
+  if (!is.null(o[["max-artifacts"]])) qa$max_artifacts <- .cli_num(o, "max-artifacts")
+  n_bad <- 0L
+  for (id in names(items)) {
+    out <- if (single) o$out else file.path(o$out, paste0(id, ".html"))
+    ok <- tryCatch({
+      cardio_report(items[[id]], file = out, model = model, clean = !isTRUE(o[["no-clean"]]),
+                    title = if (single) o$title else NULL, read_args = read_args,
+                    quality_args = qa)
+      TRUE
+    }, error = function(e) {
+      message(sprintf("cardiocurver: %s failed: %s", id, conditionMessage(e)))
+      FALSE
+    })
+    if (ok) .cli_say(o, sprintf("cardiocurver: wrote %s", out)) else n_bad <- n_bad + 1L
+  }
+  if (n_bad == length(items)) 1L else if (n_bad) 3L else 0L
 }
 
 .cli_info_row <- function(r) {

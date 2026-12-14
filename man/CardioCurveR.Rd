@@ -5,12 +5,13 @@
 \title{CardioCurveR: Nonlinear Modeling and Preprocessing of R-R Interval Dynamics}
 \description{
 CardioCurveR takes beat-to-beat RR intervals from the raw file to the final
-results in five steps.
+results in six steps.
 }
 \details{
 \itemize{
 \item \strong{Import}: \code{\link[=read_rri]{read_rri()}} reads text, CSV, Polar \code{.hrm}, Excel, R-peak and
 heart-rate exports in any unit; \code{\link[=as_rri]{as_rri()}} converts data already in R.
+\item \strong{Check}: \code{\link[=quality_rri]{quality_rri()}} tests duration, artifacts and gaps.
 \item \strong{Prepare}: \code{\link[=clean_rri]{clean_rri()}} detects and corrects artifacts;
 \code{\link[=filter_signal]{filter_signal()}}, \code{\link[=detrend_rri]{detrend_rri()}}, \code{\link[=resample_rri]{resample_rri()}}, \code{\link[=window_rri]{window_rri()}} and
 \code{\link[=segment_rri]{segment_rri()}} filter, detrend, resample and split recordings.
@@ -24,7 +25,9 @@ and classic models: heart rate recovery (\code{\link[=fit_hrr]{fit_hrr()}}), aut
 spectra (\code{\link[=psd_ar]{psd_ar()}}), the IPFM pacemaker (\code{\link[=simulate_ipfm]{simulate_ipfm()}}) and the
 point-process model (\code{\link[=fit_pointprocess]{fit_pointprocess()}}).
 \item \strong{Report}: \code{\link[=tidy_fit]{tidy_fit()}}, \code{\link[=fit_table]{fit_table()}} and \code{\link[=compare_fits]{compare_fits()}} give
-parameter tables for papers and model comparison.
+parameter tables for papers and model comparison; \code{\link[=plot_cohort]{plot_cohort()}} draws
+group mean curves; \code{\link[=methods_text]{methods_text()}} drafts the methods paragraph with
+references; \code{\link[=cardio_report]{cardio_report()}} writes an HTML report of a recording.
 }
 
 \code{\link[=rri_batch]{rri_batch()}} runs any of these over a folder or a list of recordings,

@@ -1,10 +1,11 @@
 #' CardioCurveR: Nonlinear Modeling and Preprocessing of R-R Interval Dynamics
 #'
 #' CardioCurveR takes beat-to-beat RR intervals from the raw file to the final
-#' results in five steps.
+#' results in six steps.
 #'
 #' * **Import**: [read_rri()] reads text, CSV, Polar `.hrm`, Excel, R-peak and
 #'   heart-rate exports in any unit; [as_rri()] converts data already in R.
+#' * **Check**: [quality_rri()] tests duration, artifacts and gaps.
 #' * **Prepare**: [clean_rri()] detects and corrects artifacts;
 #'   [filter_signal()], [detrend_rri()], [resample_rri()], [window_rri()] and
 #'   [segment_rri()] filter, detrend, resample and split recordings.
@@ -18,7 +19,9 @@
 #'   spectra ([psd_ar()]), the IPFM pacemaker ([simulate_ipfm()]) and the
 #'   point-process model ([fit_pointprocess()]).
 #' * **Report**: [tidy_fit()], [fit_table()] and [compare_fits()] give
-#'   parameter tables for papers and model comparison.
+#'   parameter tables for papers and model comparison; [plot_cohort()] draws
+#'   group mean curves; [methods_text()] drafts the methods paragraph with
+#'   references; [cardio_report()] writes an HTML report of a recording.
 #'
 #' [rri_batch()] runs any of these over a folder or a list of recordings,
 #' [cardio_cli()] does the same from a terminal, and every plot is a `ggplot`
