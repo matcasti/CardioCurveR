@@ -1,0 +1,118 @@
+# Create an RR interval (`rri`) object
+
+`as_rri()` turns a numeric vector of RR intervals (or a data frame
+holding them) into a tidy `rri` object: a data frame with one row per
+beat and the columns `time` and `RRi`. Every preprocessing, HRV and
+modeling function in CardioCurveR accepts an `rri` object, so creating
+one first gives a single, predictable starting point for any workflow.
+
+## Usage
+
+``` r
+as_rri(
+  x,
+  time = NULL,
+  unit = c("auto", "ms", "s", "bpm"),
+  time_unit = c("s", "min"),
+  column = NULL
+)
+
+is_rri(x)
+```
+
+## Arguments
+
+- x:
+
+  A numeric vector of RR intervals, or a data frame containing them. For
+  a data frame the RR column is taken from `column`, or detected by name
+  (`RRi`, `RR`, `rr`, `rri`, `rr_ms`, `ibi`, `nn`), or else the last
+  numeric column is used.
+
+- time:
+
+  Optional numeric vector of beat times, in `time_unit`. If `NULL` (the
+  default) times are the cumulative sum of the RR intervals. For a data
+  frame a column named `time` or `t` is used when present.
+
+- unit:
+
+  Unit of the values: `"auto"` (default), `"ms"`, `"s"` or `"bpm"`
+  (beat-to-beat heart rate, converted with \\60000/HR\\). With `"auto"`
+  a median below 10 is read as seconds, a median between 25 and 250 as
+  beat-to-beat heart rate (with a message) and anything else as
+  milliseconds. Intervals are always stored in milliseconds.
+
+- time_unit:
+
+  Unit of the `time` column: `"s"` (default) or `"min"`.
+
+- column:
+
+  Name of the RR column when `x` is a data frame.
+
+## Value
+
+An object of class `c("rri", "data.frame")` with columns:
+
+- time:
+
+  Beat time, in `time_unit`.
+
+- RRi:
+
+  RR interval in milliseconds.
+
+Extra columns of a data frame input (for instance an `artifact` flag)
+are kept. The attribute `time_unit` records the time unit.
+
+`is_rri()` returns `TRUE` for `rri` objects.
+
+## See also
+
+[`read_rri()`](https://matcasti.github.io/CardioCurveR/reference/read_rri.md)
+to read a file,
+[`clean_rri()`](https://matcasti.github.io/CardioCurveR/reference/clean_rri.md)
+to correct artifacts and
+[`hrv_metrics()`](https://matcasti.github.io/CardioCurveR/reference/hrv_metrics.md)
+for standard HRV indices.
+
+## Examples
+
+``` r
+rr <- as_rri(c(800, 810, 790, 805, 795))
+rr
+#> <rri> 5 beats over 3.20 s
+#>   RR  : mean 800.0 ms (SD 7.9), range 790-810 ms
+#>   HR  : mean 75.0 bpm
+#>   time RRi
+#>  0.800 800
+#>  1.610 810
+#>  2.400 790
+#>  3.205 805
+#>  4.000 795
+
+# Intervals in seconds are detected and converted to milliseconds
+as_rri(c(0.80, 0.81, 0.79))
+#> <rri> 3 beats over 1.60 s
+#>   RR  : mean 800.0 ms (SD 10.0), range 790-810 ms
+#>   HR  : mean 75.0 bpm
+#>  time RRi
+#>  0.80 800
+#>  1.61 810
+#>  2.40 790
+
+# From a data frame
+as_rri(sim_RRi, time = sim_RRi$time, time_unit = "min")
+#> <rri> 2001 beats over 20.00 min
+#>   RR  : mean 686.4 ms (SD 160.2), range 102-1500 ms
+#>   HR  : mean 95.1 bpm
+#>  time  RRi
+#>  0.00 1312
+#>  0.01  788
+#>  0.02  878
+#>  0.03  804
+#>  0.04  806
+#>  0.05  886
+#>   ... 1995 more rows
+```

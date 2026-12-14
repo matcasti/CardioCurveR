@@ -1,0 +1,32 @@
+# CardioCurveR: Nonlinear Modeling of R-R Interval Dynamics
+
+Tools to analyse beat-to-beat R-R interval (RRi) recordings from the raw
+file to the final results. Reads the exports of common heart rate
+monitors and electrocardiogram software in any unit, detects and
+corrects artifacts, filters, detrends and resamples the signal, and
+computes time-domain, frequency-domain (Welch, Lomb-Scargle and wavelet)
+and nonlinear heart rate variability indices. Implements the
+dual-logistic model of the drop and recovery of RRi during exercise
+described by Castillo-Aguilar et al. (2025)
+[doi:10.1038/s41598-025-93654-6](https://doi.org/10.1038/s41598-025-93654-6)
+, with sandwich and block-bootstrap uncertainty, and models of
+exercise-related changes in the mean, variability and spectral
+composition of RRi (BAND), of fast and slow autonomic-like drives of an
+integrate-and-fire pacemaker (SPARK) and of departure from and return to
+rest (STATE). Whole studies can be processed in batch, and every figure
+is a customisable 'ggplot2' object.
+
+## See also
+
+Useful links:
+
+- <https://github.com/matcasti/CardioCurveR>
+
+- <https://matcasti.github.io/CardioCurveR/>
+
+- Report bugs at <https://github.com/matcasti/CardioCurveR/issues>
+
+## Author
+
+**Maintainer**: Matías Castillo-Aguilar <m99castillo@gmail.com>
+([ORCID](https://orcid.org/0000-0001-7291-247X)) \[copyright holder\]

@@ -1,0 +1,148 @@
+# CardioCurveR
+
+[![Lifecycle:
+experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![CRAN
+status](https://www.r-pkg.org/badges/version/CardioCurveR)](https://CRAN.R-project.org/package=CardioCurveR)
+[![R-CMD-check](https://github.com/matcasti/CardioCurveR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/matcasti/CardioCurveR/actions/workflows/R-CMD-check.yaml)
+[![Codecov test
+coverage](https://codecov.io/gh/matcasti/CardioCurveR/graph/badge.svg)](https://app.codecov.io/gh/matcasti/CardioCurveR)
+
+**CardioCurveR** takes beat-to-beat RR intervals from the raw file to
+publication-ready results: it reads the exports of most devices, cleans
+and filters the signal, computes standard HRV indices, and fits models
+of how the heart rate leaves and returns to rest.
+
+![From raw files to models: import, prepare, describe and
+model.](reference/figures/pipeline.svg)
+
+From raw files to models: import, prepare, describe and model.
+
+| Step | What you get | Main functions |
+|----|----|----|
+| Import | One object from text, CSV, Polar `.hrm`, Excel, R-peaks or heart rate, in any unit | [`read_rri()`](https://matcasti.github.io/CardioCurveR/reference/read_rri.md), [`as_rri()`](https://matcasti.github.io/CardioCurveR/reference/as_rri.md) |
+| Prepare | Artifact detection and correction, filtering, detrending, resampling, phases | [`clean_rri()`](https://matcasti.github.io/CardioCurveR/reference/clean_rri.md), [`filter_signal()`](https://matcasti.github.io/CardioCurveR/reference/filter_signal.md), [`detrend_rri()`](https://matcasti.github.io/CardioCurveR/reference/detrend_rri.md), [`segment_rri()`](https://matcasti.github.io/CardioCurveR/reference/window_rri.md) |
+| Describe | Time, frequency (Welch, Lomb-Scargle, wavelet) and nonlinear HRV, in windows | [`hrv_metrics()`](https://matcasti.github.io/CardioCurveR/reference/hrv_metrics.md), [`psd_rri()`](https://matcasti.github.io/CardioCurveR/reference/psd_rri.md), [`cwt_rri()`](https://matcasti.github.io/CardioCurveR/reference/cwt_rri.md), [`hrv_windowed()`](https://matcasti.github.io/CardioCurveR/reference/hrv_windowed.md) |
+| Model | Dual-logistic curve, BAND, SPARK and STATE | [`estimate_RRi_curve()`](https://matcasti.github.io/CardioCurveR/reference/estimate_RRi_curve.md), [`fit_band()`](https://matcasti.github.io/CardioCurveR/reference/fit_band.md), [`fit_spark()`](https://matcasti.github.io/CardioCurveR/reference/fit_spark.md), [`state_recovery()`](https://matcasti.github.io/CardioCurveR/reference/state_recovery.md) |
+| Scale up | Whole folders in mixed formats, in parallel, without stopping on broken files | [`rri_batch()`](https://matcasti.github.io/CardioCurveR/reference/rri_batch.md) |
+
+## Installation
+
+``` r
+
+install.packages("CardioCurveR")                    # CRAN release
+# install.packages("remotes")
+remotes::install_github("matcasti/CardioCurveR")    # development version
+```
+
+## A first look
+
+[`simulate_rri()`](https://matcasti.github.io/CardioCurveR/reference/simulate_rri.md)
+creates a 20-minute recording of rest, exercise and recovery, with
+artifacts. Replace it with `read_rri("your_file.txt")`.
+
+``` r
+
+library(CardioCurveR)
+
+x <- clean_rri(simulate_rri(seed = 1))
+x
+#> <rri> 1727 beats over 19.99 min
+#>   RR  : mean 691.6 ms (SD 123.0), range 403-892 ms
+#>   HR  : mean 90.3 bpm
+#>   Artifacts flagged: 27 (1.6%)
+#>        time      RRi RRi_mean RRi_sd true_artifact  RRi_raw artifact
+#>  0.00000000 803.7622      800     40         FALSE 803.7622    FALSE
+#>  0.01339604 856.0300      800     40         FALSE 856.0300    FALSE
+#>  0.02766320 868.8940      800     40         FALSE 868.8940    FALSE
+#>  0.04214477 823.2111      800     40         FALSE 823.2111    FALSE
+#>  0.05586495 779.3850      800     40         FALSE 779.3850    FALSE
+#>  0.06885470 788.9324      800     40         FALSE 788.9324    FALSE
+#>   ... 1721 more rows
+```
+
+``` r
+
+plot(x)
+```
+
+![](reference/figures/README-readme-clean-1.svg)
+
+Standard HRV indices of the first five minutes, all domains at once:
+
+``` r
+
+rest <- x[x$time < 5, ]
+round(hrv_metrics(rest)[, c("mean_rr", "sdnn", "rmssd", "lf_nu", "hf_nu", "sd1", "sd2")], 1)
+#>   mean_rr sdnn rmssd lf_nu hf_nu  sd1  sd2
+#> 1   797.8 39.2    38  31.8  68.2 26.9 48.5
+```
+
+The dual-logistic model of exercise and recovery ([Castillo-Aguilar et
+al., 2025](https://doi.org/10.1038/s41598-025-93654-6)):
+
+``` r
+
+fit <- estimate_RRi_curve(x)
+round(coef(fit), 2)
+#>   alpha    beta       c  lambda     phi     tau   delta 
+#>  799.07 -379.77    0.85   -3.00   -2.02    6.00    2.99
+plot(fit, which = "fit")
+```
+
+![](reference/figures/README-readme-fit-1.svg)
+
+A whole folder, one table:
+
+``` r
+
+results <- rri_batch("data/recordings/", hrv_metrics, workers = 4)
+```
+
+Every plot is a `ggplot`, so `+ theme_classic()`, `+ labs()` and
+`ggsave()` work as usual.
+
+## Models
+
+- **Dual-logistic**: rest, drop and recovery of the RR intervals in
+  seven interpretable parameters, with sandwich and block-bootstrap
+  uncertainty.
+- **BAND**: the mean and variability of the RR intervals during
+  exercise, and how the LF and HF shares follow them (exact two-stage
+  fit, with a Stan model for full Bayesian inference).
+- **SPARK**: an integrate-and-fire pacemaker driven by a fast
+  *vagal-like* and a slow *sympathetic-like* state, reconstructed with
+  an exact Kalman filter.
+- **STATE**: how far a recording leaves rest during a challenge, whether
+  it comes back and how long that takes, with censoring.
+
+## Learn more
+
+- [Visual
+  tour](https://matcasti.github.io/CardioCurveR/articles/visual-tour.html)
+- [Data
+  preparation](https://matcasti.github.io/CardioCurveR/articles/data-preparation.html)
+  and [HRV
+  analysis](https://matcasti.github.io/CardioCurveR/articles/hrv-analysis.html)
+- [Dual-logistic](https://matcasti.github.io/CardioCurveR/articles/dual-logistic.html),
+  [BAND](https://matcasti.github.io/CardioCurveR/articles/band.html),
+  [SPARK](https://matcasti.github.io/CardioCurveR/articles/spark.html)
+  and
+  [STATE](https://matcasti.github.io/CardioCurveR/articles/state.html)
+- [Batch
+  processing](https://matcasti.github.io/CardioCurveR/articles/batch-processing.html)
+  and [figures for
+  publication](https://matcasti.github.io/CardioCurveR/articles/publication-plots.html)
+
+## Citation
+
+``` r
+
+citation("CardioCurveR")
+```
+
+Castillo-Aguilar, M., Mabe-Castro, D., Medina, D., & Núñez-Espinosa, C.
+(2025). Enhancing cardiovascular monitoring: a non-linear model for
+characterizing RR interval fluctuations in exercise and recovery.
+*Scientific Reports*, 15, 8628.
+<https://doi.org/10.1038/s41598-025-93654-6>

@@ -1,0 +1,59 @@
+# Articles
+
+### All vignettes
+
+- [BAND: mean, variability and spectrum on one
+  clock](https://matcasti.github.io/CardioCurveR/articles/band.md):
+
+  Model how the mean RR, the SDNN and the spectral composition change
+  around exercise.
+
+- [Batch processing: many recordings, one
+  table](https://matcasti.github.io/CardioCurveR/articles/batch-processing.md):
+
+  Read, clean and analyse a whole study folder with mixed formats and
+  units, and keep going when a file is broken.
+
+- [Get
+  Started](https://matcasti.github.io/CardioCurveR/articles/CardioCurveR.md):
+
+- [Reading and preparing
+  data](https://matcasti.github.io/CardioCurveR/articles/data-preparation.md):
+
+  Read any RR export, fix units, clean artifacts, remove trends and cut
+  segments.
+
+- [The dual-logistic
+  model](https://matcasti.github.io/CardioCurveR/articles/dual-logistic.md):
+
+  What each parameter does, how to fit it robustly, and how to report
+  its uncertainty.
+
+- [HRV
+  analysis](https://matcasti.github.io/CardioCurveR/articles/hrv-analysis.md):
+
+  Time-domain, frequency-domain and nonlinear indices, spectra, wavelets
+  and sliding windows.
+
+- [Figures for
+  publication](https://matcasti.github.io/CardioCurveR/articles/publication-plots.md):
+
+  Adjust any CardioCurveR plot, set a house style once, combine panels
+  and export at journal sizes.
+
+- [SPARK: fast and slow drives from RR
+  intervals](https://matcasti.github.io/CardioCurveR/articles/spark.md):
+
+  Reconstruct vagal-like and sympathetic-like drives of the pacemaker
+  from beat-to-beat data.
+
+- [STATE: leaving and returning to
+  rest](https://matcasti.github.io/CardioCurveR/articles/state.md):
+
+  Recovery descriptors, the stability landscape and simulations of
+  monostable and bistable systems.
+
+- [A visual
+  tour](https://matcasti.github.io/CardioCurveR/articles/visual-tour.md):
+
+  One recording from raw file to models, one picture per step.

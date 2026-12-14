@@ -1,0 +1,89 @@
+# Changelog
+
+## CardioCurveR 2.0.0
+
+### New features
+
+- Import:
+  [`read_rri()`](https://matcasti.github.io/CardioCurveR/reference/read_rri.md)
+  reads plain RR exports, delimited tables, Polar `.hrm`, gzip and Excel
+  files, R-peak times and beat-to-beat heart rate, detects the unit and
+  the decimal mark, and returns an `rri` object.
+  [`as_rri()`](https://matcasti.github.io/CardioCurveR/reference/as_rri.md)
+  converts vectors and data frames.
+- Preparation:
+  [`clean_rri()`](https://matcasti.github.io/CardioCurveR/reference/clean_rri.md),
+  [`detect_artifacts()`](https://matcasti.github.io/CardioCurveR/reference/detect_artifacts.md)
+  and
+  [`correct_artifacts()`](https://matcasti.github.io/CardioCurveR/reference/correct_artifacts.md)
+  (range, percent, quotient, MAD and LOESS rules; spline, linear, median
+  or removal),
+  [`detrend_rri()`](https://matcasti.github.io/CardioCurveR/reference/detrend_rri.md),
+  [`resample_rri()`](https://matcasti.github.io/CardioCurveR/reference/resample_rri.md),
+  [`window_rri()`](https://matcasti.github.io/CardioCurveR/reference/window_rri.md)
+  and
+  [`segment_rri()`](https://matcasti.github.io/CardioCurveR/reference/window_rri.md).
+- HRV:
+  [`hrv_metrics()`](https://matcasti.github.io/CardioCurveR/reference/hrv_metrics.md)
+  with
+  [`hrv_time()`](https://matcasti.github.io/CardioCurveR/reference/hrv_time.md),
+  [`hrv_frequency()`](https://matcasti.github.io/CardioCurveR/reference/hrv_frequency.md)
+  and
+  [`hrv_nonlinear()`](https://matcasti.github.io/CardioCurveR/reference/hrv_nonlinear.md),
+  [`hrv_windowed()`](https://matcasti.github.io/CardioCurveR/reference/hrv_windowed.md),
+  [`hrv_bands()`](https://matcasti.github.io/CardioCurveR/reference/hrv_bands.md),
+  Welch and Lomb-Scargle spectra
+  ([`psd_rri()`](https://matcasti.github.io/CardioCurveR/reference/psd_rri.md))
+  and the Morlet wavelet transform
+  ([`cwt_rri()`](https://matcasti.github.io/CardioCurveR/reference/cwt_rri.md)).
+- Dual-logistic model: Huber or L2 loss with analytic Jacobian,
+  multistart, sandwich standard errors,
+  [`predict()`](https://rdrr.io/r/stats/predict.html) with standard
+  errors,
+  [`dual_logistic_features()`](https://matcasti.github.io/CardioCurveR/reference/dual_logistic_features.md)
+  and a moving-block bootstrap in
+  [`boot_RRi_parameters()`](https://matcasti.github.io/CardioCurveR/reference/boot_RRi_parameters.md).
+  [`estimate_RRi_curve()`](https://matcasti.github.io/CardioCurveR/reference/estimate_RRi_curve.md)
+  also accepts `rri` objects.
+- BAND
+  ([`fit_band()`](https://matcasti.github.io/CardioCurveR/reference/fit_band.md),
+  [`band_stan_data()`](https://matcasti.github.io/CardioCurveR/reference/band_stan_data.md)
+  and a Stan model in `inst/stan`), SPARK
+  ([`fit_spark()`](https://matcasti.github.io/CardioCurveR/reference/fit_spark.md),
+  [`spark_states()`](https://matcasti.github.io/CardioCurveR/reference/spark_states.md),
+  [`spark_diagnostics()`](https://matcasti.github.io/CardioCurveR/reference/spark_diagnostics.md),
+  [`simulate_spark()`](https://matcasti.github.io/CardioCurveR/reference/simulate_spark.md))
+  and STATE
+  ([`state_recovery()`](https://matcasti.github.io/CardioCurveR/reference/state_recovery.md),
+  [`state_params()`](https://matcasti.github.io/CardioCurveR/reference/state_params.md),
+  [`state_landscape()`](https://matcasti.github.io/CardioCurveR/reference/state_landscape.md),
+  [`state_exact()`](https://matcasti.github.io/CardioCurveR/reference/state_landscape.md),
+  [`simulate_state()`](https://matcasti.github.io/CardioCurveR/reference/simulate_state.md)).
+- [`rri_batch()`](https://matcasti.github.io/CardioCurveR/reference/rri_batch.md)
+  processes folders, file lists or lists of recordings in mixed formats,
+  optionally in parallel, and keeps going when a file fails.
+- [`simulate_rri()`](https://matcasti.github.io/CardioCurveR/reference/simulate_rri.md)
+  generates recordings of rest, exercise and recovery with known
+  parameters, LF and HF oscillations and artifacts.
+- [`theme_cardio()`](https://matcasti.github.io/CardioCurveR/reference/theme_cardio.md),
+  [`cardio_colors()`](https://matcasti.github.io/CardioCurveR/reference/theme_cardio.md)
+  and the options `CardioCurveR.theme` and `CardioCurveR.colors` set the
+  look of every plot.
+- Nine new articles on the package website, from a visual tour to
+  figures for publication.
+
+### Changes
+
+- Every [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method
+  returns a `ggplot` or `patchwork` object that is drawn when printed,
+  so figures can be modified with `+` and `&` before drawing. Inside
+  loops, use `print(plot(x))`. gridExtra is no longer needed.
+- [`estimate_RRi_curve()`](https://matcasti.github.io/CardioCurveR/reference/estimate_RRi_curve.md)
+  stops with a clear message when there are fewer than seven
+  observations.
+
+## CardioCurveR 1.0.0
+
+CRAN release: 2025-04-07
+
+- Initial CRAN submission.

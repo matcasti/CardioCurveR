@@ -1,0 +1,153 @@
+# BAND: mean, variability and spectrum on one clock
+
+The dual-logistic model describes the mean RR. But exercise also changes
+how much RR varies and which rhythms carry that variability. BAND models
+the three together, driven by the same logistic timing (onset `tau`,
+rates `lambda` and `phi`, delay `delta`):
+
+- **Mean**: $`\mu(t) = \alpha_r + \beta_r\{D_1(t) - c_r D_2(t)\}`$
+- **SDNN**: $`s(t) = \alpha_s\,[1 + f_s\{D_1(t) - c_s D_2(t)\}]`$
+- **Spectral shares**:
+  $`q_j(t) = q_j^{base} + (q_j^{pert} - q_j^{base})\,C(t)`$, with
+  $`C(t) = D_1(t)\{1 - c_c D_2(t)\}`$
+
+$`D_1`$ and $`D_2`$ are the two logistic components of the dual-logistic
+model. $`f_s`$ is the relative change of SDNN during exercise (−0.6
+means it falls to 40% of rest) and $`c_s`$ how much of that change is
+recovered.
+
+## Fitting
+
+[`fit_band()`](https://matcasti.github.io/CardioCurveR/reference/fit_band.md)
+estimates the mean and SDNN by maximum likelihood with an analytic
+gradient, then the spectral shares from a Morlet wavelet transform of
+the residuals. It takes a second or two.
+
+``` r
+
+# Simulated session: SDNN falls by 70% during exercise and the breathing (HF)
+# share of the variability drops from 70% to 20%.
+rr <- clean_rri(simulate_rri(seed = 21, sd_params = c(alpha_s = 45, f_s = -0.7, c_s = 0.9),
+                             hf_share = c(0.7, 0.2)))
+band <- fit_band(rr)
+band
+#> <band_fit> BAND model, two-stage maximum likelihood
+#> 
+#> Timing   : tau = 6.008 min, delta = 2.988 min, lambda = -2.937 , phi = -1.957 
+#> Mean RR  : alpha = 803.66 , beta = -385.5 , c = 0.8377 
+#> SDNN     : alpha_s = 45.1 ms, f_s = -0.719 , c_s = 0.895 
+#> Coupling : c_c = 1 , R2 of shares = 0.488 
+#> 
+#>  band baseline perturbation
+#>    lf      0.3        0.722
+#>    hf      0.7        0.278
+```
+
+``` r
+
+plot(band)
+```
+
+![](band_files/figure-html/unnamed-chunk-3-1.svg)
+
+- **Top**: RR with the fitted mean and a band of ±1 SDNN.
+- **Middle**: the SDNN trajectory. It shrinks during exercise and comes
+  back in recovery.
+- **Bottom**: the share of wavelet power in each band, observed (thin)
+  and fitted (thick). HF loses share during exercise and LF gains it;
+  both come back in recovery.
+
+By default the shares are LF and HF relative to their sum (normalized
+units). Add VLF with `bands = hrv_bands()` only for long recordings: its
+cone of influence removes about five minutes at each end.
+
+## Estimates and uncertainty
+
+``` r
+
+summary(band)
+#> BAND model: stage 1 (mean and SDNN)
+#> 
+#>            Estimate  Std. Error z value
+#> alpha    8.0366e+02  2.3579e+00 340.842
+#> beta    -3.8550e+02  4.6304e+00 -83.254
+#> c        8.3774e-01  6.5813e-03 127.290
+#> lambda  -2.9366e+00  1.1062e-01 -26.547
+#> phi     -1.9574e+00  7.5998e-02 -25.756
+#> tau      6.0081e+00  1.3712e-02 438.162
+#> delta    2.9880e+00  2.7765e-02 107.618
+#> alpha_s  4.5104e+01  1.4629e+00  30.832
+#> f_s     -7.1947e-01  2.1158e-02 -34.004
+#> c_s      8.9504e-01  5.0674e-02  17.663
+#> 
+#> log-likelihood: -8573.34 on 1727 beats
+#> 
+#> Stage 2 (spectral coupling): c_c = 1.000, R2 = 0.488, 4524 time points
+```
+
+The estimates are close to the values used in the simulation (`alpha_s`
+45, `f_s` −0.7, `c_s` 0.9, HF share 0.7 at rest and 0.2 in exercise).
+Standard errors come from the observed information of the likelihood.
+Like any beat-to-beat model that ignores autocorrelation, they are a
+lower bound; the full Bayesian model below accounts for it.
+
+## Predictions
+
+[`predict()`](https://rdrr.io/r/stats/predict.html) gives the mean, SDNN
+and band shares at any time, for example to compare subjects at fixed
+moments of the protocol:
+
+``` r
+
+predict(band, newdata = c(2, 7.5, 12, 18))
+#>   time     mean       sd        lf        hf
+#> 1  2.0 803.6623 45.10336 0.2996958 0.7003042
+#> 2  7.5 439.3205 14.52853 0.6960696 0.3039304
+#> 3 12.0 740.2122 41.61668 0.3008988 0.6991012
+#> 4 18.0 741.1123 41.69763 0.2997205 0.7002795
+```
+
+``` r
+
+grid <- predict(band, newdata = seq(0, 20, by = 0.1))
+ggplot(grid, aes(time, sd)) +
+  geom_line(colour = cardio_colors()[["fit"]], linewidth = 1) +
+  geom_hline(yintercept = coef(band)[["alpha_s"]], linetype = 2, colour = "grey50") +
+  labs(x = "Time (min)", y = "SDNN (ms)", title = "Predicted SDNN",
+       subtitle = "Dashed: resting SDNN (alpha_s)") +
+  theme_cardio()
+```
+
+![](band_files/figure-html/unnamed-chunk-6-1.svg)
+
+## Starting from a dual-logistic fit
+
+If you already fitted the mean, pass the fit: BAND reuses its data and
+estimates as starting values.
+
+``` r
+
+fit <- estimate_RRi_curve(rr)
+band2 <- fit_band(fit)
+all.equal(coef(band), coef(band2), tolerance = 1e-3)
+#> [1] TRUE
+```
+
+## The full Bayesian model
+
+The fast estimator above shares the structure of the full BAND model,
+whose spectral part is an oscillator basis with Gaussian-process
+amplitudes. That Stan program ships with the package, and
+[`band_stan_data()`](https://matcasti.github.io/CardioCurveR/reference/band_stan_data.md)
+prepares its data from a dual-logistic fit (its priors are centred on
+that fit):
+
+``` r
+
+library(cmdstanr)
+model <- cmdstan_model(system.file("stan", "band.stan", package = "CardioCurveR"))
+posterior <- model$sample(data = band_stan_data(fit), chains = 4, parallel_chains = 4)
+```
+
+Use the fast fit for exploration, large samples and as a starting point,
+and the posterior when you need full uncertainty for a final analysis.
