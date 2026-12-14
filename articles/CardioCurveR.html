@@ -264,17 +264,17 @@ to minutes.</p>
 <span><span class="co">#&gt; Optimization Method: L-BFGS-B </span></span>
 <span><span class="co">#&gt; Estimated Parameters:</span></span>
 <span><span class="co">#&gt;          Estimate Std. Error z value Pr(&gt;|z|)    </span></span>
-<span><span class="co">#&gt; alpha   798.38025    2.20121  362.70   &lt;2e-16 ***</span></span>
-<span><span class="co">#&gt; beta   -437.93906   23.55704  -18.59   &lt;2e-16 ***</span></span>
-<span><span class="co">#&gt; c         0.77010    0.01386   55.57   &lt;2e-16 ***</span></span>
-<span><span class="co">#&gt; lambda   -3.10460    0.23772  -13.06   &lt;2e-16 ***</span></span>
-<span><span class="co">#&gt; phi      -1.69047    0.16501  -10.24   &lt;2e-16 ***</span></span>
-<span><span class="co">#&gt; tau       7.82487    0.03281  238.51   &lt;2e-16 ***</span></span>
-<span><span class="co">#&gt; delta     2.25898    0.13272   17.02   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; alpha   798.35394    2.20126  362.68   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; beta   -437.84120   23.53061  -18.61   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; c         0.77010    0.01385   55.61   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; lambda   -3.10434    0.23766  -13.06   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; phi      -1.69123    0.16507  -10.25   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; tau       7.82484    0.03281  238.50   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; delta     2.25939    0.13261   17.04   &lt;2e-16 ***</span></span>
 <span><span class="co">#&gt; (Sandwich standard errors; they ignore autocorrelation, see boot_RRi_parameters())</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Objective Value (Huber loss): 2023122</span></span>
-<span><span class="co">#&gt; Residual Sum of Squares (RSS): 4653301 </span></span>
+<span><span class="co">#&gt; Residual Sum of Squares (RSS): 4653289 </span></span>
 <span><span class="co">#&gt; Total Sum of Squares (TSS): 27984687 </span></span>
 <span><span class="co">#&gt; R-squared: 0.8337 </span></span>
 <span><span class="co">#&gt; Root Mean Squared Error (RMSE): 48.2  ms </span></span>
@@ -294,7 +294,7 @@ fraction and the durations of the drop and the recovery:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">feat</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"baseline_rr"</span>, <span class="st">"nadir_rr"</span>, <span class="st">"nadir_time"</span>, <span class="st">"recovery_fraction"</span>,</span>
 <span>               <span class="st">"drop_duration"</span>, <span class="st">"recovery_duration"</span><span class="op">)</span><span class="op">]</span>, <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   baseline_rr nadir_rr nadir_time recovery_fraction drop_duration</span></span>
-<span><span class="co">#&gt; 1      798.38   415.11       8.83              0.77          1.42</span></span>
+<span><span class="co">#&gt; 1      798.35   415.12       8.83              0.77          1.42</span></span>
 <span><span class="co">#&gt;   recovery_duration</span></span>
 <span><span class="co">#&gt; 1               2.6</span></span></code></pre></div>
 <p>The standard errors in <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> ignore the

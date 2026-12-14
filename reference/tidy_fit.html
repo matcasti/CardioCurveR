@@ -122,14 +122,14 @@ percentile intervals; the others use Wald intervals
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="estimate_RRi_curve.html">estimate_RRi_curve</a></span><span class="op">(</span><span class="fu"><a href="clean_rri.html">clean_rri</a></span><span class="op">(</span><span class="fu"><a href="simulate_rri.html">simulate_rri</a></span><span class="op">(</span>seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">tidy_fit</span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     term     estimate   std_error     conf_low    conf_high</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  alpha  799.0597421 2.244649890  794.6603091  803.4591750</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2   beta -379.7817318 4.763216265 -389.1174641 -370.4459994</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3      c    0.8524229 0.006794671    0.8391056    0.8657402</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 lambda   -2.9956729 0.118825729   -3.2285670   -2.7627788</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5    phi   -2.0153414 0.086902890   -2.1856679   -1.8450149</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6    tau    5.9982736 0.014497033    5.9698600    6.0266873</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  delta    2.9853630 0.031531470    2.9235624    3.0471635</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     term     estimate   std_error     conf_low   conf_high</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  alpha  799.0597388 2.244568960  794.6604645  803.459013</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   beta -379.7398183 4.759606216 -389.0684751 -370.411162</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3      c    0.8524063 0.006794865    0.8390886    0.865724</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 lambda   -2.9967660 0.118867403   -3.2297419   -2.763790</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5    phi   -2.0158504 0.086914973   -2.1862006   -1.845500</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6    tau    5.9981892 0.014492076    5.9697853    6.026593</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  delta    2.9856359 0.031517029    2.9238637    3.047408</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

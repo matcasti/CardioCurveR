@@ -102,9 +102,9 @@ fit <- fit_band(clean_rri(as_rri(sim_RRi, time_unit = "min")))
 fit
 #> <band_fit> BAND model, two-stage maximum likelihood
 #> 
-#> Timing   : tau = 5.943 min, delta = 3.112 min, lambda = -3.421 , phi = -1.911 
-#> Mean RR  : alpha = 798.99 , beta = -394.06 , c = 0.7404 
-#> SDNN     : alpha_s = 47.6 ms, f_s = -0.0339 , c_s = 2 
+#> Timing   : tau = 5.943 min, delta = 3.111 min, lambda = -3.42 , phi = -1.907 
+#> Mean RR  : alpha = 799.01 , beta = -394.24 , c = 0.7405 
+#> SDNN     : alpha_s = 47.6 ms, f_s = -0.0336 , c_s = 2 
 #> Coupling : c_c = 0.836 , R2 of shares = 0.305 
 #> 
 #>  band baseline perturbation

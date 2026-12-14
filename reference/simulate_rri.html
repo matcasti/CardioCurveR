@@ -188,9 +188,9 @@ parameters in <code>attr(x, "truth")</code>.</p>
 <span class="r-in"><span><span class="co"># Clean it and recover the curve</span></span></span>
 <span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="estimate_RRi_curve.html">estimate_RRi_curve</a></span><span class="op">(</span><span class="fu"><a href="clean_rri.html">clean_rri</a></span><span class="op">(</span><span class="va">rr</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span>truth <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">rr</span>, <span class="st">"truth"</span><span class="op">)</span><span class="op">$</span><span class="va">params</span>, estimate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>             alpha      beta         c    lambda       phi      tau    delta</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> truth    800.0000 -380.0000 0.8500000 -3.000000 -2.000000 6.000000 3.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> estimate 799.0597 -379.7817 0.8524229 -2.995673 -2.015341 5.998274 2.985363</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>             alpha      beta         c    lambda      phi      tau    delta</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> truth    800.0000 -380.0000 0.8500000 -3.000000 -2.00000 6.000000 3.000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> estimate 799.0597 -379.7398 0.8524063 -2.996766 -2.01585 5.998189 2.985636</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

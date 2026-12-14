@@ -80,11 +80,11 @@ cat(fit_table(fits, format = "markdown"), sep = "\n")
 
 # long format, for a group analysis
 head(fit_table(fits, format = "long"))
-#>           model   term     estimate   std_error     conf_low    conf_high
-#> 1 Participant 1  alpha  799.0597421 2.244649890  794.6603091  803.4591750
-#> 2 Participant 1   beta -379.7817318 4.763216265 -389.1174641 -370.4459994
-#> 3 Participant 1      c    0.8524229 0.006794671    0.8391056    0.8657402
-#> 4 Participant 1 lambda   -2.9956729 0.118825729   -3.2285670   -2.7627788
-#> 5 Participant 1    phi   -2.0153414 0.086902890   -2.1856679   -1.8450149
-#> 6 Participant 1    tau    5.9982736 0.014497033    5.9698600    6.0266873
+#>           model   term     estimate   std_error     conf_low   conf_high
+#> 1 Participant 1  alpha  799.0597388 2.244568960  794.6604645  803.459013
+#> 2 Participant 1   beta -379.7398183 4.759606216 -389.0684751 -370.411162
+#> 3 Participant 1      c    0.8524063 0.006794865    0.8390886    0.865724
+#> 4 Participant 1 lambda   -2.9967660 0.118867403   -3.2297419   -2.763790
+#> 5 Participant 1    phi   -2.0158504 0.086914973   -2.1862006   -1.845500
+#> 6 Participant 1    tau    5.9981892 0.014492076    5.9697853    6.026593
 ```

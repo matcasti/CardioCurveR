@@ -184,22 +184,22 @@ see them, <code><a href="fit_mixed_curve.html">fit_mixed_curve()</a></code> for 
 <span class="r-in"><span><span class="va">cf</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;cohort_fit&gt; dual-logistic model on 8 recordings (8 fitted)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   design:    group</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   mean (SD): alpha 825 (30.0), beta -321 (21.7), c 0.848 (0.00696), lambda -2.98 (0.0672), phi -2.24 (0.820), tau 6.00 (0.00857), delta 3.01 (0.0201)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   mean (SD): alpha 825 (30.0), beta -321 (21.7), c 0.848 (0.00696), lambda -2.98 (0.0673), phi -2.24 (0.820), tau 6.00 (0.00859), delta 3.01 (0.0201)</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">cf</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   id    group    alpha      beta         c    lambda       phi      tau</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 P1  Control 800.5131 -325.3306 0.8541924 -2.985995 -1.521331 5.993425</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 P2  Control 842.8891 -343.3509 0.8512674 -2.863338 -1.451116 5.988324</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 P3  Control 810.0378 -308.0934 0.8511061 -2.993473 -1.479106 6.006310</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 P4  Control 823.0405 -282.6602 0.8577431 -2.941289 -1.467354 6.001746</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 P5 Training 832.7590 -314.3318 0.8380683 -3.050004 -3.160950 5.999837</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6 P6 Training 824.7194 -340.9393 0.8420714 -3.020353 -2.909850 5.990241</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 P1  Control 800.5121 -325.2919 0.8541533 -2.986237 -1.521839 5.993336</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 P2  Control 842.8903 -343.3737 0.8512724 -2.862804 -1.450981 5.988360</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 P3  Control 810.0310 -308.0791 0.8511175 -2.994060 -1.479078 6.006337</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 P4  Control 823.0354 -282.6384 0.8577470 -2.941741 -1.467492 6.001741</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 P5 Training 832.7554 -314.3160 0.8380616 -3.050508 -3.162070 5.999804</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 P6 Training 824.7109 -340.8983 0.8420709 -3.020794 -2.910693 5.990169</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      delta</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 2.986985</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2.994794</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 2.987357</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 3.018275</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 3.021731</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6 3.001090</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 2.987252</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2.994636</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 2.987377</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 3.018397</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 3.021793</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 3.001261</span>
 <span class="r-in"><span><span class="fu"><a href="plot_parameters.html">plot_parameters</a></span><span class="op">(</span><span class="va">cf</span>, group <span class="op">=</span> <span class="st">"group"</span>, parameters <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"lambda"</span>, <span class="st">"phi"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="fit_cohort-1.png" alt="" width="768" height="528"></span>
 </code></pre></div>
