@@ -352,7 +352,8 @@ plot.group_comparison <- function(x, y, ..., intercept = FALSE) {
                            linewidth = 0.5) +
     ggplot2::geom_point(ggplot2::aes(fill = .data$sig), shape = 21, size = 2.6,
                         colour = col[["fit"]], stroke = 0.7) +
-    ggplot2::scale_fill_manual(values = c("p < 0.05" = col[["fit"]], "p \u2265 0.05" = "white"),
+    ggplot2::scale_fill_manual(values = stats::setNames(c(col[["fit"]], "white"),
+                                                         c("p < 0.05", "p \u2265 0.05")),
                                name = sprintf("Adjusted (%s)", attr(x, "p_adjust")),
                                drop = FALSE) +
     ggplot2::facet_wrap(~ parameter, scales = "free_x") +
