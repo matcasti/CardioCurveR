@@ -373,9 +373,11 @@ install_cli <- function(dir, overwrite = FALSE) {
     "point-process" = plot(fit_pointprocess(r, order = order %||% 8, window = .cli_num(o, "window"))))
   w <- .cli_num(o, "width", 8); h <- .cli_num(o, "height", 5.5); dpi <- .cli_num(o, "dpi", 150)
   if (w <= 0 || h <= 0 || dpi <= 0) .cli_abort("`--width`, `--height` and `--dpi` must be positive.")
-  # base svg device: no extra dependency (ggsave would otherwise need svglite)
-  device <- if (ext == "svg") grDevices::svg else NULL
+  # svglite when installed, otherwise the base (cairo) svg device
+  device <- if (ext == "svg" && !requireNamespace("svglite", quietly = TRUE)) grDevices::svg
   ggplot2::ggsave(o$out, g, width = w, height = h, dpi = dpi, device = device)
+  if (!file.exists(o$out) || file.size(o$out) == 0)
+    .cli_abort(sprintf("Could not write `%s`; this R has no working %s device.", o$out, ext))
   .cli_say(o, "cardiocurver: saved ", o$out)
   0L
 }

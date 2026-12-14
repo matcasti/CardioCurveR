@@ -218,7 +218,7 @@ test_that("clean writes the cleaned series", {
 
 test_that("plot saves figures in several formats", {
   d <- tmp_dir(); a <- file.path(d, "a.csv"); b <- file.path(d, "sub", "b.csv")
-  svg_ok <- isTRUE(capabilities("cairo"))
+  svg_ok <- requireNamespace("svglite", quietly = TRUE)
   jobs <- list(c(a, "rri", "png"), c(a, "psd", "pdf"), c(a, "ar", if (svg_ok) "svg" else "pdf"),
                c(b, "fit", "png"), c(b, "hrr", "pdf"), c(a, "point-process", "pdf"))
   for (j in jobs) {
@@ -226,7 +226,7 @@ test_that("plot saves figures in several formats", {
     x <- cli("plot", j[1], "--what", j[2], "--out", f, "--order", "4", "--width", "6",
              "--height", "4", "--dpi", "72", "--quiet")
     expect_identical(x$status, 0L, info = j[2])
-    expect_gt(file.size(f), 1000)
+    expect_gt(file.size(f), 1000, label = paste("size of", basename(f)))
   }
   expect_identical(cli("plot", a, "--quiet")$status, 1L)
   expect_identical(cli("plot", a, "--out", file.path(d, "x.gif"))$status, 1L)
