@@ -347,8 +347,9 @@ plot.group_comparison <- function(x, y, ..., intercept = FALSE) {
   d$sig <- ifelse(!is.na(d$p_adjusted) & d$p_adjusted < 0.05, "p < 0.05", "p \u2265 0.05")
   ggplot2::ggplot(d, ggplot2::aes(.data$estimate, .data$term)) +
     ggplot2::geom_vline(xintercept = 0, colour = col[["neutral"]], linetype = 2, linewidth = 0.3) +
-    ggplot2::geom_errorbarh(ggplot2::aes(xmin = .data$conf_low, xmax = .data$conf_high),
-                            height = 0.15, colour = col[["signal"]], linewidth = 0.5) +
+    ggplot2::geom_errorbar(ggplot2::aes(xmin = .data$conf_low, xmax = .data$conf_high),
+                           width = 0.15, orientation = "y", colour = col[["signal"]],
+                           linewidth = 0.5) +
     ggplot2::geom_point(ggplot2::aes(fill = .data$sig), shape = 21, size = 2.6,
                         colour = col[["fit"]], stroke = 0.7) +
     ggplot2::scale_fill_manual(values = c("p < 0.05" = col[["fit"]], "p \u2265 0.05" = "white"),
@@ -493,6 +494,7 @@ fit_mixed_curve <- function(x, design = NULL, fixed = ~ 1,
     if (!is.null(fit) && all(is.finite(nlme::fixef(fit)))) {
       used <- r
       # store values, not local names, so predict() works later
+      fit$call$model <- form
       fit$call$fixed <- fixed_list[[1]]
       fit$call$random <- rf
       fit$call$start <- NULL
