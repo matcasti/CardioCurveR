@@ -2,6 +2,17 @@
 
 ## New features
 
+* Realistic simulated data: `simulate_rri()` now generates the beats with the
+  SPARK model (`engine = "spark"`, the default): an integrate-and-fire
+  pacemaker driven by a vagal-like drive (resting vagal brake, its withdrawal
+  during exercise, respiratory sinus arrhythmia with a drifting breathing
+  rate) and a sympathetic-like drive (the later rise in rate and a slower
+  LF rhythm). The drives at each beat are returned as `x_p` and `x_s`, and
+  `spark = list(...)` sets the vagal tone and time constants.
+  `engine = "gaussian"` keeps the earlier generator. `sim_RRi` was
+  regenerated this way (time still in minutes), and the new dataset
+  `sim_cohort` holds a small SPARK study (10 participants, two groups, before
+  and after training) used by the group examples and articles.
 * Easier to use: `hrv_metrics()` gains `by`, so `segment_rri()` plus
   `hrv_metrics(by = "segment")` gives one row per phase; `segment_rri()`
   says how many beats fall outside `breaks`; `hrv_windowed()` rejects

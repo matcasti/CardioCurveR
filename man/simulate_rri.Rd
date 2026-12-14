@@ -13,7 +13,9 @@ simulate_rri(
   lf_freq = 0.1,
   hf_share = c(0.6, 0.3),
   artifacts = 0.01,
-  seed = NULL
+  seed = NULL,
+  engine = c("spark", "gaussian"),
+  spark = list()
 )
 }
 \arguments{
@@ -31,31 +33,56 @@ in ms), \code{f_s} (relative change during exercise, between -1 and 1) and \code
 \item{lf_freq}{Centre frequency in Hz of the slower rhythm (default 0.1).}
 
 \item{hf_share}{Share of the variance carried by the respiratory oscillation
-(HF); the rest is carried by the slower rhythm (LF). One value keeps it
-constant; two values, \code{c(rest, exercise)} (default \code{c(0.6, 0.3)}), let it
-change with the BAND coupling \eqn{C(t) = D_1(t)\{1 - D_2(t)\}}, which is 0
-at rest and after full recovery and close to 1 during exercise.}
+(HF); the rest is carried by the slower rhythms (LF and below). One value
+keeps it constant; two values, \code{c(rest, exercise)} (default \code{c(0.6, 0.3)}),
+let it change with the BAND coupling \eqn{C(t) = D_1(t)\{1 - D_2(t)\}},
+which is 0 at rest and after full recovery and close to 1 during exercise.}
 
 \item{artifacts}{Share of beats replaced by artifacts (default 0.01): half
 are premature beats followed by a compensatory pause and half are missed
 beats (two intervals merged).}
 
 \item{seed}{Optional random seed.}
+
+\item{engine}{\code{"spark"} (default) to generate the beats with the SPARK
+model, or \code{"gaussian"} for the earlier generator.}
+
+\item{spark}{Settings of the SPARK engine: a list with any of \code{vagal}
+(resting vagal brake on the rate, Hz, default 0.4), \code{kp} and \code{ks}
+(clearance rates of the vagal-like and sympathetic-like noise, 1/s,
+defaults 1/4 and 1/150), \code{lR} (threshold jitter, default 0.02) and \code{h}
+(integration step in seconds, default 0.02).}
 }
 \value{
 An \link[=as_rri]{rri} object with time in minutes, the true mean and
-SDNN (\code{RRi_mean}, \code{RRi_sd}), a logical \code{true_artifact} column marking the planted artifacts, and the true
-parameters in \code{attr(x, "truth")}.
+SDNN (\code{RRi_mean}, \code{RRi_sd}), a logical \code{true_artifact} column marking the
+planted artifacts and, with the SPARK engine, the vagal-like and
+sympathetic-like drives at each beat (\code{x_p}, \code{x_s}, Hz). The true
+parameters are in \code{attr(x, "truth")}.
 }
 \description{
 Generates a realistic RR-interval series for teaching, examples and power
 analyses. The mean follows the dual-logistic model (\code{\link[=dual_logistic]{dual_logistic()}}) and
 the beat-to-beat variability follows the BAND standard-deviation model, so a
 recording can be fitted with \code{\link[=estimate_RRi_curve]{estimate_RRi_curve()}} or \code{\link[=fit_band]{fit_band()}} and the
-estimates compared with the truth. Variability mixes a respiratory
-oscillation (HF) with a slower, irregular rhythm around \code{lf_freq} (an AR(2)
-resonance in time, like Mayer waves in the LF band), and a share of beats
-can be replaced by ectopic or missed beats to practise cleaning.
+estimates compared with the truth. A share of beats can be replaced by
+ectopic or missed beats to practise cleaning.
+}
+\details{
+By default (\code{engine = "spark"}) the beats come from the SPARK generative
+model (\code{\link[=simulate_spark]{simulate_spark()}}): a pacemaker integrates its rate
+\eqn{\nu_0 - x_p(t) + x_s(t)} and fires each time the accumulated phase
+reaches 1 (integral pulse frequency modulation). The vagal-like drive
+\eqn{x_p} carries the resting vagal brake, its withdrawal during exercise
+and the respiratory sinus arrhythmia, with a breathing rate that drifts
+slowly; the sympathetic-like drive \eqn{x_s} carries the rise in rate once
+vagal withdrawal is spent and a slower rhythm around \code{lf_freq} (like Mayer
+waves). Each drive also has its own Ornstein-Uhlenbeck noise. The beat times
+are produced by this mechanism rather than added to a smooth curve, so the
+series behaves like a real recording. The drives at each beat are returned
+(\code{x_p}, \code{x_s}, in Hz). \code{engine = "gaussian"} keeps the earlier generator,
+which adds a respiratory sine and an AR(2) rhythm directly to the RR
+intervals.
 }
 \examples{
 rr <- simulate_rri(seed = 1)
@@ -66,7 +93,22 @@ plot(rr)
 fit <- estimate_RRi_curve(clean_rri(rr))
 rbind(truth = attr(rr, "truth")$params, estimate = coef(fit))
 
+# The two autonomic drives that produced the beats
+library(ggplot2)
+ggplot(rr, aes(time)) +
+  geom_line(aes(y = x_p, colour = "vagal-like")) +
+  geom_line(aes(y = x_s, colour = "sympathetic-like")) +
+  labs(x = "Time (min)", y = "Drive (Hz)", colour = NULL) + theme_cardio()
+
+# A fitter participant: more vagal tone, a larger drop and a faster recovery
+fitter <- simulate_rri(params = c(alpha = 950, beta = -500, c = 0.95, lambda = -3,
+                                  phi = -3, tau = 6, delta = 3),
+                       spark = list(vagal = 0.6), seed = 2)
+plot(fitter)
+
 }
 \seealso{
-\code{\link[=as_rri]{as_rri()}}, \code{\link[=clean_rri]{clean_rri()}}, \code{\link[=estimate_RRi_curve]{estimate_RRi_curve()}}, \code{\link[=fit_band]{fit_band()}}.
+\code{\link[=as_rri]{as_rri()}}, \code{\link[=clean_rri]{clean_rri()}}, \code{\link[=estimate_RRi_curve]{estimate_RRi_curve()}}, \code{\link[=fit_band]{fit_band()}},
+\code{\link[=simulate_spark]{simulate_spark()}} for resting SPARK recordings, and \link{sim_RRi} and
+\link{sim_cohort} for ready-made datasets.
 }

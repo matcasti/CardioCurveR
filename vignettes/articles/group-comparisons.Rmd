@@ -26,21 +26,24 @@ frame, plus a design table with one row per recording.
 
 ## A small study
 
-Here twelve participants did the same exercise test, six in a control group
-and six after a training programme that speeds up recovery (a steeper `phi`).
+The package ships a simulated study, `sim_cohort`: ten participants did the
+same exercise test before and after eight weeks, five as controls and five in
+a training programme. Each recording was generated beat by beat with the
+SPARK model, and training gave a longer resting RR interval and a faster,
+fuller recovery. It is a long data frame, one row per beat, with the design
+next to the beats.
 
 ```{r}
-set.seed(1)
-group <- rep(c("Control", "Training"), each = 6)
-recs <- lapply(seq_along(group), function(i) {
-  simulate_rri(duration = 15, seed = i, artifacts = 0.005,
-               params = c(alpha = rnorm(1, 820, 30), beta = rnorm(1, -330, 25), c = 0.85,
-                          lambda = -3, phi = if (group[i] == "Training") -3 else -1.6,
-                          tau = 6, delta = 3))
-})
-names(recs) <- sprintf("P%02d", seq_along(recs))
-design <- data.frame(id = names(recs), group = group, age = round(runif(12, 55, 75)))
-head(design, 3)
+head(sim_cohort, 3)
+design <- unique(sim_cohort[c("id", "participant", "group", "session", "age")])
+head(design, 4)
+```
+
+We start with the recordings after the programme.
+
+```{r}
+post <- subset(sim_cohort, session == "post")
+post_design <- subset(design, session == "post")
 ```
 
 ## Step 1: fit every recording
@@ -50,7 +53,7 @@ parameters per recording, joined to the design. A recording that cannot be
 fitted is reported, not fatal.
 
 ```{r}
-cf <- fit_cohort(recs, design, progress = FALSE)
+cf <- fit_cohort(post, post_design, progress = FALSE)
 cf
 head(as.data.frame(cf), 3)
 ```
@@ -92,18 +95,14 @@ plot(cmp)
 
 When each participant is recorded more than once (before and after a
 programme, or on several days), give the participant as a random effect. The
-model is then fitted with `nlme::lme()` (Pinheiro and Bates, 2000).
+model is then fitted with `nlme::lme()` (Pinheiro and Bates, 2000). Here the
+training effect is the `group:session` interaction: how much more the
+Training group changed from `pre` to `post` than the controls did.
 
 ```{r}
-pre_post <- c(recs[1:6], lapply(1:6, function(i) simulate_rri(
-  duration = 15, seed = 100 + i, artifacts = 0.005,
-  params = c(alpha = 820, beta = -330, c = 0.85, lambda = -3, phi = -2.8, tau = 6, delta = 3))))
-names(pre_post) <- sprintf("R%02d", 1:12)
-pp_design <- data.frame(id = names(pre_post), participant = rep(sprintf("S%d", 1:6), 2),
-                        session = rep(c("pre", "post"), each = 6))
-pp_design$session <- factor(pp_design$session, levels = c("pre", "post"))
-pp <- fit_cohort(pre_post, pp_design, progress = FALSE)
-compare_groups(pp, ~ session, random = ~ 1 | participant, parameters = c("phi", "tau", "delta"))
+study <- fit_cohort(sim_cohort, design, progress = FALSE)
+compare_groups(study, ~ group * session, random = ~ 1 | participant,
+               parameters = c("alpha", "c", "phi"))
 ```
 
 ## One mixed model for the whole study
@@ -112,11 +111,11 @@ compare_groups(pp, ~ session, random = ~ 1 | participant, parameters = c("phi", 
 as a nonlinear mixed model (Lindstrom and Bates, 1990): each parameter has a
 fixed effect for the design and a random effect per participant. Weak
 recordings borrow strength from the rest, and the group difference is
-estimated on the curve itself rather than on twelve separate fits. Beats are
+estimated on the curve itself rather than on ten separate fits. Beats are
 averaged into 5-second bins first to keep it fast.
 
 ```{r}
-mm <- fit_mixed_curve(recs, design, fixed = ~ group, progress = FALSE)
+mm <- fit_mixed_curve(post, post_design, fixed = ~ group, progress = FALSE)
 mm
 ```
 

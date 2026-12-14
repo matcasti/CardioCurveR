@@ -47,7 +47,7 @@ test_that("hrv_windowed() rejects misspelled arguments instead of failing every 
   rr <- as_rri(sim_RRi, time_unit = "min")
   expect_error(hrv_windowed(rr, width = 60), "Unknown argument\\(s\\): width")
   expect_error(hrv_windowed(rr, 60, 30, "time", 5), "unnamed")
-  expect_error(hrv_windowed(rr, window = 1, step = 1), "Try a longer `window`")
+  expect_error(hrv_windowed(rr, window = 0.5, step = 0.5), "Try a longer `window`")
   w <- hrv_windowed(rr, window = 120, step = 120, domains = "time",
                     nonlinear_args = list(m = 1))
   expect_true(nrow(w) > 5)

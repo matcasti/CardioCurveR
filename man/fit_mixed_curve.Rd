@@ -108,13 +108,9 @@ vary between participants.
 }
 \examples{
 \donttest{
-set.seed(1)
-grp <- rep(c("Control", "Training"), each = 5)
-recs <- lapply(grp, function(g) simulate_rri(duration = 15, artifacts = 0,
-  params = c(alpha = rnorm(1, 820, 30), beta = rnorm(1, -330, 25), c = 0.85,
-             lambda = -3, phi = if (g == "Training") -3 else -1.5, tau = 6, delta = 3)))
-names(recs) <- paste0("P", 1:10)
-mm <- fit_mixed_curve(recs, data.frame(id = names(recs), group = grp), ~ group,
+# Post-training recordings of the example study
+post <- subset(sim_cohort, session == "post")
+mm <- fit_mixed_curve(post, unique(post[c("id", "group")]), ~ group,
                       progress = FALSE)
 mm
 plot(mm)

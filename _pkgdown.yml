@@ -232,6 +232,7 @@ reference:
     contents:
       - simulate_rri
       - sim_RRi
+      - sim_cohort
 
 figures:
   fig.width: 8

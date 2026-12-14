@@ -53,18 +53,13 @@ screen[, c("id", "duration_s", "artifact_pct", "longest_gap_s", "ok")]
 
 `plot_cohort()` puts every recording on a common time grid, averages them
 per group and draws each participant as a thin line under the group mean and
-its 95% confidence interval. Here, eight simulated participants: the trained
-group recovers faster after exercise.
+its 95% confidence interval. Here, the ten participants of the example study
+`sim_cohort` after their programme: the trained group recovers faster.
 
 ```{r, fig.height = 4.6}
-set.seed(1)
-grp <- rep(c("Control", "Training"), each = 4)
-cohort <- lapply(grp, function(g) {
-  p <- c(alpha = rnorm(1, 820, 30), beta = rnorm(1, -330, 25), c = 0.85, lambda = -3,
-         phi = if (g == "Training") -3 else -1.2, tau = 6, delta = 3)
-  simulate_rri(duration = 15, params = p, artifacts = 0)
-})
-names(cohort) <- paste0("P", 1:8)
+post <- subset(sim_cohort, session == "post")
+cohort <- lapply(split(post[c("time", "RRi")], post$id), as_rri, column = "RRi")
+grp <- as.character(post$group[match(names(cohort), post$id)])
 
 plot_cohort(cohort, group = grp)
 ```
@@ -82,7 +77,7 @@ participant and time (`curves`) and one per group and time (`summary`), for
 your own figures or statistics:
 
 ```{r}
-s <- cohort_summary(cohort, group = grp, step = 1)
+s <- cohort_summary(cohort, group = grp, step = 30)   # every 30 s
 head(s$summary)
 ```
 

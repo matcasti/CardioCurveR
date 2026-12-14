@@ -35,18 +35,28 @@
 #'   see them, [fit_mixed_curve()] for a one-stage mixed model.
 #'
 #' @examples
-#' set.seed(1)
-#' grp <- rep(c("Control", "Training"), each = 3)
-#' recs <- lapply(grp, function(g) simulate_rri(duration = 15, artifacts = 0,
-#'   params = c(alpha = rnorm(1, 820, 30), beta = rnorm(1, -330, 25), c = 0.85,
-#'              lambda = -3, phi = if (g == "Training") -3 else -1.5, tau = 6, delta = 3)))
-#' names(recs) <- paste0("P", 1:6)
-#' design <- data.frame(id = names(recs), group = grp)
+#' # Four post-training recordings of the example study (one row per beat)
+#' post <- subset(sim_cohort, session == "post" &
+#'                  participant %in% c("P01", "P02", "P06", "P07"))
+#' design <- unique(post[c("id", "participant", "group", "age")])
 #'
-#' cf <- fit_cohort(recs, design, progress = FALSE)
+#' cf <- fit_cohort(post, design, progress = FALSE)
 #' cf
 #' head(as.data.frame(cf))
-#' plot_parameters(cf, group = "group", parameters = c("lambda", "phi"))
+#' plot_parameters(cf, group = "group", parameters = c("c", "phi"))
+#'
+#' \donttest{
+#' # A named list of recordings works too
+#' recs <- list(a = simulate_rri(duration = 15, seed = 1),
+#'              b = simulate_rri(duration = 15, seed = 2))
+#' as.data.frame(fit_cohort(recs, progress = FALSE))
+#'
+#' # The whole study: 10 participants before and after training
+#' design <- unique(sim_cohort[c("id", "participant", "group", "session", "age")])
+#' study <- fit_cohort(sim_cohort, design, progress = FALSE)
+#' compare_groups(study, ~ group * session, random = ~ 1 | participant,
+#'                parameters = c("alpha", "c", "phi"))
+#' }
 #' @aliases cohort_fit
 #' @export
 fit_cohort <- function(x, design = NULL, model = "dual-logistic", ..., id = "id",
@@ -174,9 +184,9 @@ plot.cohort_fit <- function(x, y, group = NULL, ...) {
 #'
 #' # Straight from a cohort fit
 #' \donttest{
-#' recs <- setNames(lapply(1:4, function(s) simulate_rri(seed = s)), paste0("p", 1:4))
-#' cohort <- fit_cohort(recs, design = data.frame(id = names(recs), group = c("A", "A", "B", "B")))
-#' plot_parameters(cohort, group = "group", parameters = c("beta", "phi"))
+#' post <- subset(sim_cohort, session == "post")
+#' cohort <- fit_cohort(post, unique(post[c("id", "group")]), progress = FALSE)
+#' plot_parameters(cohort, group = "group", parameters = c("c", "phi"))
 #' }
 #' @export
 plot_parameters <- function(x, group = NULL, parameters = NULL, ncol = NULL) {
@@ -425,13 +435,9 @@ plot.group_comparison <- function(x, y, ..., intercept = FALSE) {
 #' @seealso [fit_cohort()] and [compare_groups()] for the two-stage analysis.
 #' @examples
 #' \donttest{
-#' set.seed(1)
-#' grp <- rep(c("Control", "Training"), each = 5)
-#' recs <- lapply(grp, function(g) simulate_rri(duration = 15, artifacts = 0,
-#'   params = c(alpha = rnorm(1, 820, 30), beta = rnorm(1, -330, 25), c = 0.85,
-#'              lambda = -3, phi = if (g == "Training") -3 else -1.5, tau = 6, delta = 3)))
-#' names(recs) <- paste0("P", 1:10)
-#' mm <- fit_mixed_curve(recs, data.frame(id = names(recs), group = grp), ~ group,
+#' # Post-training recordings of the example study
+#' post <- subset(sim_cohort, session == "post")
+#' mm <- fit_mixed_curve(post, unique(post[c("id", "group")]), ~ group,
 #'                       progress = FALSE)
 #' mm
 #' plot(mm)

@@ -57,18 +57,25 @@ library(CardioCurveR)
 
 x <- clean_rri(simulate_rri(seed = 1))
 x
-#> <rri> 1727 beats over 19.99 min
-#>   RR  : mean 691.6 ms (SD 123.0), range 403-892 ms
-#>   HR  : mean 90.3 bpm
-#>   Artifacts flagged: 27 (1.6%)
-#>        time      RRi RRi_mean RRi_sd true_artifact  RRi_raw artifact
-#>  0.00000000 803.7622      800     40         FALSE 803.7622    FALSE
-#>  0.01339604 856.0300      800     40         FALSE 856.0300    FALSE
-#>  0.02766320 868.8940      800     40         FALSE 868.8940    FALSE
-#>  0.04214477 823.2111      800     40         FALSE 823.2111    FALSE
-#>  0.05586495 779.3850      800     40         FALSE 779.3850    FALSE
-#>  0.06885470 788.9324      800     40         FALSE 788.9324    FALSE
-#>   ... 1721 more rows
+#> <rri> 1730 beats over 19.98 min
+#>   RR  : mean 690.1 ms (SD 121.7), range 409-893 ms
+#>   HR  : mean 90.5 bpm
+#>   Artifacts flagged: 26 (1.5%)
+#>        time      RRi RRi_mean RRi_sd true_artifact       x_p          x_s
+#>  0.00000000 825.6383      800     40         FALSE 0.4328445  0.019640831
+#>  0.01376064 813.0405      800     40         FALSE 0.4411992  0.004321906
+#>  0.02731131 767.2658      800     40         FALSE 0.3736520 -0.002057555
+#>  0.04009908 759.6140      800     40         FALSE 0.3277480 -0.002532190
+#>  0.05275931 788.9517      800     40         FALSE 0.3557160  0.003013275
+#>  0.06590851 822.9774      800     40         FALSE 0.4381278  0.011615752
+#>   RRi_raw artifact
+#>  825.6383    FALSE
+#>  813.0405    FALSE
+#>  767.2658    FALSE
+#>  759.6140    FALSE
+#>  788.9517    FALSE
+#>  822.9774    FALSE
+#>   ... 1724 more rows
 ```
 
 ``` r
@@ -83,7 +90,7 @@ Standard HRV indices of the first five minutes, all domains at once:
 rest <- x[x$time < 5, ]
 round(hrv_metrics(rest)[, c("mean_rr", "sdnn", "rmssd", "lf_nu", "hf_nu", "sd1", "sd2")], 1)
 #>   mean_rr sdnn rmssd lf_nu hf_nu  sd1  sd2
-#> 1   797.8 39.2    38  31.8  68.2 26.9 48.5
+#> 1   789.4 33.9  33.1  26.9  73.1 23.4 41.8
 ```
 
 The dual-logistic model of exercise and recovery ([Castillo-Aguilar et
@@ -93,7 +100,7 @@ al., 2025](https://doi.org/10.1038/s41598-025-93654-6)):
 fit <- estimate_RRi_curve(x)
 round(coef(fit), 2)
 #>   alpha    beta       c  lambda     phi     tau   delta 
-#>  799.07 -379.77    0.85   -3.00   -2.02    6.00    2.99
+#>  789.55 -364.00    0.88   -2.94   -2.26    5.95    3.05
 plot(fit, which = "fit")
 ```
 

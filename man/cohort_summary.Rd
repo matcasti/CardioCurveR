@@ -62,21 +62,18 @@ fitted curve at each grid time. Grid steps with fewer than two recordings
 get no interval.
 }
 \examples{
-# eight simulated participants; the trained group recovers faster
-set.seed(1)
-grp <- rep(c("Control", "Training"), each = 4)
-recs <- lapply(grp, function(g) {
-  p <- c(alpha = rnorm(1, 820, 30), beta = rnorm(1, -330, 25), c = 0.85,
-         lambda = -3, phi = if (g == "Training") -3 else -1.2, tau = 6, delta = 3)
-  simulate_rri(duration = 15, params = p, artifacts = 0)
-})
-names(recs) <- paste0("S", 1:8)
+# The example study after training: the trained group recovers faster
+post <- subset(sim_cohort, session == "post")
+plot_cohort(post, group = "group")
+plot_cohort(post, group = "group", y = "hr", individual = FALSE)
 
-plot_cohort(recs, group = grp)
-plot_cohort(recs, group = grp, y = "hr", individual = FALSE)
-
-s <- cohort_summary(recs, group = grp)
+s <- cohort_summary(post, group = "group")
 head(s$summary)
+
+# A list of recordings and a vector of groups
+recs <- lapply(1:4, function(s) simulate_rri(duration = 15, seed = s))
+names(recs) <- paste0("S", 1:4)
+plot_cohort(recs, group = c("A", "A", "B", "B"))
 
 }
 \seealso{

@@ -198,7 +198,7 @@ test_that("outputs go to csv, tsv and Markdown files or the screen", {
   expect_match(ts$out[2], "\t800\t")
   d2 <- utils::read.delim(text = paste(cli("info", file.path(d, "sub", "b.csv"), "--digits", "2",
                                            "--format", "tsv", "--quiet")$out, collapse = "\n"))
-  expect_identical(d2$beats, 1727L)   # counts are never rounded
+  expect_identical(d2$beats, nrow(utils::read.csv(file.path(d, "sub", "b.csv"))))   # counts are never rounded
   expect_identical(cli("info", a, "--out", file.path(d, "x.json"), "--quiet")$status, 1L)
 })
 
