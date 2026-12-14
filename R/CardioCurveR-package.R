@@ -1,10 +1,14 @@
 #' CardioCurveR: Nonlinear Modeling and Preprocessing of R-R Interval Dynamics
 #'
 #' CardioCurveR takes beat-to-beat RR intervals from the raw file to the final
-#' results in six steps.
+#' results.
 #'
 #' * **Import**: [read_rri()] reads text, CSV, Polar `.hrm`, Excel, R-peak and
-#'   heart-rate exports in any unit; [as_rri()] converts data already in R.
+#'   heart-rate exports in any unit, Garmin `.fit` files and ECGs in EDF or
+#'   BDF; [as_rri()] converts data already in R.
+#' * **ECG**: [read_ecg()] reads a raw ECG, [detect_rpeaks()] finds its R
+#'   peaks (Pan-Tompkins), [plot_ecg()] shows them and [ecg_to_rri()] turns
+#'   them into RR intervals.
 #' * **Check**: [quality_rri()] tests duration, artifacts and gaps.
 #' * **Prepare**: [clean_rri()] detects and corrects artifacts;
 #'   [filter_signal()], [detrend_rri()], [resample_rri()], [window_rri()] and
@@ -18,14 +22,19 @@
 #'   and classic models: heart rate recovery ([fit_hrr()]), autoregressive
 #'   spectra ([psd_ar()]), the IPFM pacemaker ([simulate_ipfm()]) and the
 #'   point-process model ([fit_pointprocess()]).
+#' * **Compare groups**: [fit_cohort()] fits every recording,
+#'   [compare_groups()] tests group, session and covariate effects on each
+#'   parameter with linear or mixed models, and [fit_mixed_curve()] fits one
+#'   nonlinear mixed model for the whole study.
 #' * **Report**: [tidy_fit()], [fit_table()] and [compare_fits()] give
 #'   parameter tables for papers and model comparison; [plot_cohort()] draws
 #'   group mean curves; [methods_text()] drafts the methods paragraph with
 #'   references; [cardio_report()] writes an HTML report of a recording.
 #'
 #' [rri_batch()] runs any of these over a folder or a list of recordings,
-#' [cardio_cli()] does the same from a terminal, and every plot is a `ggplot`
-#' styled with [theme_cardio()].
+#' [cardio_cli()] does the same from a terminal, [cardio_app()] opens the main
+#' steps in a point-and-click app, and every plot is a `ggplot` styled with
+#' [theme_cardio()].
 #'
 #' The dual-logistic model is
 #' \deqn{

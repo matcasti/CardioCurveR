@@ -1,0 +1,76 @@
+/* CardioCurveR website: colours follow cardio_colors() */
+:root {
+  --cc-blue: #3B4CC0;
+  --cc-blue-soft: rgba(59, 76, 192, 0.08);
+  --cc-orange: #D55E00;
+  --cc-border: rgba(59, 76, 192, 0.18);
+}
+[data-bs-theme="dark"] {
+  --cc-blue: #9FA8E8;
+  --cc-blue-soft: rgba(159, 168, 232, 0.10);
+  --cc-border: rgba(159, 168, 232, 0.25);
+}
+
+/* hero */
+.cc-hero {
+  display: flex; gap: 2rem; align-items: center;
+  padding: 2rem 2rem 1.5rem; margin: 0 0 1rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, var(--cc-blue-soft), rgba(213, 94, 0, 0.06));
+  border: 1px solid var(--cc-border);
+}
+.cc-hero-logo { width: 150px; flex: none; }
+.cc-hero-title { font-size: 2rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.6rem; }
+.cc-hero-lead { font-size: 1.1rem; opacity: 0.9; }
+.cc-hero-buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0 0; }
+@media (max-width: 700px) {
+  .cc-hero { flex-direction: column; text-align: center; padding: 1.5rem 1rem; }
+  .cc-hero-buttons { justify-content: center; }
+  .cc-hero-title { font-size: 1.6rem; }
+}
+/* pkgdown shows the logo next to the title; the hero already has it */
+.template-home .page-header img.logo { display: none; }
+.template-home .page-header h1 { display: none; }
+.cc-badges p { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 0 0 1.5rem; }
+
+/* feature cards (pandoc wraps the links in one paragraph; let them sit in the grid) */
+.cc-cards > p, .cc-gallery > p { display: contents; }
+.cc-cards {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem; margin: 1rem 0 2rem;
+}
+.cc-card {
+  display: flex; flex-direction: column; gap: 0.4rem;
+  padding: 1rem 1.1rem; border-radius: 0.75rem;
+  border: 1px solid var(--cc-border); border-top: 4px solid var(--cc-blue);
+  text-decoration: none; color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.cc-card:hover {
+  transform: translateY(-3px); color: inherit;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+}
+.cc-card:nth-child(even) { border-top-color: var(--cc-orange); }
+.cc-card-step { font-weight: 700; font-size: 1.05rem; color: var(--cc-blue); }
+.cc-card-text { font-size: 0.92rem; opacity: 0.85; }
+
+/* gallery */
+.cc-gallery {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem; margin: 1rem 0 2rem;
+}
+.cc-gallery figure {
+  margin: 0; padding: 0.6rem; border-radius: 0.75rem;
+  border: 1px solid var(--cc-border); background: #fff;
+}
+.cc-gallery img { width: 100%; height: auto; display: block; }
+.cc-gallery figcaption { font-size: 0.88rem; text-align: center; color: #444; padding-top: 0.4rem; }
+.cc-gallery figure:hover { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10); }
+
+/* article figures keep a white background in dark mode */
+[data-bs-theme="dark"] .section img[src$=".svg"],
+[data-bs-theme="dark"] .cc-gallery figure { background: #fff; border-radius: 0.5rem; }
+
+/* tables read better with a little air */
+.contents table { margin-bottom: 1.5rem; }
+.contents table th { white-space: nowrap; }

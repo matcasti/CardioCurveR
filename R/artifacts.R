@@ -223,7 +223,9 @@ correct_artifacts <- function(x, flags = NULL,
   out$artifact <- flags
   if (method == "remove") out <- out[!flags, ]
   rownames(out) <- NULL
-  .new_rri(out, attr(rri, "time_unit") %||% "s")
+  res <- .new_rri(out, attr(rri, "time_unit") %||% "s")
+  for (a in c("source", "start_time", "rpeaks")) attr(res, a) <- attr(rri, a)
+  res
 }
 
 #' Clean an RR series in one step

@@ -52,7 +52,7 @@
 #' rri_batch(recs, hrv_metrics, domains = "time", clean = FALSE)
 #'
 #' @export
-rri_batch <- function(x, fun = hrv_metrics, ..., pattern = "\\.(txt|csv|tsv|dat|rr|hrm|xlsx?|gz)$",
+rri_batch <- function(x, fun = hrv_metrics, ..., pattern = "\\.(txt|csv|tsv|dat|rr|hrm|xlsx?|gz|fit|edf|bdf)$",
                       recursive = FALSE, read_args = list(), clean = TRUE, clean_args = list(),
                       workers = 1L, progress = interactive()) {
   .check_flag(clean, "clean"); .check_flag(progress, "progress")

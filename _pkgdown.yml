@@ -17,6 +17,8 @@ navbar:
       - text: "Data and HRV"
       - text: Data preparation
         href: articles/data-preparation.html
+      - text: From ECG to RR intervals
+        href: articles/ecg.html
       - text: HRV analysis
         href: articles/hrv-analysis.html
       - text: Batch processing
@@ -35,12 +37,16 @@ navbar:
         href: articles/state.html
       - text: "Classic models, tables and model comparison"
         href: articles/classic-models.html
+      - text: Comparing groups
+        href: articles/group-comparisons.html
       - text: -------
       - text: "Figures and reports"
       - text: Figures for publication
         href: articles/publication-plots.html
       - text: Reports and reproducibility
         href: articles/reports.html
+      - text: Interactive app
+        href: articles/interactive-app.html
       - text: -------
       - text: "External"
       - text: Dual-logistic paper (Scientific Reports)
@@ -69,6 +75,17 @@ footer:
 template:
   assets: vignettes/articles
   bootstrap: 5
+  bslib:
+    primary: "#3B4CC0"
+    secondary: "#7A7A8C"
+    info: "#0072B2"
+    warning: "#E69F00"
+    danger: "#D7301F"
+    link-color: "#3B4CC0"
+    navbar-bg: "#3B4CC0"
+    code-color: "#B5432C"
+    border-radius: "0.5rem"
+    headings-font-weight: 600
   light-switch: true
   opengraph:
     image:
@@ -97,6 +114,16 @@ reference:
       - read_rri
       - as_rri
       - import_RRi_txt
+  - title: "From ECG to RR intervals"
+    desc: "Read an ECG, detect its R peaks, look at them and check them against a reference."
+    contents:
+      - read_ecg
+      - as_ecg
+      - detect_rpeaks
+      - ecg_to_rri
+      - plot_ecg
+      - rpeak_agreement
+      - simulate_ecg
   - title: "Check quality"
     desc: "Duration, artifacts and gaps of each recording, against limits you set."
     contents:
@@ -170,12 +197,22 @@ reference:
       - tidy_fit
       - fit_table
       - compare_fits
+  - title: "Comparing groups"
+    desc: "Fit every recording, compare the parameters with linear or mixed models, or fit one nonlinear mixed model."
+    contents:
+      - fit_cohort
+      - plot_parameters
+      - compare_groups
+      - fit_mixed_curve
   - title: "Group curves and reports"
     desc: "Mean curves per group, a methods paragraph with references, and an HTML report per recording."
     contents:
       - cohort_summary
       - methods_text
       - cardio_report
+  - title: "Interactive app"
+    contents:
+      - cardio_app
   - title: "Batch processing and command line"
     contents:
       - rri_batch

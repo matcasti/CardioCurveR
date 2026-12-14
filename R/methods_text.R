@@ -10,8 +10,10 @@
 #' @param ... Objects from the package: a recording cleaned by [clean_rri()],
 #'   a [quality_rri()] result, a spectrum from [psd_rri()] or [psd_ar()], and
 #'   fits from [estimate_RRi_curve()], [boot_RRi_parameters()], [fit_band()],
-#'   [fit_spark()], [state_recovery()], [fit_hrr()] or [fit_pointprocess()].
-#'   A list of such objects is accepted too.
+#'   [fit_spark()], [state_recovery()], [fit_hrr()] or [fit_pointprocess()],
+#'   R peaks from [detect_rpeaks()] (or RR intervals from [ecg_to_rri()]),
+#'   and the group analyses of [fit_cohort()], [compare_groups()] and
+#'   [fit_mixed_curve()]. A list of such objects is accepted too.
 #' @param analyses Analyses that leave no object to read, any of `"time"`,
 #'   `"frequency"` and `"nonlinear"` (HRV indices from [hrv_metrics()] and its
 #'   helpers), `"comparison"` ([compare_fits()]) and `"cohort"`
@@ -130,6 +132,14 @@ as.character.cardio_methods <- function(x, ...) {
                    format(lim$min_duration), cite("task_force"), .pct(lim$max_artifacts),
                    format(lim$max_gap)))
   }
+  if (inherits(o, "rpeaks"))
+    return(.describe_rpeaks(o, cite))
+  if (inherits(o, "rri") && !is.null(attr(o, "rpeaks"))) {
+    first <- .describe_rpeaks(attr(o, "rpeaks"), cite)
+    attr(o, "rpeaks") <- NULL
+    rest <- .describe(o, cite, em)
+    return(trimws(paste(first, rest)))
+  }
   if (inherits(o, "rri") && !is.null(attr(o, "cleaning"))) {
     cl <- attr(o, "cleaning")
     rule <- c(range = sprintf("an absolute range of plausible intervals %s", cite("task_force")),
@@ -193,12 +203,67 @@ as.character.cardio_methods <- function(x, ...) {
                          "after the end of exercise %s and by a mono-exponential fit and the",
                          "time constant T30 over the first %s s of recovery %s."),
                    cite("cole"), format(diff(o$t30_window)), cite("imai")))
+  if (inherits(o, "cohort_fit")) {
+    model <- switch(o$model, "dual-logistic" = sprintf("the dual-logistic model %s", cite("dual_logistic")),
+                    BAND = sprintf("BAND %s", cite("band")),
+                    "heart rate recovery" = "a heart rate recovery model",
+                    "a custom model")
+    k <- nrow(o$parameters); n <- nrow(o$status)
+    return(sprintf(paste("Each recording was fitted separately with %s; %d of %d recordings",
+                         "were fitted, and their parameters were carried to a second-stage",
+                         "analysis."), model, k, n))
+  }
+  if (inherits(o, "group_comparison")) {
+    f <- paste(deparse(attr(o, "formula")[[2]]), collapse = "")
+    vars <- all.vars(attr(o, "formula"))
+    on <- if (length(vars)) paste("on", paste(vars, collapse = " and ")) else "on an intercept"
+    m <- if (is.null(attr(o, "random")))
+      sprintf("a linear model %s", on)
+    else sprintf("a linear mixed model %s with %s, fitted by restricted maximum likelihood %s",
+                 on, .random_text(attr(o, "random")), cite("pinheiro"))
+    adj <- attr(o, "p_adjust")
+    np <- length(unique(o$parameter))
+    adj_txt <- if (identical(adj, "none") || np == 1L) "" else if (identical(adj, "holm"))
+      sprintf(", and p-values were adjusted across parameters with the Holm method %s", cite("holm"))
+    else sprintf(", and p-values were adjusted across parameters (%s)", adj)
+    what <- if (np == 1L) sprintf("The parameter %s was", o$parameter[1])
+            else sprintf("Each of the %d parameters was", np)
+    return(sprintf("%s regressed on the design with %s%s.", what, m, adj_txt))
+  }
+  if (inherits(o, "mixed_curve")) {
+    vars <- all.vars(o$fixed)
+    fx <- if (length(vars)) sprintf("with every parameter depending on %s",
+                                    paste(vars, collapse = " and ")) else "with one population curve"
+    unit <- if (identical(o$cluster, o$id)) "recording" else o$cluster
+    re <- if (setequal(o$random, .dl_names)) "all seven parameters" else .and_list(o$random)
+    return(sprintf(paste("The dual-logistic model %s was fitted as a nonlinear mixed-effects",
+                         "model %s %s, with random effects on %s for each %s and beats averaged",
+                         "in %s-s bins; fixed effects were tested with t statistics on %d degrees",
+                         "of freedom."),
+                   cite("dual_logistic"), cite("lindstrom"), fx, re,
+                   unit, format(o$bin), max(o$n_clusters - o$k, 1)))
+  }
   if (inherits(o, "pp_fit"))
     return(sprintf(paste("Instantaneous heart rate and its variability were estimated with an",
                          "inverse Gaussian point-process model with %d autoregressive terms %s,",
                          "and goodness of fit was checked with the time-rescaling",
                          "Kolmogorov-Smirnov test."), o$order, cite("barbieri")))
   ""
+}
+
+.describe_rpeaks <- function(o, cite) {
+  sprintf(paste("R peaks were detected in the ECG, sampled at %s Hz, with the Pan-Tompkins",
+                "algorithm %s, including its search back for missed beats, and RR intervals",
+                "were taken between consecutive peaks."),
+          format(signif(attr(o, "fs"), 4)), cite("pan_tompkins"))
+}
+
+.and_list <- function(x) if (length(x) < 2L) x else
+  paste(paste(x[-length(x)], collapse = ", "), "and", x[length(x)])
+
+.random_text <- function(r) {
+  g <- all.vars(r)
+  sprintf("a random intercept for each %s", g[length(g)])
 }
 
 .describe_analysis <- function(a, cite) {
@@ -326,6 +391,20 @@ as.character.cardio_methods <- function(x, ...) {
                   "heart rate and heart rate variability"),
     source = "American Journal of Physiology-Heart and Circulatory Physiology",
     where = ", 288(1), H424-H435", doi = "10.1152/ajpheart.00482.2003"),
+  pan_tompkins = list(cite = "Pan & Tompkins, 1985", authors = "Pan, J., & Tompkins, W. J.",
+    year = 1985, title = "A real-time QRS detection algorithm",
+    source = "IEEE Transactions on Biomedical Engineering", where = ", BME-32(3), 230-236",
+    doi = "10.1109/TBME.1985.325532"),
+  holm = list(cite = "Holm, 1979", authors = "Holm, S.", year = 1979,
+    title = "A simple sequentially rejective multiple test procedure",
+    source = "Scandinavian Journal of Statistics", where = ", 6(2), 65-70",
+    url = "https://www.jstor.org/stable/4615733"),
+  pinheiro = list(cite = "Pinheiro & Bates, 2000", authors = "Pinheiro, J. C., & Bates, D. M.",
+    year = 2000, title = "Mixed-effects models in S and S-PLUS", source = "Springer",
+    where = "", doi = "10.1007/b98882"),
+  lindstrom = list(cite = "Lindstrom & Bates, 1990", authors = "Lindstrom, M. J., & Bates, D. M.",
+    year = 1990, title = "Nonlinear mixed effects models for repeated measures data",
+    source = "Biometrics", where = ", 46(3), 673-687", doi = "10.2307/2532087"),
   burnham = list(cite = "Burnham & Anderson, 2004", authors = "Burnham, K. P., & Anderson, D. R.",
     year = 2004, title = "Multimodel inference: understanding AIC and BIC in model selection",
     source = "Sociological Methods & Research", where = ", 33(2), 261-304",

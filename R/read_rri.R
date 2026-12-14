@@ -12,7 +12,12 @@
 #' * delimited tables (comma, semicolon, tab or space) with several columns; the
 #'   RR column is found by name (`RR`, `RRi`, `IBI`, `NN`, `RR-interval [ms]`,
 #'   ...) or given in `column`;
-#' * Polar `.hrm` files (the `[HRData]` section);
+#' * Polar `.hrm` files (the `[HRData]` section) and the RR export of Polar
+#'   Sensor Logger;
+#' * Garmin `.fit` files with HRV (beat-to-beat) logging turned on;
+#' * ECG in EDF, EDF+ or BDF files: the R peaks are detected with
+#'   [detect_rpeaks()] and turned into RR intervals ([ecg_to_rri()]), with
+#'   `column` naming the ECG channel if needed;
 #' * decimal commas (`0,812`), as written by spreadsheets in many locales;
 #' * gzip-compressed files (`.gz`) and, if the `readxl` package is installed,
 #'   Excel files (`.xlsx`, `.xls`).
@@ -58,6 +63,15 @@ read_rri <- function(file, column = NULL, time_column = NULL,
     stop("`file` must be a single path.", call. = FALSE)
   if (!file.exists(file)) stop(sprintf("File not found: %s", file), call. = FALSE)
   unit <- match.arg(unit); type <- match.arg(type); time_unit <- match.arg(time_unit)
+
+  if (grepl("\\.fit$", file, ignore.case = TRUE)) {
+    out <- as_rri(.read_fit_rr(file), unit = "ms", time_unit = time_unit)
+    attr(out, "source") <- normalizePath(file)
+    return(out)
+  }
+  if (.is_edf(file)) {
+    return(ecg_to_rri(read_ecg(file, channel = column), time_unit = time_unit))
+  }
 
   df <- .read_table(file, sheet, ...)
   if (!ncol(df) || !nrow(df)) stop("The file holds no data.", call. = FALSE)

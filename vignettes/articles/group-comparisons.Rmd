@@ -1,0 +1,145 @@
+---
+title: "Comparing groups"
+description: "Fit every participant, compare the model parameters between groups and sessions, and fit one mixed model for the whole study."
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  fig.asp = NULL, # pkgdown sets an aspect ratio that would override fig.height
+  collapse = TRUE, comment = "#>", dev = "svg", fig.ext = "svg",
+  out.width = "100%", fig.width = 8, fig.height = 4.2, message = FALSE
+)
+library(CardioCurveR)
+```
+
+Most studies do not stop at one curve: they ask whether a group recovers
+faster, whether training changes the response, or whether age matters.
+CardioCurveR answers these questions in two ways.
+
+| Approach | Function | When to use it |
+|---|---|---|
+| Fit each recording, then compare its parameters | `fit_cohort()`, `compare_groups()` | The usual two-stage analysis; quick, transparent, works with any model |
+| Fit everyone at once with random effects | `fit_mixed_curve()` | Short or noisy recordings, or when you want group effects on the curve itself |
+
+Both take the recordings as a named list, a folder of files or a long data
+frame, plus a design table with one row per recording.
+
+## A small study
+
+Here twelve participants did the same exercise test, six in a control group
+and six after a training programme that speeds up recovery (a steeper `phi`).
+
+```{r}
+set.seed(1)
+group <- rep(c("Control", "Training"), each = 6)
+recs <- lapply(seq_along(group), function(i) {
+  simulate_rri(duration = 15, seed = i, artifacts = 0.005,
+               params = c(alpha = rnorm(1, 820, 30), beta = rnorm(1, -330, 25), c = 0.85,
+                          lambda = -3, phi = if (group[i] == "Training") -3 else -1.6,
+                          tau = 6, delta = 3))
+})
+names(recs) <- sprintf("P%02d", seq_along(recs))
+design <- data.frame(id = names(recs), group = group, age = round(runif(12, 55, 75)))
+head(design, 3)
+```
+
+## Step 1: fit every recording
+
+`fit_cohort()` cleans each recording, fits the model and returns one row of
+parameters per recording, joined to the design. A recording that cannot be
+fitted is reported, not fatal.
+
+```{r}
+cf <- fit_cohort(recs, design, progress = FALSE)
+cf
+head(as.data.frame(cf), 3)
+```
+
+Two figures show what was fitted: the mean curve of each group, and every
+parameter with one point per participant.
+
+```{r, fig.height = 4}
+plot(cf, group = "group")
+```
+
+```{r, fig.height = 5.5}
+plot_parameters(cf, group = "group")
+```
+
+Other models work the same way: `model = "hrr"` gives the classic heart rate
+recovery indices, `model = "band"` the BAND parameters, and any function that
+returns a fit with a `tidy_fit()` method is accepted.
+
+## Step 2: compare the parameters
+
+`compare_groups()` fits one model per parameter (a linear model by default)
+and adjusts the p-values for the number of parameters compared (Holm, 1979).
+Covariates go in the formula.
+
+```{r}
+cmp <- compare_groups(cf, ~ group + age)
+cmp
+```
+
+The forest plot puts every difference on its own scale; filled points are
+those that remain significant after adjustment.
+
+```{r, fig.height = 4.5}
+plot(cmp)
+```
+
+### Repeated measures
+
+When each participant is recorded more than once (before and after a
+programme, or on several days), give the participant as a random effect. The
+model is then fitted with `nlme::lme()` (Pinheiro and Bates, 2000).
+
+```{r}
+pre_post <- c(recs[1:6], lapply(1:6, function(i) simulate_rri(
+  duration = 15, seed = 100 + i, artifacts = 0.005,
+  params = c(alpha = 820, beta = -330, c = 0.85, lambda = -3, phi = -2.8, tau = 6, delta = 3))))
+names(pre_post) <- sprintf("R%02d", 1:12)
+pp_design <- data.frame(id = names(pre_post), participant = rep(sprintf("S%d", 1:6), 2),
+                        session = rep(c("pre", "post"), each = 6))
+pp_design$session <- factor(pp_design$session, levels = c("pre", "post"))
+pp <- fit_cohort(pre_post, pp_design, progress = FALSE)
+compare_groups(pp, ~ session, random = ~ 1 | participant, parameters = c("phi", "tau", "delta"))
+```
+
+## One mixed model for the whole study
+
+`fit_mixed_curve()` fits the dual-logistic curve to all recordings at once,
+as a nonlinear mixed model (Lindstrom and Bates, 1990): each parameter has a
+fixed effect for the design and a random effect per participant. Weak
+recordings borrow strength from the rest, and the group difference is
+estimated on the curve itself rather than on twelve separate fits. Beats are
+averaged into 5-second bins first to keep it fast.
+
+```{r}
+mm <- fit_mixed_curve(recs, design, fixed = ~ group, progress = FALSE)
+mm
+```
+
+```{r, fig.height = 4}
+plot(mm)
+```
+
+## For the paper
+
+`methods_text()` writes the paragraph that describes what was done, with the
+references, for any of these objects.
+
+```{r}
+methods_text(cf, cmp)
+```
+
+## References
+
+- Holm, S. (1979). A simple sequentially rejective multiple test procedure.
+  *Scandinavian Journal of Statistics*, 6(2), 65--70.
+  <https://www.jstor.org/stable/4615733>
+- Lindstrom, M. J., & Bates, D. M. (1990). Nonlinear mixed effects models for
+  repeated measures data. *Biometrics*, 46(3), 673--687.
+  <https://doi.org/10.2307/2532087>
+- Pinheiro, J. C., & Bates, D. M. (2000). *Mixed-effects models in S and
+  S-PLUS*. Springer. <https://doi.org/10.1007/b98882>

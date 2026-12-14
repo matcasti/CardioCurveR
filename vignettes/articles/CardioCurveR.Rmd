@@ -164,6 +164,7 @@ plot(fit, which = "fit") +
 | find the function for a task | [Which function do I need?](function-guide.html) |
 | see every step on one page | [A visual tour](visual-tour.html) |
 | read other formats, fix units, cut phases | [Data preparation](data-preparation.html) |
+| start from a raw ECG (EDF, BDF, text) | [From ECG to RR intervals](ecg.html) |
 | compute HRV indices, spectra and windows | [HRV analysis](hrv-analysis.html) |
 | report the exercise curve and its uncertainty | [The dual-logistic model](dual-logistic.html) |
 | model variability and the LF/HF shares over time | [BAND](band.html) |
@@ -171,10 +172,12 @@ plot(fit, which = "fit") +
 | measure how far a recording leaves rest and when it returns | [STATE](state.html) |
 | use heart rate recovery, AR spectra or the point-process model | [Classic models](classic-models.html) |
 | make a parameter table for a paper or compare models | [Classic models](classic-models.html#tables-for-papers-and-model-comparison) |
+| compare groups or sessions, with mixed models | [Comparing groups](group-comparisons.html) |
 | check which recordings are usable | [Reports and reproducibility](reports.html#quality-checks) |
 | plot group mean curves or write the methods paragraph | [Reports and reproducibility](reports.html) |
 | keep an HTML report of each recording | [Reports and reproducibility](reports.html#an-html-report-per-recording) |
 | process a whole folder | [Batch processing](batch-processing.html) |
 | run it from a terminal or a pipeline | [Command line](command-line.html) |
+| explore a recording without code | [Interactive app](interactive-app.html) |
 
 To cite the package and the models, run `citation("CardioCurveR")`.

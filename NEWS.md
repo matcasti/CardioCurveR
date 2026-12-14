@@ -2,6 +2,28 @@
 
 ## New features
 
+* Groups: `fit_cohort()` fits the dual-logistic model, heart rate recovery,
+  BAND or any model of your own to every recording of a study and joins the
+  parameters to the design; `plot_parameters()` shows them by group;
+  `compare_groups()` tests group, session and covariate effects on each
+  parameter with linear models or, for repeated measures, linear mixed
+  models (`nlme`), with Holm-adjusted p-values and a forest plot;
+  `fit_mixed_curve()` fits one nonlinear mixed dual-logistic model for the
+  whole study. New article "Comparing groups".
+* ECG: `read_ecg()` reads EDF, EDF+, BDF and text ECGs; `detect_rpeaks()`
+  finds R peaks with the Pan-Tompkins algorithm (adaptive thresholds, T-wave
+  rejection, search back, peaks refined on the ECG); `ecg_to_rri()`,
+  `plot_ecg()`, `rpeak_agreement()` and `simulate_ecg()` complete it.
+  `read_rri()` and the batch tools also read Garmin `.fit` files, EDF/BDF
+  ECGs and Polar Sensor Logger exports. The command line gains `ecg` and
+  `plot --what ecg`. New article "From ECG to RR intervals".
+* App: `cardio_app()` opens a 'shiny' app to load, clean, explore and
+  report a recording without code, with downloads of the cleaned series,
+  HRV and parameter tables, the methods text and the HTML report. New
+  article "Interactive app". `cardio_report()` gains `clean_args`.
+* `methods_text()` describes R-peak detection, cohort fits, group
+  comparisons and mixed models.
+* The website has a new home page with a gallery.
 * Quality, groups and reports: `quality_rri()` checks duration, artifacts
   and gaps against limits you set; `plot_cohort()` and `cohort_summary()`
   average recordings or fitted curves per group with confidence intervals;

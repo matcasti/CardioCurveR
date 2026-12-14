@@ -15,8 +15,10 @@ methods_text(
 \item{...}{Objects from the package: a recording cleaned by \code{\link[=clean_rri]{clean_rri()}},
 a \code{\link[=quality_rri]{quality_rri()}} result, a spectrum from \code{\link[=psd_rri]{psd_rri()}} or \code{\link[=psd_ar]{psd_ar()}}, and
 fits from \code{\link[=estimate_RRi_curve]{estimate_RRi_curve()}}, \code{\link[=boot_RRi_parameters]{boot_RRi_parameters()}}, \code{\link[=fit_band]{fit_band()}},
-\code{\link[=fit_spark]{fit_spark()}}, \code{\link[=state_recovery]{state_recovery()}}, \code{\link[=fit_hrr]{fit_hrr()}} or \code{\link[=fit_pointprocess]{fit_pointprocess()}}.
-A list of such objects is accepted too.}
+\code{\link[=fit_spark]{fit_spark()}}, \code{\link[=state_recovery]{state_recovery()}}, \code{\link[=fit_hrr]{fit_hrr()}} or \code{\link[=fit_pointprocess]{fit_pointprocess()}},
+R peaks from \code{\link[=detect_rpeaks]{detect_rpeaks()}} (or RR intervals from \code{\link[=ecg_to_rri]{ecg_to_rri()}}),
+and the group analyses of \code{\link[=fit_cohort]{fit_cohort()}}, \code{\link[=compare_groups]{compare_groups()}} and
+\code{\link[=fit_mixed_curve]{fit_mixed_curve()}}. A list of such objects is accepted too.}
 
 \item{analyses}{Analyses that leave no object to read, any of \code{"time"},
 \code{"frequency"} and \code{"nonlinear"} (HRV indices from \code{\link[=hrv_metrics]{hrv_metrics()}} and its

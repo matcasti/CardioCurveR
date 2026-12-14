@@ -14,6 +14,7 @@ params:
   title: "RR recording"
   source: NULL
   quality_args: !r list()
+  clean_args: !r list()
 ---
 
 ```{r setup, include = FALSE}
@@ -30,7 +31,7 @@ safe <- function(expr, what) {
 }
 tab <- function(d, digits = 3) knitr::kable(d, digits = digits, row.names = FALSE)
 rec <- if (isTRUE(params$clean)) {
-  withCallingHandlers(clean_rri(raw, max_artifacts = 1), warning = function(w) invokeRestart("muffleWarning"))
+  withCallingHandlers(do.call(clean_rri, c(list(raw), utils::modifyList(list(max_artifacts = 1), params$clean_args))), warning = function(w) invokeRestart("muffleWarning"))
 } else raw
 unit <- attr(rec, "time_unit") %||% "s"
 `%||%` <- function(a, b) if (is.null(a)) b else a
@@ -45,7 +46,8 @@ info <- data.frame(
   value = c(if (is.null(src)) "data passed from R" else src$path,
             if (is.null(src)) "-" else src$md5,
             format(nrow(raw)), unit,
-            if (isTRUE(params$clean)) "clean_rri() defaults" else "none"))
+            if (!isTRUE(params$clean)) "none" else if (!length(params$clean_args)) "clean_rri() defaults" else
+              paste0("clean_rri(", paste(names(params$clean_args), vapply(params$clean_args, function(a) paste(deparse(a), collapse = ""), ""), sep = " = ", collapse = ", "), ")")))
 tab(info)
 ```
 
@@ -147,5 +149,7 @@ cat(sprintf("Report written with CardioCurveR %s in %s on %s.\n\n",
 call <- if (is.null(params$source)) "cardio_report(x" else sprintf('cardio_report("%s"', basename(params$source$path))
 cat("To write it again: `", call,
     if (params$model != "none") sprintf(', model = "%s"', params$model) else "",
-    if (!isTRUE(params$clean)) ", clean = FALSE" else "", ")`\n", sep = "")
+    if (!isTRUE(params$clean)) ", clean = FALSE" else "",
+    if (isTRUE(params$clean) && length(params$clean_args)) paste0(", clean_args = ", paste(deparse(params$clean_args), collapse = "")) else "",
+    ")`\n", sep = "")
 ```

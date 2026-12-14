@@ -12,9 +12,11 @@ status](https://www.r-pkg.org/badges/version/CardioCurveR)](https://CRAN.R-proje
 coverage](https://codecov.io/gh/matcasti/CardioCurveR/graph/badge.svg)](https://app.codecov.io/gh/matcasti/CardioCurveR)
 
 **CardioCurveR** takes beat-to-beat RR intervals from the raw file to
-publication-ready results: it reads the exports of most devices, cleans
-and filters the signal, computes standard HRV indices, and fits models
-of how the heart rate leaves and returns to rest.
+publication-ready results: it reads the exports of most devices or
+detects the beats in a raw ECG, cleans and filters the signal, computes
+standard HRV indices, fits models of how the heart rate leaves and
+returns to rest, and compares them between groups. Colleagues who do not
+code can do the same in an interactive app.
 
 <figure>
 <img src="man/figures/pipeline.svg"
@@ -23,16 +25,19 @@ alt="From raw files to models: import, prepare, describe and model." />
 prepare, describe and model.</figcaption>
 </figure>
 
-| Step           | What you get                                                                                          | Main functions                                                          |
-|----------------|-------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
-| Import         | One object from text, CSV, Polar `.hrm`, Excel, R-peaks or heart rate, in any unit                    | `read_rri()`, `as_rri()`                                                |
-| Prepare        | Artifact detection and correction, filtering, detrending, resampling, phases                          | `clean_rri()`, `filter_signal()`, `detrend_rri()`, `segment_rri()`      |
-| Describe       | Time, frequency (Welch, Lomb-Scargle, wavelet) and nonlinear HRV, in windows                          | `hrv_metrics()`, `psd_rri()`, `cwt_rri()`, `hrv_windowed()`             |
-| Model          | Dual-logistic curve, BAND, SPARK and STATE                                                            | `estimate_RRi_curve()`, `fit_band()`, `fit_spark()`, `state_recovery()` |
-| Classic models | Heart rate recovery, autoregressive spectra, IPFM, point process                                      | `fit_hrr()`, `psd_ar()`, `simulate_ipfm()`, `fit_pointprocess()`        |
-| Check          | Duration, artifacts and gaps of each recording, pass or fail | `quality_rri()` |
-| Report         | Parameters of any model, tables for papers, model comparison, group curves, a methods paragraph and an HTML report per recording | `fit_table()`, `compare_fits()`, `plot_cohort()`, `methods_text()`, `cardio_report()` |
-| Scale up       | Whole folders in mixed formats, in parallel, without stopping on broken files, from R or the terminal | `rri_batch()`, `cardio_cli()`                                           |
+| Step            | What you get                                                                                                                     | Main functions                                                                        |
+|-----------------|----------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------|
+| Import          | One object from text, CSV, Polar, Garmin `.fit`, Excel, R-peaks or heart rate, in any unit                                       | `read_rri()`, `as_rri()`                                                              |
+| ECG             | R peaks of a raw ECG (Pan-Tompkins) from EDF, BDF or text, checked by eye and against a reference                                | `read_ecg()`, `detect_rpeaks()`, `plot_ecg()`, `ecg_to_rri()`                         |
+| Prepare         | Artifact detection and correction, filtering, detrending, resampling, phases                                                     | `clean_rri()`, `filter_signal()`, `detrend_rri()`, `segment_rri()`                    |
+| Describe        | Time, frequency (Welch, Lomb-Scargle, wavelet) and nonlinear HRV, in windows                                                     | `hrv_metrics()`, `psd_rri()`, `cwt_rri()`, `hrv_windowed()`                           |
+| Model           | Dual-logistic curve, BAND, SPARK and STATE                                                                                       | `estimate_RRi_curve()`, `fit_band()`, `fit_spark()`, `state_recovery()`               |
+| Classic models  | Heart rate recovery, autoregressive spectra, IPFM, point process                                                                 | `fit_hrr()`, `psd_ar()`, `simulate_ipfm()`, `fit_pointprocess()`                      |
+| Check           | Duration, artifacts and gaps of each recording, pass or fail                                                                     | `quality_rri()`                                                                       |
+| Report          | Parameters of any model, tables for papers, model comparison, group curves, a methods paragraph and an HTML report per recording | `fit_table()`, `compare_fits()`, `plot_cohort()`, `methods_text()`, `cardio_report()` |
+| Compare groups  | Every participant fitted, parameters compared with linear or mixed models, or one nonlinear mixed model for the whole study      | `fit_cohort()`, `compare_groups()`, `fit_mixed_curve()`                               |
+| Point and click | Load, clean, explore and download results and reports without code                                                               | `cardio_app()`                                                                        |
+| Scale up        | Whole folders in mixed formats, in parallel, without stopping on broken files, from R or the terminal                            | `rri_batch()`, `cardio_cli()`                                                         |
 
 ## Installation
 
@@ -94,6 +99,13 @@ plot(fit, which = "fit")
 
 <img src="man/figures/README-readme-fit-1.svg" width="100%" />
 
+Groups of participants, compared on every parameter:
+
+``` r
+cohort <- fit_cohort("data/recordings/", design = participants)
+compare_groups(cohort, ~ group + age)
+```
+
 A whole folder, one table:
 
 ``` r
@@ -107,7 +119,8 @@ cardiocurver hrv data/recordings/ --workers 4 --out hrv.csv
 ```
 
 Every plot is a [`ggplot`](https://ggplot2.tidyverse.org), so
-`+ theme_classic()`, `+ labs()` and `ggsave()` work as usual.
+`+ theme_classic()`, `+ labs()` and `ggsave()` work as usual. To explore
+a recording without code, run `cardio_app()`.
 
 ## Models
 
@@ -151,6 +164,12 @@ Every plot is a [`ggplot`](https://ggplot2.tidyverse.org), so
   [STATE](https://matcasti.github.io/CardioCurveR/articles/state.html)
 - [Classic models, tables and model
   comparison](https://matcasti.github.io/CardioCurveR/articles/classic-models.html)
+- [Comparing
+  groups](https://matcasti.github.io/CardioCurveR/articles/group-comparisons.html),
+  [from ECG to RR
+  intervals](https://matcasti.github.io/CardioCurveR/articles/ecg.html)
+  and the [interactive
+  app](https://matcasti.github.io/CardioCurveR/articles/interactive-app.html)
 - [Reports and
   reproducibility](https://matcasti.github.io/CardioCurveR/articles/reports.html):
   quality checks, group curves, the methods paragraph and HTML reports

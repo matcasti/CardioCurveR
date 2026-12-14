@@ -1,0 +1,87 @@
+---
+title: "Interactive app"
+description: "Load, clean, explore and report a recording without writing code."
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  fig.asp = NULL, collapse = TRUE, comment = "#>", dev = "svg", fig.ext = "svg",
+  out.width = "100%", fig.width = 8, fig.height = 3.6, message = FALSE, eval = FALSE
+)
+```
+
+Not everyone in a lab writes R. `cardio_app()` opens the main steps of
+CardioCurveR in a browser window: load a recording, choose how to clean it,
+look at the results and download everything, including the full HTML report.
+The app runs on your own computer, so the data never leave it.
+
+```{r}
+install.packages(c("CardioCurveR", "shiny", "bslib"))
+CardioCurveR::cardio_app()
+```
+
+The figures and tables in the app are the ones the package draws in R. For
+the example exercise test, the **Recording** tab shows this tachogram, with
+crosses on the original values of the corrected beats, next to the quality
+checks:
+
+```{r, eval = TRUE, echo = FALSE}
+library(CardioCurveR)
+rr <- clean_rri(simulate_rri(seed = 1))
+plot(rr)
+```
+
+```{r, eval = TRUE, echo = FALSE, comment = ""}
+print(quality_rri(simulate_rri(seed = 1)))
+```
+
+## What you can do
+
+| Tab | What it shows | Downloads |
+|---|---|---|
+| **Recording** | Beats, duration, mean heart rate, share of corrected beats; the tachogram; the quality checks of `quality_rri()` | |
+| **HRV** | Power spectrum, Poincaré plot and every index of `hrv_metrics()` | HRV table (CSV) |
+| **Model** | The dual-logistic curve or the heart rate recovery indices, with their parameters | Parameters (CSV) |
+| **ECG** | The ECG with its R peaks and RR intervals, for a window you choose | |
+| **Methods and downloads** | A draft methods paragraph with references | Methods text, cleaned RR (CSV), HTML report |
+
+The sidebar holds the choices: the data, the cleaning (which detectors, and
+whether flagged beats are interpolated or removed) and the model. Every tab
+updates when a choice changes, and the HTML report uses the same choices.
+
+The **HRV** tab puts the spectrum and the Poincaré plot side by side:
+
+```{r, eval = TRUE, echo = FALSE, fig.height = 3.8}
+patchwork::wrap_plots(plot(psd_rri(rr[rr$time < 5, ])), plot_poincare(rr), widths = c(1.6, 1))
+```
+
+## Your data
+
+Choose **Upload a file** and pick any file that `read_rri()` reads: text and
+CSV exports from Polar, Garmin, Suunto, Kubios or Elite HRV, Excel files,
+Garmin `.fit` files, or an ECG in EDF or BDF. For an ECG saved as text, tick
+**an ECG** and give the sampling rate if the file has no time column. Three
+examples are ready to try: a simulated exercise test, a Garmin file and an
+ECG.
+
+You can also open the app with a recording you already have in R:
+
+```{r}
+library(CardioCurveR)
+rr <- read_rri("participant_07.csv")
+cardio_app(rr)
+cardio_app(read_ecg("holter.edf"))
+```
+
+## Running it for others
+
+`cardio_app()` returns a Shiny app, so it can run on a lab server for
+colleagues who do not have R installed:
+
+```{r}
+shiny::runApp(CardioCurveR::cardio_app(), host = "0.0.0.0", port = 3838)
+```
+
+For many recordings at once, use `rri_batch()` and `fit_cohort()` in R, or the
+`cardiocurver` command line; the app is meant for looking at one recording
+closely.

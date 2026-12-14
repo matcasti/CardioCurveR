@@ -21,6 +21,7 @@ one function for each.
 |---|---|---|
 | Decide which recordings are usable | `quality_rri()` | `cardiocurver quality` |
 | Show each group's mean curve | `plot_cohort()`, `cohort_summary()` | |
+| Compare parameters between groups | `fit_cohort()`, `compare_groups()` ([article](group-comparisons.html)) | |
 | Draft the methods paragraph with references | `methods_text()` | |
 | Keep a full report of each recording | `cardio_report()` | `cardiocurver report` |
 

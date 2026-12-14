@@ -55,7 +55,12 @@ chest straps and HRV apps);
 \item delimited tables (comma, semicolon, tab or space) with several columns; the
 RR column is found by name (\code{RR}, \code{RRi}, \code{IBI}, \code{NN}, \code{RR-interval [ms]},
 ...) or given in \code{column};
-\item Polar \code{.hrm} files (the \verb{[HRData]} section);
+\item Polar \code{.hrm} files (the \verb{[HRData]} section) and the RR export of Polar
+Sensor Logger;
+\item Garmin \code{.fit} files with HRV (beat-to-beat) logging turned on;
+\item ECG in EDF, EDF+ or BDF files: the R peaks are detected with
+\code{\link[=detect_rpeaks]{detect_rpeaks()}} and turned into RR intervals (\code{\link[=ecg_to_rri]{ecg_to_rri()}}), with
+\code{column} naming the ECG channel if needed;
 \item decimal commas (\verb{0,812}), as written by spreadsheets in many locales;
 \item gzip-compressed files (\code{.gz}) and, if the \code{readxl} package is installed,
 Excel files (\code{.xlsx}, \code{.xls}).

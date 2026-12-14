@@ -8,7 +8,7 @@ rri_batch(
   x,
   fun = hrv_metrics,
   ...,
-  pattern = "\\\\.(txt|csv|tsv|dat|rr|hrm|xlsx?|gz)$",
+  pattern = "\\\\.(txt|csv|tsv|dat|rr|hrm|xlsx?|gz|fit|edf|bdf)$",
   recursive = FALSE,
   read_args = list(),
   clean = TRUE,

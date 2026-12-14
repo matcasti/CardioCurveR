@@ -106,6 +106,27 @@ cardiocurver("fit", "exercise.csv", "--model", "dual-logistic", "--digits", "4",
 cardiocurver("fit", "rest.csv", "--model", "ar", "--digits", "3", "--quiet")
 ```
 
+### From an ECG
+
+`ecg` finds the R peaks of an ECG file (EDF, EDF+, BDF or text) with the
+Pan-Tompkins detector and writes the time and RR interval of each beat
+(see [From ECG to RR intervals](ecg.html)). `--channel` picks the lead by name
+or number; `--fs` gives the sampling rate of a text file without a time column.
+
+```{r}
+edf <- system.file("extdata", "example_ecg.edf", package = "CardioCurveR")
+cardiocurver("ecg", edf, "--out", "beats.csv")
+head(read.csv("beats.csv"), 4)
+```
+
+```bash
+cardiocurver ecg holter.edf --channel "ECG II" --out beats.csv
+cardiocurver plot holter.edf --what ecg --from 60 --to 75 --out ecg.png
+```
+
+Every other command also accepts EDF, BDF and Garmin `.fit` files, so a folder
+that mixes ECGs and RR exports goes through `hrv`, `fit` or `report` as one batch.
+
 ### Figures
 
 ```{r}
@@ -185,6 +206,8 @@ cardiocurver fit "$f" --model dual-logistic --out "results/$(basename "$f" .txt)
 | `--recursive`, `--pattern <regex>` | search subfolders, which files to take |
 | `--workers <n>` | recordings processed in parallel |
 | `--digits <n>` | significant digits |
+| `--channel <name or number>`, `--fs <Hz>` | ECG lead, and sampling rate of a text ECG |
+| `--from <s>`, `--to <s>` | time window of `plot --what ecg` |
 | `--quiet` | no progress messages |
 
 Options also accept an equals sign: `--window=60`.

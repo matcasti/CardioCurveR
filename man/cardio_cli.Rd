@@ -47,11 +47,16 @@ parameters with confidence intervals (\code{\link[=tidy_fit]{tidy_fit()}}). Mode
 \code{dual-logistic} (\code{\link[=estimate_RRi_curve]{estimate_RRi_curve()}}), \code{hrr} (\code{\link[=fit_hrr]{fit_hrr()}}, option
 \code{--end}), \code{point-process} (\code{\link[=fit_pointprocess]{fit_pointprocess()}}, options \code{--order},
 \code{--window}), \code{ar} (\code{\link[=psd_ar]{psd_ar()}}, band powers; option \code{--order}).}
+\item{\verb{ecg <input>}}{Detects the R peaks of an ECG file (EDF, EDF+, BDF
+or text; \code{\link[=read_ecg]{read_ecg()}}, \code{\link[=detect_rpeaks]{detect_rpeaks()}}) and writes each beat time with
+its RR interval. Options \code{--channel} (EDF channel), \code{--fs} (sampling
+rate of a text file without time) and \code{--column}.}
 \item{\verb{clean <input>}}{Writes the cleaned series (time, RRi) of one
 recording (\code{\link[=clean_rri]{clean_rri()}}).}
 \item{\verb{plot <input> --what <name> --out <file>}}{Saves a figure (\code{.png},
 \code{.pdf} or \code{.svg}) of \code{rri} (the series), \code{psd} (Welch spectrum), \code{ar},
-\code{fit} (dual-logistic), \code{hrr} or \code{point-process}. Options \code{--width},
+\code{fit} (dual-logistic), \code{hrr}, \code{point-process} or \code{ecg} (the ECG with its
+R peaks and RR intervals; options \code{--from}, \code{--to} in seconds). Options \code{--width},
 \code{--height} (inches) and \code{--dpi}.}
 \item{\verb{report <inputs> --out <file.html | folder>}}{Writes an HTML report
 of each recording (\code{\link[=cardio_report]{cardio_report()}}); with several inputs \code{--out} is a

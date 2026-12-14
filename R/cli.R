@@ -32,11 +32,16 @@
 #'     `dual-logistic` ([estimate_RRi_curve()]), `hrr` ([fit_hrr()], option
 #'     `--end`), `point-process` ([fit_pointprocess()], options `--order`,
 #'     `--window`), `ar` ([psd_ar()], band powers; option `--order`).}
+#'   \item{`ecg <input>`}{Detects the R peaks of an ECG file (EDF, EDF+, BDF
+#'     or text; [read_ecg()], [detect_rpeaks()]) and writes each beat time with
+#'     its RR interval. Options `--channel` (EDF channel), `--fs` (sampling
+#'     rate of a text file without time) and `--column`.}
 #'   \item{`clean <input>`}{Writes the cleaned series (time, RRi) of one
 #'     recording ([clean_rri()]).}
 #'   \item{`plot <input> --what <name> --out <file>`}{Saves a figure (`.png`,
 #'     `.pdf` or `.svg`) of `rri` (the series), `psd` (Welch spectrum), `ar`,
-#'     `fit` (dual-logistic), `hrr` or `point-process`. Options `--width`,
+#'     `fit` (dual-logistic), `hrr`, `point-process` or `ecg` (the ECG with its
+#'     R peaks and RR intervals; options `--from`, `--to` in seconds). Options `--width`,
 #'     `--height` (inches) and `--dpi`.}
 #'   \item{`report <inputs> --out <file.html | folder>`}{Writes an HTML report
 #'     of each recording ([cardio_report()]); with several inputs `--out` is a
@@ -169,9 +174,10 @@ install_cli <- function(dir, overwrite = FALSE) {
     "  hrv <inputs>                    HRV metrics (--domains, --window, --step)",
     "  fit <inputs> --model <name>     Parameters of dual-logistic, hrr,",
     "                                  point-process or ar (--order, --end)",
+    "  ecg <input>                     R peaks of an ECG file (--channel, --fs)",
     "  clean <input>                   Cleaned series (time, RRi)",
     "  plot <input> --what <name> --out fig.png",
-    "                                  rri, psd, ar, fit, hrr, point-process",
+    "                                  rri, psd, ar, fit, hrr, point-process, ecg",
     "  report <inputs> --out <html|folder>",
     "                                  HTML report (--model none|dual-logistic|hrr)",
     "  simulate --model rri|ipfm       Simulated recording (--duration, --seed)",
@@ -195,7 +201,7 @@ install_cli <- function(dir, overwrite = FALSE) {
 .cli_known <- c("out", "format", "unit", "type", "column", "time-unit", "max-artifacts",
                 "pattern", "workers", "digits", "domains", "window", "step", "model",
                 "order", "end", "what", "width", "height", "dpi", "duration", "seed",
-                "min-duration", "max-gap", "title",
+                "min-duration", "max-gap", "title", "channel", "fs", "from", "to",
                 .cli_flags)
 
 #' Split arguments into the command, positional inputs and named options.
@@ -264,11 +270,11 @@ install_cli <- function(dir, overwrite = FALSE) {
     writeLines(paste("CardioCurveR", as.character(utils::packageVersion("CardioCurveR"))))
     return(0L)
   }
-  cmds <- c("info", "quality", "hrv", "fit", "clean", "plot", "report", "simulate")
+  cmds <- c("info", "quality", "hrv", "fit", "ecg", "clean", "plot", "report", "simulate")
   if (!cmd %in% cmds)
     .cli_abort("unknown command `", cmd, "`. Commands: ", paste(cmds, collapse = ", "), ".")
   if (cmd != "simulate" && !length(p$inputs)) .cli_abort("`", cmd, "` needs at least one input.")
-  if (cmd %in% c("clean", "plot") && length(p$inputs) != 1L)
+  if (cmd %in% c("clean", "plot", "ecg") && length(p$inputs) != 1L)
     .cli_abort("`", cmd, "` takes exactly one input file.")
   if (cmd == "simulate" && length(p$inputs)) .cli_abort("`simulate` takes no inputs.")
   switch(cmd,
@@ -277,6 +283,7 @@ install_cli <- function(dir, overwrite = FALSE) {
          report = .cli_report(p),
          hrv = .cli_hrv(p),
          fit = .cli_fit(p),
+         ecg = .cli_ecg(p),
          clean = .cli_clean(p),
          plot = .cli_plot(p),
          simulate = .cli_simulate(p))
@@ -297,7 +304,7 @@ install_cli <- function(dir, overwrite = FALSE) {
   if (is.null(o$out)) .cli_abort("`report` needs `--out` (an .html file, or a folder for several inputs).")
   model <- .cli_choice(o, "model", c("none", "dual-logistic", "hrr"), default = "none")
   read_args <- .cli_read_args(o)
-  pattern <- o$pattern %||% "\\.(txt|csv|tsv|dat|rr|hrm|xlsx?|gz)$"
+  pattern <- o$pattern %||% "\\.(txt|csv|tsv|dat|rr|hrm|xlsx?|gz|fit|edf|bdf)$"
   missing <- p$inputs[!file.exists(p$inputs)]
   if (length(missing)) .cli_abort("file not found: ", paste(missing, collapse = ", "), ".")
   items <- .batch_items(p$inputs, pattern, isTRUE(o$recursive))
@@ -343,7 +350,7 @@ install_cli <- function(dir, overwrite = FALSE) {
   if (!is.null(o[["max-artifacts"]]))
     clean_args$max_artifacts <- .cli_num(o, "max-artifacts")
   workers <- .cli_num(o, "workers", 1, integer = TRUE)
-  pattern <- o$pattern %||% "\\.(txt|csv|tsv|dat|rr|hrm|xlsx?|gz)$"
+  pattern <- o$pattern %||% "\\.(txt|csv|tsv|dat|rr|hrm|xlsx?|gz|fit|edf|bdf)$"
   read_args <- .cli_read_args(o)   # checked before any file is read
   .cli_say(o, sprintf("cardiocurver: %s on %d input(s)", p$command, length(p$inputs)))
   res <- rri_batch(p$inputs, fun = fun, pattern = pattern, recursive = isTRUE(o$recursive),
@@ -396,6 +403,25 @@ install_cli <- function(dir, overwrite = FALSE) {
   .cli_batch(p, fun)
 }
 
+.cli_read_ecg <- function(o, f) {
+  if (!file.exists(f)) .cli_abort("file not found: ", f, ".")
+  ch <- o$channel
+  if (!is.null(ch) && grepl("^[0-9]+$", ch)) ch <- as.integer(ch)
+  tryCatch(read_ecg(f, channel = ch, fs = .cli_num(o, "fs"), column = o$column),
+           error = function(e) .cli_abort(conditionMessage(e)))
+}
+
+.cli_ecg <- function(p) {
+  o <- p$opts
+  e <- .cli_read_ecg(o, p$inputs)
+  pk <- tryCatch(detect_rpeaks(e), error = function(err) .cli_abort(conditionMessage(err)))
+  rr <- c(NA_real_, diff(pk$time) * 1000)
+  .cli_say(o, sprintf("cardiocurver: %d R peaks, mean HR %.1f bpm", nrow(pk),
+                      60000 / mean(rr, na.rm = TRUE)))
+  .cli_write(data.frame(time = pk$time, RRi = rr), o)
+  0L
+}
+
 .cli_clean <- function(p) {
   o <- p$opts
   f <- p$inputs
@@ -417,11 +443,11 @@ install_cli <- function(dir, overwrite = FALSE) {
   if (is.null(o$out)) .cli_abort("`plot` needs `--out` with a .png, .pdf or .svg file.")
   ext <- tolower(tools::file_ext(o$out))
   if (!ext %in% c("png", "pdf", "svg")) .cli_abort("`--out` must end in .png, .pdf or .svg.")
-  what <- .cli_choice(o, "what", c("rri", "psd", "ar", "fit", "hrr", "point-process"), "rri")
+  what <- .cli_choice(o, "what", c("rri", "psd", "ar", "fit", "hrr", "point-process", "ecg"), "rri")
   f <- p$inputs
   if (!file.exists(f)) .cli_abort("file not found: ", f, ".")
-  r <- do.call(read_rri, c(list(f), .cli_read_args(o)))
-  if (!isTRUE(o[["no-clean"]]) && what != "rri") r <- clean_rri(r)
+  r <- if (what == "ecg") .cli_read_ecg(o, f) else do.call(read_rri, c(list(f), .cli_read_args(o)))
+  if (!isTRUE(o[["no-clean"]]) && !what %in% c("rri", "ecg")) r <- clean_rri(r)
   order <- .cli_num(o, "order", integer = TRUE)
   g <- switch(what,
     rri = plot(r),
@@ -429,7 +455,8 @@ install_cli <- function(dir, overwrite = FALSE) {
     ar = plot(psd_ar(r, order = order)),
     fit = plot(estimate_RRi_curve(r)),
     hrr = plot(fit_hrr(r, end = .cli_num(o, "end"))),
-    "point-process" = plot(fit_pointprocess(r, order = order %||% 8, window = .cli_num(o, "window"))))
+    "point-process" = plot(fit_pointprocess(r, order = order %||% 8, window = .cli_num(o, "window"))),
+    ecg = plot_ecg(r, from = .cli_num(o, "from"), to = .cli_num(o, "to"), tachogram = TRUE))
   w <- .cli_num(o, "width", 8); h <- .cli_num(o, "height", 5.5); dpi <- .cli_num(o, "dpi", 150)
   if (w <= 0 || h <= 0 || dpi <= 0) .cli_abort("`--width`, `--height` and `--dpi` must be positive.")
   # svglite when installed, otherwise the base (cairo) svg device

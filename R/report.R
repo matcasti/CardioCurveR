@@ -19,6 +19,8 @@
 #' @param model Model to fit and report: `"none"` (default), `"dual-logistic"`
 #'   ([estimate_RRi_curve()]) or `"hrr"` ([fit_hrr()]).
 #' @param clean Clean the recording with [clean_rri()] first (default `TRUE`).
+#' @param clean_args List of arguments for [clean_rri()], such as
+#'   `list(detect = "mad", correct = "linear")`; the report states them.
 #' @param title Report title; defaults to the file name.
 #' @param read_args List of arguments for [read_rri()] when `x` is a path.
 #' @param quality_args List of limits for [quality_rri()].
@@ -42,6 +44,7 @@
 #' @export
 cardio_report <- function(x, file,
                           model = c("none", "dual-logistic", "hrr"), clean = TRUE,
+                          clean_args = list(),
                           title = NULL, read_args = list(), quality_args = list(),
                           quiet = TRUE) {
   model <- match.arg(model)
@@ -53,8 +56,10 @@ cardio_report <- function(x, file,
     stop("`file` must be one file path.", call. = FALSE)
   if (!grepl("\\.html?$", file, ignore.case = TRUE))
     stop("`file` must end in .html.", call. = FALSE)
-  if (!is.list(read_args) || !is.list(quality_args))
-    stop("`read_args` and `quality_args` must be lists.", call. = FALSE)
+  if (!is.list(read_args) || !is.list(quality_args) || !is.list(clean_args))
+    stop("`read_args`, `quality_args` and `clean_args` must be lists.", call. = FALSE)
+  if (length(clean_args) && (is.null(names(clean_args)) || any(!nzchar(names(clean_args)))))
+    stop("`clean_args` must be a named list.", call. = FALSE)
   for (p in c("rmarkdown", "knitr"))
     if (!requireNamespace(p, quietly = TRUE))
       stop(sprintf("Package '%s' is needed for reports: install.packages(\"%s\").", p, p),
@@ -86,7 +91,7 @@ cardio_report <- function(x, file,
   file.copy(system.file("report", "cardio_report.Rmd", package = "CardioCurveR"), rmd)
 
   params <- list(rec = rec, clean = clean, model = model, title = title, source = source,
-                 quality_args = quality_args)
+                 quality_args = quality_args, clean_args = clean_args)
   out <- rmarkdown::render(rmd, output_file = basename(file), output_dir = work,
                            intermediates_dir = work, params = params, envir = new.env(),
                            quiet = quiet)

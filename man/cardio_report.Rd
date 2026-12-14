@@ -9,6 +9,7 @@ cardio_report(
   file,
   model = c("none", "dual-logistic", "hrr"),
   clean = TRUE,
+  clean_args = list(),
   title = NULL,
   read_args = list(),
   quality_args = list(),
@@ -26,6 +27,9 @@ nothing is written unless you name a file.}
 (\code{\link[=estimate_RRi_curve]{estimate_RRi_curve()}}) or \code{"hrr"} (\code{\link[=fit_hrr]{fit_hrr()}}).}
 
 \item{clean}{Clean the recording with \code{\link[=clean_rri]{clean_rri()}} first (default \code{TRUE}).}
+
+\item{clean_args}{List of arguments for \code{\link[=clean_rri]{clean_rri()}}, such as
+\code{list(detect = "mad", correct = "linear")}; the report states them.}
 
 \item{title}{Report title; defaults to the file name.}
 

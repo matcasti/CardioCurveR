@@ -12,6 +12,10 @@ the last column to the article with worked examples.
 |---|---|---|
 | read a file in any common format or unit | [`read_rri()`](../reference/read_rri.html) | [Data preparation](data-preparation.html) |
 | turn a vector or data frame into a recording | [`as_rri()`](../reference/as_rri.html) | [Data preparation](data-preparation.html) |
+| read a raw ECG from EDF, BDF or text | [`read_ecg()`](../reference/read_ecg.html), [`as_ecg()`](../reference/as_ecg.html) | [From ECG to RR](ecg.html) |
+| find the R peaks and get RR intervals | [`detect_rpeaks()`](../reference/detect_rpeaks.html), [`ecg_to_rri()`](../reference/ecg_to_rri.html) | [From ECG to RR](ecg.html) |
+| look at the ECG and the detected peaks | [`plot_ecg()`](../reference/plot_ecg.html) | [From ECG to RR](ecg.html) |
+| check the detector against a reference | [`rpeak_agreement()`](../reference/rpeak_agreement.html), [`simulate_ecg()`](../reference/simulate_ecg.html) | [From ECG to RR](ecg.html) |
 | practise on realistic data with a known truth | [`simulate_rri()`](../reference/simulate_rri.html), [`simulate_ipfm()`](../reference/simulate_ipfm.html) | [Visual tour](visual-tour.html) |
 
 ## Check and clean
@@ -47,6 +51,15 @@ the last column to the article with worked examples.
 | classic heart rate recovery (HRR60, T30, tau) | [`fit_hrr()`](../reference/fit_hrr.html) | [Classic models](classic-models.html) |
 | beat-by-beat heart rate with a point process | [`fit_pointprocess()`](../reference/fit_pointprocess.html) | [Classic models](classic-models.html) |
 
+## Compare groups
+
+| I want to… | Function | Article |
+|---|---|---|
+| fit the same model to every participant | [`fit_cohort()`](../reference/fit_cohort.html) | [Comparing groups](group-comparisons.html) |
+| see every parameter by group | [`plot_parameters()`](../reference/plot_parameters.html) | [Comparing groups](group-comparisons.html) |
+| test group, session or covariate effects on each parameter | [`compare_groups()`](../reference/compare_groups.html) | [Comparing groups](group-comparisons.html) |
+| one nonlinear mixed model for the whole study | [`fit_mixed_curve()`](../reference/fit_mixed_curve.html) | [Comparing groups](group-comparisons.html#one-mixed-model-for-the-whole-study) |
+
 ## Report
 
 | I want to… | Function | Article |
@@ -63,4 +76,5 @@ the last column to the article with worked examples.
 | I want to… | Function | Article |
 |---|---|---|
 | run any analysis over a folder of files | [`rri_batch()`](../reference/rri_batch.html) | [Batch processing](batch-processing.html) |
+| explore one recording without code | [`cardio_app()`](../reference/cardio_app.html) | [Interactive app](interactive-app.html) |
 | run it from a terminal, a script or a cluster | [`cardio_cli()`](../reference/cardio_cli.html), [`install_cli()`](../reference/install_cli.html) | [Command line](command-line.html) |

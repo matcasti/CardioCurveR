@@ -5,12 +5,16 @@
 \title{CardioCurveR: Nonlinear Modeling and Preprocessing of R-R Interval Dynamics}
 \description{
 CardioCurveR takes beat-to-beat RR intervals from the raw file to the final
-results in six steps.
+results.
 }
 \details{
 \itemize{
 \item \strong{Import}: \code{\link[=read_rri]{read_rri()}} reads text, CSV, Polar \code{.hrm}, Excel, R-peak and
-heart-rate exports in any unit; \code{\link[=as_rri]{as_rri()}} converts data already in R.
+heart-rate exports in any unit, Garmin \code{.fit} files and ECGs in EDF or
+BDF; \code{\link[=as_rri]{as_rri()}} converts data already in R.
+\item \strong{ECG}: \code{\link[=read_ecg]{read_ecg()}} reads a raw ECG, \code{\link[=detect_rpeaks]{detect_rpeaks()}} finds its R
+peaks (Pan-Tompkins), \code{\link[=plot_ecg]{plot_ecg()}} shows them and \code{\link[=ecg_to_rri]{ecg_to_rri()}} turns
+them into RR intervals.
 \item \strong{Check}: \code{\link[=quality_rri]{quality_rri()}} tests duration, artifacts and gaps.
 \item \strong{Prepare}: \code{\link[=clean_rri]{clean_rri()}} detects and corrects artifacts;
 \code{\link[=filter_signal]{filter_signal()}}, \code{\link[=detrend_rri]{detrend_rri()}}, \code{\link[=resample_rri]{resample_rri()}}, \code{\link[=window_rri]{window_rri()}} and
@@ -24,6 +28,10 @@ frequency and time.
 and classic models: heart rate recovery (\code{\link[=fit_hrr]{fit_hrr()}}), autoregressive
 spectra (\code{\link[=psd_ar]{psd_ar()}}), the IPFM pacemaker (\code{\link[=simulate_ipfm]{simulate_ipfm()}}) and the
 point-process model (\code{\link[=fit_pointprocess]{fit_pointprocess()}}).
+\item \strong{Compare groups}: \code{\link[=fit_cohort]{fit_cohort()}} fits every recording,
+\code{\link[=compare_groups]{compare_groups()}} tests group, session and covariate effects on each
+parameter with linear or mixed models, and \code{\link[=fit_mixed_curve]{fit_mixed_curve()}} fits one
+nonlinear mixed model for the whole study.
 \item \strong{Report}: \code{\link[=tidy_fit]{tidy_fit()}}, \code{\link[=fit_table]{fit_table()}} and \code{\link[=compare_fits]{compare_fits()}} give
 parameter tables for papers and model comparison; \code{\link[=plot_cohort]{plot_cohort()}} draws
 group mean curves; \code{\link[=methods_text]{methods_text()}} drafts the methods paragraph with
@@ -31,8 +39,9 @@ references; \code{\link[=cardio_report]{cardio_report()}} writes an HTML report 
 }
 
 \code{\link[=rri_batch]{rri_batch()}} runs any of these over a folder or a list of recordings,
-\code{\link[=cardio_cli]{cardio_cli()}} does the same from a terminal, and every plot is a \code{ggplot}
-styled with \code{\link[=theme_cardio]{theme_cardio()}}.
+\code{\link[=cardio_cli]{cardio_cli()}} does the same from a terminal, \code{\link[=cardio_app]{cardio_app()}} opens the main
+steps in a point-and-click app, and every plot is a \code{ggplot} styled with
+\code{\link[=theme_cardio]{theme_cardio()}}.
 
 The dual-logistic model is
 \deqn{
