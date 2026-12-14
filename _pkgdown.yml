@@ -1,9 +1,5 @@
 url: https://matcasti.github.io/CardioCurveR/
 
-authors:
-  Matías Castillo-Aguilar:
-    href: "https://www.bayesically-speaking.com/cv"
-
 navbar:
   structure:
     left:  [intro, articles, reference, tutorials]
@@ -49,8 +45,6 @@ navbar:
         href: https://doi.org/10.64898/2026.11.02.763675
       - text: SPARK web app
         href: https://matcasti.github.io/SPARK-app/
-      - text: Explainer blog post
-        href: https://doi.org/10.59350/qfn6w-qyt38
     reference:
       icon: fab fa-r-project
       text: Documentation
