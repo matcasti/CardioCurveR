@@ -24,6 +24,13 @@ Read files in any common format and unit, or convert data already in R.
 - [`import_RRi_txt()`](https://matcasti.github.io/CardioCurveR/reference/import_RRi_txt.md)
   : Import RRi Signal from a TXT File and Preprocess It
 
+## Check quality
+
+Duration, artifacts and gaps of each recording, against limits you set.
+
+- [`quality_rri()`](https://matcasti.github.io/CardioCurveR/reference/quality_rri.md)
+  : Check the quality of a recording
+
 ## Prepare
 
 Detect and correct artifacts, filter, detrend, resample and split
@@ -196,6 +203,19 @@ information criteria.
   : A parameter table ready for a paper
 - [`compare_fits()`](https://matcasti.github.io/CardioCurveR/reference/compare_fits.md)
   : Compare models fitted to the same recording
+
+## Group curves and reports
+
+Mean curves per group, a methods paragraph with references, and an HTML
+report per recording.
+
+- [`cohort_summary()`](https://matcasti.github.io/CardioCurveR/reference/cohort_summary.md)
+  [`plot_cohort()`](https://matcasti.github.io/CardioCurveR/reference/cohort_summary.md)
+  : Average curves across recordings and groups
+- [`methods_text()`](https://matcasti.github.io/CardioCurveR/reference/methods_text.md)
+  : Write the methods section for your analysis
+- [`cardio_report()`](https://matcasti.github.io/CardioCurveR/reference/cardio_report.md)
+  : Write an HTML report of one recording
 
 ## Batch processing and command line
 

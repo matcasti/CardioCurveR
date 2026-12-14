@@ -7,7 +7,7 @@ Tools to analyse beat-to-beat R-R interval (RRi) recordings from the raw file to
 ). Also includes classic models: heart rate recovery indices and time constants (Imai et al., 1994 doi:10.1016/0735-1097(94)90150-3
 ), autoregressive spectra, the integral pulse frequency modulation pacemaker (Mateo and Laguna, 2000 doi:10.1109/10.855925
 ) and the inverse Gaussian point-process model of heartbeats (Barbieri et al., 2005 doi:10.1152/ajpheart.00482.2003
-). Parameters of every model come in one tidy format, with tables for publication and model comparison by information criteria. Whole studies can be processed in batch from R or from the command line, and every figure is a customisable 'ggplot2' object."><meta property="og:description" content="
+). Parameters of every model come in one tidy format, with tables for publication and model comparison by information criteria. Recordings are screened with quality checks, groups are summarised with mean curves and confidence intervals, a methods paragraph with references is drafted from the analysis objects, and each recording can get a self-contained HTML report. Whole studies can be processed in batch from R or from the command line, and every figure is a customisable 'ggplot2' object."><meta property="og:description" content="
 Tools to analyse beat-to-beat R-R interval (RRi) recordings from the raw file to the final results. Reads the exports of common heart rate monitors and electrocardiogram software in any unit, detects and corrects artifacts, filters, detrends and resamples the signal, and computes time-domain, frequency-domain (Welch, Lomb-Scargle and wavelet) and nonlinear heart rate variability indices. Implements the dual-logistic model of the drop and recovery of RRi during exercise described by Castillo-Aguilar et al. (2025) doi:10.1038/s41598-025-93654-6
 , with sandwich and block-bootstrap uncertainty, and models of exercise-related changes in the mean, variability and spectral composition of RRi (BAND; Castillo-Aguilar et al., 2026 doi:10.3390/technologies14090528
 ), of fast and slow autonomic-like drives of an integrate-and-fire pacemaker (SPARK; doi:10.64898/2026.11.06.764976
@@ -15,7 +15,7 @@ Tools to analyse beat-to-beat R-R interval (RRi) recordings from the raw file to
 ). Also includes classic models: heart rate recovery indices and time constants (Imai et al., 1994 doi:10.1016/0735-1097(94)90150-3
 ), autoregressive spectra, the integral pulse frequency modulation pacemaker (Mateo and Laguna, 2000 doi:10.1109/10.855925
 ) and the inverse Gaussian point-process model of heartbeats (Barbieri et al., 2005 doi:10.1152/ajpheart.00482.2003
-). Parameters of every model come in one tidy format, with tables for publication and model comparison by information criteria. Whole studies can be processed in batch from R or from the command line, and every figure is a customisable 'ggplot2' object."><meta property="og:image" content="https://matcasti.github.io/CardioCurveR/logo.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@matias_science"><meta name="twitter:site" content="@nimach_group"><link href="./logo.png" rel="icon" type="image/png"><link href="./logo.png" rel="icon" type="image/png" sizes="16x16"><link href="./logo.png" rel="icon" type="image/png" sizes="32x32"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script></head><body>
+). Parameters of every model come in one tidy format, with tables for publication and model comparison by information criteria. Recordings are screened with quality checks, groups are summarised with mean curves and confidence intervals, a methods paragraph with references is drafted from the analysis objects, and each recording can get a self-contained HTML report. Whole studies can be processed in batch from R or from the command line, and every figure is a customisable 'ggplot2' object."><meta property="og:image" content="https://matcasti.github.io/CardioCurveR/logo.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@matias_science"><meta name="twitter:site" content="@nimach_group"><link href="./logo.png" rel="icon" type="image/png"><link href="./logo.png" rel="icon" type="image/png" sizes="16x16"><link href="./logo.png" rel="icon" type="image/png" sizes="32x32"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -35,6 +35,7 @@ Tools to analyse beat-to-beat R-R interval (RRi) recordings from the raw file to
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true"><span class="fa fa-fw fa-book"></span> Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/visual-tour.html">Visual tour</a></li>
+    <li><a class="dropdown-item" href="../articles/function-guide.html">Which function do I need?</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Data and HRV</h6></li>
     <li><a class="dropdown-item" href="../articles/data-preparation.html">Data preparation</a></li>
@@ -49,8 +50,9 @@ Tools to analyse beat-to-beat R-R interval (RRi) recordings from the raw file to
     <li><a class="dropdown-item" href="../articles/state.html">STATE: leaving and returning to rest</a></li>
     <li><a class="dropdown-item" href="../articles/classic-models.html">Classic models, tables and model comparison</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Figures</h6></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Figures and reports</h6></li>
     <li><a class="dropdown-item" href="../articles/publication-plots.html">Figures for publication</a></li>
+    <li><a class="dropdown-item" href="../articles/reports.html">Reports and reproducibility</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>External</h6></li>
     <li><a class="external-link dropdown-item" href="https://doi.org/10.1038/s41598-025-93654-6">Dual-logistic paper (Scientific Reports)</a></li>
@@ -91,7 +93,7 @@ Tools to analyse beat-to-beat R-R interval (RRi) recordings from the raw file to
 ). Also includes classic models: heart rate recovery indices and time constants (Imai et al., 1994 <a href="https://doi.org/10.1016/0735-1097%2894%2990150-3" class="external-link">doi:10.1016/0735-1097(94)90150-3</a>
 ), autoregressive spectra, the integral pulse frequency modulation pacemaker (Mateo and Laguna, 2000 <a href="https://doi.org/10.1109/10.855925" class="external-link">doi:10.1109/10.855925</a>
 ) and the inverse Gaussian point-process model of heartbeats (Barbieri et al., 2005 <a href="https://doi.org/10.1152/ajpheart.00482.2003" class="external-link">doi:10.1152/ajpheart.00482.2003</a>
-). Parameters of every model come in one tidy format, with tables for publication and model comparison by information criteria. Whole studies can be processed in batch from R or from the command line, and every figure is a customisable 'ggplot2' object.</p>
+). Parameters of every model come in one tidy format, with tables for publication and model comparison by information criteria. Recordings are screened with quality checks, groups are summarised with mean curves and confidence intervals, a methods paragraph with references is drafted from the analysis objects, and each recording can get a self-contained HTML report. Whole studies can be processed in batch from R or from the command line, and every figure is a customisable 'ggplot2' object.</p>
     </div>
 
 

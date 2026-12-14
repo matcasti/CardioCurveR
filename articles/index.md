@@ -44,6 +44,11 @@
   What each parameter does, how to fit it robustly, and how to report
   its uncertainty.
 
+- [Which function do I
+  need?](https://matcasti.github.io/CardioCurveR/articles/function-guide.md):
+
+  Every CardioCurveR function, listed by the task it solves.
+
 - [HRV
   analysis](https://matcasti.github.io/CardioCurveR/articles/hrv-analysis.md):
 
@@ -55,6 +60,12 @@
 
   Adjust any CardioCurveR plot, set a house style once, combine panels
   and export at journal sizes.
+
+- [Reports and
+  reproducibility](https://matcasti.github.io/CardioCurveR/articles/reports.md):
+
+  Quality checks, group curves, a methods paragraph with references, and
+  an HTML report per recording.
 
 - [SPARK: fast and slow drives from RR
   intervals](https://matcasti.github.io/CardioCurveR/articles/spark.md):

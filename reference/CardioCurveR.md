@@ -1,7 +1,7 @@
 # CardioCurveR: Nonlinear Modeling and Preprocessing of R-R Interval Dynamics
 
 CardioCurveR takes beat-to-beat RR intervals from the raw file to the
-final results in five steps.
+final results in six steps.
 
 ## Details
 
@@ -11,6 +11,10 @@ final results in five steps.
   any unit;
   [`as_rri()`](https://matcasti.github.io/CardioCurveR/reference/as_rri.md)
   converts data already in R.
+
+- **Check**:
+  [`quality_rri()`](https://matcasti.github.io/CardioCurveR/reference/quality_rri.md)
+  tests duration, artifacts and gaps.
 
 - **Prepare**:
   [`clean_rri()`](https://matcasti.github.io/CardioCurveR/reference/clean_rri.md)
@@ -54,7 +58,13 @@ final results in five steps.
   [`fit_table()`](https://matcasti.github.io/CardioCurveR/reference/fit_table.md)
   and
   [`compare_fits()`](https://matcasti.github.io/CardioCurveR/reference/compare_fits.md)
-  give parameter tables for papers and model comparison.
+  give parameter tables for papers and model comparison;
+  [`plot_cohort()`](https://matcasti.github.io/CardioCurveR/reference/cohort_summary.md)
+  draws group mean curves;
+  [`methods_text()`](https://matcasti.github.io/CardioCurveR/reference/methods_text.md)
+  drafts the methods paragraph with references;
+  [`cardio_report()`](https://matcasti.github.io/CardioCurveR/reference/cardio_report.md)
+  writes an HTML report of a recording.
 
 [`rri_batch()`](https://matcasti.github.io/CardioCurveR/reference/rri_batch.md)
 runs any of these over a folder or a list of recordings,

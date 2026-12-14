@@ -45,12 +45,15 @@ cardiocurver("help")
 #> 
 #> Commands:
 #>   info <inputs>                   Beats, duration, mean RR and HR, artifacts
+#>   quality <inputs>                Quality checks (--min-duration, --max-gap)
 #>   hrv <inputs>                    HRV metrics (--domains, --window, --step)
 #>   fit <inputs> --model <name>     Parameters of dual-logistic, hrr,
 #>                                   point-process or ar (--order, --end)
 #>   clean <input>                   Cleaned series (time, RRi)
 #>   plot <input> --what <name> --out fig.png
 #>                                   rri, psd, ar, fit, hrr, point-process
+#>   report <inputs> --out <html|folder>
+#>                                   HTML report (--model none|dual-logistic|hrr)
 #>   simulate --model rri|ipfm       Simulated recording (--duration, --seed)
 #>   help | version
 #> 
@@ -90,6 +93,22 @@ cardiocurver("info", "rest.csv", "exercise.csv", "--digits", "4", "--quiet")
 #> "id","source","status","message","n_total","artifact_pct","beats","duration_s","mean_rr","sd_rr","mean_hr"
 #> "rest","rest.csv","ok","",374,0,374,298.5,800.3,31.6,75.09
 #> "exercise","exercise.csv","ok","",1727,1.506,1727,1199,691.7,122.4,90.24
+```
+
+### Quality checks
+
+Screen recordings before analysing them: duration, share of artifacts
+and the longest gap between beats, each with a pass/fail column
+(`--min-duration`, `--max-gap` in seconds, `--max-artifacts` as a
+share):
+
+``` r
+
+cardiocurver("quality", ".", "--min-duration", "300", "--digits", "3", "--format", "md", "--quiet")
+#> | id | source | status | message | n_total | duration_s | n_beats | n_missing | artifact_pct | longest_gap_s | mean_hr | ok_duration | ok_artifacts | ok_gap | ok |
+#> |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+#> | exercise | ./exercise.csv | ok |  | 1727 | 1200 | 1727 | 0 | 1.51 | 1.64 | 90.2 | TRUE | TRUE | TRUE | TRUE |
+#> | rest | ./rest.csv | ok |  | 374 | 299 | 374 | 0 | 0 | 0.881 | 75.1 | FALSE | TRUE | TRUE | FALSE |
 ```
 
 ### Heart rate variability
@@ -152,6 +171,19 @@ cardiocurver("plot", "exercise.csv", "--what", "fit", "--out", "fit.png",
 ``` bash
 cardiocurver plot exercise.csv --what fit --out fit.png --width 8 --height 5
 cardiocurver plot rest.csv --what point-process --order 8 --out pp.pdf
+```
+
+### Reports
+
+One HTML report per recording, with the quality checks, plots, HRV
+tables, an optional model fit and a draft methods paragraph (see
+[Reports and
+reproducibility](https://matcasti.github.io/CardioCurveR/articles/reports.md)).
+With several inputs `--out` is a folder:
+
+``` bash
+cardiocurver report exercise.csv --model dual-logistic --title "Participant 01" --out p01.html
+cardiocurver report recordings/ --out reports/
 ```
 
 ### The cleaned series

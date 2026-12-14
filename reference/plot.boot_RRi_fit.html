@@ -23,6 +23,7 @@ long format and creates one density plot per parameter."><meta property="og:imag
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true"><span class="fa fa-fw fa-book"></span> Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/visual-tour.html">Visual tour</a></li>
+    <li><a class="dropdown-item" href="../articles/function-guide.html">Which function do I need?</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Data and HRV</h6></li>
     <li><a class="dropdown-item" href="../articles/data-preparation.html">Data preparation</a></li>
@@ -37,8 +38,9 @@ long format and creates one density plot per parameter."><meta property="og:imag
     <li><a class="dropdown-item" href="../articles/state.html">STATE: leaving and returning to rest</a></li>
     <li><a class="dropdown-item" href="../articles/classic-models.html">Classic models, tables and model comparison</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Figures</h6></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Figures and reports</h6></li>
     <li><a class="dropdown-item" href="../articles/publication-plots.html">Figures for publication</a></li>
+    <li><a class="dropdown-item" href="../articles/reports.html">Reports and reproducibility</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>External</h6></li>
     <li><a class="external-link dropdown-item" href="https://doi.org/10.1038/s41598-025-93654-6">Dual-logistic paper (Scientific Reports)</a></li>
@@ -110,23 +112,23 @@ bootstrap distributions of the RRi model parameters.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Number of bootstrap replicates: 50 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Preview of estimated parameters (first 6 replicates):</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   nboot    alpha      beta         c    lambda       phi      tau    delta</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1     1 801.4032 -391.3013 0.7414771 -3.200540 -1.890470 6.002431 3.016917</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2     2 801.8212 -427.2334 0.7733194 -2.806822 -1.595669 6.039233 2.863656</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3     3 803.8867 -387.6974 0.7421887 -3.441120 -1.893038 5.914230 3.156058</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4     4 794.9687 -401.7443 0.7752870 -2.904088 -1.855800 6.009886 2.956944</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5     5 806.3280 -414.1677 0.7498224 -2.944394 -1.700942 5.965978 3.055857</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6     6 799.8026 -382.1220 0.7434642 -3.384141 -2.205467 5.907769 3.215547</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     1 797.6826 -401.6133 0.7599266 -2.894840 -1.918801 6.026880 2.966646</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     2 801.1217 -399.5174 0.7545467 -3.433077 -1.788939 5.942346 3.102785</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     3 796.6780 -402.6058 0.7646222 -3.206854 -1.778449 6.031872 2.959132</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4     4 801.1841 -400.0211 0.7613955 -3.071441 -1.695971 5.970003 3.095654</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5     5 800.2533 -400.1218 0.7557070 -3.237854 -1.866973 5.943661 3.025454</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6     6 800.4520 -400.0812 0.7592257 -3.187453 -1.764217 6.003303 3.022829</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">boot</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Summary of Bootstrap RRi Parameter Estimates</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Parameter Estimate   SE            95% CI</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1     alpha   800.34 2.11   [796.7, 803.88]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2      beta  -400.15  1.7 [-426.9, -380.77]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3         c     0.76 0.01      [0.74, 0.77]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4    lambda    -3.12 0.27    [-3.81, -2.78]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5       phi    -1.86 0.17    [-2.21, -1.59]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6       tau     5.97 0.03      [5.91, 6.03]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7     delta     3.02 0.06      [2.85, 3.17]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Parameter Estimate   SE             95% CI</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     alpha   800.47 1.88    [796.4, 804.09]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2      beta  -400.09 1.08 [-421.25, -388.29]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3         c     0.76 0.01       [0.74, 0.77]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4    lambda    -3.15 0.19     [-3.48, -2.76]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5       phi    -1.77 0.13     [-1.99, -1.62]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6       tau     5.97 0.03       [5.92, 6.03]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7     delta     3.03 0.04       [2.89, 3.15]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Note: Estimates and SE correspond to median and median absolute deviation</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 95% confidence intervals are quantile-based</span>

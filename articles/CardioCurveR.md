@@ -229,6 +229,7 @@ publication](https://matcasti.github.io/CardioCurveR/articles/publication-plots.
 
 | I want to… | Read |
 |----|----|
+| find the function for a task | [Which function do I need?](https://matcasti.github.io/CardioCurveR/articles/function-guide.md) |
 | see every step on one page | [A visual tour](https://matcasti.github.io/CardioCurveR/articles/visual-tour.md) |
 | read other formats, fix units, cut phases | [Data preparation](https://matcasti.github.io/CardioCurveR/articles/data-preparation.md) |
 | compute HRV indices, spectra and windows | [HRV analysis](https://matcasti.github.io/CardioCurveR/articles/hrv-analysis.md) |
@@ -238,6 +239,9 @@ publication](https://matcasti.github.io/CardioCurveR/articles/publication-plots.
 | measure how far a recording leaves rest and when it returns | [STATE](https://matcasti.github.io/CardioCurveR/articles/state.md) |
 | use heart rate recovery, AR spectra or the point-process model | [Classic models](https://matcasti.github.io/CardioCurveR/articles/classic-models.md) |
 | make a parameter table for a paper or compare models | [Classic models](https://matcasti.github.io/CardioCurveR/articles/classic-models.html#tables-for-papers-and-model-comparison) |
+| check which recordings are usable | [Reports and reproducibility](https://matcasti.github.io/CardioCurveR/articles/reports.html#quality-checks) |
+| plot group mean curves or write the methods paragraph | [Reports and reproducibility](https://matcasti.github.io/CardioCurveR/articles/reports.md) |
+| keep an HTML report of each recording | [Reports and reproducibility](https://matcasti.github.io/CardioCurveR/articles/reports.html#an-html-report-per-recording) |
 | process a whole folder | [Batch processing](https://matcasti.github.io/CardioCurveR/articles/batch-processing.md) |
 | run it from a terminal or a pipeline | [Command line](https://matcasti.github.io/CardioCurveR/articles/command-line.md) |
 

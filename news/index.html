@@ -19,6 +19,7 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true"><span class="fa fa-fw fa-book"></span> Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/visual-tour.html">Visual tour</a></li>
+    <li><a class="dropdown-item" href="../articles/function-guide.html">Which function do I need?</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Data and HRV</h6></li>
     <li><a class="dropdown-item" href="../articles/data-preparation.html">Data preparation</a></li>
@@ -33,8 +34,9 @@
     <li><a class="dropdown-item" href="../articles/state.html">STATE: leaving and returning to rest</a></li>
     <li><a class="dropdown-item" href="../articles/classic-models.html">Classic models, tables and model comparison</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Figures</h6></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Figures and reports</h6></li>
     <li><a class="dropdown-item" href="../articles/publication-plots.html">Figures for publication</a></li>
+    <li><a class="dropdown-item" href="../articles/reports.html">Reports and reproducibility</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>External</h6></li>
     <li><a class="external-link dropdown-item" href="https://doi.org/10.1038/s41598-025-93654-6">Dual-logistic paper (Scientific Reports)</a></li>
@@ -69,7 +71,8 @@
 <h2 class="pkg-version" data-toc-text="2.0.0" id="cardiocurver-200">CardioCurveR 2.0.0<a class="anchor" aria-label="anchor" href="#cardiocurver-200"></a></h2>
 <div class="section level3">
 <h3 id="new-features-2-0-0">New features<a class="anchor" aria-label="anchor" href="#new-features-2-0-0"></a></h3>
-<ul><li>Classic models of RR intervals: heart rate recovery (<code><a href="../reference/fit_hrr.html">fit_hrr()</a></code>: HRR30, HRR60, HRR120, Imai’s T30 and a mono-exponential time constant, with the end of exercise found automatically), autoregressive spectra (<code><a href="../reference/psd_ar.html">psd_ar()</a></code>, with spectral poles), the IPFM pacemaker (<code><a href="../reference/simulate_ipfm.html">simulate_ipfm()</a></code>) and the inverse Gaussian point-process model of Barbieri et al. (2005) (<code><a href="../reference/fit_pointprocess.html">fit_pointprocess()</a></code>, whole record or sliding windows, with a Kolmogorov-Smirnov goodness-of-fit plot). New article “Classic models”.</li>
+<ul><li>Quality, groups and reports: <code><a href="../reference/quality_rri.html">quality_rri()</a></code> checks duration, artifacts and gaps against limits you set; <code><a href="../reference/cohort_summary.html">plot_cohort()</a></code> and <code><a href="../reference/cohort_summary.html">cohort_summary()</a></code> average recordings or fitted curves per group with confidence intervals; <code><a href="../reference/methods_text.html">methods_text()</a></code> drafts the methods paragraph from your objects, with references and DOIs; <code><a href="../reference/cardio_report.html">cardio_report()</a></code> writes a self-contained HTML report of a recording (data checksum, quality, plots, HRV tables, optional model, methods and versions). The command line gains <code>quality</code> and <code>report</code>. New articles “Reports and reproducibility” and “Which function do I need?”.</li>
+<li>Classic models of RR intervals: heart rate recovery (<code><a href="../reference/fit_hrr.html">fit_hrr()</a></code>: HRR30, HRR60, HRR120, Imai’s T30 and a mono-exponential time constant, with the end of exercise found automatically), autoregressive spectra (<code><a href="../reference/psd_ar.html">psd_ar()</a></code>, with spectral poles), the IPFM pacemaker (<code><a href="../reference/simulate_ipfm.html">simulate_ipfm()</a></code>) and the inverse Gaussian point-process model of Barbieri et al. (2005) (<code><a href="../reference/fit_pointprocess.html">fit_pointprocess()</a></code>, whole record or sliding windows, with a Kolmogorov-Smirnov goodness-of-fit plot). New article “Classic models”.</li>
 <li>
 <code><a href="../reference/tidy_fit.html">tidy_fit()</a></code> returns the parameters of every model in one format, <code><a href="../reference/fit_table.html">fit_table()</a></code> builds tables for papers (“estimate [95% CI]”, wide, long or Markdown) and <code><a href="../reference/compare_fits.html">compare_fits()</a></code> ranks models by AIC with Akaike weights. <code><a href="https://rdrr.io/r/stats/logLik.html" class="external-link">logLik()</a></code> methods for dual-logistic, BAND, heart rate recovery and point-process fits.</li>
 <li>Command line: <code><a href="../reference/cardio_cli.html">cardio_cli()</a></code> and the <code>cardiocurver</code> launcher (<code><a href="../reference/install_cli.html">install_cli()</a></code>) run <code>info</code>, <code>hrv</code>, <code>fit</code>, <code>clean</code>, <code>plot</code> and <code>simulate</code> on files or folders from a terminal or a pipeline, with exit statuses for scripts. New article “Command line”.</li>

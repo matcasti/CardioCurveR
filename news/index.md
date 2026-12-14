@@ -4,6 +4,22 @@
 
 ### New features
 
+- Quality, groups and reports:
+  [`quality_rri()`](https://matcasti.github.io/CardioCurveR/reference/quality_rri.md)
+  checks duration, artifacts and gaps against limits you set;
+  [`plot_cohort()`](https://matcasti.github.io/CardioCurveR/reference/cohort_summary.md)
+  and
+  [`cohort_summary()`](https://matcasti.github.io/CardioCurveR/reference/cohort_summary.md)
+  average recordings or fitted curves per group with confidence
+  intervals;
+  [`methods_text()`](https://matcasti.github.io/CardioCurveR/reference/methods_text.md)
+  drafts the methods paragraph from your objects, with references and
+  DOIs;
+  [`cardio_report()`](https://matcasti.github.io/CardioCurveR/reference/cardio_report.md)
+  writes a self-contained HTML report of a recording (data checksum,
+  quality, plots, HRV tables, optional model, methods and versions). The
+  command line gains `quality` and `report`. New articles “Reports and
+  reproducibility” and “Which function do I need?”.
 - Classic models of RR intervals: heart rate recovery
   ([`fit_hrr()`](https://matcasti.github.io/CardioCurveR/reference/fit_hrr.md):
   HRR30, HRR60, HRR120, Imai’s T30 and a mono-exponential time constant,
