@@ -14,6 +14,7 @@ started](https://matcasti.github.io/CardioCurveR/articles/CardioCurveR.md)
 tour](https://matcasti.github.io/CardioCurveR/articles/visual-tour.md)
 [Which function do I
 need?](https://matcasti.github.io/CardioCurveR/articles/function-guide.md)
+[FAQ](https://matcasti.github.io/CardioCurveR/articles/faq.md)
 
 [![CRAN
 status](https://www.r-pkg.org/badges/version/CardioCurveR)](https://CRAN.R-project.org/package=CardioCurveR)

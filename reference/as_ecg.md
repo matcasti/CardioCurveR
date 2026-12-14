@@ -52,6 +52,7 @@ An `ecg` object.
 ## Examples
 
 ``` r
+# A numeric signal and its sampling rate (Hz)
 e <- as_ecg(sin(seq(0, 20, by = 0.01)), fs = 100)
 e
 #> <ecg> 2001 samples at 100 Hz (20 s), ecg
@@ -62,4 +63,28 @@ e
 #>  0.03 0.029995500
 #>  0.04 0.039989334
 #>  0.05 0.049979169
+
+# A data frame with a time column (s); the rate is taken from the times
+sim <- simulate_ecg(seed = 1)
+d <- data.frame(t = sim$time, lead_ii = sim$ecg)
+as_ecg(d, column = "lead_ii")
+#> <ecg> 15205 samples at 250 Hz (60.8 s), lead_ii
+#>   time         ecg
+#>  0.000 -0.09126196
+#>  0.004 -0.06501174
+#>  0.008 -0.09244037
+#>  0.012 -0.10486906
+#>  0.016 -0.07985244
+#>  0.020 -0.13436685
+
+# The result goes straight to the detector
+detect_rpeaks(as_ecg(d, column = "lead_ii"))
+#> <rpeaks> 71 R peaks at 250 Hz, mean HR 70.6 bpm
+#>   time index amplitude
+#>  0.500   126  1.161127
+#>  1.352   339  1.267824
+#>  2.220   556  1.249767
+#>  3.148   788  1.103368
+#>  4.076  1020  1.100722
+#>  4.944  1237  1.196781
 ```

@@ -57,6 +57,7 @@ Huber and least-squares loss."><meta property="og:image" content="https://matcas
     <li><a class="external-link dropdown-item" href="https://matcasti.github.io/SPARK-app/">SPARK web app</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html"><span class="fa fab fa-r-project"></span> Documentation</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/faq.html"><span class="fa fas fa-question-circle"></span> FAQ</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html"><span class="fa fas fa-history"></span></a></li>
@@ -135,6 +136,13 @@ Research</em>, 33(2), 261-304. <a href="https://doi.org/10.1177/0049124104268644
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1 order_8  366 10 1102.9924 -2185.985 -2146.958    0.0000 1.000000e+00 11.91777</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2 order_4  366  6  885.0973 -1758.195 -1734.779  427.7903 1.277989e-93 21.53072</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3 order_2  366  4  876.6550 -1745.310 -1729.700  440.6747 2.035642e-96 22.04279</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Huber versus least squares for the dual-logistic curve</span></span></span>
+<span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="clean_rri.html">clean_rri</a></span><span class="op">(</span><span class="fu"><a href="simulate_rri.html">simulate_rri</a></span><span class="op">(</span>seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">compare_fits</span><span class="op">(</span>huber <span class="op">=</span> <span class="fu"><a href="estimate_RRi_curve.html">estimate_RRi_curve</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, l2 <span class="op">=</span> <span class="fu"><a href="estimate_RRi_curve.html">estimate_RRi_curve</a></span><span class="op">(</span><span class="va">x</span>, loss <span class="op">=</span> <span class="st">"l2"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   model nobs df    logLik      AIC      BIC  delta_AIC    weight     rmse</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1    l2 1727  8 -8629.745 17275.49 17319.12 0.00000000 0.5068271 35.80252</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 huber 1727  8 -8629.772 17275.54 17319.18 0.05462023 0.4931729 35.80309</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

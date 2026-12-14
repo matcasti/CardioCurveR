@@ -49,6 +49,7 @@
     <li><a class="external-link dropdown-item" href="https://matcasti.github.io/SPARK-app/">SPARK web app</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html"><span class="fa fab fa-r-project"></span> Documentation</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/faq.html"><span class="fa fas fa-question-circle"></span> FAQ</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html"><span class="fa fas fa-history"></span></a></li>
@@ -102,8 +103,7 @@ standardized innovation and the artifact gate multiplier.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
-<span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="fit_spark.html">fit_spark</a></span><span class="op">(</span><span class="fu"><a href="simulate_spark.html">simulate_spark</a></span><span class="op">(</span><span class="fl">300</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="fit_spark.html">fit_spark</a></span><span class="op">(</span><span class="fu"><a href="simulate_spark.html">simulate_spark</a></span><span class="op">(</span><span class="fl">300</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu">spark_states</span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       time       rr rr_filtered rr_lower rr_upper          x_p   x_p_lower</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1 1.807810 903.8068    903.7312 900.1422 907.3201  0.034280018 -0.03629399</span>
@@ -119,7 +119,13 @@ standardized innovation and the artifact gate multiplier.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 4 0.07915838 -0.02154232 -0.08007470 0.03699005  0.3416222    1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 5 0.06035925 -0.01764541 -0.07590317 0.04061235  0.7298694    1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 6 0.05731911 -0.01686802 -0.07489264 0.04115660  0.1367311    1</span>
-<span class="r-in"><span><span class="co"># }</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Narrower 80% bands</span></span></span>
+<span class="r-in"><span><span class="va">st</span> <span class="op">&lt;-</span> <span class="fu">spark_states</span><span class="op">(</span><span class="va">fit</span>, level <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">st</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "time"        "rr"          "rr_filtered" "rr_lower"    "rr_upper"   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [6] "x_p"         "x_p_lower"   "x_p_upper"   "x_s"         "x_s_lower"  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [11] "x_s_upper"   "innovation"  "gate"       </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

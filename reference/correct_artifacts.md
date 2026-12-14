@@ -82,4 +82,29 @@ fixed
 #>  4.588 806     806    FALSE
 #>  5.474 886     886    FALSE
 #>   ... 1995 more rows
+
+# Flags from your own rule: anything under 400 ms
+flags <- rr$RRi < 400
+sum(flags)
+#> [1] 93
+correct_artifacts(rr, flags = flags, method = "linear")
+#> <rri> 2001 beats over 1372.16 s
+#>   RR  : mean 700.6 ms (SD 137.8), range 402-1500 ms
+#>   HR  : mean 89.1 bpm
+#>   Artifacts flagged: 93 (4.6%)
+#>   time  RRi RRi_raw artifact
+#>  1.312 1312    1312    FALSE
+#>  2.100  788     788    FALSE
+#>  2.978  878     878    FALSE
+#>  3.782  804     804    FALSE
+#>  4.588  806     806    FALSE
+#>  5.474  886     886    FALSE
+#>   ... 1995 more rows
+
+# Compare the methods on the same flags
+f <- detect_artifacts(rr)
+sapply(c("spline", "linear", "median"), function(m)
+  mean(correct_artifacts(rr, flags = f, method = m)$RRi))
+#>   spline   linear   median 
+#> 681.7331 682.3493 683.7761 
 ```

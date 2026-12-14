@@ -51,6 +51,7 @@ the HRV frequency bands."><meta property="og:image" content="https://matcasti.gi
     <li><a class="external-link dropdown-item" href="https://matcasti.github.io/SPARK-app/">SPARK web app</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html"><span class="fa fab fa-r-project"></span> Documentation</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/faq.html"><span class="fa fas fa-question-circle"></span> FAQ</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html"><span class="fa fas fa-history"></span></a></li>
@@ -140,6 +141,19 @@ standards of measurement, physiological interpretation and clinical use.
 <span class="r-out co"><span class="r-pr">#&gt;</span>   hf_power   hf_log  hf_rel   hf_peak total_power    lf_nu    hf_nu     lf_hf</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1 893.8407 6.795528 25.0415 0.1746432    3569.438 44.94179 55.05821 0.8162595</span>
 <span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Short recordings: the 5 min at rest</span></span></span>
+<span class="r-in"><span><span class="va">rest</span> <span class="op">&lt;-</span> <span class="fu"><a href="window_rri.html">window_rri</a></span><span class="op">(</span><span class="fu"><a href="as_rri.html">as_rri</a></span><span class="op">(</span><span class="va">sim_RRi</span>, time_unit <span class="op">=</span> <span class="st">"min"</span><span class="op">)</span>, from <span class="op">=</span> <span class="fl">0</span>, to <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">hrv_frequency</span><span class="op">(</span><span class="fu"><a href="clean_rri.html">clean_rri</a></span><span class="op">(</span><span class="va">rest</span><span class="op">)</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"lf_nu"</span>, <span class="st">"hf_nu"</span>, <span class="st">"lf_hf"</span><span class="op">)</span><span class="op">]</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>6.2% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      lf_nu    hf_nu     lf_hf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 26.24246 73.75754 0.3557937</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Exercise HF band and shorter Welch windows (passed to psd_rri())</span></span></span>
+<span class="r-in"><span><span class="fu">hrv_frequency</span><span class="op">(</span><span class="va">rr</span>, bands <span class="op">=</span> <span class="fu"><a href="hrv_bands.html">hrv_bands</a></span><span class="op">(</span>hf <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.15</span>, <span class="fl">0.6</span><span class="op">)</span><span class="op">)</span>, window <span class="op">=</span> <span class="fl">60</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   vlf_power  vlf_log  vlf_rel   vlf_peak lf_power   lf_log   lf_rel lf_peak</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1   153.636 5.034586 8.042034 0.01666667 493.3284 6.201175 25.82314     0.1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   hf_power   hf_log  hf_rel   hf_peak total_power    lf_nu    hf_nu     lf_hf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 1075.912 6.980924 56.3183 0.1833333    1910.412 31.43741 68.56259 0.4585214</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

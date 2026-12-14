@@ -53,6 +53,7 @@ of the parameter estimates from the first few replicates."><meta property="og:im
     <li><a class="external-link dropdown-item" href="https://matcasti.github.io/SPARK-app/">SPARK web app</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html"><span class="fa fab fa-r-project"></span> Documentation</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/faq.html"><span class="fa fas fa-question-circle"></span> FAQ</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html"><span class="fa fas fa-history"></span></a></li>
@@ -116,23 +117,23 @@ invisibly.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Number of bootstrap replicates: 50 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Preview of estimated parameters (first 6 replicates):</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   nboot    alpha      beta         c    lambda       phi      tau    delta</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1     1 800.8568 -399.6600 0.7479634 -3.177786 -2.022338 5.970677 3.063479</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2     2 798.9923 -400.4705 0.7560301 -3.004397 -1.786490 5.997856 2.985858</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3     3 803.3927 -430.8976 0.7749862 -2.683259 -1.601019 6.035495 2.862342</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4     4 797.9630 -401.6524 0.7603431 -2.983682 -1.755593 5.971192 2.989384</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5     5 800.0120 -419.3911 0.7746286 -2.756457 -1.518685 6.025384 2.920474</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6     6 799.3662 -400.2684 0.7579442 -3.167803 -1.828750 5.989156 2.993771</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     1 800.8650 -399.7129 0.7479845 -3.176807 -2.021967 5.970757 3.063182</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     2 798.9835 -400.5332 0.7560758 -3.004266 -1.786438 5.998068 2.985056</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     3 802.1015 -400.4180 0.7592071 -2.985219 -1.852495 5.978902 3.055968</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4     4 797.9577 -401.7148 0.7604004 -2.982721 -1.754702 5.971320 2.988859</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5     5 800.0103 -419.4247 0.7746490 -2.754771 -1.519121 6.025471 2.920283</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6     6 799.3878 -400.3226 0.7579227 -3.167321 -1.828542 5.989141 2.993598</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">boot</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Summary of Bootstrap RRi Parameter Estimates</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Parameter Estimate   SE             95% CI</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1     alpha   800.31 1.66   [796.98, 804.06]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2      beta  -400.07 0.82 [-428.69, -387.01]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     alpha   800.16 1.74   [797.17, 804.06]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2      beta  -400.17 0.84 [-425.73, -386.74]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3         c     0.76 0.01       [0.74, 0.78]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4    lambda    -3.12 0.23     [-3.57, -2.73]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5       phi    -1.79 0.13      [-2.01, -1.5]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6       tau     5.97 0.02       [5.93, 6.04]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7     delta     3.03 0.07       [2.87, 3.13]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4    lambda    -3.13 0.21     [-3.57, -2.72]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5       phi    -1.79 0.11      [-2.01, -1.5]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6       tau     5.97 0.03       [5.93, 6.03]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7     delta     3.03 0.07       [2.88, 3.13]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Note: Estimates and SE correspond to median and median absolute deviation</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 95% confidence intervals are quantile-based</span>

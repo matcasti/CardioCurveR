@@ -90,4 +90,17 @@ sim
 #>  5.242741 859.4421  0.002247104 -0.04958146
 #>  6.097068 854.3262 -0.025455032 -0.04531919
 #>   ... 134 more rows
+
+# A faster vagal-like time constant and more noise
+sim2 <- simulate_spark(120, kp = 1 / 2, sig2 = 0.002, seed = 1)
+summary(sim2$RRi)
+#>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+#>   756.3   829.4   857.1   863.5   885.6  1056.5 
+
+# The two latent states behind the RR series
+library(ggplot2)
+ggplot(sim, aes(time)) +
+  geom_line(aes(y = x_p, colour = "vagal-like")) +
+  geom_line(aes(y = x_s, colour = "sympathetic-like")) +
+  labs(x = "Time (s)", y = "State", colour = NULL) + theme_cardio()
 ```

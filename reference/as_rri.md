@@ -102,6 +102,17 @@ as_rri(c(0.80, 0.81, 0.79))
 #>  1.61 810
 #>  2.40 790
 
+# Heart rate in bpm, said explicitly
+as_rri(c(75, 74, 76, 75), unit = "bpm")
+#> <rri> 4 beats over 2.40 s
+#>   RR  : mean 800.1 ms (SD 8.7), range 789-811 ms
+#>   HR  : mean 75.0 bpm
+#>      time      RRi
+#>  0.800000 800.0000
+#>  1.610811 810.8108
+#>  2.400284 789.4737
+#>  3.200284 800.0000
+
 # From a data frame
 as_rri(sim_RRi, time = sim_RRi$time, time_unit = "min")
 #> <rri> 2001 beats over 20.00 min
@@ -115,4 +126,18 @@ as_rri(sim_RRi, time = sim_RRi$time, time_unit = "min")
 #>  0.04  806
 #>  0.05  886
 #>   ... 1995 more rows
+
+# Name the column when it is not obvious
+d <- data.frame(beat = 1:4, ibi_ms = c(812, 798, 805, 820))
+as_rri(d, column = "ibi_ms")
+#> <rri> 4 beats over 2.42 s
+#>   RR  : mean 808.8 ms (SD 9.4), range 798-820 ms
+#>   HR  : mean 74.2 bpm
+#>   time RRi beat
+#>  0.812 812    1
+#>  1.610 798    2
+#>  2.415 805    3
+#>  3.235 820    4
+is_rri(as_rri(d, column = "ibi_ms"))
+#> [1] TRUE
 ```

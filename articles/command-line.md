@@ -56,7 +56,7 @@ cardiocurver("help")
 #>   report <inputs> --out <html|folder>
 #>                                   HTML report (--model none|dual-logistic|hrr)
 #>   simulate --model rri|ipfm       Simulated recording (--duration, --seed)
-#>   help | version
+#>   help [command] | version
 #> 
 #> Inputs are files or folders. Main options:
 #>   --out <file>       .csv, .tsv or .md (default: CSV to the screen)
@@ -70,6 +70,30 @@ cardiocurver("help")
 #> 
 #> Exit status: 0 ok, 1 usage error, 3 some recordings failed.
 #> More: https://matcasti.github.io/CardioCurveR/articles/command-line.html
+```
+
+Each command has its own help, with its options, defaults and examples.
+Type `cardiocurver help hrv` or `cardiocurver hrv --help`:
+
+``` r
+
+cardiocurver(c("help", "hrv"))
+#> Usage: cardiocurver hrv <inputs>
+#> 
+#> Time, frequency and nonlinear HRV, whole or in sliding windows.
+#> 
+#> Options:
+#>   --domains <list>     time,frequency,nonlinear (all)
+#>   --window <s>         window length in seconds, for sliding windows
+#>   --step <s>           step between windows in seconds (= window)
+#> 
+#> Also: --out, --format, --unit, --column, --recursive, --workers and --quiet
+#> (see `cardiocurver help`).
+#> 
+#> Examples:
+#>   cardiocurver hrv participant_01.txt
+#>   cardiocurver hrv data/ --domains time --workers 4 --out hrv.csv
+#>   cardiocurver hrv exercise.csv --window 60 --step 30 --out windows.csv
 ```
 
 ### Simulated recordings to try it
@@ -145,10 +169,10 @@ cardiocurver("fit", "exercise.csv", "--model", "dual-logistic", "--digits", "4",
 #> "exercise","exercise.csv","ok","",1727,1.506,"alpha",800.9,2.436,796.1,805.7
 #> "exercise","exercise.csv","ok","",1727,1.506,"beta",-380.8,5.354,-391.3,-370.3
 #> "exercise","exercise.csv","ok","",1727,1.506,"c",0.847,0.006889,0.8335,0.8605
-#> "exercise","exercise.csv","ok","",1727,1.506,"lambda",-2.969,0.1428,-3.249,-2.689
-#> "exercise","exercise.csv","ok","",1727,1.506,"phi",-1.998,0.08496,-2.164,-1.831
+#> "exercise","exercise.csv","ok","",1727,1.506,"lambda",-2.969,0.1429,-3.249,-2.689
+#> "exercise","exercise.csv","ok","",1727,1.506,"phi",-1.998,0.08495,-2.164,-1.831
 #> "exercise","exercise.csv","ok","",1727,1.506,"tau",6.008,0.01706,5.975,6.041
-#> "exercise","exercise.csv","ok","",1727,1.506,"delta",2.995,0.03371,2.929,3.061
+#> "exercise","exercise.csv","ok","",1727,1.506,"delta",2.995,0.03371,2.929,3.062
 cardiocurver("fit", "rest.csv", "--model", "ar", "--digits", "3", "--quiet")
 #> "id","source","status","message","n_total","artifact_pct","term","estimate"
 #> "rest","rest.csv","ok","",374,0,"vlf_power",3.48

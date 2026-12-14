@@ -91,4 +91,26 @@ hrv_time(rr)
 #> 1    2001 681.7331       702 118.2892 55.34661 55.36045  739 36.95 1415 70.75
 #>       cvnn  mean_hr    sd_hr   min_hr max_hr      hti
 #> 1 17.35125 91.46221 20.53861 65.21739  187.5 27.41096
+
+# Any numeric vector of RR intervals works
+hrv_time(c(812, 798, 805, 830, 790, 801))
+#>   n_beats mean_rr median_rr     sdnn    rmssd    sdsd nn50 pnn50 nn20 pnn20
+#> 1       6     806       803 13.84197 22.76401 25.3318    0     0    2    40
+#>       cvnn  mean_hr    sd_hr   min_hr   max_hr hti
+#> 1 1.717365 74.45977 1.264002 72.28916 75.94937   2
+
+# The usual short-term set
+hrv_time(rr)[, c("mean_rr", "sdnn", "rmssd", "pnn50", "mean_hr")]
+#>    mean_rr     sdnn    rmssd pnn50  mean_hr
+#> 1 681.7331 118.2892 55.34661 36.95 91.46221
+
+# One row per phase with hrv_metrics()
+ph <- segment_rri(clean_rri(as_rri(sim_RRi, time_unit = "min")),
+                  breaks = c(0, 5, 10, Inf), labels = c("rest", "exercise", "recovery"))
+#> Warning: 13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.
+hrv_metrics(ph, domains = "time", by = "segment")[, c("segment", "rmssd")]
+#>    segment    rmssd
+#> 1     rest 61.40000
+#> 2 exercise 46.52449
+#> 3 recovery 56.21789
 ```

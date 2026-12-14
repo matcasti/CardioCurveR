@@ -4,6 +4,27 @@
 
 ### New features
 
+- Easier to use:
+  [`hrv_metrics()`](https://matcasti.github.io/CardioCurveR/reference/hrv_metrics.md)
+  gains `by`, so
+  [`segment_rri()`](https://matcasti.github.io/CardioCurveR/reference/window_rri.md)
+  plus `hrv_metrics(by = "segment")` gives one row per phase;
+  [`segment_rri()`](https://matcasti.github.io/CardioCurveR/reference/window_rri.md)
+  says how many beats fall outside `breaks`;
+  [`hrv_windowed()`](https://matcasti.github.io/CardioCurveR/reference/hrv_windowed.md)
+  rejects misspelled arguments and says when the window is too short;
+  [`estimate_RRi_curve()`](https://matcasti.github.io/CardioCurveR/reference/estimate_RRi_curve.md)
+  takes a bare vector of RR intervals; each command of the command line
+  has its own help (`cardiocurver help hrv`); object classes have help
+  pages
+  ([`?RRi_fit`](https://matcasti.github.io/CardioCurveR/reference/estimate_RRi_curve.md),
+  [`?band_fit`](https://matcasti.github.io/CardioCurveR/reference/fit_band.md),
+  [`?hrv`](https://matcasti.github.io/CardioCurveR/reference/hrv_metrics.md));
+  and the help pages have more worked examples. New article “Frequently
+  asked questions”, linked from the navigation bar.
+- [`read_rri()`](https://matcasti.github.io/CardioCurveR/reference/read_rri.md)
+  no longer reads integer comma-separated tables (such as `Time,RR (ms)`
+  then `1,800`) as decimal commas.
 - Groups:
   [`fit_cohort()`](https://matcasti.github.io/CardioCurveR/reference/fit_cohort.md)
   fits the dual-logistic model, heart rate recovery, BAND or any model

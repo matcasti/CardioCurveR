@@ -59,6 +59,7 @@ rate, or a data frame with a time and a signal column, works as well."><meta pro
     <li><a class="external-link dropdown-item" href="https://matcasti.github.io/SPARK-app/">SPARK web app</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html"><span class="fa fab fa-r-project"></span> Documentation</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/faq.html"><span class="fa fas fa-question-circle"></span> FAQ</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html"><span class="fa fas fa-history"></span></a></li>
@@ -128,7 +129,8 @@ like <code>ecg</code> or <code>ekg</code>, else the first numeric column that is
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">e</span> <span class="op">&lt;-</span> <span class="fu">as_ecg</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Trig.html" class="external-link">sin</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">20</span>, by <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span><span class="op">)</span>, fs <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># A numeric signal and its sampling rate (Hz)</span></span></span>
+<span class="r-in"><span><span class="va">e</span> <span class="op">&lt;-</span> <span class="fu">as_ecg</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Trig.html" class="external-link">sin</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">20</span>, by <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span><span class="op">)</span>, fs <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">e</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;ecg&gt; 2001 samples at 100 Hz (20 s), ecg</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  time         ecg</span>
@@ -138,6 +140,30 @@ like <code>ecg</code> or <code>ekg</code>, else the first numeric column that is
 <span class="r-out co"><span class="r-pr">#&gt;</span>  0.03 0.029995500</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  0.04 0.039989334</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  0.05 0.049979169</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># A data frame with a time column (s); the rate is taken from the times</span></span></span>
+<span class="r-in"><span><span class="va">sim</span> <span class="op">&lt;-</span> <span class="fu"><a href="simulate_ecg.html">simulate_ecg</a></span><span class="op">(</span>seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>t <span class="op">=</span> <span class="va">sim</span><span class="op">$</span><span class="va">time</span>, lead_ii <span class="op">=</span> <span class="va">sim</span><span class="op">$</span><span class="va">ecg</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">as_ecg</span><span class="op">(</span><span class="va">d</span>, column <span class="op">=</span> <span class="st">"lead_ii"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;ecg&gt; 15205 samples at 250 Hz (60.8 s), lead_ii</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   time         ecg</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.000 -0.09126196</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.004 -0.06501174</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.008 -0.09244037</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.012 -0.10486906</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.016 -0.07985244</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.020 -0.13436685</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># The result goes straight to the detector</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="detect_rpeaks.html">detect_rpeaks</a></span><span class="op">(</span><span class="fu">as_ecg</span><span class="op">(</span><span class="va">d</span>, column <span class="op">=</span> <span class="st">"lead_ii"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rpeaks&gt; 71 R peaks at 250 Hz, mean HR 70.6 bpm</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   time index amplitude</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.500   126  1.161127</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1.352   339  1.267824</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2.220   556  1.249767</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3.148   788  1.103368</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4.076  1020  1.100722</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4.944  1237  1.196781</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

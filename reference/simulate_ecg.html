@@ -57,6 +57,7 @@ are known (attribute r_peaks)."><meta property="og:image" content="https://matca
     <li><a class="external-link dropdown-item" href="https://matcasti.github.io/SPARK-app/">SPARK web app</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html"><span class="fa fab fa-r-project"></span> Documentation</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/faq.html"><span class="fa fas fa-question-circle"></span> FAQ</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html"><span class="fa fas fa-history"></span></a></li>
@@ -144,6 +145,16 @@ are known (attribute <code>r_peaks</code>).</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">e</span> <span class="op">&lt;-</span> <span class="fu">simulate_ecg</span><span class="op">(</span>fs <span class="op">=</span> <span class="fl">250</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="plot_ecg.html">plot_ecg</a></span><span class="op">(</span><span class="va">e</span>, to <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="simulate_ecg-1.png" alt="" width="768" height="528"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># From your own RR intervals, at the 130 Hz of a Polar H10</span></span></span>
+<span class="r-in"><span><span class="va">rr</span> <span class="op">&lt;-</span> <span class="fu"><a href="simulate_rri.html">simulate_rri</a></span><span class="op">(</span>duration <span class="op">=</span> <span class="fl">2</span>, seed <span class="op">=</span> <span class="fl">1</span>, artifacts <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">e2</span> <span class="op">&lt;-</span> <span class="fu">simulate_ecg</span><span class="op">(</span><span class="va">rr</span>, fs <span class="op">=</span> <span class="fl">130</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">e2</span>, <span class="st">"r_peaks"</span><span class="op">)</span><span class="op">)</span>   <span class="co"># the true peak times</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.500000 1.302701 2.107580 2.964440 3.849303 4.695609</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># A hard signal: inverted, with baseline wander and mains noise</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="plot_ecg.html">plot_ecg</a></span><span class="op">(</span><span class="fu">simulate_ecg</span><span class="op">(</span>invert <span class="op">=</span> <span class="cn">TRUE</span>, baseline <span class="op">=</span> <span class="fl">0.5</span>, powerline <span class="op">=</span> <span class="fl">0.1</span>, seed <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>, to <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="simulate_ecg-2.png" alt="" width="768" height="528"></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

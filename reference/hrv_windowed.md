@@ -56,4 +56,22 @@ head(w[, c("mid", "rmssd", "sdnn")])
 #> 4 2.0 232.18220 158.14266
 #> 5 2.5 218.99121 153.41433
 #> 6 3.0 175.96263 124.87315
+
+# Plot RMSSD across rest, exercise and recovery
+library(ggplot2)
+ggplot(w, aes(mid, rmssd)) + geom_line() +
+  labs(x = "Time (min)", y = "RMSSD (ms)") + theme_cardio()
+
+
+# Two-minute windows with the frequency domain
+w2 <- hrv_windowed(clean_rri(rr), window = 120, step = 60, domains = "frequency")
+#> Warning: 13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.
+head(w2[, c("mid", "lf_nu", "hf_nu")])
+#>   mid    lf_nu    hf_nu
+#> 1   1 26.54388 73.45612
+#> 2   2 21.47912 78.52088
+#> 3   3 23.83341 76.16659
+#> 4   4 32.52114 67.47886
+#> 5   5 29.82150 70.17850
+#> 6   6 53.43641 46.56359
 ```

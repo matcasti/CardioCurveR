@@ -63,4 +63,19 @@ table(seg$segment)
 #> 
 #>     rest exercise recovery 
 #>      500      500     1001 
+
+# Use -Inf and Inf so no beat is left without a phase
+seg <- segment_rri(clean_rri(rr), breaks = c(-Inf, 5, 10, Inf),
+                   labels = c("rest", "exercise", "recovery"))
+#> Warning: 13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.
+
+# HRV of each phase
+hrv_metrics(seg, domains = "time", by = "segment")[, c("segment", "mean_rr", "rmssd")]
+#>    segment  mean_rr    rmssd
+#> 1     rest 798.2956 61.40000
+#> 2 exercise 539.2336 46.52449
+#> 3 recovery 694.6887 56.21789
+
+# Colour the phases on the plot
+plot(seg) + ggplot2::aes(colour = segment)
 ```

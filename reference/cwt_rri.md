@@ -73,4 +73,15 @@ w <- cwt_rri(clean_rri(sim_RRi$RRi_simulated))
 #> Warning: 13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.
 plot(w)
 
+
+# Heart rate instead of RR intervals, and only up to 0.4 Hz
+rr <- clean_rri(as_rri(sim_RRi, time_unit = "min"))
+#> Warning: 13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.
+plot(cwt_rri(rr, signal = "hr", f_max = 0.4))
+
+
+# A finer scale resolution, at a higher computing cost
+w2 <- cwt_rri(rr, dj = 1 / 24)
+dim(w2$power)
+#> [1]  186 4801
 ```

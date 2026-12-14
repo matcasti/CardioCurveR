@@ -44,4 +44,20 @@ head(rs)
 #> 4 2.062 783.8614
 #> 5 2.312 814.2223
 #> 6 2.562 847.1689
+
+# Linear interpolation at 2 Hz
+head(resample_rri(clean_rri(sim_RRi$RRi_simulated), fs = 2, method = "linear"))
+#> Warning: 13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.
+#>    time      RRi
+#> 1 1.312 698.0000
+#> 2 1.812 755.1066
+#> 3 2.312 809.7312
+#> 4 2.812 860.9841
+#> 5 3.312 847.2587
+#> 6 3.812 804.0744
+
+# An evenly spaced series for other tools, e.g. stats::spectrum()
+s <- stats::spectrum(stats::ts(rs$RRi - mean(rs$RRi), frequency = 4), plot = FALSE)
+s$freq[which.max(s$spec)]
+#> [1] 0.001422222
 ```

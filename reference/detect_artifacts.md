@@ -126,4 +126,29 @@ head(attr(flags, "by_method"))
 #> [4,] FALSE   FALSE FALSE
 #> [5,] FALSE   FALSE FALSE
 #> [6,] FALSE   FALSE FALSE
+
+# Which rule caught what
+colSums(attr(flags, "by_method"))
+#>   range percent     mad 
+#>      50     262      95 
+
+# Stricter rules for a recording at rest
+strict <- detect_artifacts(sim_RRi$RRi_simulated, methods = c("range", "percent"),
+                           range = c(400, 1600), percent = 0.15)
+sum(strict)
+#> [1] 428
+
+# The flagged beats themselves
+rr <- as_rri(sim_RRi$RRi_simulated)
+head(rr[flags, ])
+#> <rri> 6 beats over 108.03 s
+#>   RR  : mean 917.8 ms (SD 388.3), range 262-1318 ms
+#>   HR  : mean 87.8 bpm
+#>     time  RRi
+#>    1.312 1312
+#>   35.833  908
+#>   59.112  850
+#>   99.514 1318
+#>  105.386  262
+#>  109.344  857
 ```

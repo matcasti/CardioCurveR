@@ -28,7 +28,6 @@ innovation and the artifact gate multiplier.
 ## Examples
 
 ``` r
-# \donttest{
 fit <- fit_spark(simulate_spark(300, seed = 1))
 head(spark_states(fit))
 #>       time       rr rr_filtered rr_lower rr_upper          x_p   x_p_lower
@@ -45,5 +44,11 @@ head(spark_states(fit))
 #> 4 0.07915838 -0.02154232 -0.08007470 0.03699005  0.3416222    1
 #> 5 0.06035925 -0.01764541 -0.07590317 0.04061235  0.7298694    1
 #> 6 0.05731911 -0.01686802 -0.07489264 0.04115660  0.1367311    1
-# }
+
+# Narrower 80% bands
+st <- spark_states(fit, level = 0.8)
+names(st)
+#>  [1] "time"        "rr"          "rr_filtered" "rr_lower"    "rr_upper"   
+#>  [6] "x_p"         "x_p_lower"   "x_p_upper"   "x_s"         "x_s_lower"  
+#> [11] "x_s_upper"   "innovation"  "gate"       
 ```

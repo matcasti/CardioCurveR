@@ -81,4 +81,34 @@ head(dt)
 #>  3.782 686.4019     804    FALSE 799.3312
 #>  4.588 688.4003     806    FALSE 799.3328
 #>  5.474 768.3998     886    FALSE 799.3333
+
+# A smaller lambda removes more of the slow trend
+plot(detrend_rri(rr, lambda = 50))
+
+
+# Polynomial and loess trends
+head(detrend_rri(rr, method = "polynomial", degree = 3))
+#> <rri> 6 beats over 4.16 s
+#>   RR  : mean 563.1 ms (SD 69.8), range 449-641 ms
+#>   HR  : mean 108.0 bpm
+#>   Artifacts flagged: 1 (16.7%)
+#>   time      RRi RRi_raw artifact    trend
+#>  1.312 448.7651    1312     TRUE 930.9680
+#>  2.100 539.7126     788    FALSE 930.0205
+#>  2.978 630.6584     878    FALSE 929.0747
+#>  3.782 557.6025     804    FALSE 928.1306
+#>  4.588 560.5449     806    FALSE 927.1882
+#>  5.474 641.4856     886    FALSE 926.2475
+head(detrend_rri(rr, method = "loess", span = 0.2))
+#> <rri> 6 beats over 4.16 s
+#>   RR  : mean 689.1 ms (SD 68.7), range 577-765 ms
+#>   HR  : mean 87.8 bpm
+#>   Artifacts flagged: 1 (16.7%)
+#>   time      RRi RRi_raw artifact    trend
+#>  1.312 576.8045    1312     TRUE 802.9286
+#>  2.100 666.9382     788    FALSE 802.7949
+#>  2.978 757.0710     878    FALSE 802.6622
+#>  3.782 683.2028     804    FALSE 802.5303
+#>  4.588 685.3337     806    FALSE 802.3994
+#>  5.474 765.4637     886    FALSE 802.2694
 ```

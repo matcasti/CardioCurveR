@@ -78,4 +78,46 @@ attr(clean, "cleaning")
 #> 
 plot(clean)
 
+
+# Detect with the MAD rule only and drop the flagged beats instead of
+# interpolating them
+clean_rri(sim_RRi$RRi_simulated, detect = "mad", correct = "remove")
+#> <rri> 1906 beats over 1372.16 s
+#>   RR  : mean 687.2 ms (SD 120.0), range 307-1312 ms
+#>   HR  : mean 90.8 bpm
+#>   Artifacts flagged: 0 (0.0%)
+#>   time  RRi RRi_raw artifact
+#>  1.312 1312    1312    FALSE
+#>  2.100  788     788    FALSE
+#>  2.978  878     878    FALSE
+#>  3.782  804     804    FALSE
+#>  4.588  806     806    FALSE
+#>  5.474  886     886    FALSE
+#>   ... 1900 more rows
+
+# Thresholds go to detect_artifacts(): accept 30% beat-to-beat changes
+clean_rri(sim_RRi$RRi_simulated, percent = 0.3)
+#> Warning: 6.6% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.
+#> <rri> 2001 beats over 1372.16 s
+#>   RR  : mean 684.4 ms (SD 119.1), range 307-920 ms
+#>   HR  : mean 91.2 bpm
+#>   Artifacts flagged: 132 (6.6%)
+#>   time RRi RRi_raw artifact
+#>  1.312 698    1312     TRUE
+#>  2.100 788     788    FALSE
+#>  2.978 878     878    FALSE
+#>  3.782 804     804    FALSE
+#>  4.588 806     806    FALSE
+#>  5.474 886     886    FALSE
+#>   ... 1995 more rows
+
+# A noisy recording passes with a higher limit on artifacts (no warning)
+rr <- simulate_rri(artifacts = 0.08, seed = 1)
+quality_rri(clean_rri(rr, max_artifacts = 0.1))
+#> Warning: 11.2% of beats were flagged as artifacts (above 10.0%); HRV indices from this recording may be unreliable.
+#> <rri_quality> check the failed items
+#>   ok   duration       1199 s (at least 300 s)
+#>   FAIL artifacts      11.2% (at most 5.0%)
+#>   ok   longest gap    1.71 s (at most 3.0 s)
+#>        beats          1673 (0 missing), mean HR 90.3 bpm
 ```

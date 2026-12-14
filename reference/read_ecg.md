@@ -87,4 +87,33 @@ e
 #>  0.016 0.11233891
 #>  0.020 0.14245617
 plot_ecg(e, to = 10)
+
+
+# Pick a channel by name
+attr(e, "channels")
+#> [1] "ECG I" "Resp" 
+read_ecg(f, channel = "ECG I")
+#> <ecg> 7500 samples at 250 Hz (30 s), ECG I
+#>   source: example_ecg.edf
+#>   time        ecg
+#>  0.000 0.04940855
+#>  0.004 0.08175873
+#>  0.008 0.19827930
+#>  0.012 0.13069247
+#>  0.016 0.11233891
+#>  0.020 0.14245617
+
+# A text export: one column and a sampling rate
+txt <- tempfile(fileext = ".txt")
+writeLines(format(simulate_ecg(seed = 1)$ecg), txt)
+read_ecg(txt, fs = 250)
+#> <ecg> 15205 samples at 250 Hz (60.8 s), V1
+#>   source: file1c5967dd4820.txt
+#>   time         ecg
+#>  0.000 -0.09126196
+#>  0.004 -0.06501174
+#>  0.008 -0.09244037
+#>  0.012 -0.10486910
+#>  0.016 -0.07985244
+#>  0.020 -0.13436690
 ```

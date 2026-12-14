@@ -50,6 +50,13 @@
   Detect R peaks in a raw ECG, check them, and read EDF, BDF, Garmin FIT
   and Polar files.
 
+- [Frequently asked
+  questions](https://matcasti.github.io/CardioCurveR/articles/faq.md):
+
+  Short answers to the questions people ask when they start with
+  CardioCurveR: reading files, units, cleaning, HRV by phase, models,
+  groups, figures, reports and large studies.
+
 - [Which function do I
   need?](https://matcasti.github.io/CardioCurveR/articles/function-guide.md):
 

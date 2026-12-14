@@ -89,4 +89,24 @@ quality_rri(rr, max_artifacts = 0.01)
 #>   FAIL artifacts      4.4% (at most 1.0%)
 #>   ok   longest gap    1.62 s (at most 3.0 s)
 #>        beats          1710 (0 missing), mean HR 90.1 bpm
+
+# Short-term (5 min) recordings: accept 4 min and gaps up to 2 s
+quality_rri(window_rri(rr, to = 5), min_duration = 240, max_gap = 2)
+#> <rri_quality> passed all checks
+#>   ok   duration       299 s (at least 240 s)
+#>   ok   artifacts      4.0% (at most 5.0%)
+#>   ok   longest gap    1.62 s (at most 2.0 s)
+#>        beats          371 (0 missing), mean HR 75.2 bpm
+
+# Screen many recordings at once
+recs <- lapply(1:3, function(s) simulate_rri(artifacts = 0.02 * s, seed = s))
+do.call(rbind, lapply(recs, function(r) as.data.frame(quality_rri(r))))
+#>   duration_s n_beats n_missing artifact_pct longest_gap_s  mean_hr ok_duration
+#> 1   1199.463    1718         0     3.026775      1.747084 90.15610        TRUE
+#> 2   1199.213    1702         0     6.051704      1.647903 90.05793        TRUE
+#> 3   1199.324    1690         0     8.047337      1.623124 89.94809        TRUE
+#>   ok_artifacts ok_gap    ok
+#> 1         TRUE   TRUE  TRUE
+#> 2        FALSE   TRUE FALSE
+#> 3        FALSE   TRUE FALSE
 ```

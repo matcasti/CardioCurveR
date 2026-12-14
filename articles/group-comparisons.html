@@ -81,6 +81,7 @@
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html"><span class="fa fab fa-r-project"></span> Documentation</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/faq.html"><span class="fa fas fa-question-circle"></span> FAQ</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -184,16 +185,16 @@ recording that cannot be fitted is reported, not fatal.</p>
 <span><span class="va">cf</span></span>
 <span><span class="co">#&gt; &lt;cohort_fit&gt; dual-logistic model on 12 recordings (12 fitted)</span></span>
 <span><span class="co">#&gt;   design:    group, age</span></span>
-<span><span class="co">#&gt;   mean (SD): alpha 824 (29.1), beta -343 (21.7), c 0.849 (0.00509), lambda -3.02 (0.0764), phi -2.36 (0.803), tau 6.00 (0.00837), delta 2.99 (0.0159)</span></span>
+<span><span class="co">#&gt;   mean (SD): alpha 824 (29.1), beta -343 (21.7), c 0.849 (0.00509), lambda -3.02 (0.0762), phi -2.36 (0.803), tau 6.00 (0.00837), delta 2.99 (0.0159)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">cf</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    id   group age    alpha      beta         c    lambda       phi      tau</span></span>
-<span><span class="co">#&gt; 1 P01 Control  58 800.3648 -326.7933 0.8555207 -2.968034 -1.596605 5.998872</span></span>
-<span><span class="co">#&gt; 2 P02 Control  61 835.4902 -342.9882 0.8448293 -2.913036 -1.602261 5.992099</span></span>
-<span><span class="co">#&gt; 3 P03 Control  72 852.5541 -376.9457 0.8490337 -2.994599 -1.613327 5.995684</span></span>
+<span><span class="co">#&gt; 1 P01 Control  58 800.3662 -326.7556 0.8554947 -2.968131 -1.596930 5.998774</span></span>
+<span><span class="co">#&gt; 2 P02 Control  61 835.4890 -342.9689 0.8448234 -2.913286 -1.602493 5.992067</span></span>
+<span><span class="co">#&gt; 3 P03 Control  72 852.5519 -376.9389 0.8490298 -2.994922 -1.613366 5.995693</span></span>
 <span><span class="co">#&gt;      delta</span></span>
-<span><span class="co">#&gt; 1 2.974585</span></span>
-<span><span class="co">#&gt; 2 2.982334</span></span>
-<span><span class="co">#&gt; 3 2.999068</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 2.974908</span></span>
+<span><span class="co">#&gt; 2 2.982487</span></span>
+<span><span class="co">#&gt; 3 2.999067</span></span></code></pre></div>
 <p>Two figures show what was fitted: the mean curve of each group, and
 every parameter with one point per participant.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
@@ -219,19 +220,19 @@ compared (Holm, 1979). Covariates go in the formula.</p>
 <span><span class="co">#&gt; &lt;group_comparison&gt; linear model: value ~group + age</span></span>
 <span><span class="co">#&gt;  parameter term          estimate  95% CI                p      p (holm)</span></span>
 <span><span class="co">#&gt;  alpha     groupTraining 13.8      [-35.3, 62.9]         0.541  1.000   </span></span>
-<span><span class="co">#&gt;  alpha     age           -0.0366   [-3.38, 3.31]         0.981  1.000   </span></span>
-<span><span class="co">#&gt;  beta      groupTraining 28.3      [-2.25, 58.8]         0.066  0.394   </span></span>
-<span><span class="co">#&gt;  beta      age           -0.677    [-2.76, 1.40]         0.481  1.000   </span></span>
-<span><span class="co">#&gt;  c         groupTraining -0.000564 [-0.00911, 0.00798]   0.884  1.000   </span></span>
-<span><span class="co">#&gt;  c         age           -0.000148 [-0.000730, 0.000434] 0.579  1.000   </span></span>
-<span><span class="co">#&gt;  lambda    groupTraining -0.0721   [-0.193, 0.0483]      0.208  1.000   </span></span>
-<span><span class="co">#&gt;  lambda    age           0.00183   [-0.00637, 0.0100]    0.626  1.000   </span></span>
+<span><span class="co">#&gt;  alpha     age           -0.0357   [-3.38, 3.31]         0.981  1.000   </span></span>
+<span><span class="co">#&gt;  beta      groupTraining 28.3      [-2.25, 58.9]         0.066  0.394   </span></span>
+<span><span class="co">#&gt;  beta      age           -0.677    [-2.76, 1.40]         0.480  1.000   </span></span>
+<span><span class="co">#&gt;  c         groupTraining -0.000544 [-0.00908, 0.00799]   0.888  1.000   </span></span>
+<span><span class="co">#&gt;  c         age           -0.000151 [-0.000732, 0.000431] 0.572  1.000   </span></span>
+<span><span class="co">#&gt;  lambda    groupTraining -0.0724   [-0.192, 0.0476]      0.205  1.000   </span></span>
+<span><span class="co">#&gt;  lambda    age           0.00181   [-0.00637, 0.00998]   0.629  1.000   </span></span>
 <span><span class="co">#&gt;  phi       groupTraining -1.55     [-1.70, -1.40]        &lt;0.001 &lt;0.001  </span></span>
-<span><span class="co">#&gt;  phi       age           0.00310   [-0.00719, 0.0134]    0.513  1.000   </span></span>
+<span><span class="co">#&gt;  phi       age           0.00309   [-0.00720, 0.0134]    0.514  1.000   </span></span>
 <span><span class="co">#&gt;  tau       groupTraining -0.00431  [-0.0182, 0.00954]    0.499  1.000   </span></span>
-<span><span class="co">#&gt;  tau       age           0.000390  [-0.000553, 0.00133]  0.374  1.000   </span></span>
-<span><span class="co">#&gt;  delta     groupTraining 0.0130    [-0.00969, 0.0356]    0.228  1.000   </span></span>
-<span><span class="co">#&gt;  delta     age           0.000449  [-0.00109, 0.00199]   0.527  1.000</span></span></code></pre></div>
+<span><span class="co">#&gt;  tau       age           0.000387  [-0.000556, 0.00133]  0.377  1.000   </span></span>
+<span><span class="co">#&gt;  delta     groupTraining 0.0130    [-0.00962, 0.0355]    0.226  1.000   </span></span>
+<span><span class="co">#&gt;  delta     age           0.000453  [-0.00109, 0.00199]   0.522  1.000</span></span></code></pre></div>
 <p>The forest plot puts every difference on its own scale; filled points
 are those that remain significant after adjustment.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
@@ -257,8 +258,8 @@ Bates, 2000).</p>
 <span><span class="co">#&gt; &lt;group_comparison&gt; linear mixed model: value ~session, random ~1 | participant</span></span>
 <span><span class="co">#&gt;  parameter term        estimate 95% CI             p      p (holm)</span></span>
 <span><span class="co">#&gt;  phi       sessionpost -1.19    [-1.27, -1.11]     &lt;0.001 &lt;0.001  </span></span>
-<span><span class="co">#&gt;  tau       sessionpost -0.00422 [-0.0206, 0.0121]  0.536  0.536   </span></span>
-<span><span class="co">#&gt;  delta     sessionpost 0.0181   [-0.00628, 0.0424] 0.115  0.229</span></span></code></pre></div>
+<span><span class="co">#&gt;  tau       sessionpost -0.00423 [-0.0206, 0.0121]  0.535  0.535   </span></span>
+<span><span class="co">#&gt;  delta     sessionpost 0.0181   [-0.00618, 0.0423] 0.114  0.227</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">

@@ -59,6 +59,7 @@ recording never stop the others: each row says whether it worked."><meta propert
     <li><a class="external-link dropdown-item" href="https://matcasti.github.io/SPARK-app/">SPARK web app</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html"><span class="fa fab fa-r-project"></span> Documentation</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/faq.html"><span class="fa fas fa-question-circle"></span> FAQ</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html"><span class="fa fas fa-history"></span></a></li>
@@ -237,23 +238,23 @@ the output can be piped safely.</p>
 <span class="r-in"><span><span class="fu">cardio_cli</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"info"</span>, <span class="va">f</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> cardiocurver: info on 1 input(s)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> "id","source","status","message","n_total","artifact_pct","beats","duration_s","mean_rr","sd_rr","mean_hr"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> "file1c941e05ff63","/tmp/RtmpiadO8m/file1c941e05ff63.csv","ok","",374,0,374,298.541,800.296,31.604,75.0888</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> "file1c591afa1f71","/tmp/RtmpyiMvRk/file1c591afa1f71.csv","ok","",374,0,374,298.541,800.296,31.604,75.0888</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> cardiocurver: done, 1 recording(s)</span>
 <span class="r-in"><span><span class="fu">cardio_cli</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"hrv"</span>, <span class="va">f</span>, <span class="st">"--domains"</span>, <span class="st">"time"</span>, <span class="st">"--format"</span>, <span class="st">"md"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> cardiocurver: hrv on 1 input(s)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> | id | source | status | message | n_total | artifact_pct | n_beats | mean_rr | median_rr | sdnn | rmssd | sdsd | nn50 | pnn50 | nn20 | pnn20 | cvnn | mean_hr | sd_hr | min_hr | max_hr | hti |</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> | file1c941e05ff63 | /tmp/RtmpiadO8m/file1c941e05ff63.csv | ok |  | 374 | 0 | 374 | 800.296 | 798.959 | 31.604 | 29.6428 | 29.6818 | 35 | 9.38338 | 210 | 56.3003 | 3.94904 | 75.0888 | 2.96267 | 68.0882 | 82.3265 | 9.35 |</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> | file1c591afa1f71 | /tmp/RtmpyiMvRk/file1c591afa1f71.csv | ok |  | 374 | 0 | 374 | 800.296 | 798.959 | 31.604 | 29.6428 | 29.6818 | 35 | 9.38338 | 210 | 56.3003 | 3.94904 | 75.0888 | 2.96267 | 68.0882 | 82.3265 | 9.35 |</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> cardiocurver: done, 1 recording(s)</span>
 <span class="r-in"><span><span class="fu">cardio_cli</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"fit"</span>, <span class="va">f</span>, <span class="st">"--model"</span>, <span class="st">"point-process"</span>, <span class="st">"--order"</span>, <span class="st">"4"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> cardiocurver: fit on 1 input(s)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> "id","source","status","message","n_total","artifact_pct","term","estimate","std_error","conf_low","conf_high"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> "file1c941e05ff63","/tmp/RtmpiadO8m/file1c941e05ff63.csv","ok","",374,0,"theta0",0.389423,0.049286,0.292824,0.486022</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> "file1c941e05ff63","/tmp/RtmpiadO8m/file1c941e05ff63.csv","ok","",374,0,"theta1",0.902614,0.0513638,0.801943,1.00329</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> "file1c941e05ff63","/tmp/RtmpiadO8m/file1c941e05ff63.csv","ok","",374,0,"theta2",-0.527361,0.0689691,-0.662538,-0.392184</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> "file1c941e05ff63","/tmp/RtmpiadO8m/file1c941e05ff63.csv","ok","",374,0,"theta3",-0.039064,0.0689835,-0.174269,0.0961412</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> "file1c941e05ff63","/tmp/RtmpiadO8m/file1c941e05ff63.csv","ok","",374,0,"theta4",0.177415,0.051154,0.077155,0.277675</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> "file1c941e05ff63","/tmp/RtmpiadO8m/file1c941e05ff63.csv","ok","",374,0,"lambda",1102.95,81.0902,944.012,1261.88</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> "file1c591afa1f71","/tmp/RtmpyiMvRk/file1c591afa1f71.csv","ok","",374,0,"theta0",0.389423,0.049286,0.292824,0.486022</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> "file1c591afa1f71","/tmp/RtmpyiMvRk/file1c591afa1f71.csv","ok","",374,0,"theta1",0.902614,0.0513638,0.801943,1.00329</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> "file1c591afa1f71","/tmp/RtmpyiMvRk/file1c591afa1f71.csv","ok","",374,0,"theta2",-0.527361,0.0689691,-0.662538,-0.392184</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> "file1c591afa1f71","/tmp/RtmpyiMvRk/file1c591afa1f71.csv","ok","",374,0,"theta3",-0.039064,0.0689835,-0.174269,0.0961412</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> "file1c591afa1f71","/tmp/RtmpyiMvRk/file1c591afa1f71.csv","ok","",374,0,"theta4",0.177415,0.051154,0.077155,0.277675</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> "file1c591afa1f71","/tmp/RtmpyiMvRk/file1c591afa1f71.csv","ok","",374,0,"lambda",1102.95,81.0902,944.012,1261.88</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> cardiocurver: done, 1 recording(s)</span>
 </code></pre></div>
     </div>

@@ -134,6 +134,25 @@ plot(w)
 
 ![](hrv-analysis_files/figure-html/unnamed-chunk-8-1.svg)
 
+## Indices for each phase
+
+Mark rest, exercise and recovery with
+[`segment_rri()`](https://matcasti.github.io/CardioCurveR/reference/window_rri.md)
+and pass `by = "segment"`: one row per phase, in order. Use `-Inf` and
+`Inf` as the outer breaks so every beat belongs to a phase.
+
+``` r
+
+phases <- segment_rri(rr, breaks = c(-Inf, 6, 9, Inf),
+                      labels = c("rest", "exercise", "recovery"))
+hrv_metrics(phases, domains = c("time", "nonlinear"), by = "segment")[
+  , c("segment", "n_beats", "mean_rr", "rmssd", "sd1", "dfa_alpha1")]
+#>    segment n_beats  mean_rr    rmssd       sd1 dfa_alpha1
+#> 1     rest     457 782.6602 36.71013 25.983504  0.8785040
+#> 2 exercise     373 481.1856 10.90681  7.722581  1.3709435
+#> 3 recovery     897 732.8053 34.85372 24.658548  0.8494608
+```
+
 ## Indices over time
 
 [`hrv_windowed()`](https://matcasti.github.io/CardioCurveR/reference/hrv_windowed.md)
@@ -170,7 +189,7 @@ ggplot(long, aes(time, value)) +
   theme_cardio()
 ```
 
-![](hrv-analysis_files/figure-html/unnamed-chunk-10-1.svg)
+![](hrv-analysis_files/figure-html/unnamed-chunk-11-1.svg)
 
 ## Comparing conditions
 

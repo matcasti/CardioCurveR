@@ -49,6 +49,7 @@
     <li><a class="external-link dropdown-item" href="https://matcasti.github.io/SPARK-app/">SPARK web app</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html"><span class="fa fab fa-r-project"></span> Documentation</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/faq.html"><span class="fa fas fa-question-circle"></span> FAQ</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html"><span class="fa fas fa-history"></span></a></li>
@@ -157,6 +158,18 @@ left out of the diagnostics.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   maxit          : 1000</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   diag_gate_max  : 1.5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   pacf_lag_max   : 40</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Fewer iterations for a quick look, passed to fit_spark()</span></span></span>
+<span class="r-in"><span><span class="va">ctl</span> <span class="op">&lt;-</span> <span class="fu">spark_control</span><span class="op">(</span>maxit <span class="op">=</span> <span class="fl">200</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="fit_spark.html">fit_spark</a></span><span class="op">(</span><span class="fu"><a href="simulate_spark.html">simulate_spark</a></span><span class="op">(</span><span class="fl">120</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>, control <span class="op">=</span> <span class="va">ctl</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fit</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;spark_fit&gt; 139 beats, 118.5 s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   tau_p (vagal-like)       : 4.42 s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   tau_s (sympathetic-like) : 161.8 s</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   nu0                      : 1.172 Hz (70.3 bpm)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   V_p/V_s                  : 1.089</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   RR jitter                : 4.96 ms</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   log-likelihood (profiled): 553.66; start 'default'</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

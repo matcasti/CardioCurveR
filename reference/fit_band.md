@@ -102,9 +102,9 @@ fit <- fit_band(clean_rri(as_rri(sim_RRi, time_unit = "min")))
 fit
 #> <band_fit> BAND model, two-stage maximum likelihood
 #> 
-#> Timing   : tau = 5.943 min, delta = 3.111 min, lambda = -3.42 , phi = -1.907 
-#> Mean RR  : alpha = 799.01 , beta = -394.24 , c = 0.7405 
-#> SDNN     : alpha_s = 47.6 ms, f_s = -0.0336 , c_s = 2 
+#> Timing   : tau = 5.943 min, delta = 3.112 min, lambda = -3.421 , phi = -1.911 
+#> Mean RR  : alpha = 798.99 , beta = -394.06 , c = 0.7404 
+#> SDNN     : alpha_s = 47.6 ms, f_s = -0.0339 , c_s = 2 
 #> Coupling : c_c = 0.836 , R2 of shares = 0.305 
 #> 
 #>  band baseline perturbation
@@ -112,4 +112,30 @@ fit
 #>    hf    0.632        0.263
 plot(fit)
 
+
+# Wider HF band for exercise, where breathing gets faster
+# \donttest{
+fit2 <- fit_band(clean_rri(as_rri(sim_RRi, time_unit = "min")),
+                 bands = hrv_bands(vlf = NULL, hf = c(0.15, 0.6)))
+#> Warning: 13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.
+coef(fit2)
+#>         alpha          beta             c        lambda           phi 
+#>  798.98618557 -394.05579939    0.74042627   -3.42100372   -1.91078434 
+#>           tau         delta       alpha_s           f_s           c_s 
+#>    5.94301199    3.11171375   47.60445644   -0.03390125    2.00000000 
+# }
+
+# The parameters with confidence intervals, as a table
+tidy_fit(fit)
+#>       term      estimate  std_error      conf_low     conf_high
+#> 1    alpha  798.98618557 2.16209989  794.74854765  803.22382349
+#> 2     beta -394.05579939 7.89664767 -409.53294442 -378.57865435
+#> 3        c    0.74042627 0.00758147    0.72556686    0.75528567
+#> 4   lambda   -3.42100372 0.21887176   -3.84998449   -2.99202294
+#> 5      phi   -1.91078434 0.13057216   -2.16670106   -1.65486761
+#> 6      tau    5.94301199 0.02193029    5.90002941    5.98599457
+#> 7    delta    3.11171375 0.06202793    2.99014125    3.23328625
+#> 8  alpha_s   47.60445644 1.18842406   45.27518808   49.93372480
+#> 9      f_s   -0.03390125 0.03333397   -0.09923464    0.03143213
+#> 10     c_s    2.00000000 1.40767989   -0.75900189    4.75900189
 ```

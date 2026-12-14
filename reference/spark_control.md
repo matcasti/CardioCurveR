@@ -84,4 +84,16 @@ spark_control(jump_threshold = 0.2)
 #>   maxit          : 1000
 #>   diag_gate_max  : 1.5
 #>   pacf_lag_max   : 40
+
+# Fewer iterations for a quick look, passed to fit_spark()
+ctl <- spark_control(maxit = 200)
+fit <- fit_spark(simulate_spark(120, seed = 1), control = ctl)
+fit
+#> <spark_fit> 139 beats, 118.5 s
+#>   tau_p (vagal-like)       : 4.42 s
+#>   tau_s (sympathetic-like) : 161.8 s
+#>   nu0                      : 1.172 Hz (70.3 bpm)
+#>   V_p/V_s                  : 1.089
+#>   RR jitter                : 4.96 ms
+#>   log-likelihood (profiled): 553.66; start 'default'
 ```

@@ -51,6 +51,7 @@ fluctuation analysis (DFA) scaling exponents of an NN series."><meta property="o
     <li><a class="external-link dropdown-item" href="https://matcasti.github.io/SPARK-app/">SPARK web app</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html"><span class="fa fab fa-r-project"></span> Documentation</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/faq.html"><span class="fa fas fa-question-circle"></span> FAQ</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html"><span class="fa fas fa-history"></span></a></li>
@@ -150,6 +151,18 @@ heartbeat time series. <em>Chaos</em>, 5(1), 82-87. <a href="https://doi.org/10.
 <span class="r-out co"><span class="r-pr">#&gt;</span>        sd1      sd2   sd1_sd2 ellipse_area   sampen dfa_alpha1 dfa_alpha2</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1 39.14575 162.6416 0.2406871     20001.67 1.345763  0.8299088  0.7790728</span>
 <span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Sample entropy with m = 1 and a tolerance of 0.15 SD</span></span></span>
+<span class="r-in"><span><span class="fu">hrv_nonlinear</span><span class="op">(</span><span class="va">rr</span>, m <span class="op">=</span> <span class="fl">1</span>, r <span class="op">=</span> <span class="fl">0.15</span><span class="op">)</span><span class="op">[</span>, <span class="st">"sampen"</span><span class="op">]</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1.681465</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># DFA over other scales</span></span></span>
+<span class="r-in"><span><span class="fu">hrv_nonlinear</span><span class="op">(</span><span class="va">rr</span>, dfa_short <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">11</span><span class="op">)</span>, dfa_long <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">12</span>, <span class="fl">48</span><span class="op">)</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dfa_alpha1"</span>, <span class="st">"dfa_alpha2"</span><span class="op">)</span><span class="op">]</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   dfa_alpha1 dfa_alpha2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  0.8788024  0.7317048</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># The Poincare plot behind SD1 and SD2</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="plot_poincare.html">plot_poincare</a></span><span class="op">(</span><span class="va">rr</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="hrv_nonlinear-1.png" alt="" width="768" height="528"></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

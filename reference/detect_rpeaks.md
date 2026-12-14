@@ -72,4 +72,30 @@ pk
 rpeak_agreement(pk, attr(e, "r_peaks"))
 #>   n_reference n_detected tp fp fn sensitivity ppv f1 mean_abs_error_ms
 #> 1          71         71 71  0  0           1   1  1          1.114073
+
+# An inverted lead with baseline wander and mains noise
+bad <- simulate_ecg(fs = 250, invert = TRUE, baseline = 0.4, powerline = 0.1, seed = 2)
+detect_rpeaks(bad)
+#> <rpeaks> 71 R peaks at 250 Hz, mean HR 70.6 bpm
+#>   time index  amplitude
+#>  0.500   126 -0.9246170
+#>  1.408   353 -1.5091087
+#>  2.276   570 -1.4279829
+#>  3.064   767 -1.1911292
+#>  3.844   962 -0.8892618
+#>  4.672  1169 -0.9327777
+
+# A plain vector needs its sampling rate
+detect_rpeaks(e$ecg, fs = 250)
+#> <rpeaks> 71 R peaks at 250 Hz, mean HR 70.6 bpm
+#>   time index amplitude
+#>  0.500   126  1.161127
+#>  1.352   339  1.267824
+#>  2.220   556  1.249767
+#>  3.148   788  1.103368
+#>  4.076  1020  1.100722
+#>  4.944  1237  1.196781
+
+# Look at the peaks, and the RR intervals under them
+plot_ecg(e, pk, tachogram = TRUE)
 ```

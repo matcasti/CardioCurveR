@@ -69,17 +69,17 @@ summary(fit)
 #> Optimization Method: L-BFGS-B 
 #> Estimated Parameters:
 #>          Estimate Std. Error z value Pr(>|z|)    
-#> alpha   8.009e+02  2.183e+00  366.91   <2e-16 ***
-#> beta   -3.800e+02  4.963e+00  -76.57   <2e-16 ***
+#> alpha   8.009e+02  2.183e+00  366.90   <2e-16 ***
+#> beta   -3.800e+02  4.966e+00  -76.52   <2e-16 ***
 #> c       8.474e-01  6.505e-03  130.27   <2e-16 ***
-#> lambda -2.972e+00  1.163e-01  -25.56   <2e-16 ***
-#> phi    -2.014e+00  9.322e-02  -21.61   <2e-16 ***
-#> tau     5.993e+00  1.351e-02  443.61   <2e-16 ***
-#> delta   3.005e+00  2.930e-02  102.57   <2e-16 ***
+#> lambda -2.971e+00  1.163e-01  -25.56   <2e-16 ***
+#> phi    -2.013e+00  9.319e-02  -21.60   <2e-16 ***
+#> tau     5.993e+00  1.351e-02  443.48   <2e-16 ***
+#> delta   3.005e+00  2.932e-02  102.50   <2e-16 ***
 #> (Sandwich standard errors; they ignore autocorrelation, see boot_RRi_parameters())
 #> 
 #> Objective Value (Huber loss): 1042503
-#> Residual Sum of Squares (RSS): 2224032 
+#> Residual Sum of Squares (RSS): 2224043 
 #> Total Sum of Squares (TSS): 25947250 
 #> R-squared: 0.9143 
 #> Root Mean Squared Error (RMSE): 35.9  ms 
@@ -117,7 +117,7 @@ fit_long <- estimate_RRi_curve(rr, upper_lim = c(alpha = 1500, beta = 0, c = 2,
                                                  lambda = 0, phi = 0, tau = 20, delta = 20))
 round(coef(fit_long), 3)
 #>    alpha     beta        c   lambda      phi      tau    delta 
-#>  800.912 -380.009    0.847   -2.971   -2.014    5.993    3.005
+#>  800.908 -379.980    0.847   -2.972   -2.014    5.993    3.005
 ```
 
 ## Features for reporting
@@ -131,18 +131,18 @@ the maximum rates of change.
 
 t(round(dual_logistic_features(fit), 2))
 #>                       [,1]
-#> baseline_rr         800.91
-#> exercise_rr         420.91
+#> baseline_rr         800.92
+#> exercise_rr         420.89
 #> recovery_rr         742.94
-#> nadir_rr            438.73
+#> nadir_rr            438.74
 #> nadir_time            7.32
-#> drop_amplitude     -379.99
-#> recovery_amplitude  322.02
+#> drop_amplitude     -380.03
+#> recovery_amplitude  322.05
 #> recovery_fraction     0.85
 #> drop_time             5.99
 #> recovery_time         9.00
-#> max_drop_rate      -282.33
-#> max_recovery_rate   162.15
+#> max_drop_rate      -282.28
+#> max_recovery_rate   162.09
 #> drop_duration         1.48
 #> recovery_duration     2.18
 ```
@@ -174,14 +174,14 @@ boot <- boot_RRi_parameters(fit, nboot = 200, type = "block")
 summary(boot)
 #> Summary of Bootstrap RRi Parameter Estimates
 #> 
-#>   Parameter Estimate   SE             95% CI
-#> 1     alpha   800.95 1.68   [797.66, 804.58]
-#> 2      beta  -380.19 3.44 [-391.89, -367.63]
-#> 3         c     0.85 0.01       [0.84, 0.86]
-#> 4    lambda    -2.96 0.13     [-3.24, -2.71]
-#> 5       phi       -2 0.09     [-2.21, -1.84]
-#> 6       tau        6 0.02       [5.96, 6.03]
-#> 7     delta        3 0.04       [2.93, 3.08]
+#>   Parameter Estimate   SE            95% CI
+#> 1     alpha   800.97 1.63  [797.67, 804.64]
+#> 2      beta  -380.31 3.54 [-391.94, -367.6]
+#> 3         c     0.85 0.01      [0.84, 0.86]
+#> 4    lambda    -2.96 0.13    [-3.23, -2.73]
+#> 5       phi       -2 0.08    [-2.22, -1.84]
+#> 6       tau        6 0.02      [5.96, 6.03]
+#> 7     delta        3 0.04      [2.93, 3.08]
 #> 
 #> Note: Estimates and SE correspond to median and median absolute deviation
 #> 95% confidence intervals are quantile-based
@@ -209,10 +209,10 @@ estimates <- rri_batch(subjects, fun = function(x) coef(estimate_RRi_curve(x)),
                        clean = FALSE)
 estimates[, c("id", "alpha", "beta", "c", "tau", "delta")]
 #>   id    alpha      beta         c      tau    delta
-#> 1 S1 798.2503 -377.1460 0.8530140 5.975002 2.999820
-#> 2 S2 800.3341 -381.4127 0.8496902 6.001178 2.997214
-#> 3 S3 799.0631 -375.7638 0.8513208 5.982667 3.031323
-#> 4 S4 801.6234 -385.5337 0.8443184 6.025759 2.966448
+#> 1 S1 798.2499 -377.1183 0.8530009 5.974940 3.000035
+#> 2 S2 800.3287 -381.3824 0.8496882 6.001159 2.997308
+#> 3 S3 799.0689 -375.8009 0.8513116 5.982703 3.031140
+#> 4 S4 801.6261 -385.5643 0.8443262 6.025818 2.966272
 ```
 
 ## Reference

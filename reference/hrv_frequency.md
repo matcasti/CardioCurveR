@@ -71,4 +71,18 @@ hrv_frequency(rr, method = "lomb")
 #> 1   1935.63 7.568188 54.22786 0.00365992  729.606 6.592505 20.44036 0.09745647
 #>   hf_power   hf_log  hf_rel   hf_peak total_power    lf_nu    hf_nu     lf_hf
 #> 1 893.8407 6.795528 25.0415 0.1746432    3569.438 44.94179 55.05821 0.8162595
+
+# Short recordings: the 5 min at rest
+rest <- window_rri(as_rri(sim_RRi, time_unit = "min"), from = 0, to = 5)
+hrv_frequency(clean_rri(rest))[, c("lf_nu", "hf_nu", "lf_hf")]
+#> Warning: 6.2% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.
+#>      lf_nu    hf_nu     lf_hf
+#> 1 26.24246 73.75754 0.3557937
+
+# Exercise HF band and shorter Welch windows (passed to psd_rri())
+hrv_frequency(rr, bands = hrv_bands(hf = c(0.15, 0.6)), window = 60)
+#>   vlf_power  vlf_log  vlf_rel   vlf_peak lf_power   lf_log   lf_rel lf_peak
+#> 1   153.636 5.034586 8.042034 0.01666667 493.3284 6.201175 25.82314     0.1
+#>   hf_power   hf_log  hf_rel   hf_peak total_power    lf_nu    hf_nu     lf_hf
+#> 1 1075.912 6.980924 56.3183 0.1833333    1910.412 31.43741 68.56259 0.4585214
 ```

@@ -62,4 +62,38 @@ rr
 #>  4.944 868
 #>  5.764 820
 #>   ... 64 more rows
+
+# From an EDF file, ready for HRV
+f <- system.file("extdata", "example_ecg.edf", package = "CardioCurveR")
+rr <- ecg_to_rri(read_ecg(f))
+hrv_time(rr)[, c("mean_rr", "sdnn", "rmssd")]
+#>   mean_rr     sdnn    rmssd
+#> 1 898.375 40.15273 42.59941
+
+# Times in minutes, as the curve models expect
+head(ecg_to_rri(simulate_ecg(seed = 1), time_unit = "min"))
+#> <rri> 6 beats over 0.07 min
+#>   RR  : mean 877.3 ms (SD 43.0), range 820-928 ms
+#>   HR  : mean 68.5 bpm
+#>        time RRi
+#>  0.02253333 852
+#>  0.03700000 868
+#>  0.05246667 928
+#>  0.06793333 928
+#>  0.08240000 868
+#>  0.09606667 820
+
+# Arguments of detect_rpeaks() pass through
+ecg_to_rri(simulate_ecg(seed = 1)$ecg, fs = 250, min_rr = 0.3)
+#> <rri> 70 beats over 58.61 s
+#>   RR  : mean 849.4 ms (SD 40.9), range 760-928 ms
+#>   HR  : mean 70.8 bpm
+#>   time RRi
+#>  1.352 852
+#>  2.220 868
+#>  3.148 928
+#>  4.076 928
+#>  4.944 868
+#>  5.764 820
+#>   ... 64 more rows
 ```
