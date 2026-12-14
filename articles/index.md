@@ -20,6 +20,18 @@
   From a raw RR file to HRV indices and a fitted exercise curve in a few
   lines.
 
+- [Classic models of RR
+  intervals](https://matcasti.github.io/CardioCurveR/articles/classic-models.md):
+
+  Heart rate recovery, autoregressive spectra, the IPFM pacemaker and
+  the point-process model, with tables and model comparison.
+
+- [Command
+  line](https://matcasti.github.io/CardioCurveR/articles/command-line.md):
+
+  Run CardioCurveR from a terminal, a shell script or a pipeline,
+  without writing R code.
+
 - [Reading and preparing
   data](https://matcasti.github.io/CardioCurveR/articles/data-preparation.md):
 

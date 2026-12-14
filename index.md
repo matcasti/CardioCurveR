@@ -24,7 +24,9 @@ From raw files to models: import, prepare, describe and model.
 | Prepare | Artifact detection and correction, filtering, detrending, resampling, phases | [`clean_rri()`](https://matcasti.github.io/CardioCurveR/reference/clean_rri.md), [`filter_signal()`](https://matcasti.github.io/CardioCurveR/reference/filter_signal.md), [`detrend_rri()`](https://matcasti.github.io/CardioCurveR/reference/detrend_rri.md), [`segment_rri()`](https://matcasti.github.io/CardioCurveR/reference/window_rri.md) |
 | Describe | Time, frequency (Welch, Lomb-Scargle, wavelet) and nonlinear HRV, in windows | [`hrv_metrics()`](https://matcasti.github.io/CardioCurveR/reference/hrv_metrics.md), [`psd_rri()`](https://matcasti.github.io/CardioCurveR/reference/psd_rri.md), [`cwt_rri()`](https://matcasti.github.io/CardioCurveR/reference/cwt_rri.md), [`hrv_windowed()`](https://matcasti.github.io/CardioCurveR/reference/hrv_windowed.md) |
 | Model | Dual-logistic curve, BAND, SPARK and STATE | [`estimate_RRi_curve()`](https://matcasti.github.io/CardioCurveR/reference/estimate_RRi_curve.md), [`fit_band()`](https://matcasti.github.io/CardioCurveR/reference/fit_band.md), [`fit_spark()`](https://matcasti.github.io/CardioCurveR/reference/fit_spark.md), [`state_recovery()`](https://matcasti.github.io/CardioCurveR/reference/state_recovery.md) |
-| Scale up | Whole folders in mixed formats, in parallel, without stopping on broken files | [`rri_batch()`](https://matcasti.github.io/CardioCurveR/reference/rri_batch.md) |
+| Classic models | Heart rate recovery, autoregressive spectra, IPFM, point process | [`fit_hrr()`](https://matcasti.github.io/CardioCurveR/reference/fit_hrr.md), [`psd_ar()`](https://matcasti.github.io/CardioCurveR/reference/psd_ar.md), [`simulate_ipfm()`](https://matcasti.github.io/CardioCurveR/reference/simulate_ipfm.md), [`fit_pointprocess()`](https://matcasti.github.io/CardioCurveR/reference/fit_pointprocess.md) |
+| Report | Parameters of any model, tables for papers, model comparison | [`tidy_fit()`](https://matcasti.github.io/CardioCurveR/reference/tidy_fit.md), [`fit_table()`](https://matcasti.github.io/CardioCurveR/reference/fit_table.md), [`compare_fits()`](https://matcasti.github.io/CardioCurveR/reference/compare_fits.md) |
+| Scale up | Whole folders in mixed formats, in parallel, without stopping on broken files, from R or the terminal | [`rri_batch()`](https://matcasti.github.io/CardioCurveR/reference/rri_batch.md), [`cardio_cli()`](https://matcasti.github.io/CardioCurveR/reference/cardio_cli.md) |
 
 ## Installation
 
@@ -99,6 +101,12 @@ A whole folder, one table:
 results <- rri_batch("data/recordings/", hrv_metrics, workers = 4)
 ```
 
+or the same from a terminal, after `install_cli("~/.local/bin")`:
+
+``` bash
+cardiocurver hrv data/recordings/ --workers 4 --out hrv.csv
+```
+
 Every plot is a [`ggplot`](https://ggplot2.tidyverse.org), so
 `+ theme_classic()`, `+ labs()` and `ggsave()` work as usual.
 
@@ -119,6 +127,15 @@ Every plot is a [`ggplot`](https://ggplot2.tidyverse.org), so
 - **STATE** ([preprint](https://doi.org/10.64898/2026.11.02.763675)):
   how far a recording leaves rest during a challenge, whether it comes
   back and how long that takes, with censoring.
+- **Classic models**: heart rate recovery (HRR60, T30 and the
+  exponential time constant; [Imai et al.,
+  1994](https://doi.org/10.1016/0735-1097(94)90150-3); [Cole et al.,
+  1999](https://doi.org/10.1056/NEJM199910283411804)), autoregressive
+  spectra ([Pagani et al.,
+  1986](https://doi.org/10.1161/01.RES.59.2.178)), the IPFM pacemaker
+  ([Mateo & Laguna, 2000](https://doi.org/10.1109/10.855925)) and the
+  inverse Gaussian point-process model ([Barbieri et al.,
+  2005](https://doi.org/10.1152/ajpheart.00482.2003)).
 
 ## Learn more
 
@@ -133,8 +150,12 @@ Every plot is a [`ggplot`](https://ggplot2.tidyverse.org), so
   [SPARK](https://matcasti.github.io/CardioCurveR/articles/spark.html)
   and
   [STATE](https://matcasti.github.io/CardioCurveR/articles/state.html)
+- [Classic models, tables and model
+  comparison](https://matcasti.github.io/CardioCurveR/articles/classic-models.html)
 - [Batch
-  processing](https://matcasti.github.io/CardioCurveR/articles/batch-processing.html)
+  processing](https://matcasti.github.io/CardioCurveR/articles/batch-processing.html),
+  the [command
+  line](https://matcasti.github.io/CardioCurveR/articles/command-line.html)
   and [figures for
   publication](https://matcasti.github.io/CardioCurveR/articles/publication-plots.html)
 

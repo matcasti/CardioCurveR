@@ -24,12 +24,14 @@
     <li><a class="dropdown-item" href="../articles/data-preparation.html">Data preparation</a></li>
     <li><a class="dropdown-item" href="../articles/hrv-analysis.html">HRV analysis</a></li>
     <li><a class="dropdown-item" href="../articles/batch-processing.html">Batch processing</a></li>
+    <li><a class="dropdown-item" href="../articles/command-line.html">Command line</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Models</h6></li>
     <li><a class="dropdown-item" href="../articles/dual-logistic.html">Dual-logistic model</a></li>
     <li><a class="dropdown-item" href="../articles/band.html">BAND: mean, variability and spectral shares</a></li>
     <li><a class="dropdown-item" href="../articles/spark.html">SPARK: fast and slow drives</a></li>
     <li><a class="dropdown-item" href="../articles/state.html">STATE: leaving and returning to rest</a></li>
+    <li><a class="dropdown-item" href="../articles/classic-models.html">Classic models, tables and model comparison</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Figures</h6></li>
     <li><a class="dropdown-item" href="../articles/publication-plots.html">Figures for publication</a></li>
@@ -278,7 +280,7 @@
 
         <dt>
 
-          <code><a href="RRi_fit-methods.html">print(<i>&lt;RRi_fit&gt;</i>)</a></code> <code><a href="RRi_fit-methods.html">summary(<i>&lt;RRi_fit&gt;</i>)</a></code> <code><a href="RRi_fit-methods.html">print(<i>&lt;summary.RRi_fit&gt;</i>)</a></code> <code><a href="RRi_fit-methods.html">plot(<i>&lt;RRi_fit&gt;</i>)</a></code> <code><a href="RRi_fit-methods.html">coef(<i>&lt;RRi_fit&gt;</i>)</a></code> <code><a href="RRi_fit-methods.html">vcov(<i>&lt;RRi_fit&gt;</i>)</a></code> <code><a href="RRi_fit-methods.html">confint(<i>&lt;RRi_fit&gt;</i>)</a></code> <code><a href="RRi_fit-methods.html">fitted(<i>&lt;RRi_fit&gt;</i>)</a></code> <code><a href="RRi_fit-methods.html">residuals(<i>&lt;RRi_fit&gt;</i>)</a></code> <code><a href="RRi_fit-methods.html">nobs(<i>&lt;RRi_fit&gt;</i>)</a></code> <code><a href="RRi_fit-methods.html">predict(<i>&lt;RRi_fit&gt;</i>)</a></code>
+          <code><a href="RRi_fit-methods.html">print(<i>&lt;RRi_fit&gt;</i>)</a></code> <code><a href="RRi_fit-methods.html">summary(<i>&lt;RRi_fit&gt;</i>)</a></code> <code><a href="RRi_fit-methods.html">print(<i>&lt;summary.RRi_fit&gt;</i>)</a></code> <code><a href="RRi_fit-methods.html">plot(<i>&lt;RRi_fit&gt;</i>)</a></code> <code><a href="RRi_fit-methods.html">coef(<i>&lt;RRi_fit&gt;</i>)</a></code> <code><a href="RRi_fit-methods.html">vcov(<i>&lt;RRi_fit&gt;</i>)</a></code> <code><a href="RRi_fit-methods.html">confint(<i>&lt;RRi_fit&gt;</i>)</a></code> <code><a href="RRi_fit-methods.html">fitted(<i>&lt;RRi_fit&gt;</i>)</a></code> <code><a href="RRi_fit-methods.html">residuals(<i>&lt;RRi_fit&gt;</i>)</a></code> <code><a href="RRi_fit-methods.html">nobs(<i>&lt;RRi_fit&gt;</i>)</a></code> <code><a href="RRi_fit-methods.html">predict(<i>&lt;RRi_fit&gt;</i>)</a></code> <code><a href="RRi_fit-methods.html">logLik(<i>&lt;RRi_fit&gt;</i>)</a></code>
 
         </dt>
         <dd>Methods for dual-logistic fits</dd>
@@ -336,7 +338,7 @@
 
         <dt>
 
-          <code><a href="band_fit-methods.html">print(<i>&lt;band_fit&gt;</i>)</a></code> <code><a href="band_fit-methods.html">summary(<i>&lt;band_fit&gt;</i>)</a></code> <code><a href="band_fit-methods.html">coef(<i>&lt;band_fit&gt;</i>)</a></code> <code><a href="band_fit-methods.html">vcov(<i>&lt;band_fit&gt;</i>)</a></code> <code><a href="band_fit-methods.html">predict(<i>&lt;band_fit&gt;</i>)</a></code> <code><a href="band_fit-methods.html">plot(<i>&lt;band_fit&gt;</i>)</a></code>
+          <code><a href="band_fit-methods.html">print(<i>&lt;band_fit&gt;</i>)</a></code> <code><a href="band_fit-methods.html">summary(<i>&lt;band_fit&gt;</i>)</a></code> <code><a href="band_fit-methods.html">coef(<i>&lt;band_fit&gt;</i>)</a></code> <code><a href="band_fit-methods.html">vcov(<i>&lt;band_fit&gt;</i>)</a></code> <code><a href="band_fit-methods.html">predict(<i>&lt;band_fit&gt;</i>)</a></code> <code><a href="band_fit-methods.html">plot(<i>&lt;band_fit&gt;</i>)</a></code> <code><a href="band_fit-methods.html">logLik(<i>&lt;band_fit&gt;</i>)</a></code>
 
         </dt>
         <dd>Methods for BAND fits</dd>
@@ -443,7 +445,95 @@
         </dt>
         <dd>Simulate the STATE model</dd>
       </dl></div><div class="section level2">
-      <h2 id="batch-processing">Batch processing<a class="anchor" aria-label="anchor" href="#batch-processing"></a></h2>
+      <h2 id="classic-models">Classic models<a class="anchor" aria-label="anchor" href="#classic-models"></a></h2>
+
+      <div class="section-desc"><p>Seminal models of RR intervals: heart rate recovery, autoregressive spectra, the IPFM pacemaker and the inverse Gaussian point process.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="fit_hrr.html">fit_hrr()</a></code>
+
+        </dt>
+        <dd>Heart rate recovery after exercise</dd>
+
+        <dt>
+
+          <code><a href="hrr_fit-methods.html">summary(<i>&lt;hrr_fit&gt;</i>)</a></code> <code><a href="hrr_fit-methods.html">coef(<i>&lt;hrr_fit&gt;</i>)</a></code> <code><a href="hrr_fit-methods.html">predict(<i>&lt;hrr_fit&gt;</i>)</a></code> <code><a href="hrr_fit-methods.html">plot(<i>&lt;hrr_fit&gt;</i>)</a></code> <code><a href="hrr_fit-methods.html">logLik(<i>&lt;hrr_fit&gt;</i>)</a></code> <code><a href="hrr_fit-methods.html">nobs(<i>&lt;hrr_fit&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Methods for heart rate recovery fits</dd>
+
+        <dt>
+
+          <code><a href="psd_ar.html">psd_ar()</a></code> <code><a href="psd_ar.html">summary(<i>&lt;rri_ar&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Autoregressive (parametric) spectrum of an RR series</dd>
+
+        <dt>
+
+          <code><a href="plot.rri_ar.html">plot(<i>&lt;rri_ar&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Plot an autoregressive spectrum</dd>
+
+        <dt>
+
+          <code><a href="fit_pointprocess.html">fit_pointprocess()</a></code>
+
+        </dt>
+        <dd>Fit the inverse Gaussian point-process model of heartbeat dynamics</dd>
+
+        <dt>
+
+          <code><a href="pp_fit-methods.html">coef(<i>&lt;pp_fit&gt;</i>)</a></code> <code><a href="pp_fit-methods.html">summary(<i>&lt;pp_fit&gt;</i>)</a></code> <code><a href="pp_fit-methods.html">logLik(<i>&lt;pp_fit&gt;</i>)</a></code> <code><a href="pp_fit-methods.html">nobs(<i>&lt;pp_fit&gt;</i>)</a></code> <code><a href="pp_fit-methods.html">plot(<i>&lt;pp_fit&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Methods for point-process fits</dd>
+
+        <dt>
+
+          <code><a href="simulate_ipfm.html">simulate_ipfm()</a></code>
+
+        </dt>
+        <dd>Simulate beats with the integral pulse frequency modulation (IPFM) model</dd>
+      </dl></div><div class="section level2">
+      <h2 id="tables-and-model-comparison">Tables and model comparison<a class="anchor" aria-label="anchor" href="#tables-and-model-comparison"></a></h2>
+
+      <div class="section-desc"><p>Parameters of any model in one format, tables for papers, and information criteria.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="tidy_fit.html">tidy_fit()</a></code>
+
+        </dt>
+        <dd>Parameters of any CardioCurveR fit as a tidy data frame</dd>
+
+        <dt>
+
+          <code><a href="fit_table.html">fit_table()</a></code>
+
+        </dt>
+        <dd>A parameter table ready for a paper</dd>
+
+        <dt>
+
+          <code><a href="compare_fits.html">compare_fits()</a></code>
+
+        </dt>
+        <dd>Compare models fitted to the same recording</dd>
+      </dl></div><div class="section level2">
+      <h2 id="batch-processing-and-command-line">Batch processing and command line<a class="anchor" aria-label="anchor" href="#batch-processing-and-command-line"></a></h2>
 
 
 
@@ -458,6 +548,20 @@
 
         </dt>
         <dd>Process many RR recordings in one call</dd>
+
+        <dt>
+
+          <code><a href="cardio_cli.html">cardio_cli()</a></code>
+
+        </dt>
+        <dd>Use CardioCurveR from the command line</dd>
+
+        <dt>
+
+          <code><a href="install_cli.html">install_cli()</a></code>
+
+        </dt>
+        <dd>Put the <code>cardiocurver</code> command on your path</dd>
       </dl></div><div class="section level2">
       <h2 id="plots-and-theme">Plots and theme<a class="anchor" aria-label="anchor" href="#plots-and-theme"></a></h2>
 

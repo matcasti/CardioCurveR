@@ -52,7 +52,7 @@ str(d, max.level = 1)
 #>  $ RR       : num [1:2001] 1312 788 878 804 806 ...
 #>  $ N_sin    : int 10
 #>  $ freqs    :List of 3
-#>  $ tau_mu   : num 5.97
+#>  $ tau_mu   : num 5.98
 #>  $ delta_mu : num 3.02
 #>  $ lambda_mu: num 3.11
 #>  $ phi_mu   : num 1.8

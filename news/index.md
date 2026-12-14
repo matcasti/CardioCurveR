@@ -4,6 +4,33 @@
 
 ### New features
 
+- Classic models of RR intervals: heart rate recovery
+  ([`fit_hrr()`](https://matcasti.github.io/CardioCurveR/reference/fit_hrr.md):
+  HRR30, HRR60, HRR120, Imai’s T30 and a mono-exponential time constant,
+  with the end of exercise found automatically), autoregressive spectra
+  ([`psd_ar()`](https://matcasti.github.io/CardioCurveR/reference/psd_ar.md),
+  with spectral poles), the IPFM pacemaker
+  ([`simulate_ipfm()`](https://matcasti.github.io/CardioCurveR/reference/simulate_ipfm.md))
+  and the inverse Gaussian point-process model of Barbieri et al. (2005)
+  ([`fit_pointprocess()`](https://matcasti.github.io/CardioCurveR/reference/fit_pointprocess.md),
+  whole record or sliding windows, with a Kolmogorov-Smirnov
+  goodness-of-fit plot). New article “Classic models”.
+- [`tidy_fit()`](https://matcasti.github.io/CardioCurveR/reference/tidy_fit.md)
+  returns the parameters of every model in one format,
+  [`fit_table()`](https://matcasti.github.io/CardioCurveR/reference/fit_table.md)
+  builds tables for papers (“estimate \[95% CI\]”, wide, long or
+  Markdown) and
+  [`compare_fits()`](https://matcasti.github.io/CardioCurveR/reference/compare_fits.md)
+  ranks models by AIC with Akaike weights.
+  [`logLik()`](https://rdrr.io/r/stats/logLik.html) methods for
+  dual-logistic, BAND, heart rate recovery and point-process fits.
+- Command line:
+  [`cardio_cli()`](https://matcasti.github.io/CardioCurveR/reference/cardio_cli.md)
+  and the `cardiocurver` launcher
+  ([`install_cli()`](https://matcasti.github.io/CardioCurveR/reference/install_cli.md))
+  run `info`, `hrv`, `fit`, `clean`, `plot` and `simulate` on files or
+  folders from a terminal or a pipeline, with exit statuses for scripts.
+  New article “Command line”.
 - Import:
   [`read_rri()`](https://matcasti.github.io/CardioCurveR/reference/read_rri.md)
   reads plain RR exports, delimited tables, Polar `.hrm`, gzip and Excel

@@ -1,7 +1,7 @@
 # CardioCurveR: Nonlinear Modeling and Preprocessing of R-R Interval Dynamics
 
 CardioCurveR takes beat-to-beat RR intervals from the raw file to the
-final results in four steps.
+final results in five steps.
 
 ## Details
 
@@ -39,11 +39,27 @@ final results in four steps.
   SPARK
   ([`fit_spark()`](https://matcasti.github.io/CardioCurveR/reference/fit_spark.md))
   and STATE
-  ([`state_recovery()`](https://matcasti.github.io/CardioCurveR/reference/state_recovery.md)).
+  ([`state_recovery()`](https://matcasti.github.io/CardioCurveR/reference/state_recovery.md));
+  and classic models: heart rate recovery
+  ([`fit_hrr()`](https://matcasti.github.io/CardioCurveR/reference/fit_hrr.md)),
+  autoregressive spectra
+  ([`psd_ar()`](https://matcasti.github.io/CardioCurveR/reference/psd_ar.md)),
+  the IPFM pacemaker
+  ([`simulate_ipfm()`](https://matcasti.github.io/CardioCurveR/reference/simulate_ipfm.md))
+  and the point-process model
+  ([`fit_pointprocess()`](https://matcasti.github.io/CardioCurveR/reference/fit_pointprocess.md)).
+
+- **Report**:
+  [`tidy_fit()`](https://matcasti.github.io/CardioCurveR/reference/tidy_fit.md),
+  [`fit_table()`](https://matcasti.github.io/CardioCurveR/reference/fit_table.md)
+  and
+  [`compare_fits()`](https://matcasti.github.io/CardioCurveR/reference/compare_fits.md)
+  give parameter tables for papers and model comparison.
 
 [`rri_batch()`](https://matcasti.github.io/CardioCurveR/reference/rri_batch.md)
-runs any of these over a folder or a list of recordings, and every plot
-is a `ggplot` styled with
+runs any of these over a folder or a list of recordings,
+[`cardio_cli()`](https://matcasti.github.io/CardioCurveR/reference/cardio_cli.md)
+does the same from a terminal, and every plot is a `ggplot` styled with
 [`theme_cardio()`](https://matcasti.github.io/CardioCurveR/reference/theme_cardio.md).
 
 The dual-logistic model is \$\$ RRi(t) = \alpha + \frac{\beta}{1 +

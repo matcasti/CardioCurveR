@@ -87,6 +87,7 @@ recordings.
   [`residuals(`*`<RRi_fit>`*`)`](https://matcasti.github.io/CardioCurveR/reference/RRi_fit-methods.md)
   [`nobs(`*`<RRi_fit>`*`)`](https://matcasti.github.io/CardioCurveR/reference/RRi_fit-methods.md)
   [`predict(`*`<RRi_fit>`*`)`](https://matcasti.github.io/CardioCurveR/reference/RRi_fit-methods.md)
+  [`logLik(`*`<RRi_fit>`*`)`](https://matcasti.github.io/CardioCurveR/reference/RRi_fit-methods.md)
   : Methods for dual-logistic fits
 - [`boot_RRi_parameters()`](https://matcasti.github.io/CardioCurveR/reference/boot_RRi_parameters.md)
   : Bootstrap RRi Model Parameter Estimates
@@ -109,6 +110,7 @@ recordings.
   [`vcov(`*`<band_fit>`*`)`](https://matcasti.github.io/CardioCurveR/reference/band_fit-methods.md)
   [`predict(`*`<band_fit>`*`)`](https://matcasti.github.io/CardioCurveR/reference/band_fit-methods.md)
   [`plot(`*`<band_fit>`*`)`](https://matcasti.github.io/CardioCurveR/reference/band_fit-methods.md)
+  [`logLik(`*`<band_fit>`*`)`](https://matcasti.github.io/CardioCurveR/reference/band_fit-methods.md)
   : Methods for BAND fits
 - [`band_stan_data()`](https://matcasti.github.io/CardioCurveR/reference/band_stan_data.md)
   : Data for the Bayesian BAND model in Stan
@@ -152,10 +154,61 @@ recordings.
   [`plot(`*`<state_sim>`*`)`](https://matcasti.github.io/CardioCurveR/reference/simulate_state.md)
   : Simulate the STATE model
 
-## Batch processing
+## Classic models
+
+Seminal models of RR intervals: heart rate recovery, autoregressive
+spectra, the IPFM pacemaker and the inverse Gaussian point process.
+
+- [`fit_hrr()`](https://matcasti.github.io/CardioCurveR/reference/fit_hrr.md)
+  : Heart rate recovery after exercise
+- [`summary(`*`<hrr_fit>`*`)`](https://matcasti.github.io/CardioCurveR/reference/hrr_fit-methods.md)
+  [`coef(`*`<hrr_fit>`*`)`](https://matcasti.github.io/CardioCurveR/reference/hrr_fit-methods.md)
+  [`predict(`*`<hrr_fit>`*`)`](https://matcasti.github.io/CardioCurveR/reference/hrr_fit-methods.md)
+  [`plot(`*`<hrr_fit>`*`)`](https://matcasti.github.io/CardioCurveR/reference/hrr_fit-methods.md)
+  [`logLik(`*`<hrr_fit>`*`)`](https://matcasti.github.io/CardioCurveR/reference/hrr_fit-methods.md)
+  [`nobs(`*`<hrr_fit>`*`)`](https://matcasti.github.io/CardioCurveR/reference/hrr_fit-methods.md)
+  : Methods for heart rate recovery fits
+- [`psd_ar()`](https://matcasti.github.io/CardioCurveR/reference/psd_ar.md)
+  [`summary(`*`<rri_ar>`*`)`](https://matcasti.github.io/CardioCurveR/reference/psd_ar.md)
+  : Autoregressive (parametric) spectrum of an RR series
+- [`plot(`*`<rri_ar>`*`)`](https://matcasti.github.io/CardioCurveR/reference/plot.rri_ar.md)
+  : Plot an autoregressive spectrum
+- [`fit_pointprocess()`](https://matcasti.github.io/CardioCurveR/reference/fit_pointprocess.md)
+  : Fit the inverse Gaussian point-process model of heartbeat dynamics
+- [`coef(`*`<pp_fit>`*`)`](https://matcasti.github.io/CardioCurveR/reference/pp_fit-methods.md)
+  [`summary(`*`<pp_fit>`*`)`](https://matcasti.github.io/CardioCurveR/reference/pp_fit-methods.md)
+  [`logLik(`*`<pp_fit>`*`)`](https://matcasti.github.io/CardioCurveR/reference/pp_fit-methods.md)
+  [`nobs(`*`<pp_fit>`*`)`](https://matcasti.github.io/CardioCurveR/reference/pp_fit-methods.md)
+  [`plot(`*`<pp_fit>`*`)`](https://matcasti.github.io/CardioCurveR/reference/pp_fit-methods.md)
+  : Methods for point-process fits
+- [`simulate_ipfm()`](https://matcasti.github.io/CardioCurveR/reference/simulate_ipfm.md)
+  : Simulate beats with the integral pulse frequency modulation (IPFM)
+  model
+
+## Tables and model comparison
+
+Parameters of any model in one format, tables for papers, and
+information criteria.
+
+- [`tidy_fit()`](https://matcasti.github.io/CardioCurveR/reference/tidy_fit.md)
+  : Parameters of any CardioCurveR fit as a tidy data frame
+- [`fit_table()`](https://matcasti.github.io/CardioCurveR/reference/fit_table.md)
+  : A parameter table ready for a paper
+- [`compare_fits()`](https://matcasti.github.io/CardioCurveR/reference/compare_fits.md)
+  : Compare models fitted to the same recording
+
+## Batch processing and command line
 
 - [`rri_batch()`](https://matcasti.github.io/CardioCurveR/reference/rri_batch.md)
   : Process many RR recordings in one call
+
+- [`cardio_cli()`](https://matcasti.github.io/CardioCurveR/reference/cardio_cli.md)
+  : Use CardioCurveR from the command line
+
+- [`install_cli()`](https://matcasti.github.io/CardioCurveR/reference/install_cli.md)
+  :
+
+  Put the `cardiocurver` command on your path
 
 ## Plots and theme
 
