@@ -301,17 +301,17 @@ summary(my_model)
 #> Optimization Method: L-BFGS-B 
 #> Estimated Parameters:
 #>          Estimate Std. Error z value Pr(>|z|)    
-#> alpha   801.89897    2.18017  367.81   <2e-16 ***
-#> beta   -468.01676   37.62877  -12.44   <2e-16 ***
-#> c         0.79657    0.01743   45.69   <2e-16 ***
-#> lambda   -2.66126    0.20693  -12.86   <2e-16 ***
-#> phi      -1.60049    0.15252  -10.49   <2e-16 ***
-#> tau       7.79384    0.04768  163.47   <2e-16 ***
-#> delta     2.05222    0.18365   11.18   <2e-16 ***
+#> alpha   801.91552    2.18028  367.80   <2e-16 ***
+#> beta   -468.11752   37.67205  -12.43   <2e-16 ***
+#> c         0.79658    0.01745   45.66   <2e-16 ***
+#> lambda   -2.66034    0.20688  -12.86   <2e-16 ***
+#> phi      -1.60014    0.15250  -10.49   <2e-16 ***
+#> tau       7.79387    0.04771  163.36   <2e-16 ***
+#> delta     2.05196    0.18380   11.16   <2e-16 ***
 #> (Sandwich standard errors; they ignore autocorrelation, see boot_RRi_parameters())
 #> 
 #> Objective Value (Huber loss): 1777818
-#> Residual Sum of Squares (RSS): 3924433 
+#> Residual Sum of Squares (RSS): 3924425 
 #> Total Sum of Squares (TSS): 26051637 
 #> R-squared: 0.8494 
 #> Root Mean Squared Error (RMSE): 44.8  ms 
@@ -394,9 +394,9 @@ print(my_model)
 #> Optimization Method: L-BFGS-B 
 #> Estimated Parameters:
 #>        alpha         beta            c       lambda          phi          tau 
-#>  801.8989725 -468.0167636    0.7965691   -2.6612577   -1.6004914    7.7938353 
+#>  801.9155181 -468.1175239    0.7965784   -2.6603351   -1.6001369    7.7938707 
 #>        delta 
-#>    2.0522158 
+#>    2.0519606 
 #> Objective Value (Huber loss): 1777818
 #> Convergence Code: 0
 ```

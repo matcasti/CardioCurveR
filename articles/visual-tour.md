@@ -106,10 +106,10 @@ fit
 #> RRi_fit Object
 #> Optimization Method: L-BFGS-B 
 #> Estimated Parameters:
-#>       alpha        beta           c      lambda         phi         tau 
-#>  800.848863 -377.370043    0.845326   -3.014216   -2.108137    5.985195 
-#>       delta 
-#>    3.025501 
+#>        alpha         beta            c       lambda          phi          tau 
+#>  800.8406585 -377.3548548    0.8453356   -3.0148144   -2.1085452    5.9852058 
+#>        delta 
+#>    3.0254858 
 #> Objective Value (Huber loss): 1055918
 #> Convergence Code: 0
 plot(fit)

@@ -111,7 +111,7 @@ plot(rr)
 # Clean it and recover the curve
 fit <- estimate_RRi_curve(clean_rri(rr))
 rbind(truth = attr(rr, "truth")$params, estimate = coef(fit))
-#>             alpha      beta         c    lambda      phi      tau    delta
-#> truth    800.0000 -380.0000 0.8500000 -3.000000 -2.00000 6.000000 3.000000
-#> estimate 799.0597 -379.7398 0.8524063 -2.996766 -2.01585 5.998189 2.985636
+#>             alpha      beta         c    lambda       phi      tau    delta
+#> truth    800.0000 -380.0000 0.8500000 -3.000000 -2.000000 6.000000 3.000000
+#> estimate 799.0597 -379.7817 0.8524229 -2.995673 -2.015341 5.998274 2.985363
 ```

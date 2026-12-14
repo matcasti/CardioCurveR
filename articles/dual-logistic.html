@@ -200,17 +200,17 @@ data frame or two vectors. Time is in minutes.</p>
 <span><span class="co">#&gt; Optimization Method: L-BFGS-B </span></span>
 <span><span class="co">#&gt; Estimated Parameters:</span></span>
 <span><span class="co">#&gt;          Estimate Std. Error z value Pr(&gt;|z|)    </span></span>
-<span><span class="co">#&gt; alpha   8.009e+02  2.183e+00  366.91   &lt;2e-16 ***</span></span>
-<span><span class="co">#&gt; beta   -3.800e+02  4.963e+00  -76.57   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; alpha   8.009e+02  2.183e+00  366.90   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; beta   -3.800e+02  4.966e+00  -76.52   &lt;2e-16 ***</span></span>
 <span><span class="co">#&gt; c       8.474e-01  6.505e-03  130.27   &lt;2e-16 ***</span></span>
-<span><span class="co">#&gt; lambda -2.972e+00  1.163e-01  -25.56   &lt;2e-16 ***</span></span>
-<span><span class="co">#&gt; phi    -2.014e+00  9.322e-02  -21.61   &lt;2e-16 ***</span></span>
-<span><span class="co">#&gt; tau     5.993e+00  1.351e-02  443.61   &lt;2e-16 ***</span></span>
-<span><span class="co">#&gt; delta   3.005e+00  2.930e-02  102.57   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; lambda -2.971e+00  1.163e-01  -25.56   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; phi    -2.013e+00  9.319e-02  -21.60   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; tau     5.993e+00  1.351e-02  443.48   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; delta   3.005e+00  2.932e-02  102.50   &lt;2e-16 ***</span></span>
 <span><span class="co">#&gt; (Sandwich standard errors; they ignore autocorrelation, see boot_RRi_parameters())</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Objective Value (Huber loss): 1042503</span></span>
-<span><span class="co">#&gt; Residual Sum of Squares (RSS): 2224032 </span></span>
+<span><span class="co">#&gt; Residual Sum of Squares (RSS): 2224043 </span></span>
 <span><span class="co">#&gt; Total Sum of Squares (TSS): 25947250 </span></span>
 <span><span class="co">#&gt; R-squared: 0.9143 </span></span>
 <span><span class="co">#&gt; Root Mean Squared Error (RMSE): 35.9  ms </span></span>
@@ -244,7 +244,7 @@ block bootstrap below.</li>
 <span>                                                 lambda <span class="op">=</span> <span class="fl">0</span>, phi <span class="op">=</span> <span class="fl">0</span>, tau <span class="op">=</span> <span class="fl">20</span>, delta <span class="op">=</span> <span class="fl">20</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">fit_long</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    alpha     beta        c   lambda      phi      tau    delta </span></span>
-<span><span class="co">#&gt;  800.912 -380.009    0.847   -2.971   -2.014    5.993    3.005</span></span></code></pre></div>
+<span><span class="co">#&gt;  800.908 -379.980    0.847   -2.972   -2.014    5.993    3.005</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="features-for-reporting">Features for reporting<a class="anchor" aria-label="anchor" href="#features-for-reporting"></a>
@@ -256,18 +256,18 @@ change.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="../reference/dual_logistic_features.html">dual_logistic_features</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                       [,1]</span></span>
-<span><span class="co">#&gt; baseline_rr         800.91</span></span>
-<span><span class="co">#&gt; exercise_rr         420.91</span></span>
+<span><span class="co">#&gt; baseline_rr         800.92</span></span>
+<span><span class="co">#&gt; exercise_rr         420.89</span></span>
 <span><span class="co">#&gt; recovery_rr         742.94</span></span>
-<span><span class="co">#&gt; nadir_rr            438.73</span></span>
+<span><span class="co">#&gt; nadir_rr            438.74</span></span>
 <span><span class="co">#&gt; nadir_time            7.32</span></span>
-<span><span class="co">#&gt; drop_amplitude     -379.99</span></span>
-<span><span class="co">#&gt; recovery_amplitude  322.02</span></span>
+<span><span class="co">#&gt; drop_amplitude     -380.03</span></span>
+<span><span class="co">#&gt; recovery_amplitude  322.05</span></span>
 <span><span class="co">#&gt; recovery_fraction     0.85</span></span>
 <span><span class="co">#&gt; drop_time             5.99</span></span>
 <span><span class="co">#&gt; recovery_time         9.00</span></span>
-<span><span class="co">#&gt; max_drop_rate      -282.33</span></span>
-<span><span class="co">#&gt; max_recovery_rate   162.15</span></span>
+<span><span class="co">#&gt; max_drop_rate      -282.28</span></span>
+<span><span class="co">#&gt; max_recovery_rate   162.09</span></span>
 <span><span class="co">#&gt; drop_duration         1.48</span></span>
 <span><span class="co">#&gt; recovery_duration     2.18</span></span></code></pre></div>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
@@ -293,14 +293,14 @@ ones to report.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">boot</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Summary of Bootstrap RRi Parameter Estimates</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;   Parameter Estimate   SE             95% CI</span></span>
-<span><span class="co">#&gt; 1     alpha   800.95 1.68   [797.66, 804.58]</span></span>
-<span><span class="co">#&gt; 2      beta  -380.19 3.44 [-391.89, -367.63]</span></span>
-<span><span class="co">#&gt; 3         c     0.85 0.01       [0.84, 0.86]</span></span>
-<span><span class="co">#&gt; 4    lambda    -2.96 0.13     [-3.24, -2.71]</span></span>
-<span><span class="co">#&gt; 5       phi       -2 0.09     [-2.21, -1.84]</span></span>
-<span><span class="co">#&gt; 6       tau        6 0.02       [5.96, 6.03]</span></span>
-<span><span class="co">#&gt; 7     delta        3 0.04       [2.93, 3.08]</span></span>
+<span><span class="co">#&gt;   Parameter Estimate   SE            95% CI</span></span>
+<span><span class="co">#&gt; 1     alpha   800.97 1.63  [797.67, 804.64]</span></span>
+<span><span class="co">#&gt; 2      beta  -380.31 3.54 [-391.94, -367.6]</span></span>
+<span><span class="co">#&gt; 3         c     0.85 0.01      [0.84, 0.86]</span></span>
+<span><span class="co">#&gt; 4    lambda    -2.96 0.13    [-3.23, -2.73]</span></span>
+<span><span class="co">#&gt; 5       phi       -2 0.08    [-2.22, -1.84]</span></span>
+<span><span class="co">#&gt; 6       tau        6 0.02      [5.96, 6.03]</span></span>
+<span><span class="co">#&gt; 7     delta        3 0.04      [2.93, 3.08]</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Note: Estimates and SE correspond to median and median absolute deviation</span></span>
 <span><span class="co">#&gt; 95% confidence intervals are quantile-based</span></span></code></pre></div>
@@ -321,10 +321,10 @@ processing</em>):</p>
 <span>                       clean <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="va">estimates</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"alpha"</span>, <span class="st">"beta"</span>, <span class="st">"c"</span>, <span class="st">"tau"</span>, <span class="st">"delta"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;   id    alpha      beta         c      tau    delta</span></span>
-<span><span class="co">#&gt; 1 S1 798.2503 -377.1460 0.8530140 5.975002 2.999820</span></span>
-<span><span class="co">#&gt; 2 S2 800.3341 -381.4127 0.8496902 6.001178 2.997214</span></span>
-<span><span class="co">#&gt; 3 S3 799.0631 -375.7638 0.8513208 5.982667 3.031323</span></span>
-<span><span class="co">#&gt; 4 S4 801.6234 -385.5337 0.8443184 6.025759 2.966448</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 S1 798.2499 -377.1183 0.8530009 5.974940 3.000035</span></span>
+<span><span class="co">#&gt; 2 S2 800.3287 -381.3824 0.8496882 6.001159 2.997308</span></span>
+<span><span class="co">#&gt; 3 S3 799.0689 -375.8009 0.8513116 5.982703 3.031140</span></span>
+<span><span class="co">#&gt; 4 S4 801.6261 -385.5643 0.8443262 6.025818 2.966272</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="reference">Reference<a class="anchor" aria-label="anchor" href="#reference"></a>
