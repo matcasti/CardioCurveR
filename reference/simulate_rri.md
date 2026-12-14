@@ -150,9 +150,9 @@ plot(rr)
 # Clean it and recover the curve
 fit <- estimate_RRi_curve(clean_rri(rr))
 rbind(truth = attr(rr, "truth")$params, estimate = coef(fit))
-#>             alpha      beta         c    lambda       phi      tau    delta
-#> truth    800.0000 -380.0000 0.8500000 -3.000000 -2.000000 6.000000 3.000000
-#> estimate 789.5485 -364.0033 0.8752946 -2.943249 -2.262964 5.945884 3.052286
+#>            alpha      beta         c    lambda       phi      tau    delta
+#> truth    800.000 -380.0000 0.8500000 -3.000000 -2.000000 6.000000 3.000000
+#> estimate 789.535 -363.9329 0.8752995 -2.945201 -2.264008 5.945828 3.052505
 
 # The two autonomic drives that produced the beats
 library(ggplot2)

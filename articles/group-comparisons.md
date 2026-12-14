@@ -61,13 +61,13 @@ cf
 #>   mean (SD): alpha 867 (35.7), beta -398 (55.7), c 0.858 (0.0695), lambda -3.07 (0.705), phi -2.00 (0.662), tau 4.90 (0.276), delta 2.80 (0.336)
 head(as.data.frame(cf), 3)
 #>         id participant   group session age    alpha      beta         c
-#> 1 P01_post         P01 Control    post  23 854.1331 -430.4104 0.7855071
-#> 2 P02_post         P02 Control    post  26 849.9675 -371.4387 0.7608625
-#> 3 P03_post         P03 Control    post  24 809.1849 -432.5932 0.8478464
+#> 1 P01_post         P01 Control    post  23 854.1344 -430.4162 0.7855049
+#> 2 P02_post         P02 Control    post  26 849.9557 -371.4525 0.7609096
+#> 3 P03_post         P03 Control    post  24 809.1761 -432.7378 0.8479282
 #>      lambda       phi      tau    delta
-#> 1 -3.246149 -1.422394 4.738186 2.741051
-#> 2 -3.263094 -1.845257 5.502434 3.211716
-#> 3 -1.870193 -1.277269 5.012631 2.337371
+#> 1 -3.246122 -1.422381 4.738185 2.741013
+#> 2 -3.262898 -1.844815 5.502530 3.211482
+#> 3 -1.870086 -1.276807 5.012874 2.336454
 ```
 
 Two figures show what was fitted: the mean curve of each group, and
@@ -106,20 +106,20 @@ cmp <- compare_groups(cf, ~ group + age)
 cmp
 #> <group_comparison> linear model: value ~group + age
 #>  parameter term          estimate  95% CI              p     p (holm)
-#>  alpha     groupTraining -2.94     [-71.7, 65.9]       0.922 0.922   
-#>  alpha     age           2.81      [-5.20, 10.8]       0.434 1.000   
+#>  alpha     groupTraining -2.93     [-71.7, 65.9]       0.923 0.923   
+#>  alpha     age           2.81      [-5.21, 10.8]       0.434 1.000   
 #>  beta      groupTraining 96.5      [29.3, 164]         0.011 0.057   
-#>  beta      age           -9.76     [-17.6, -1.94]      0.021 0.150   
+#>  beta      age           -9.76     [-17.6, -1.93]      0.021 0.150   
 #>  c         groupTraining 0.110     [0.0496, 0.170]     0.004 0.021   
-#>  c         age           0.00186   [-0.00516, 0.00888] 0.552 1.000   
-#>  lambda    groupTraining -0.943    [-2.08, 0.189]      0.090 0.358   
-#>  lambda    age           0.0293    [-0.103, 0.161]     0.615 1.000   
-#>  phi       groupTraining -1.06     [-1.59, -0.539]     0.002 0.014   
+#>  c         age           0.00186   [-0.00517, 0.00888] 0.552 1.000   
+#>  lambda    groupTraining -0.944    [-2.08, 0.189]      0.089 0.358   
+#>  lambda    age           0.0293    [-0.103, 0.161]     0.616 1.000   
+#>  phi       groupTraining -1.06     [-1.59, -0.540]     0.002 0.014   
 #>  phi       age           -0.0186   [-0.0796, 0.0423]   0.493 1.000   
 #>  tau       groupTraining -0.259    [-0.748, 0.230]     0.250 0.700   
-#>  tau       age           -0.000399 [-0.0574, 0.0566]   0.987 1.000   
+#>  tau       age           -0.000406 [-0.0574, 0.0566]   0.987 1.000   
 #>  delta     groupTraining 0.340     [-0.276, 0.957]     0.233 0.700   
-#>  delta     age           -0.0235   [-0.0954, 0.0483]   0.464 1.000
+#>  delta     age           -0.0235   [-0.0954, 0.0484]   0.465 1.000
 ```
 
 The forest plot puts every difference on its own scale; filled points
@@ -150,13 +150,13 @@ compare_groups(study, ~ group * session, random = ~ 1 | participant,
 #> <group_comparison> linear mixed model: value ~group * session, random ~1 | participant
 #>  parameter term                      estimate 95% CI           p      p (holm)
 #>  alpha     groupTraining             -7.73    [-69.4, 54.0]    0.780  0.780   
-#>  alpha     sessionpost               11.5     [-5.86, 28.9]    0.165  0.440   
-#>  alpha     groupTraining:sessionpost 18.3     [-6.31, 42.9]    0.125  0.249   
-#>  c         groupTraining             0.0398   [-0.0547, 0.134] 0.360  0.720   
-#>  c         sessionpost               0.00650  [-0.0872, 0.100] 0.877  0.877   
+#>  alpha     sessionpost               11.5     [-5.85, 28.9]    0.165  0.438   
+#>  alpha     groupTraining:sessionpost 18.3     [-6.30, 42.9]    0.125  0.249   
+#>  c         groupTraining             0.0397   [-0.0547, 0.134] 0.360  0.721   
+#>  c         sessionpost               0.00653  [-0.0871, 0.100] 0.876  0.876   
 #>  c         groupTraining:sessionpost 0.0790   [-0.0534, 0.211] 0.206  0.249   
 #>  phi       groupTraining             0.508    [0.0305, 0.986]  0.040  0.119   
-#>  phi       sessionpost               0.306    [-0.133, 0.744]  0.147  0.440   
+#>  phi       sessionpost               0.306    [-0.132, 0.745]  0.146  0.438   
 #>  phi       groupTraining:sessionpost -1.66    [-2.28, -1.04]   <0.001 <0.001
 ```
 

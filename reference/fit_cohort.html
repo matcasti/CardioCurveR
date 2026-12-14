@@ -197,15 +197,15 @@ see them, <code><a href="fit_mixed_curve.html">fit_mixed_curve()</a></code> for 
 <span class="r-out co"><span class="r-pr">#&gt;</span>   mean (SD): alpha 856 (28.9), beta -387 (31.4), c 0.847 (0.0856), lambda -3.50 (0.392), phi -2.06 (0.549), tau 4.90 (0.403), delta 3.02 (0.218)</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">cf</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         id participant    group age    alpha      beta         c    lambda</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 P01_post         P01  Control  23 854.1331 -430.4104 0.7855071 -3.246149</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 P02_post         P02  Control  26 849.9675 -371.4387 0.7608625 -3.263094</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 P06_post         P06 Training  25 894.0689 -358.1443 0.9136208 -3.403922</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 P07_post         P07 Training  32 824.0825 -388.9717 0.9265804 -4.075153</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 P01_post         P01  Control  23 854.1344 -430.4162 0.7855049 -3.246122</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 P02_post         P02  Control  26 849.9557 -371.4525 0.7609096 -3.262898</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 P06_post         P06 Training  25 894.0699 -358.1252 0.9136065 -3.404407</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 P07_post         P07 Training  32 824.0816 -388.9622 0.9265815 -4.075176</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         phi      tau    delta</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -1.422394 4.738186 2.741051</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 -1.845257 5.502434 3.211716</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 -2.271419 4.637097 2.966289</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -2.696922 4.727525 3.179340</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -1.422381 4.738185 2.741013</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 -1.844815 5.502530 3.211482</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 -2.271572 4.637082 2.966355</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -2.697231 4.727504 3.179361</span>
 <span class="r-in"><span><span class="fu"><a href="plot_parameters.html">plot_parameters</a></span><span class="op">(</span><span class="va">cf</span>, group <span class="op">=</span> <span class="st">"group"</span>, parameters <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"c"</span>, <span class="st">"phi"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="fit_cohort-1.png" alt="" width="768" height="528"></span>
 <span class="r-in"><span></span></span>
@@ -215,8 +215,8 @@ see them, <code><a href="fit_mixed_curve.html">fit_mixed_curve()</a></code> for 
 <span class="r-in"><span>             b <span class="op">=</span> <span class="fu"><a href="simulate_rri.html">simulate_rri</a></span><span class="op">(</span>duration <span class="op">=</span> <span class="fl">15</span>, seed <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="fu">fit_cohort</span><span class="op">(</span><span class="va">recs</span>, progress <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   id    alpha      beta         c    lambda       phi      tau    delta</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  a 782.4588 -377.3814 0.8935697 -2.727086 -1.962295 5.943961 2.930385</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  b 801.4614 -373.4220 0.7985959 -2.965216 -2.406179 5.985056 2.881742</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  a 782.4615 -377.3928 0.8935640 -2.726723 -1.962367 5.943973 2.930333</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  b 801.4680 -373.4408 0.7985915 -2.964821 -2.405979 5.985068 2.881692</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># The whole study: 10 participants before and after training</span></span></span>
 <span class="r-in"><span><span class="va">design</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">sim_cohort</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"participant"</span>, <span class="st">"group"</span>, <span class="st">"session"</span>, <span class="st">"age"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></span>
@@ -226,13 +226,13 @@ see them, <code><a href="fit_mixed_curve.html">fit_mixed_curve()</a></code> for 
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;group_comparison&gt; linear mixed model: value ~group * session, random ~1 | participant</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  parameter term                      estimate 95% CI           p      p (holm)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  alpha     groupTraining             -7.73    [-69.4, 54.0]    0.780  0.780   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  alpha     sessionpost               11.5     [-5.86, 28.9]    0.165  0.440   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  alpha     groupTraining:sessionpost 18.3     [-6.31, 42.9]    0.125  0.249   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  c         groupTraining             0.0398   [-0.0547, 0.134] 0.360  0.720   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  c         sessionpost               0.00650  [-0.0872, 0.100] 0.877  0.877   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  alpha     sessionpost               11.5     [-5.85, 28.9]    0.165  0.438   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  alpha     groupTraining:sessionpost 18.3     [-6.30, 42.9]    0.125  0.249   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  c         groupTraining             0.0397   [-0.0547, 0.134] 0.360  0.721   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  c         sessionpost               0.00653  [-0.0871, 0.100] 0.876  0.876   </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  c         groupTraining:sessionpost 0.0790   [-0.0534, 0.211] 0.206  0.249   </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  phi       groupTraining             0.508    [0.0305, 0.986]  0.040  0.119   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  phi       sessionpost               0.306    [-0.133, 0.744]  0.147  0.440   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  phi       sessionpost               0.306    [-0.132, 0.745]  0.146  0.438   </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  phi       groupTraining:sessionpost -1.66    [-2.28, -1.04]   &lt;0.001 &lt;0.001  </span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>

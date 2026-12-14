@@ -108,7 +108,7 @@ txt <- tempfile(fileext = ".txt")
 writeLines(format(simulate_ecg(seed = 1)$ecg), txt)
 read_ecg(txt, fs = 250)
 #> <ecg> 14922 samples at 250 Hz (59.7 s), V1
-#>   source: file1ca0297eaa60.txt
+#>   source: file1c41380e5549.txt
 #>   time        ecg
 #>  0.000 0.06432768
 #>  0.004 0.08832938

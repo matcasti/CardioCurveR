@@ -324,9 +324,9 @@ held against the truth:</p>
 <span><span class="fu"><a href="../reference/compare_groups.html">compare_groups</a></span><span class="op">(</span><span class="va">cf</span>, <span class="op">~</span> <span class="va">group</span> <span class="op">*</span> <span class="va">session</span>, random <span class="op">=</span> <span class="op">~</span> <span class="fl">1</span> <span class="op">|</span> <span class="va">participant</span>, parameters <span class="op">=</span> <span class="st">"phi"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; &lt;group_comparison&gt; linear mixed model: value ~group * session, random ~1 | participant</span></span>
 <span><span class="co">#&gt;  parameter term                      estimate 95% CI          p     p (holm)</span></span>
-<span><span class="co">#&gt;  phi       groupTraining             0.0200   [-0.318, 0.358] 0.898 0.898   </span></span>
-<span><span class="co">#&gt;  phi       sessionpost               -0.149   [-0.487, 0.189] 0.349 0.349   </span></span>
-<span><span class="co">#&gt;  phi       groupTraining:sessionpost -0.812   [-1.29, -0.334] 0.004 0.004</span></span></code></pre></div>
+<span><span class="co">#&gt;  phi       groupTraining             0.0192   [-0.319, 0.357] 0.902 0.902   </span></span>
+<span><span class="co">#&gt;  phi       sessionpost               -0.149   [-0.487, 0.189] 0.348 0.348   </span></span>
+<span><span class="co">#&gt;  phi       groupTraining:sessionpost -0.811   [-1.29, -0.333] 0.004 0.004</span></span></code></pre></div>
 <p>The interaction <code>groupTraining:sessionpost</code> should be
 close to the true −1. With fewer participants, or a larger
 <code>between_sd</code>, it drifts and its interval widens: a direct way

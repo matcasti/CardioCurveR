@@ -176,9 +176,9 @@ cf <- fit_cohort(st$data, st$design, progress = FALSE)
 compare_groups(cf, ~ group * session, random = ~ 1 | participant, parameters = "phi")
 #> <group_comparison> linear mixed model: value ~group * session, random ~1 | participant
 #>  parameter term                      estimate 95% CI          p     p (holm)
-#>  phi       groupTraining             0.0200   [-0.318, 0.358] 0.898 0.898   
-#>  phi       sessionpost               -0.149   [-0.487, 0.189] 0.349 0.349   
-#>  phi       groupTraining:sessionpost -0.812   [-1.29, -0.334] 0.004 0.004
+#>  phi       groupTraining             0.0192   [-0.319, 0.357] 0.902 0.902   
+#>  phi       sessionpost               -0.149   [-0.487, 0.189] 0.348 0.348   
+#>  phi       groupTraining:sessionpost -0.811   [-1.29, -0.333] 0.004 0.004
 ```
 
 The interaction `groupTraining:sessionpost` should be close to the true

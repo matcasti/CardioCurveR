@@ -184,10 +184,10 @@ characterizing RR interval fluctuations in exercise and recovery.
 <span class="r-in"><span><span class="co"># Clean it and fit the dual-logistic curve</span></span></span>
 <span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="estimate_RRi_curve.html">estimate_RRi_curve</a></span><span class="op">(</span><span class="fu"><a href="clean_rri.html">clean_rri</a></span><span class="op">(</span><span class="va">rr</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        alpha         beta            c       lambda          phi          tau </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  815.5226289 -407.3306796    0.7396763   -3.1430012   -2.2247042    5.9846912 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        delta </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    2.9660017 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       alpha        beta           c      lambda         phi         tau </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  815.523345 -407.323064    0.739669   -3.143184   -2.224998    5.984656 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       delta </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    2.966046 </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="sim_RRi-2.png" alt="" width="768" height="528"></span>
 <span class="r-in"><span></span></span>
