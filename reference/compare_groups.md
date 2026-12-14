@@ -107,7 +107,6 @@ cmp
 #>  phi       groupTraining -1.53    [-1.97, -1.10]  <0.001 <0.001  
 #>  tau       groupTraining -0.0998  [-0.490, 0.291] 0.592  0.592   
 plot(cmp)
-#> `height` was translated to `width`.
 
 
 # Repeated measures: two sessions per participant
