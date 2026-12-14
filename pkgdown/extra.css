@@ -130,7 +130,7 @@ main a { text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 /* a faint RR curve behind the text */
 .cc-hero::after {
   content: ""; position: absolute; inset: auto 0 0 0; height: 70%;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200' preserveAspectRatio='none'%3E%3Cpath d='M0,40 C110,40 150,40 190,60 C230,90 250,170 300,172 C350,174 380,110 430,78 C480,52 540,50 600,50' fill='none' stroke='white' stroke-opacity='0.13' stroke-width='3'/%3E%3C/svg%3E") no-repeat bottom / 100% 100%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200' preserveAspectRatio='none'%3E%3Cpath d='M0,40 C110,40 150,40 190,60 C230,90 250,170 300,172 C350,174 380,110 430,78 C480,52 540,50 600,50' fill='none' stroke='white' stroke-opacity='0.10' stroke-width='3'/%3E%3C/svg%3E") no-repeat bottom / 100% 100%;
   pointer-events: none;
 }
 .cc-hero > * { position: relative; z-index: 1; }
@@ -209,8 +209,10 @@ main .section img:not(.logo):not(.cc-hero-logo):not([src*="badge"]),
 main .examples img, main .figure img {
   border-radius: 0.5rem;
 }
-/* R figures have a white background: in dark mode frame them as cards */
+/* R figures keep their true colours in dark mode (pkgdown would invert them,
+   which changes what the colours mean): show them as white cards instead */
 [data-bs-theme="dark"] main img:not(.logo):not(.cc-hero-logo):not([src*="badge"]):not([src*="shields"]) {
+  filter: none !important;
   background: #FFFFFF; padding: 0.45rem; border-radius: 0.6rem;
 }
 .page-header img.logo { filter: drop-shadow(0 4px 10px rgba(18, 33, 47, 0.25)); }
