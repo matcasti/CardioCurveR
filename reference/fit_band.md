@@ -97,18 +97,19 @@ characterizing RR interval fluctuations in exercise and recovery.
 ## Examples
 
 ``` r
-fit <- fit_band(as_rri(sim_RRi, time_unit = "min"))
+fit <- fit_band(clean_rri(as_rri(sim_RRi, time_unit = "min")))
+#> Warning: 13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.
 fit
 #> <band_fit> BAND model, two-stage maximum likelihood
 #> 
-#> Timing   : tau = 5.982 min, delta = 2.926 min, lambda = -2.796 , phi = -1.843 
-#> Mean RR  : alpha = 800.85 , beta = -413.95 , c = 0.7651 
-#> SDNN     : alpha_s = 126.5 ms, f_s = -0.437 , c_s = 0.986 
-#> Coupling : c_c = 1 , R2 of shares = 0.00358 
+#> Timing   : tau = 5.943 min, delta = 3.111 min, lambda = -3.42 , phi = -1.907 
+#> Mean RR  : alpha = 799.01 , beta = -394.24 , c = 0.7405 
+#> SDNN     : alpha_s = 47.6 ms, f_s = -0.0336 , c_s = 2 
+#> Coupling : c_c = 0.836 , R2 of shares = 0.305 
 #> 
 #>  band baseline perturbation
-#>    lf    0.449        0.411
-#>    hf    0.551        0.589
+#>    lf    0.368        0.737
+#>    hf    0.632        0.263
 plot(fit)
 
 ```

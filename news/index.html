@@ -83,6 +83,10 @@
 <code><a href="../reference/plot.rri_psd.html">plot.rri_psd()</a></code> gains <code>max_freq</code>; by default the spectrum is shown up to just above the HF band, with readable ticks on a log scale.</li>
 <li>Multi-panel plots use balanced layouts (residuals beside their histogram, the SPARK state space beside its time panels) and bold panel tags.</li>
 <li>Every cited paper has its reference with a DOI in the help pages, articles, <code>citation("CardioCurveR")</code> and the website menu, including BAND, SPARK and STATE.</li>
+<li>Website figures keep the height set for each chunk (pkgdown’s default aspect ratio was flattening multi-panel plots), and every plot has a white background so it stays readable in dark mode.</li>
+<li>
+<code><a href="../reference/plot.rri.html">plot.rri()</a></code> keeps the axis on the corrected signal and marks originals that fall outside it as triangles. <code><a href="../reference/plot.rri_cwt.html">plot.rri_cwt()</a></code> shows only the HRV bands, labels them and marks the cone of influence without grid lines.</li>
+<li>The “Get Started” article is rewritten for the 2.0.0 workflow, using a real recording.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="changes-2-0-0">Changes<a class="anchor" aria-label="anchor" href="#changes-2-0-0"></a></h3>

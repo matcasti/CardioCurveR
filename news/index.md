@@ -80,6 +80,17 @@
 - Every cited paper has its reference with a DOI in the help pages,
   articles, `citation("CardioCurveR")` and the website menu, including
   BAND, SPARK and STATE.
+- Website figures keep the height set for each chunk (pkgdown’s default
+  aspect ratio was flattening multi-panel plots), and every plot has a
+  white background so it stays readable in dark mode.
+- [`plot.rri()`](https://matcasti.github.io/CardioCurveR/reference/plot.rri.md)
+  keeps the axis on the corrected signal and marks originals that fall
+  outside it as triangles.
+  [`plot.rri_cwt()`](https://matcasti.github.io/CardioCurveR/reference/plot.rri_cwt.md)
+  shows only the HRV bands, labels them and marks the cone of influence
+  without grid lines.
+- The “Get Started” article is rewritten for the 2.0.0 workflow, using a
+  real recording.
 
 ### Changes
 

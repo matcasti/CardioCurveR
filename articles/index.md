@@ -17,6 +17,9 @@
 - [Get
   Started](https://matcasti.github.io/CardioCurveR/articles/CardioCurveR.md):
 
+  From a raw RR file to HRV indices and a fitted exercise curve in a few
+  lines.
+
 - [Reading and preparing
   data](https://matcasti.github.io/CardioCurveR/articles/data-preparation.md):
 

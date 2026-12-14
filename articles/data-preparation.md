@@ -254,8 +254,9 @@ do.call(rbind, lapply(split(phases, phases$segment), function(s)
 
 ggplot(phases, aes(time, RRi, colour = segment)) +
   geom_line() +
-  scale_colour_manual(values = unname(cardio_colors()[c("hf", "sympathetic", "fit")])) +
-  labs(x = "Time (min)", y = "RR interval (ms)", colour = NULL) +
+  scale_colour_manual(values = c(rest = "#0072B2", exercise = "#D55E00", recovery = "#009E73")) +
+  labs(title = "Phases from segment_rri()", x = "Time (min)", y = "RR interval (ms)",
+       colour = NULL) +
   theme_cardio()
 ```
 

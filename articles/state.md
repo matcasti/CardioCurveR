@@ -92,12 +92,13 @@ land <- do.call(rbind, lapply(forcing, function(u)
 ggplot(land, aes(S, U, colour = factor(forcing))) +
   geom_line(linewidth = 0.9) +
   geom_vline(xintercept = c(0, p$a, p$b), linetype = 3, colour = "grey55") +
-  annotate("text", x = c(0, p$a, p$b), y = 0.06, label = c("rest", "saddle", "stress"),
+  annotate("text", x = c(0, p$a, p$b), y = 0.072, label = c("rest", "saddle", "stress"),
            size = 3.4, colour = "grey30") +
   scale_colour_manual(values = unname(cardio_colors()[c("fit", "lf", "sympathetic")]),
                       name = "Constant forcing") +
-  coord_cartesian(ylim = c(-0.08, 0.07)) +
-  labs(x = "Resting coordinate S", y = "Potential U(S)") +
+  coord_cartesian(ylim = c(-0.08, 0.075)) +
+  labs(title = "Stability landscape of System B", x = "Resting coordinate S",
+       y = "Potential U(S)") +
   theme_cardio()
 ```
 

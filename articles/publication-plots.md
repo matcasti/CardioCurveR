@@ -117,11 +117,10 @@ recording, the spectrum at rest and the Poincaré plot:
 
 rest <- x[x$time < 5, ]
 p1 <- plot(x) + labs(title = "Recording")
-p2 <- plot(psd_rri(rest), log = TRUE) + coord_cartesian(xlim = c(0, 0.5)) +
-  labs(title = "Spectrum at rest")
+p2 <- plot(psd_rri(rest), log = TRUE) + labs(title = "Spectrum at rest")
 p3 <- plot_poincare(rest) + labs(title = "Poincaré plot at rest")
 
-p1 / (p2 | p3) +
+p1 / ((p2 | p3) + plot_layout(widths = c(1.6, 1))) +
   plot_annotation(tag_levels = "A") &
   theme_cardio(base_size = 9)
 ```

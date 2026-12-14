@@ -60,44 +60,45 @@ frame with the mean RR, the SDNN and the band shares at each time;
 ## Examples
 
 ``` r
-fit <- fit_band(as_rri(sim_RRi, time_unit = "min"))
+fit <- fit_band(clean_rri(as_rri(sim_RRi, time_unit = "min")))
+#> Warning: 13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.
 fit
 #> <band_fit> BAND model, two-stage maximum likelihood
 #> 
-#> Timing   : tau = 5.982 min, delta = 2.926 min, lambda = -2.796 , phi = -1.843 
-#> Mean RR  : alpha = 800.85 , beta = -413.95 , c = 0.7651 
-#> SDNN     : alpha_s = 126.5 ms, f_s = -0.437 , c_s = 0.986 
-#> Coupling : c_c = 1 , R2 of shares = 0.00358 
+#> Timing   : tau = 5.943 min, delta = 3.111 min, lambda = -3.42 , phi = -1.907 
+#> Mean RR  : alpha = 799.01 , beta = -394.24 , c = 0.7405 
+#> SDNN     : alpha_s = 47.6 ms, f_s = -0.0336 , c_s = 2 
+#> Coupling : c_c = 0.836 , R2 of shares = 0.305 
 #> 
 #>  band baseline perturbation
-#>    lf    0.449        0.411
-#>    hf    0.551        0.589
+#>    lf    0.368        0.737
+#>    hf    0.632        0.263
 summary(fit)
 #> BAND model: stage 1 (mean and SDNN)
 #> 
 #>            Estimate  Std. Error  z value
-#> alpha    800.846311    5.805066 137.9565
-#> beta    -413.947631   20.632840 -20.0626
-#> c          0.765088    0.018444  41.4824
-#> lambda    -2.795937    0.346386  -8.0717
-#> phi       -1.842793    0.284217  -6.4838
-#> tau        5.981954    0.053454 111.9084
-#> delta      2.925863    0.135613  21.5751
-#> alpha_s  126.472342    3.720274  33.9954
-#> f_s       -0.437434    0.042755 -10.2313
-#> c_s        0.986281    0.082293  11.9850
+#> alpha    7.9901e+02  2.1623e+00 369.5122
+#> beta    -3.9424e+02  7.9217e+00 -49.7672
+#> c        7.4054e-01  7.5868e-03  97.6095
+#> lambda  -3.4197e+00  2.1904e-01 -15.6124
+#> phi     -1.9066e+00  1.3020e-01 -14.6439
+#> tau      5.9433e+00  2.1955e-02 270.7008
+#> delta    3.1108e+00  6.2194e-02  50.0171
+#> alpha_s  4.7604e+01  1.1837e+00  40.2155
+#> f_s     -3.3629e-02  3.2717e-02  -1.0279
+#> c_s      2.0000e+00  1.3918e+00   1.4370
 #> 
-#> log-likelihood: -12363.73 on 2001 beats
+#> log-likelihood: -10594.92 on 2001 beats
 #> 
-#> Stage 2 (spectral coupling): c_c = 1.000, R2 = 0.004, 4528 time points
+#> Stage 2 (spectral coupling): c_c = 0.836, R2 = 0.305, 4528 time points
 head(predict(fit, newdata = seq(0, 20, by = 2)))
-#>   time     mean        sd        lf        hf
-#> 1    0 800.8463 126.47234 0.4485596 0.5514404
-#> 2    2 800.8412 126.47169 0.4485590 0.5514410
-#> 3    4 799.2670 126.26271 0.4484141 0.5515859
-#> 4    6 590.1362  98.36866 0.4295549 0.5704451
-#> 5    8 438.4115  79.96748 0.4173078 0.5826922
-#> 6   10 666.2772 119.28207 0.4441666 0.5558334
+#>   time     mean       sd        lf        hf
+#> 1    0 799.0080 47.60379 0.3683924 0.6316076
+#> 2    2 799.0079 47.60380 0.3683929 0.6316071
+#> 3    4 798.5152 47.60192 0.3688710 0.6311290
+#> 4    6 583.6806 46.73537 0.5700501 0.4299499
+#> 5    8 439.6225 46.38277 0.7003064 0.2996936
+#> 6   10 655.4321 48.75190 0.4723101 0.5276899
 
 # Pick the panels you need and restyle them like any ggplot
 plot(fit, which = c("mean", "sd"))

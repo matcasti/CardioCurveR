@@ -122,44 +122,45 @@ the SDNN and the band shares at each time; <code><a href="https://rdrr.io/r/grap
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="fit_band.html">fit_band</a></span><span class="op">(</span><span class="fu"><a href="as_rri.html">as_rri</a></span><span class="op">(</span><span class="va">sim_RRi</span>, time_unit <span class="op">=</span> <span class="st">"min"</span><span class="op">)</span><span class="op">)</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="fit_band.html">fit_band</a></span><span class="op">(</span><span class="fu"><a href="clean_rri.html">clean_rri</a></span><span class="op">(</span><span class="fu"><a href="as_rri.html">as_rri</a></span><span class="op">(</span><span class="va">sim_RRi</span>, time_unit <span class="op">=</span> <span class="st">"min"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>13.1% of beats were flagged as artifacts (above 5.0%); HRV indices from this recording may be unreliable.</span>
 <span class="r-in"><span><span class="va">fit</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;band_fit&gt; BAND model, two-stage maximum likelihood</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Timing   : tau = 5.982 min, delta = 2.926 min, lambda = -2.796 , phi = -1.843 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Mean RR  : alpha = 800.85 , beta = -413.95 , c = 0.7651 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> SDNN     : alpha_s = 126.5 ms, f_s = -0.437 , c_s = 0.986 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Coupling : c_c = 1 , R2 of shares = 0.00358 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Timing   : tau = 5.943 min, delta = 3.111 min, lambda = -3.42 , phi = -1.907 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Mean RR  : alpha = 799.01 , beta = -394.24 , c = 0.7405 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> SDNN     : alpha_s = 47.6 ms, f_s = -0.0336 , c_s = 2 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Coupling : c_c = 0.836 , R2 of shares = 0.305 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  band baseline perturbation</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    lf    0.449        0.411</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    hf    0.551        0.589</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    lf    0.368        0.737</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    hf    0.632        0.263</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> BAND model: stage 1 (mean and SDNN)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            Estimate  Std. Error  z value</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> alpha    800.846311    5.805066 137.9565</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> beta    -413.947631   20.632840 -20.0626</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> c          0.765088    0.018444  41.4824</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> lambda    -2.795937    0.346386  -8.0717</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> phi       -1.842793    0.284217  -6.4838</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> tau        5.981954    0.053454 111.9084</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> delta      2.925863    0.135613  21.5751</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> alpha_s  126.472342    3.720274  33.9954</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> f_s       -0.437434    0.042755 -10.2313</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> c_s        0.986281    0.082293  11.9850</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> alpha    7.9901e+02  2.1623e+00 369.5122</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> beta    -3.9424e+02  7.9217e+00 -49.7672</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> c        7.4054e-01  7.5868e-03  97.6095</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> lambda  -3.4197e+00  2.1904e-01 -15.6124</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> phi     -1.9066e+00  1.3020e-01 -14.6439</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> tau      5.9433e+00  2.1955e-02 270.7008</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> delta    3.1108e+00  6.2194e-02  50.0171</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> alpha_s  4.7604e+01  1.1837e+00  40.2155</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> f_s     -3.3629e-02  3.2717e-02  -1.0279</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> c_s      2.0000e+00  1.3918e+00   1.4370</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> log-likelihood: -12363.73 on 2001 beats</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> log-likelihood: -10594.92 on 2001 beats</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Stage 2 (spectral coupling): c_c = 1.000, R2 = 0.004, 4528 time points</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Stage 2 (spectral coupling): c_c = 0.836, R2 = 0.305, 4528 time points</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">fit</span>, newdata <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">20</span>, by <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   time     mean        sd        lf        hf</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1    0 800.8463 126.47234 0.4485596 0.5514404</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2    2 800.8412 126.47169 0.4485590 0.5514410</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3    4 799.2670 126.26271 0.4484141 0.5515859</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4    6 590.1362  98.36866 0.4295549 0.5704451</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5    8 438.4115  79.96748 0.4173078 0.5826922</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6   10 666.2772 119.28207 0.4441666 0.5558334</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   time     mean       sd        lf        hf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1    0 799.0080 47.60379 0.3683924 0.6316076</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2    2 799.0079 47.60380 0.3683929 0.6316071</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3    4 798.5152 47.60192 0.3688710 0.6311290</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4    6 583.6806 46.73537 0.5700501 0.4299499</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5    8 439.6225 46.38277 0.7003064 0.2996936</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6   10 655.4321 48.75190 0.4723101 0.5276899</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Pick the panels you need and restyle them like any ggplot</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit</span>, which <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mean"</span>, <span class="st">"sd"</span><span class="op">)</span><span class="op">)</span></span></span>
