@@ -2,6 +2,7 @@
 % Please edit documentation in R/point_process.R
 \name{fit_pointprocess}
 \alias{fit_pointprocess}
+\alias{pp_fit}
 \title{Fit the inverse Gaussian point-process model of heartbeat dynamics}
 \usage{
 fit_pointprocess(

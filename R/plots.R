@@ -171,6 +171,14 @@ plot.rri_cwt <- function(x, bands = hrv_bands(), log = TRUE, ...) {
 #' @returns A `ggplot` object (drawn when printed).
 #' @examples
 #' plot_poincare(as_rri(sim_RRi, time_unit = "min"))
+#'
+#' # Clean first, then hide the SD1/SD2 ellipse
+#' rr <- clean_rri(as_rri(sim_RRi, time_unit = "min"))
+#' plot_poincare(rr, ellipse = FALSE)
+#'
+#' # Rest and exercise side by side
+#' library(patchwork)
+#' plot_poincare(window_rri(rr, to = 5)) + plot_poincare(window_rri(rr, from = 6, to = 9))
 #' @export
 plot_poincare <- function(x, ellipse = TRUE) {
   rri <- .as_rri_input(x)

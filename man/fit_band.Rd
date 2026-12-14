@@ -2,6 +2,7 @@
 % Please edit documentation in R/band.R
 \name{fit_band}
 \alias{fit_band}
+\alias{band_fit}
 \title{Fit the BAND model (two-stage maximum likelihood)}
 \usage{
 fit_band(x, bands = hrv_bands(vlf = NULL), fs = 4, inside_coi = TRUE, ...)
@@ -66,6 +67,15 @@ fit <- fit_band(clean_rri(as_rri(sim_RRi, time_unit = "min")))
 fit
 plot(fit)
 
+# Wider HF band for exercise, where breathing gets faster
+\donttest{
+fit2 <- fit_band(clean_rri(as_rri(sim_RRi, time_unit = "min")),
+                 bands = hrv_bands(vlf = NULL, hf = c(0.15, 0.6)))
+coef(fit2)
+}
+
+# The parameters with confidence intervals, as a table
+tidy_fit(fit)
 }
 \references{
 Castillo-Aguilar, M., Medina-Ortiz, D., Méndez Muñoz, R.,

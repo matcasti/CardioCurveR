@@ -143,6 +143,12 @@ plot.state_recovery <- function(x, ...) {
 #' @returns A named list of class `state_params`.
 #' @examples
 #' state_params(sigma = 0.15)
+#'
+#' # All the defaults
+#' str(state_params())
+#'
+#' # Exact quantities (recovery rate, critical forcing, mean escape time)
+#' state_exact(state_params(a = 0.5))
 #' @export
 state_params <- function(...) {
   p <- list(scale = 300, dt = 0.02, t_max = 100, P_start = 25, P_end = 45,
@@ -261,6 +267,15 @@ state_exact <- function(p = state_params(), sigma = p$sigma, q = 0.999) {
 #' @examples
 #' sim <- simulate_state(n = 20, seed = 1)
 #' summary(sim)
+#' plot(sim)
+#'
+#' # More noise in the latent state
+#' summary(simulate_state(n = 20, sigma = 0.25, seed = 1))
+#'
+#' # A stronger challenge: a larger forcing of the stress state
+#' p <- state_params(u_S = 0.8)
+#' summary(simulate_state(n = 20, p = p, seed = 1))
+#' @aliases state_sim
 #' @export
 simulate_state <- function(n = 1L, p = state_params(), sigma = p$sigma, u_scale = 1,
                            systems = c("A", "B"), seed = NULL) {

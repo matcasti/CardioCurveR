@@ -33,6 +33,10 @@ rr <- simulate_ipfm(duration = 300, seed = 1)
 compare_fits(order_2 = fit_pointprocess(rr, order = 2, burn_in = 8),
              order_4 = fit_pointprocess(rr, order = 4, burn_in = 8),
              order_8 = fit_pointprocess(rr, order = 8, burn_in = 8))
+
+# Huber versus least squares for the dual-logistic curve
+x <- clean_rri(simulate_rri(seed = 1))
+compare_fits(huber = estimate_RRi_curve(x), l2 = estimate_RRi_curve(x, loss = "l2"))
 }
 \references{
 Burnham, K. P., & Anderson, D. R. (2004). Multimodel inference:

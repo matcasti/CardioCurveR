@@ -21,6 +21,12 @@
 #' hrv_bands()
 #' hrv_bands(hf = c(0.15, 0.6))   # extended HF band, e.g. during exercise
 #'
+#' # Add an ultra-low band for 24 h recordings
+#' hrv_bands(ulf = c(0, 0.0033))
+#'
+#' # Use them in the spectrum and in the metrics
+#' rr <- clean_rri(as_rri(sim_RRi, time_unit = "min"))
+#' hrv_frequency(rr, bands = hrv_bands(hf = c(0.15, 0.6)))[, c("lf_power", "hf_power")]
 #' @export
 hrv_bands <- function(vlf = c(0.0033, 0.04), lf = c(0.04, 0.15), hf = c(0.15, 0.4),
                       ulf = NULL) {
@@ -72,6 +78,14 @@ hrv_bands <- function(vlf = c(0.0033, 0.04), lf = c(0.04, 0.15), hf = c(0.15, 0.
 #' psd <- psd_rri(rr, method = "welch")
 #' plot(psd)
 #'
+#' # Lomb-Scargle, without resampling
+#' plot(psd_rri(rr, method = "lomb"))
+#'
+#' # The rest period only, with 60 s Welch windows
+#' rest <- clean_rri(window_rri(as_rri(sim_RRi, time_unit = "min"), to = 5))
+#' psd5 <- psd_rri(rest, window = 60)
+#' psd5[which.max(psd5$power), ]   # dominant frequency
+#' @aliases rri_psd
 #' @export
 psd_rri <- function(x, method = c("welch", "lomb"), fs = 4, window = 120,
                     overlap = 0.5,
@@ -203,6 +217,14 @@ psd_rri <- function(x, method = c("welch", "lomb"), fs = 4, window = 120,
 #' w <- cwt_rri(clean_rri(sim_RRi$RRi_simulated))
 #' plot(w)
 #'
+#' # Heart rate instead of RR intervals, and only up to 0.4 Hz
+#' rr <- clean_rri(as_rri(sim_RRi, time_unit = "min"))
+#' plot(cwt_rri(rr, signal = "hr", f_max = 0.4))
+#'
+#' # A finer scale resolution, at a higher computing cost
+#' w2 <- cwt_rri(rr, dj = 1 / 24)
+#' dim(w2$power)
+#' @aliases rri_cwt
 #' @export
 cwt_rri <- function(x, fs = 4, omega0 = 6, dj = 1 / 12, f_min = NULL, f_max = 0.5,
                     signal = c("rr", "hr")) {

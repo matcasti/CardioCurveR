@@ -10,6 +10,7 @@ groups. One package, from R, the terminal or a point-and-click app.</p>
 <a class="btn btn-primary btn-lg" href="articles/CardioCurveR.html">Get started</a>
 <a class="btn btn-outline-primary btn-lg" href="articles/visual-tour.html">Visual tour</a>
 <a class="btn btn-outline-secondary btn-lg" href="articles/function-guide.html">Which function do I need?</a>
+<a class="btn btn-outline-secondary btn-lg" href="articles/faq.html">FAQ</a>
 </p>
 </div>
 </div>

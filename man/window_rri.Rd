@@ -37,4 +37,13 @@ seg <- segment_rri(rr, breaks = c(0, 5, 10, 20),
                    labels = c("rest", "exercise", "recovery"))
 table(seg$segment)
 
+# Use -Inf and Inf so no beat is left without a phase
+seg <- segment_rri(clean_rri(rr), breaks = c(-Inf, 5, 10, Inf),
+                   labels = c("rest", "exercise", "recovery"))
+
+# HRV of each phase
+hrv_metrics(seg, domains = "time", by = "segment")[, c("segment", "mean_rr", "rmssd")]
+
+# Colour the phases on the plot
+plot(seg) + ggplot2::aes(colour = segment)
 }

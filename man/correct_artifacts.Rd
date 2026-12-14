@@ -41,6 +41,15 @@ rr <- as_rri(sim_RRi$RRi_simulated)
 fixed <- correct_artifacts(rr, method = "spline")
 fixed
 
+# Flags from your own rule: anything under 400 ms
+flags <- rr$RRi < 400
+sum(flags)
+correct_artifacts(rr, flags = flags, method = "linear")
+
+# Compare the methods on the same flags
+f <- detect_artifacts(rr)
+sapply(c("spline", "linear", "median"), function(m)
+  mean(correct_artifacts(rr, flags = f, method = m)$RRi))
 }
 \seealso{
 \code{\link[=detect_artifacts]{detect_artifacts()}}, \code{\link[=clean_rri]{clean_rri()}}.

@@ -46,6 +46,12 @@ rr <- clean_rri(sim_RRi$RRi_simulated)
 dt <- detrend_rri(rr, lambda = 500)
 head(dt)
 
+# A smaller lambda removes more of the slow trend
+plot(detrend_rri(rr, lambda = 50))
+
+# Polynomial and loess trends
+head(detrend_rri(rr, method = "polynomial", degree = 3))
+head(detrend_rri(rr, method = "loess", span = 0.2))
 }
 \references{
 Tarvainen, M. P., Ranta-aho, P. O., & Karjalainen, P. A. (2002). An advanced

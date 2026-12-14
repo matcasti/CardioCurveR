@@ -51,4 +51,9 @@ SPARK filter and optimizer settings
 }
 \examples{
 spark_control(jump_threshold = 0.2)
+
+# Fewer iterations for a quick look, passed to fit_spark()
+ctl <- spark_control(maxit = 200)
+fit <- fit_spark(simulate_spark(120, seed = 1), control = ctl)
+fit
 }

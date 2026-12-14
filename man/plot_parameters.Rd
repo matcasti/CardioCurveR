@@ -28,6 +28,16 @@ d <- data.frame(group = rep(c("A", "B"), each = 6),
                 phi = c(rnorm(6, -1.5, 0.3), rnorm(6, -3, 0.3)),
                 tau = rnorm(12, 6, 0.4))
 plot_parameters(d, group = "group", parameters = c("phi", "tau"))
+
+# Every numeric column, without groups
+plot_parameters(d[, -1])
+
+# Straight from a cohort fit
+\donttest{
+recs <- setNames(lapply(1:4, function(s) simulate_rri(seed = s)), paste0("p", 1:4))
+cohort <- fit_cohort(recs, design = data.frame(id = names(recs), group = c("A", "A", "B", "B")))
+plot_parameters(cohort, group = "group", parameters = c("beta", "phi"))
+}
 }
 \seealso{
 \code{\link[=fit_cohort]{fit_cohort()}}, \code{\link[=compare_groups]{compare_groups()}}.

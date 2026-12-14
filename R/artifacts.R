@@ -54,6 +54,17 @@
 #' sum(flags)
 #' head(attr(flags, "by_method"))
 #'
+#' # Which rule caught what
+#' colSums(attr(flags, "by_method"))
+#'
+#' # Stricter rules for a recording at rest
+#' strict <- detect_artifacts(sim_RRi$RRi_simulated, methods = c("range", "percent"),
+#'                            range = c(400, 1600), percent = 0.15)
+#' sum(strict)
+#'
+#' # The flagged beats themselves
+#' rr <- as_rri(sim_RRi$RRi_simulated)
+#' head(rr[flags, ])
 #' @export
 detect_artifacts <- function(x,
                              methods = c("range", "percent", "mad"),
@@ -183,6 +194,15 @@ detect_artifacts <- function(x,
 #' fixed <- correct_artifacts(rr, method = "spline")
 #' fixed
 #'
+#' # Flags from your own rule: anything under 400 ms
+#' flags <- rr$RRi < 400
+#' sum(flags)
+#' correct_artifacts(rr, flags = flags, method = "linear")
+#'
+#' # Compare the methods on the same flags
+#' f <- detect_artifacts(rr)
+#' sapply(c("spline", "linear", "median"), function(m)
+#'   mean(correct_artifacts(rr, flags = f, method = m)$RRi))
 #' @export
 correct_artifacts <- function(x, flags = NULL,
                               method = c("spline", "linear", "median", "remove"),
@@ -249,6 +269,16 @@ correct_artifacts <- function(x, flags = NULL,
 #' attr(clean, "cleaning")
 #' plot(clean)
 #'
+#' # Detect with the MAD rule only and drop the flagged beats instead of
+#' # interpolating them
+#' clean_rri(sim_RRi$RRi_simulated, detect = "mad", correct = "remove")
+#'
+#' # Thresholds go to detect_artifacts(): accept 30% beat-to-beat changes
+#' clean_rri(sim_RRi$RRi_simulated, percent = 0.3)
+#'
+#' # A noisy recording passes with a higher limit on artifacts (no warning)
+#' rr <- simulate_rri(artifacts = 0.08, seed = 1)
+#' quality_rri(clean_rri(rr, max_artifacts = 0.1))
 #' @export
 clean_rri <- function(x, detect = c("range", "percent", "mad"),
                       correct = c("spline", "linear", "median", "remove"),

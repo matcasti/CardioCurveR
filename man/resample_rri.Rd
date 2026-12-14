@@ -27,4 +27,10 @@ interpolates the tachogram at \code{fs} Hz.
 rs <- resample_rri(clean_rri(sim_RRi$RRi_simulated), fs = 4)
 head(rs)
 
+# Linear interpolation at 2 Hz
+head(resample_rri(clean_rri(sim_RRi$RRi_simulated), fs = 2, method = "linear"))
+
+# An evenly spaced series for other tools, e.g. stats::spectrum()
+s <- stats::spectrum(stats::ts(rs$RRi - mean(rs$RRi), frequency = 4), plot = FALSE)
+s$freq[which.max(s$spec)]
 }

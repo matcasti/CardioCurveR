@@ -46,6 +46,14 @@ both ends), detrended linearly in each box, and \eqn{\alpha} is the slope of
 rr <- clean_rri(sim_RRi$RRi_simulated)
 hrv_nonlinear(rr)
 
+# Sample entropy with m = 1 and a tolerance of 0.15 SD
+hrv_nonlinear(rr, m = 1, r = 0.15)[, "sampen"]
+
+# DFA over other scales
+hrv_nonlinear(rr, dfa_short = c(4, 11), dfa_long = c(12, 48))[, c("dfa_alpha1", "dfa_alpha2")]
+
+# The Poincare plot behind SD1 and SD2
+plot_poincare(rr)
 }
 \references{
 Brennan, M., Palaniswami, M., & Kamen, P. (2001). Do existing measures of

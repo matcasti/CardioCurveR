@@ -49,6 +49,7 @@
 #' ar
 #' summary(ar)
 #' plot(ar)
+#' @aliases rri_ar
 #' @export
 psd_ar <- function(x, order = NULL, max_order = 20, fs = 4,
                    detrend = c("linear", "mean", "smoothness_priors"),

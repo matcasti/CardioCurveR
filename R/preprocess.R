@@ -32,6 +32,12 @@
 #' dt <- detrend_rri(rr, lambda = 500)
 #' head(dt)
 #'
+#' # A smaller lambda removes more of the slow trend
+#' plot(detrend_rri(rr, lambda = 50))
+#'
+#' # Polynomial and loess trends
+#' head(detrend_rri(rr, method = "polynomial", degree = 3))
+#' head(detrend_rri(rr, method = "loess", span = 0.2))
 #' @export
 detrend_rri <- function(x, method = c("smoothness_priors", "polynomial", "loess"),
                         lambda = 500, degree = 2L, span = 0.3) {
@@ -88,6 +94,12 @@ detrend_rri <- function(x, method = c("smoothness_priors", "polynomial", "loess"
 #' rs <- resample_rri(clean_rri(sim_RRi$RRi_simulated), fs = 4)
 #' head(rs)
 #'
+#' # Linear interpolation at 2 Hz
+#' head(resample_rri(clean_rri(sim_RRi$RRi_simulated), fs = 2, method = "linear"))
+#'
+#' # An evenly spaced series for other tools, e.g. stats::spectrum()
+#' s <- stats::spectrum(stats::ts(rs$RRi - mean(rs$RRi), frequency = 4), plot = FALSE)
+#' s$freq[which.max(s$spec)]
 #' @export
 resample_rri <- function(x, fs = 4, method = c("spline", "linear")) {
   method <- match.arg(method)
@@ -134,6 +146,15 @@ resample_rri <- function(x, fs = 4, method = c("spline", "linear")) {
 #'                    labels = c("rest", "exercise", "recovery"))
 #' table(seg$segment)
 #'
+#' # Use -Inf and Inf so no beat is left without a phase
+#' seg <- segment_rri(clean_rri(rr), breaks = c(-Inf, 5, 10, Inf),
+#'                    labels = c("rest", "exercise", "recovery"))
+#'
+#' # HRV of each phase
+#' hrv_metrics(seg, domains = "time", by = "segment")[, c("segment", "mean_rr", "rmssd")]
+#'
+#' # Colour the phases on the plot
+#' plot(seg) + ggplot2::aes(colour = segment)
 #' @export
 window_rri <- function(x, from = -Inf, to = Inf) {
   rri <- .as_rri_input(x)
@@ -159,5 +180,8 @@ segment_rri <- function(x, breaks, labels = NULL) {
     stop("`labels` must have one element fewer than `breaks`.", call. = FALSE)
   rri$segment <- cut(rri$time, breaks = breaks, labels = labels,
                      include.lowest = TRUE, right = FALSE)
+  out <- sum(is.na(rri$segment) & !is.na(rri$time))
+  if (out)
+    message(sprintf("%d beat(s) fall outside `breaks` and have no segment; use -Inf or Inf as the first or last break to keep them.", out))
   rri
 }

@@ -29,6 +29,14 @@ percentile intervals; the others use Wald intervals
 \examples{
 fit <- estimate_RRi_curve(clean_rri(simulate_rri(seed = 1)))
 tidy_fit(fit)
+
+# 90\% intervals
+tidy_fit(fit, conf_level = 0.90)
+
+# The same columns for every model, so results stack
+rr <- clean_rri(simulate_rri(seed = 1), max_artifacts = 1)
+rbind(cbind(model = "dual-logistic", tidy_fit(fit)),
+      cbind(model = "hrr", tidy_fit(fit_hrr(rr, end = 7.5))))
 }
 \seealso{
 \code{\link[=fit_table]{fit_table()}} for a table ready for a paper, \code{\link[=compare_fits]{compare_fits()}}.

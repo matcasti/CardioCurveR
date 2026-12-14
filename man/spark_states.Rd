@@ -21,8 +21,10 @@ standardized innovation and the artifact gate multiplier.
 Reconstructed states of a SPARK fit
 }
 \examples{
-\donttest{
 fit <- fit_spark(simulate_spark(300, seed = 1))
 head(spark_states(fit))
-}
+
+# Narrower 80\% bands
+st <- spark_states(fit, level = 0.8)
+names(st)
 }

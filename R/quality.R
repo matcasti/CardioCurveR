@@ -39,6 +39,13 @@
 #' # a stricter limit on artifacts
 #' quality_rri(rr, max_artifacts = 0.01)
 #'
+#' # Short-term (5 min) recordings: accept 4 min and gaps up to 2 s
+#' quality_rri(window_rri(rr, to = 5), min_duration = 240, max_gap = 2)
+#'
+#' # Screen many recordings at once
+#' recs <- lapply(1:3, function(s) simulate_rri(artifacts = 0.02 * s, seed = s))
+#' do.call(rbind, lapply(recs, function(r) as.data.frame(quality_rri(r))))
+#' @aliases rri_quality
 #' @export
 quality_rri <- function(x, min_duration = 300, max_artifacts = 0.05, max_gap = 3) {
   .check_scalar(min_duration, "min_duration", lower = 0)

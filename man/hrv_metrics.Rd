@@ -2,13 +2,15 @@
 % Please edit documentation in R/hrv.R
 \name{hrv_metrics}
 \alias{hrv_metrics}
+\alias{hrv}
 \title{All HRV metrics in one call}
 \usage{
 hrv_metrics(
   x,
   domains = c("time", "frequency", "nonlinear"),
   frequency_args = list(),
-  nonlinear_args = list()
+  nonlinear_args = list(),
+  by = NULL
 )
 }
 \arguments{
@@ -21,15 +23,39 @@ that span a missing beat are not used.}
 
 \item{frequency_args, nonlinear_args}{Lists of arguments passed to
 \code{\link[=hrv_frequency]{hrv_frequency()}} and \code{\link[=hrv_nonlinear]{hrv_nonlinear()}}.}
+
+\item{by}{Optional name of a column of \code{x} that splits the recording, such
+as the \code{segment} column added by \code{\link[=segment_rri]{segment_rri()}}. The metrics are then
+computed for each value, in order, and missing values of the column are
+left out. A group with too few beats for a metric gets \code{NA}.}
 }
 \value{
-A one-row data frame.
+A one-row data frame, or with \code{by} one row per group whose first
+column is named after \code{by}.
 }
 \description{
-Binds the time-domain, frequency-domain and nonlinear metrics into one row.
+Binds the time-domain, frequency-domain and nonlinear metrics into one row,
+or one row per phase with \code{by}.
 }
 \examples{
 rr <- clean_rri(sim_RRi$RRi_simulated)
 hrv_metrics(rr)
 
+# Only the time domain, the fastest
+hrv_metrics(rr, domains = "time")
+
+# Lomb-Scargle spectrum and a shorter entropy embedding
+hrv_metrics(rr, frequency_args = list(method = "lomb"),
+            nonlinear_args = list(m = 1))[, c("lf_hf", "sampen")]
+
+# One row per phase: rest, exercise and recovery (time in minutes here)
+rr <- as_rri(sim_RRi$RRi_simulated, time = sim_RRi$time, time_unit = "min")
+phases <- segment_rri(clean_rri(rr), breaks = c(0, 5, 10, Inf),
+                      labels = c("rest", "exercise", "recovery"))
+hrv_metrics(phases, domains = "time", by = "segment")[, c("segment", "mean_rr", "rmssd")]
+
+}
+\seealso{
+\code{\link[=hrv_windowed]{hrv_windowed()}} for sliding windows, \code{\link[=segment_rri]{segment_rri()}} to mark
+phases.
 }

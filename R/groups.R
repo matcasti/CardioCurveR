@@ -36,11 +36,11 @@
 #'
 #' @examples
 #' set.seed(1)
-#' grp <- rep(c("Control", "Training"), each = 4)
+#' grp <- rep(c("Control", "Training"), each = 3)
 #' recs <- lapply(grp, function(g) simulate_rri(duration = 15, artifacts = 0,
 #'   params = c(alpha = rnorm(1, 820, 30), beta = rnorm(1, -330, 25), c = 0.85,
 #'              lambda = -3, phi = if (g == "Training") -3 else -1.5, tau = 6, delta = 3)))
-#' names(recs) <- paste0("P", 1:8)
+#' names(recs) <- paste0("P", 1:6)
 #' design <- data.frame(id = names(recs), group = grp)
 #'
 #' cf <- fit_cohort(recs, design, progress = FALSE)
@@ -168,6 +168,16 @@ plot.cohort_fit <- function(x, y, group = NULL, ...) {
 #'                 phi = c(rnorm(6, -1.5, 0.3), rnorm(6, -3, 0.3)),
 #'                 tau = rnorm(12, 6, 0.4))
 #' plot_parameters(d, group = "group", parameters = c("phi", "tau"))
+#'
+#' # Every numeric column, without groups
+#' plot_parameters(d[, -1])
+#'
+#' # Straight from a cohort fit
+#' \donttest{
+#' recs <- setNames(lapply(1:4, function(s) simulate_rri(seed = s)), paste0("p", 1:4))
+#' cohort <- fit_cohort(recs, design = data.frame(id = names(recs), group = c("A", "A", "B", "B")))
+#' plot_parameters(cohort, group = "group", parameters = c("beta", "phi"))
+#' }
 #' @export
 plot_parameters <- function(x, group = NULL, parameters = NULL, ncol = NULL) {
   d <- if (inherits(x, "cohort_fit")) x$parameters else x
@@ -246,6 +256,7 @@ plot_parameters <- function(x, group = NULL, parameters = NULL, ncol = NULL) {
 #' d2 <- data.frame(participant = rep(1:8, 2), session = rep(c("pre", "post"), each = 8),
 #'                  phi = c(rnorm(8, -1.5, 0.4), rnorm(8, -2.2, 0.4)))
 #' compare_groups(d2, ~ session, random = ~ 1 | participant, parameters = "phi")
+#' @aliases group_comparison
 #' @export
 compare_groups <- function(x, formula = ~ group, random = NULL, parameters = NULL,
                            conf_level = 0.95, p_adjust = "holm") {
@@ -425,6 +436,7 @@ plot.group_comparison <- function(x, y, ..., intercept = FALSE) {
 #' mm
 #' plot(mm)
 #' }
+#' @aliases mixed_curve
 #' @export
 fit_mixed_curve <- function(x, design = NULL, fixed = ~ 1,
                             random = c("alpha", "beta", "c", "lambda", "phi", "tau", "delta"),

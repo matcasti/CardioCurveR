@@ -2,6 +2,7 @@
 % Please edit documentation in R/state.R
 \name{simulate_state}
 \alias{simulate_state}
+\alias{state_sim}
 \alias{summary.state_sim}
 \alias{plot.state_sim}
 \title{Simulate the STATE model}
@@ -53,4 +54,12 @@ over replicates.
 \examples{
 sim <- simulate_state(n = 20, seed = 1)
 summary(sim)
+plot(sim)
+
+# More noise in the latent state
+summary(simulate_state(n = 20, sigma = 0.25, seed = 1))
+
+# A stronger challenge: a larger forcing of the stress state
+p <- state_params(u_S = 0.8)
+summary(simulate_state(n = 20, p = p, seed = 1))
 }

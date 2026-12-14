@@ -62,6 +62,7 @@
 #'
 #' @importFrom stats complete.cases rnorm runif
 #' @importFrom data.table as.data.table setkeyv `:=`
+#' @aliases boot_RRi_fit
 #' @export
 boot_RRi_parameters <- function(fit = NULL,
                                 n_samples = nrow(fit$data),

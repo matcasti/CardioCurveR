@@ -83,6 +83,19 @@ w <- cwt_rri(rr)
 plot(w)
 ```
 
+## Indices for each phase
+
+Mark rest, exercise and recovery with `segment_rri()` and pass
+`by = "segment"`: one row per phase, in order. Use `-Inf` and `Inf` as the
+outer breaks so every beat belongs to a phase.
+
+```{r}
+phases <- segment_rri(rr, breaks = c(-Inf, 6, 9, Inf),
+                      labels = c("rest", "exercise", "recovery"))
+hrv_metrics(phases, domains = c("time", "nonlinear"), by = "segment")[
+  , c("segment", "n_beats", "mean_rr", "rmssd", "sd1", "dfa_alpha1")]
+```
+
 ## Indices over time
 
 `hrv_windowed()` slides a window over the recording and returns one row per

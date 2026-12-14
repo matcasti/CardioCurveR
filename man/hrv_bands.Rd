@@ -29,6 +29,12 @@ use other bands (for instance for animals or for exercise).
 hrv_bands()
 hrv_bands(hf = c(0.15, 0.6))   # extended HF band, e.g. during exercise
 
+# Add an ultra-low band for 24 h recordings
+hrv_bands(ulf = c(0, 0.0033))
+
+# Use them in the spectrum and in the metrics
+rr <- clean_rri(as_rri(sim_RRi, time_unit = "min"))
+hrv_frequency(rr, bands = hrv_bands(hf = c(0.15, 0.6)))[, c("lf_power", "hf_power")]
 }
 \references{
 Task Force of the European Society of Cardiology and the North American

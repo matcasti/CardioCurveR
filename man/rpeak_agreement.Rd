@@ -27,4 +27,16 @@ F1 and the timing error of the matched peaks.
 \examples{
 e <- simulate_ecg(seed = 2, noise = 0.05)
 rpeak_agreement(detect_rpeaks(e), attr(e, "r_peaks"))
+
+# A stricter tolerance (20 ms)
+rpeak_agreement(detect_rpeaks(e), attr(e, "r_peaks"), tolerance = 0.02)
+
+# Plain vectors of peak times in seconds work too
+rpeak_agreement(c(0.5, 1.3, 2.1, 3.5), c(0.5, 1.3, 2.1, 2.9, 3.5))
+
+# How the detector copes with more noise
+sapply(c(0.05, 0.2, 0.4), function(n) {
+  e <- simulate_ecg(noise = n, seed = 1)
+  rpeak_agreement(detect_rpeaks(e), attr(e, "r_peaks"))$f1
+})
 }

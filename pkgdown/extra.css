@@ -74,3 +74,23 @@
 /* tables read better with a little air */
 .contents table { margin-bottom: 1.5rem; }
 .contents table th { white-space: nowrap; }
+
+/* FAQ: questions that open on click */
+.contents details {
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.6rem;
+  margin: 0 0 0.6rem;
+  padding: 0.15rem 1rem;
+  background: var(--bs-body-bg);
+}
+.contents details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.55rem 0;
+  list-style-position: outside;
+  margin-left: 0.9rem;
+}
+.contents details > summary::marker { color: #3B4CC0; }
+.contents details[open] { border-left: 4px solid #3B4CC0; padding-bottom: 0.6rem; }
+.contents details[open] > summary { color: #3B4CC0; }
+.contents details pre { margin-bottom: 0.6rem; }

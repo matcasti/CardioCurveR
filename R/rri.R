@@ -39,9 +39,16 @@
 #' # Intervals in seconds are detected and converted to milliseconds
 #' as_rri(c(0.80, 0.81, 0.79))
 #'
+#' # Heart rate in bpm, said explicitly
+#' as_rri(c(75, 74, 76, 75), unit = "bpm")
+#'
 #' # From a data frame
 #' as_rri(sim_RRi, time = sim_RRi$time, time_unit = "min")
 #'
+#' # Name the column when it is not obvious
+#' d <- data.frame(beat = 1:4, ibi_ms = c(812, 798, 805, 820))
+#' as_rri(d, column = "ibi_ms")
+#' is_rri(as_rri(d, column = "ibi_ms"))
 #' @aliases rri
 #' @export
 as_rri <- function(x, time = NULL, unit = c("auto", "ms", "s", "bpm"),

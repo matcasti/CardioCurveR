@@ -2,6 +2,7 @@
 % Please edit documentation in R/spark.R
 \name{fit_spark}
 \alias{fit_spark}
+\alias{spark_fit}
 \title{Fit the SPARK phase-domain model of autonomic dynamics}
 \usage{
 fit_spark(

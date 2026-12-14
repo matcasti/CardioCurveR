@@ -2,6 +2,7 @@
 % Please edit documentation in R/estimate_RRi_curve.R
 \name{estimate_RRi_curve}
 \alias{estimate_RRi_curve}
+\alias{RRi_fit}
 \title{Estimate the dual-logistic RRi curve (Castillo-Aguilar et al., 2025)}
 \usage{
 estimate_RRi_curve(

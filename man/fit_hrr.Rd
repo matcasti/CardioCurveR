@@ -2,6 +2,7 @@
 % Please edit documentation in R/hrr.R
 \name{fit_hrr}
 \alias{fit_hrr}
+\alias{hrr_fit}
 \title{Heart rate recovery after exercise}
 \usage{
 fit_hrr(x, end = NULL, window = 300, t30 = c(0, 30))

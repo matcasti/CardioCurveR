@@ -2,6 +2,7 @@
 % Please edit documentation in R/spectral.R
 \name{cwt_rri}
 \alias{cwt_rri}
+\alias{rri_cwt}
 \title{Continuous wavelet transform of an RR series}
 \usage{
 cwt_rri(
@@ -47,6 +48,13 @@ spectral anchor of the SPARK model and the time-varying spectrum of BAND.
 w <- cwt_rri(clean_rri(sim_RRi$RRi_simulated))
 plot(w)
 
+# Heart rate instead of RR intervals, and only up to 0.4 Hz
+rr <- clean_rri(as_rri(sim_RRi, time_unit = "min"))
+plot(cwt_rri(rr, signal = "hr", f_max = 0.4))
+
+# A finer scale resolution, at a higher computing cost
+w2 <- cwt_rri(rr, dj = 1 / 24)
+dim(w2$power)
 }
 \references{
 Torrence, C., & Compo, G. P. (1998). A practical guide to wavelet analysis.

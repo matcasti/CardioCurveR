@@ -35,6 +35,7 @@ the last column to the article with worked examples.
 | all standard indices at once | [`hrv_metrics()`](../reference/hrv_metrics.html) | [HRV analysis](hrv-analysis.html) |
 | only time, frequency or nonlinear indices | [`hrv_time()`](../reference/hrv_time.html), [`hrv_frequency()`](../reference/hrv_frequency.html), [`hrv_nonlinear()`](../reference/hrv_nonlinear.html) | [HRV analysis](hrv-analysis.html) |
 | indices over sliding windows | [`hrv_windowed()`](../reference/hrv_windowed.html) | [HRV analysis](hrv-analysis.html) |
+| indices for each phase (rest, exercise, recovery) | [`hrv_metrics(by = "segment")`](../reference/hrv_metrics.html) | [FAQ](faq.html) |
 | a spectrum (Welch, Lomb-Scargle or autoregressive) | [`psd_rri()`](../reference/psd_rri.html), [`psd_ar()`](../reference/psd_ar.html) | [HRV analysis](hrv-analysis.html), [Classic models](classic-models.html) |
 | how the spectrum changes over time | [`cwt_rri()`](../reference/cwt_rri.html) | [HRV analysis](hrv-analysis.html) |
 

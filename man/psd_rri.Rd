@@ -2,6 +2,7 @@
 % Please edit documentation in R/spectral.R
 \name{psd_rri}
 \alias{psd_rri}
+\alias{rri_psd}
 \title{Power spectral density of an RR series}
 \usage{
 psd_rri(
@@ -55,6 +56,13 @@ rr <- clean_rri(sim_RRi$RRi_simulated)
 psd <- psd_rri(rr, method = "welch")
 plot(psd)
 
+# Lomb-Scargle, without resampling
+plot(psd_rri(rr, method = "lomb"))
+
+# The rest period only, with 60 s Welch windows
+rest <- clean_rri(window_rri(as_rri(sim_RRi, time_unit = "min"), to = 5))
+psd5 <- psd_rri(rest, window = 60)
+psd5[which.max(psd5$power), ]   # dominant frequency
 }
 \references{
 Welch, P. (1967). The use of fast Fourier transform for the estimation of

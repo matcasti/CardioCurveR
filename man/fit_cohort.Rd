@@ -66,11 +66,11 @@ fails is kept with its error message and does not stop the others.
 }
 \examples{
 set.seed(1)
-grp <- rep(c("Control", "Training"), each = 4)
+grp <- rep(c("Control", "Training"), each = 3)
 recs <- lapply(grp, function(g) simulate_rri(duration = 15, artifacts = 0,
   params = c(alpha = rnorm(1, 820, 30), beta = rnorm(1, -330, 25), c = 0.85,
              lambda = -3, phi = if (g == "Training") -3 else -1.5, tau = 6, delta = 3)))
-names(recs) <- paste0("P", 1:8)
+names(recs) <- paste0("P", 1:6)
 design <- data.frame(id = names(recs), group = grp)
 
 cf <- fit_cohort(recs, design, progress = FALSE)

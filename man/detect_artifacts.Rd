@@ -63,6 +63,17 @@ flags <- detect_artifacts(sim_RRi$RRi_simulated)
 sum(flags)
 head(attr(flags, "by_method"))
 
+# Which rule caught what
+colSums(attr(flags, "by_method"))
+
+# Stricter rules for a recording at rest
+strict <- detect_artifacts(sim_RRi$RRi_simulated, methods = c("range", "percent"),
+                           range = c(400, 1600), percent = 0.15)
+sum(strict)
+
+# The flagged beats themselves
+rr <- as_rri(sim_RRi$RRi_simulated)
+head(rr[flags, ])
 }
 \references{
 Task Force of the European Society of Cardiology and the North American

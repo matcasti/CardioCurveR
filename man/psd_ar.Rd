@@ -2,6 +2,7 @@
 % Please edit documentation in R/ar_spectrum.R
 \name{psd_ar}
 \alias{psd_ar}
+\alias{rri_ar}
 \alias{summary.rri_ar}
 \title{Autoregressive (parametric) spectrum of an RR series}
 \usage{

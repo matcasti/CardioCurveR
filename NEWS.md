@@ -2,6 +2,17 @@
 
 ## New features
 
+* Easier to use: `hrv_metrics()` gains `by`, so `segment_rri()` plus
+  `hrv_metrics(by = "segment")` gives one row per phase; `segment_rri()`
+  says how many beats fall outside `breaks`; `hrv_windowed()` rejects
+  misspelled arguments and says when the window is too short;
+  `estimate_RRi_curve()` takes a bare vector of RR intervals; each command
+  of the command line has its own help (`cardiocurver help hrv`); object
+  classes have help pages (`?RRi_fit`, `?band_fit`, `?hrv`); and the
+  help pages have more worked examples. New article "Frequently asked
+  questions", linked from the navigation bar.
+* `read_rri()` no longer reads integer comma-separated tables (such as
+  `Time,RR (ms)` then `1,800`) as decimal commas.
 * Groups: `fit_cohort()` fits the dual-logistic model, heart rate recovery,
   BAND or any model of your own to every recording of a study and joins the
   parameters to the design; `plot_parameters()` shows them by group;

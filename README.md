@@ -175,6 +175,8 @@ a recording without code, run `cardio_app()`.
   quality checks, group curves, the methods paragraph and HTML reports
 - [Which function do I
   need?](https://matcasti.github.io/CardioCurveR/articles/function-guide.html)
+- [Frequently asked
+  questions](https://matcasti.github.io/CardioCurveR/articles/faq.html)
 - [Batch
   processing](https://matcasti.github.io/CardioCurveR/articles/batch-processing.html),
   the [command

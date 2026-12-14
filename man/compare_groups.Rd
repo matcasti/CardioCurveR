@@ -2,6 +2,7 @@
 % Please edit documentation in R/groups.R
 \name{compare_groups}
 \alias{compare_groups}
+\alias{group_comparison}
 \alias{plot.group_comparison}
 \title{Compare model parameters between groups or sessions}
 \usage{

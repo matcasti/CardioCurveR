@@ -55,4 +55,15 @@ perturbations such as exercise or tilt.
 \examples{
 sim <- simulate_spark(120, seed = 42)
 sim
+
+# A faster vagal-like time constant and more noise
+sim2 <- simulate_spark(120, kp = 1 / 2, sig2 = 0.002, seed = 1)
+summary(sim2$RRi)
+
+# The two latent states behind the RR series
+library(ggplot2)
+ggplot(sim, aes(time)) +
+  geom_line(aes(y = x_p, colour = "vagal-like")) +
+  geom_line(aes(y = x_s, colour = "sympathetic-like")) +
+  labs(x = "Time (s)", y = "State", colour = NULL) + theme_cardio()
 }

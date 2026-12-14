@@ -41,4 +41,11 @@ durations of the drop and of the recovery.
 p <- c(alpha = 800, beta = -300, c = 0.8, lambda = -3, phi = -1, tau = 6, delta = 3)
 dual_logistic_features(p)
 
+# From a fitted curve
+fit <- estimate_RRi_curve(as_rri(sim_RRi, time_unit = "min"))
+dual_logistic_features(coef(fit))
+
+# Compare two people: a deeper drop and a slower recovery
+p2 <- replace(p, c("beta", "phi"), c(-400, -0.5))
+rbind(p1 = dual_logistic_features(p), p2 = dual_logistic_features(p2))
 }

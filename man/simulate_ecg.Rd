@@ -44,4 +44,12 @@ are known (attribute \code{r_peaks}).
 \examples{
 e <- simulate_ecg(fs = 250, seed = 1)
 plot_ecg(e, to = 10)
+
+# From your own RR intervals, at the 130 Hz of a Polar H10
+rr <- simulate_rri(duration = 2, seed = 1, artifacts = 0)
+e2 <- simulate_ecg(rr, fs = 130, seed = 1)
+head(attr(e2, "r_peaks"))   # the true peak times
+
+# A hard signal: inverted, with baseline wander and mains noise
+plot_ecg(simulate_ecg(invert = TRUE, baseline = 0.5, powerline = 0.1, seed = 3), to = 5)
 }

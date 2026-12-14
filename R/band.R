@@ -61,6 +61,16 @@
 #' fit
 #' plot(fit)
 #'
+#' # Wider HF band for exercise, where breathing gets faster
+#' \donttest{
+#' fit2 <- fit_band(clean_rri(as_rri(sim_RRi, time_unit = "min")),
+#'                  bands = hrv_bands(vlf = NULL, hf = c(0.15, 0.6)))
+#' coef(fit2)
+#' }
+#'
+#' # The parameters with confidence intervals, as a table
+#' tidy_fit(fit)
+#' @aliases band_fit
 #' @export
 fit_band <- function(x, bands = hrv_bands(vlf = NULL), fs = 4, inside_coi = TRUE, ...) {
   dl <- if (inherits(x, "RRi_fit")) x else {

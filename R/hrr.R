@@ -59,6 +59,7 @@
 #' rec
 #' plot(rec)
 #' fit_hrr(rr)$end                 # or let it find the end of exercise
+#' @aliases hrr_fit
 #' @export
 fit_hrr <- function(x, end = NULL, window = 300, t30 = c(0, 30)) {
   .check_scalar(window, "window", 30)

@@ -93,6 +93,7 @@
 #' plot(fit)
 #'
 #' @importFrom stats complete.cases optim
+#' @aliases RRi_fit
 #' @export
 estimate_RRi_curve <- function(time, RRi,
                                start_params = c(alpha = 800, beta = -380, c = 0.85,
@@ -109,7 +110,7 @@ estimate_RRi_curve <- function(time, RRi,
                                huber_delta = 50,
                                n_starts = 10L) {
   time_unit <- NULL
-  if (missing(RRi) && is.data.frame(time)) {
+  if (missing(RRi) && (is.data.frame(time) || (is.numeric(time) && !is.matrix(time)))) {
     time_unit <- "min"
     rri <- .as_rri_input(time)
     RRi <- rri$RRi
@@ -212,6 +213,13 @@ estimate_RRi_curve <- function(time, RRi,
 #' p <- c(alpha = 800, beta = -300, c = 0.8, lambda = -3, phi = -1, tau = 6, delta = 3)
 #' dual_logistic_features(p)
 #'
+#' # From a fitted curve
+#' fit <- estimate_RRi_curve(as_rri(sim_RRi, time_unit = "min"))
+#' dual_logistic_features(coef(fit))
+#'
+#' # Compare two people: a deeper drop and a slower recovery
+#' p2 <- replace(p, c("beta", "phi"), c(-400, -0.5))
+#' rbind(p1 = dual_logistic_features(p), p2 = dual_logistic_features(p2))
 #' @export
 dual_logistic_features <- function(x) {
   p <- if (inherits(x, "RRi_fit")) x$parameters else .dl_order(x, "x")

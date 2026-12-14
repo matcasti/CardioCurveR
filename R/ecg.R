@@ -19,8 +19,17 @@
 #' @returns An `ecg` object.
 #' @seealso [read_ecg()], [detect_rpeaks()].
 #' @examples
+#' # A numeric signal and its sampling rate (Hz)
 #' e <- as_ecg(sin(seq(0, 20, by = 0.01)), fs = 100)
 #' e
+#'
+#' # A data frame with a time column (s); the rate is taken from the times
+#' sim <- simulate_ecg(seed = 1)
+#' d <- data.frame(t = sim$time, lead_ii = sim$ecg)
+#' as_ecg(d, column = "lead_ii")
+#'
+#' # The result goes straight to the detector
+#' detect_rpeaks(as_ecg(d, column = "lead_ii"))
 #' @aliases ecg
 #' @export
 as_ecg <- function(x, fs = NULL, column = NULL, unit = "mV") {
@@ -109,6 +118,14 @@ plot.ecg <- function(x, y, ...) plot_ecg(x, ...)
 #' @examples
 #' e <- simulate_ecg(fs = 250, seed = 1)
 #' plot_ecg(e, to = 10)
+#'
+#' # From your own RR intervals, at the 130 Hz of a Polar H10
+#' rr <- simulate_rri(duration = 2, seed = 1, artifacts = 0)
+#' e2 <- simulate_ecg(rr, fs = 130, seed = 1)
+#' head(attr(e2, "r_peaks"))   # the true peak times
+#'
+#' # A hard signal: inverted, with baseline wander and mains noise
+#' plot_ecg(simulate_ecg(invert = TRUE, baseline = 0.5, powerline = 0.1, seed = 3), to = 5)
 #' @export
 simulate_ecg <- function(rr = NULL, fs = 250, noise = 0.02, baseline = 0.1,
                          powerline = 0, invert = FALSE, seed = NULL) {
@@ -185,6 +202,17 @@ simulate_ecg <- function(rr = NULL, fs = 250, noise = 0.02, baseline = 0.1,
 #' pk <- detect_rpeaks(e)
 #' pk
 #' rpeak_agreement(pk, attr(e, "r_peaks"))
+#'
+#' # An inverted lead with baseline wander and mains noise
+#' bad <- simulate_ecg(fs = 250, invert = TRUE, baseline = 0.4, powerline = 0.1, seed = 2)
+#' detect_rpeaks(bad)
+#'
+#' # A plain vector needs its sampling rate
+#' detect_rpeaks(e$ecg, fs = 250)
+#'
+#' # Look at the peaks, and the RR intervals under them
+#' plot_ecg(e, pk, tachogram = TRUE)
+#' @aliases rpeaks
 #' @export
 detect_rpeaks <- function(x, fs = NULL, min_rr = 0.25, search_back = TRUE) {
   e <- as_ecg(x, fs = fs)
@@ -323,6 +351,17 @@ plot.rpeaks <- function(x, y, ...) plot_ecg(attr(x, "ecg"), peaks = x, ...)
 #' @examples
 #' rr <- ecg_to_rri(simulate_ecg(seed = 1))
 #' rr
+#'
+#' # From an EDF file, ready for HRV
+#' f <- system.file("extdata", "example_ecg.edf", package = "CardioCurveR")
+#' rr <- ecg_to_rri(read_ecg(f))
+#' hrv_time(rr)[, c("mean_rr", "sdnn", "rmssd")]
+#'
+#' # Times in minutes, as the curve models expect
+#' head(ecg_to_rri(simulate_ecg(seed = 1), time_unit = "min"))
+#'
+#' # Arguments of detect_rpeaks() pass through
+#' ecg_to_rri(simulate_ecg(seed = 1)$ecg, fs = 250, min_rr = 0.3)
 #' @export
 ecg_to_rri <- function(x, fs = NULL, ..., time_unit = c("s", "min")) {
   time_unit <- match.arg(time_unit)
@@ -355,6 +394,18 @@ ecg_to_rri <- function(x, fs = NULL, ..., time_unit = c("s", "min")) {
 #' @examples
 #' e <- simulate_ecg(seed = 2, noise = 0.05)
 #' rpeak_agreement(detect_rpeaks(e), attr(e, "r_peaks"))
+#'
+#' # A stricter tolerance (20 ms)
+#' rpeak_agreement(detect_rpeaks(e), attr(e, "r_peaks"), tolerance = 0.02)
+#'
+#' # Plain vectors of peak times in seconds work too
+#' rpeak_agreement(c(0.5, 1.3, 2.1, 3.5), c(0.5, 1.3, 2.1, 2.9, 3.5))
+#'
+#' # How the detector copes with more noise
+#' sapply(c(0.05, 0.2, 0.4), function(n) {
+#'   e <- simulate_ecg(noise = n, seed = 1)
+#'   rpeak_agreement(detect_rpeaks(e), attr(e, "r_peaks"))$f1
+#' })
 #' @export
 rpeak_agreement <- function(detected, reference, tolerance = 0.05) {
   tm <- function(v, name) {
@@ -401,6 +452,13 @@ rpeak_agreement <- function(detected, reference, tolerance = 0.05) {
 #' e <- simulate_ecg(seed = 1)
 #' plot_ecg(e, from = 5, to = 15)
 #' plot_ecg(e, tachogram = TRUE)
+#'
+#' # Peaks you found yourself (or by hand) are drawn on top
+#' pk <- detect_rpeaks(e)
+#' plot_ecg(e, peaks = pk, from = 0, to = 5)
+#'
+#' # It is a ggplot: restyle it for a paper
+#' plot_ecg(e, to = 5) + ggplot2::theme_classic(base_size = 9)
 #' @export
 plot_ecg <- function(x, peaks = NULL, from = NULL, to = NULL, fs = NULL, tachogram = FALSE) {
   .check_flag(tachogram, "tachogram")
@@ -490,6 +548,15 @@ plot_ecg <- function(x, peaks = NULL, from = NULL, to = NULL, fs = NULL, tachogr
 #' e <- read_ecg(f)
 #' e
 #' plot_ecg(e, to = 10)
+#'
+#' # Pick a channel by name
+#' attr(e, "channels")
+#' read_ecg(f, channel = "ECG I")
+#'
+#' # A text export: one column and a sampling rate
+#' txt <- tempfile(fileext = ".txt")
+#' writeLines(format(simulate_ecg(seed = 1)$ecg), txt)
+#' read_ecg(txt, fs = 250)
 #' @export
 read_ecg <- function(file, channel = NULL, fs = NULL, column = NULL, ...) {
   if (!is.character(file) || length(file) != 1L)

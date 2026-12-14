@@ -2,6 +2,7 @@
 % Please edit documentation in R/groups.R
 \name{fit_mixed_curve}
 \alias{fit_mixed_curve}
+\alias{mixed_curve}
 \alias{tidy_fit.mixed_curve}
 \alias{coef.mixed_curve}
 \alias{logLik.mixed_curve}

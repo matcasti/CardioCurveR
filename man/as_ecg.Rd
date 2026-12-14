@@ -30,8 +30,17 @@ signal, usually in mV) and the attributes \code{fs} (sampling rate in Hz),
 rate, or a data frame with a time and a signal column, works as well.
 }
 \examples{
+# A numeric signal and its sampling rate (Hz)
 e <- as_ecg(sin(seq(0, 20, by = 0.01)), fs = 100)
 e
+
+# A data frame with a time column (s); the rate is taken from the times
+sim <- simulate_ecg(seed = 1)
+d <- data.frame(t = sim$time, lead_ii = sim$ecg)
+as_ecg(d, column = "lead_ii")
+
+# The result goes straight to the detector
+detect_rpeaks(as_ecg(d, column = "lead_ii"))
 }
 \seealso{
 \code{\link[=read_ecg]{read_ecg()}}, \code{\link[=detect_rpeaks]{detect_rpeaks()}}.

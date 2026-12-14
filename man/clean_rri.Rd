@@ -38,4 +38,14 @@ clean <- clean_rri(sim_RRi$RRi_simulated)
 attr(clean, "cleaning")
 plot(clean)
 
+# Detect with the MAD rule only and drop the flagged beats instead of
+# interpolating them
+clean_rri(sim_RRi$RRi_simulated, detect = "mad", correct = "remove")
+
+# Thresholds go to detect_artifacts(): accept 30\% beat-to-beat changes
+clean_rri(sim_RRi$RRi_simulated, percent = 0.3)
+
+# A noisy recording passes with a higher limit on artifacts (no warning)
+rr <- simulate_rri(artifacts = 0.08, seed = 1)
+quality_rri(clean_rri(rr, max_artifacts = 0.1))
 }

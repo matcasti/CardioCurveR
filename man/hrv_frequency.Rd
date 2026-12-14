@@ -36,6 +36,12 @@ rr <- clean_rri(sim_RRi$RRi_simulated)
 hrv_frequency(rr)
 hrv_frequency(rr, method = "lomb")
 
+# Short recordings: the 5 min at rest
+rest <- window_rri(as_rri(sim_RRi, time_unit = "min"), from = 0, to = 5)
+hrv_frequency(clean_rri(rest))[, c("lf_nu", "hf_nu", "lf_hf")]
+
+# Exercise HF band and shorter Welch windows (passed to psd_rri())
+hrv_frequency(rr, bands = hrv_bands(hf = c(0.15, 0.6)), window = 60)
 }
 \references{
 Task Force of the European Society of Cardiology and the North American

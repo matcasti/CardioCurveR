@@ -141,14 +141,21 @@ read_rri <- function(file, column = NULL, time_column = NULL,
   if (!length(lines)) return(data.frame())
 
   # Decimal commas: no dots in the data and every data line has a digit,digit pair
-  body <- if (length(lines) > 1L && !grepl("[0-9]", lines[1])) lines[-1] else lines
+  has_header <- length(lines) > 1L && !grepl("[0-9]", lines[1])
+  body <- if (has_header) lines[-1] else lines
+  semi_tab <- any(grepl(";|\t", body))
+  # "812,5" is one decimal number, but "1,800" lines whose first field counts
+  # up are a time column and an RR column, as is any file whose header splits
+  # on commas
+  one_field <- all(grepl("^-?[0-9]+,[0-9]+$", body)) &&
+    !(has_header && grepl(",", lines[1], fixed = TRUE)) &&
+    !(length(body) > 2L && !is.unsorted(as.numeric(sub(",.*$", "", body)), strictly = TRUE))
   dec_comma <- !any(grepl(".", body, fixed = TRUE)) &&
-    mean(grepl("[0-9],[0-9]", body)) > 0.9 &&
-    (any(grepl(";|\t", body)) || all(grepl("^-?[0-9]+,[0-9]+$", body)))
+    mean(grepl("[0-9],[0-9]", body)) > 0.9 && (semi_tab || one_field)
   args <- list(text = paste(lines, collapse = "\n"), header = "auto", ...)
   if (dec_comma) {
     args$dec <- ","
-    if (!any(grepl(";|\t", body))) args$sep <- ";"   # one column: commas are decimals
+    if (!semi_tab) args$sep <- ";"   # one column: commas are decimals
   }
   df <- as.data.frame(do.call(data.table::fread, args))
   # All values on a single line

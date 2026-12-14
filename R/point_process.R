@@ -57,6 +57,7 @@
 #' rr2 <- simulate_ipfm(duration = 400, jitter = 15, seed = 2,
 #'                      modulation = function(t) ifelse(t > 200, 0.15, 0))
 #' plot(fit_pointprocess(rr2, order = 4, window = 90, step = 10))
+#' @aliases pp_fit
 #' @export
 fit_pointprocess <- function(x, order = 8, window = NULL, step = 5, burn_in = order,
                              time = NULL) {

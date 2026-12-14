@@ -2,6 +2,7 @@
 % Please edit documentation in R/ecg.R
 \name{detect_rpeaks}
 \alias{detect_rpeaks}
+\alias{rpeaks}
 \title{Detect R peaks in an ECG}
 \usage{
 detect_rpeaks(x, fs = NULL, min_rr = 0.25, search_back = TRUE)
@@ -37,6 +38,16 @@ e <- simulate_ecg(fs = 250, seed = 1)
 pk <- detect_rpeaks(e)
 pk
 rpeak_agreement(pk, attr(e, "r_peaks"))
+
+# An inverted lead with baseline wander and mains noise
+bad <- simulate_ecg(fs = 250, invert = TRUE, baseline = 0.4, powerline = 0.1, seed = 2)
+detect_rpeaks(bad)
+
+# A plain vector needs its sampling rate
+detect_rpeaks(e$ecg, fs = 250)
+
+# Look at the peaks, and the RR intervals under them
+plot_ecg(e, pk, tachogram = TRUE)
 }
 \references{
 Pan, J., & Tompkins, W. J. (1985). A real-time QRS detection algorithm.

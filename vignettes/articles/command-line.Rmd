@@ -51,6 +51,13 @@ terminal would print.
 cardiocurver("help")
 ```
 
+Each command has its own help, with its options, defaults and examples.
+Type `cardiocurver help hrv` or `cardiocurver hrv --help`:
+
+```{r}
+cardiocurver(c("help", "hrv"))
+```
+
 ### Simulated recordings to try it
 
 ```{r}

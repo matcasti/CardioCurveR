@@ -162,6 +162,7 @@ plot(fit, which = "fit") +
 | I want to… | Read |
 |---|---|
 | find the function for a task | [Which function do I need?](function-guide.html) |
+| get a quick answer to a common question | [Frequently asked questions](faq.html) |
 | see every step on one page | [A visual tour](visual-tour.html) |
 | read other formats, fix units, cut phases | [Data preparation](data-preparation.html) |
 | start from a raw ECG (EDF, BDF, text) | [From ECG to RR intervals](ecg.html) |

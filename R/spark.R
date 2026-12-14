@@ -114,6 +114,11 @@ print.spark_priors <- function(x, ...) {
 #' @returns A `spark_control` object.
 #' @examples
 #' spark_control(jump_threshold = 0.2)
+#'
+#' # Fewer iterations for a quick look, passed to fit_spark()
+#' ctl <- spark_control(maxit = 200)
+#' fit <- fit_spark(simulate_spark(120, seed = 1), control = ctl)
+#' fit
 #' @export
 spark_control <- function(jump_threshold = 0.25, jump_power = 10, lik_gate_max = 100,
                           lR_start = 0.001, kp_gap_floor = 0.05, maxit = 1000,
@@ -213,6 +218,7 @@ print.spark_control <- function(x, ...) {
 #' summary(fit)
 #' plot(fit)
 #' }
+#' @aliases spark_fit
 #' @export
 fit_spark <- function(x, priors = spark_priors(), control = spark_control(),
                       engine = c("cpp", "r"), verbose = FALSE) {
@@ -581,10 +587,12 @@ print.summary.spark_fit <- function(x, ...) {
 #'   standardized innovation and the artifact gate multiplier.
 #'
 #' @examples
-#' \donttest{
 #' fit <- fit_spark(simulate_spark(300, seed = 1))
 #' head(spark_states(fit))
-#' }
+#'
+#' # Narrower 80% bands
+#' st <- spark_states(fit, level = 0.8)
+#' names(st)
 #' @export
 spark_states <- function(fit, level = 0.95) {
   if (!inherits(fit, "spark_fit")) stop("`fit` must be a spark_fit object.", call. = FALSE)
@@ -780,6 +788,17 @@ plot.spark_diagnostics <- function(x, ...) {
 #' @examples
 #' sim <- simulate_spark(120, seed = 42)
 #' sim
+#'
+#' # A faster vagal-like time constant and more noise
+#' sim2 <- simulate_spark(120, kp = 1 / 2, sig2 = 0.002, seed = 1)
+#' summary(sim2$RRi)
+#'
+#' # The two latent states behind the RR series
+#' library(ggplot2)
+#' ggplot(sim, aes(time)) +
+#'   geom_line(aes(y = x_p, colour = "vagal-like")) +
+#'   geom_line(aes(y = x_s, colour = "sympathetic-like")) +
+#'   labs(x = "Time (s)", y = "State", colour = NULL) + theme_cardio()
 #' @export
 simulate_spark <- function(duration_s, nu0 = 1.2, kp = 1 / 4, ks = 1 / 150, sig2 = 9e-4,
                            lp = 2.5, lR = 0.02, m_p = NULL, m_s = NULL, h = 0.01,

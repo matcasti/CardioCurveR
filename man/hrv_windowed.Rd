@@ -34,4 +34,12 @@ rr <- as_rri(sim_RRi$RRi_simulated, time = sim_RRi$time, time_unit = "min")
 w <- hrv_windowed(rr, window = 60, step = 30, domains = "time")
 head(w[, c("mid", "rmssd", "sdnn")])
 
+# Plot RMSSD across rest, exercise and recovery
+library(ggplot2)
+ggplot(w, aes(mid, rmssd)) + geom_line() +
+  labs(x = "Time (min)", y = "RMSSD (ms)") + theme_cardio()
+
+# Two-minute windows with the frequency domain
+w2 <- hrv_windowed(clean_rri(rr), window = 120, step = 60, domains = "frequency")
+head(w2[, c("mid", "lf_nu", "hf_nu")])
 }

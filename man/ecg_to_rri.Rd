@@ -27,6 +27,17 @@ for \code{\link[=clean_rri]{clean_rri()}} and the rest of the package.
 \examples{
 rr <- ecg_to_rri(simulate_ecg(seed = 1))
 rr
+
+# From an EDF file, ready for HRV
+f <- system.file("extdata", "example_ecg.edf", package = "CardioCurveR")
+rr <- ecg_to_rri(read_ecg(f))
+hrv_time(rr)[, c("mean_rr", "sdnn", "rmssd")]
+
+# Times in minutes, as the curve models expect
+head(ecg_to_rri(simulate_ecg(seed = 1), time_unit = "min"))
+
+# Arguments of detect_rpeaks() pass through
+ecg_to_rri(simulate_ecg(seed = 1)$ecg, fs = 250, min_rr = 0.3)
 }
 \seealso{
 \code{\link[=read_ecg]{read_ecg()}}, \code{\link[=detect_rpeaks]{detect_rpeaks()}}. \code{\link[=read_rri]{read_rri()}} does the same in

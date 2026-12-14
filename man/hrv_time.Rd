@@ -36,6 +36,16 @@ Task Force (1996) from a series of normal-to-normal (NN) intervals.
 rr <- clean_rri(sim_RRi$RRi_simulated)
 hrv_time(rr)
 
+# Any numeric vector of RR intervals works
+hrv_time(c(812, 798, 805, 830, 790, 801))
+
+# The usual short-term set
+hrv_time(rr)[, c("mean_rr", "sdnn", "rmssd", "pnn50", "mean_hr")]
+
+# One row per phase with hrv_metrics()
+ph <- segment_rri(clean_rri(as_rri(sim_RRi, time_unit = "min")),
+                  breaks = c(0, 5, 10, Inf), labels = c("rest", "exercise", "recovery"))
+hrv_metrics(ph, domains = "time", by = "segment")[, c("segment", "rmssd")]
 }
 \references{
 Task Force of the European Society of Cardiology and the North American

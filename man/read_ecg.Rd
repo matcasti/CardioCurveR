@@ -41,6 +41,15 @@ f <- system.file("extdata", "example_ecg.edf", package = "CardioCurveR")
 e <- read_ecg(f)
 e
 plot_ecg(e, to = 10)
+
+# Pick a channel by name
+attr(e, "channels")
+read_ecg(f, channel = "ECG I")
+
+# A text export: one column and a sampling rate
+txt <- tempfile(fileext = ".txt")
+writeLines(format(simulate_ecg(seed = 1)$ecg), txt)
+read_ecg(txt, fs = 250)
 }
 \references{
 Kemp, B., Varri, A., Rosa, A. C., Nielsen, K. D., & Gade, J. (1992). A

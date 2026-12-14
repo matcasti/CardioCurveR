@@ -181,7 +181,7 @@ install_cli <- function(dir, overwrite = FALSE) {
     "  report <inputs> --out <html|folder>",
     "                                  HTML report (--model none|dual-logistic|hrr)",
     "  simulate --model rri|ipfm       Simulated recording (--duration, --seed)",
-    "  help | version",
+    "  help [command] | version",
     "",
     "Inputs are files or folders. Main options:",
     "  --out <file>       .csv, .tsv or .md (default: CSV to the screen)",
@@ -195,6 +195,69 @@ install_cli <- function(dir, overwrite = FALSE) {
     "",
     "Exit status: 0 ok, 1 usage error, 3 some recordings failed.",
     "More: https://matcasti.github.io/CardioCurveR/articles/command-line.html")
+}
+
+# Help for one command: `cardiocurver hrv --help` or `cardiocurver help hrv`.
+.cli_help <- list(
+  info = c("info <inputs>", "Beats, duration, mean RR and heart rate, and the share of artifacts.",
+           character(),
+           "cardiocurver info data/ --recursive --out info.csv"),
+  quality = c("quality <inputs>", "Quality checks with pass/fail columns.",
+              c("--min-duration <s>   shortest usable recording (300)",
+                "--max-gap <s>        longest gap between beats (3)",
+                "--max-artifacts <p>  largest share of artifacts (0.05)"),
+              "cardiocurver quality data/ --min-duration 600 --out quality.csv"),
+  hrv = c("hrv <inputs>", "Time, frequency and nonlinear HRV, whole or in sliding windows.",
+          c("--domains <list>     time,frequency,nonlinear (all)",
+            "--window <s>         window length in seconds, for sliding windows",
+            "--step <s>           step between windows in seconds (= window)"),
+          c("cardiocurver hrv participant_01.txt",
+            "cardiocurver hrv data/ --domains time --workers 4 --out hrv.csv",
+            "cardiocurver hrv exercise.csv --window 60 --step 30 --out windows.csv")),
+  fit = c("fit <inputs> --model <name>", "Model parameters with 95% confidence intervals.",
+          c("--model <name>       dual-logistic, hrr, point-process or ar",
+            "--end <s>            end of exercise, for hrr",
+            "--order <n>          model order, for point-process and ar",
+            "--window <s>         window length, for point-process"),
+          c("cardiocurver fit test.csv --model dual-logistic",
+            "cardiocurver fit data/ --model hrr --end 600 --out hrr.csv")),
+  ecg = c("ecg <input>", "R peaks of an ECG file (EDF, BDF or text), with each RR interval.",
+          c("--channel <name>     EDF or BDF channel (the one named ECG or EKG)",
+            "--fs <hz>            sampling rate of a text ECG without a time column",
+            "--column <name>      column of a text ECG"),
+          c("cardiocurver ecg holter.edf --out beats.csv",
+            "cardiocurver ecg lead.csv --fs 500")),
+  clean = c("clean <input>", "The cleaned series (time, RRi) of one recording.",
+            c("--max-artifacts <p>  refuse recordings with a larger share of artifacts"),
+            "cardiocurver clean participant_01.txt --out clean.csv"),
+  plot = c("plot <input> --what <name> --out <file>", "A figure saved as .png, .pdf or .svg.",
+           c("--what <name>        rri, psd, ar, fit, hrr, point-process or ecg",
+             "--from, --to <s>     time range, for ecg",
+             "--width, --height    size in inches (8 x 5.5)",
+             "--dpi <n>            resolution of a .png (150)"),
+           c("cardiocurver plot test.csv --what fit --out fit.png",
+             "cardiocurver plot holter.edf --what ecg --from 60 --to 70 --out ecg.svg")),
+  report = c("report <inputs> --out <file.html | folder>", "An HTML report of each recording.",
+             c("--model <name>       none, dual-logistic or hrr (none)",
+               "--title <text>       report title"),
+             c("cardiocurver report test.csv --model dual-logistic --out test.html",
+               "cardiocurver report data/ --out reports/")),
+  simulate = c("simulate --model rri|ipfm", "A simulated recording, to try things out.",
+               c("--duration <n>       minutes for rri (20), seconds for ipfm (300)",
+                 "--seed <n>           random seed"),
+               "cardiocurver simulate --model rri --seed 1 --out sim.csv")
+)
+
+.cli_command_usage <- function(cmd) {
+  h <- .cli_help[[cmd]]
+  opts <- h[-(1:2)]
+  ex <- opts[startsWith(opts, "cardiocurver ")]
+  opts <- setdiff(opts, ex)
+  c(paste("Usage: cardiocurver", h[1]), "", h[2],
+    if (length(opts)) c("", "Options:", paste0("  ", opts)),
+    "", "Also: --out, --format, --unit, --column, --recursive, --workers and --quiet",
+    "(see `cardiocurver help`).",
+    "", "Examples:", paste0("  ", ex))
 }
 
 .cli_flags <- c("no-clean", "recursive", "quiet", "help")
@@ -264,7 +327,10 @@ install_cli <- function(dir, overwrite = FALSE) {
 .cli_run <- function(args) {
   p <- .cli_parse(args); o <- p$opts; cmd <- p$command
   if (isTRUE(o$help) || cmd %in% c("help", "-h")) {
-    writeLines(.cli_usage()); return(0L)
+    topic <- if (cmd %in% c("help", "-h")) p$inputs[1] else cmd
+    writeLines(if (!is.na(topic %||% NA) && topic %in% names(.cli_help))
+                 .cli_command_usage(topic) else .cli_usage())
+    return(0L)
   }
   if (isTRUE(o$version) || cmd == "version") {
     writeLines(paste("CardioCurveR", as.character(utils::packageVersion("CardioCurveR"))))

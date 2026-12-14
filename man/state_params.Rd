@@ -22,4 +22,10 @@ second coordinate relaxes as \eqn{dP = -k_P (P + \gamma S)\,dt}. A pulse
 }
 \examples{
 state_params(sigma = 0.15)
+
+# All the defaults
+str(state_params())
+
+# Exact quantities (recovery rate, critical forcing, mean escape time)
+state_exact(state_params(a = 0.5))
 }

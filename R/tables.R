@@ -21,6 +21,14 @@
 #' @examples
 #' fit <- estimate_RRi_curve(clean_rri(simulate_rri(seed = 1)))
 #' tidy_fit(fit)
+#'
+#' # 90% intervals
+#' tidy_fit(fit, conf_level = 0.90)
+#'
+#' # The same columns for every model, so results stack
+#' rr <- clean_rri(simulate_rri(seed = 1), max_artifacts = 1)
+#' rbind(cbind(model = "dual-logistic", tidy_fit(fit)),
+#'       cbind(model = "hrr", tidy_fit(fit_hrr(rr, end = 7.5))))
 #' @export
 tidy_fit <- function(x, conf_level = 0.95, ...) {
   .check_scalar(conf_level, "conf_level", 0, 1, lower_open = TRUE, upper_open = TRUE)
@@ -194,6 +202,10 @@ fit_table <- function(..., digits = 3, conf_level = 0.95,
 #' compare_fits(order_2 = fit_pointprocess(rr, order = 2, burn_in = 8),
 #'              order_4 = fit_pointprocess(rr, order = 4, burn_in = 8),
 #'              order_8 = fit_pointprocess(rr, order = 8, burn_in = 8))
+#'
+#' # Huber versus least squares for the dual-logistic curve
+#' x <- clean_rri(simulate_rri(seed = 1))
+#' compare_fits(huber = estimate_RRi_curve(x), l2 = estimate_RRi_curve(x, loss = "l2"))
 #' @export
 compare_fits <- function(...) {
   fits <- list(...)

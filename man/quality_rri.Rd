@@ -2,6 +2,7 @@
 % Please edit documentation in R/quality.R
 \name{quality_rri}
 \alias{quality_rri}
+\alias{rri_quality}
 \title{Check the quality of a recording}
 \usage{
 quality_rri(x, min_duration = 300, max_artifacts = 0.05, max_gap = 3)
@@ -44,6 +45,12 @@ quality_rri(clean_rri(rr))
 # a stricter limit on artifacts
 quality_rri(rr, max_artifacts = 0.01)
 
+# Short-term (5 min) recordings: accept 4 min and gaps up to 2 s
+quality_rri(window_rri(rr, to = 5), min_duration = 240, max_gap = 2)
+
+# Screen many recordings at once
+recs <- lapply(1:3, function(s) simulate_rri(artifacts = 0.02 * s, seed = s))
+do.call(rbind, lapply(recs, function(r) as.data.frame(quality_rri(r))))
 }
 \references{
 Task Force of the European Society of Cardiology and the North American

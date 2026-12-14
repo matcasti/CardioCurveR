@@ -30,4 +30,11 @@ intervals underneath, so the detection can be checked by eye.
 e <- simulate_ecg(seed = 1)
 plot_ecg(e, from = 5, to = 15)
 plot_ecg(e, tachogram = TRUE)
+
+# Peaks you found yourself (or by hand) are drawn on top
+pk <- detect_rpeaks(e)
+plot_ecg(e, peaks = pk, from = 0, to = 5)
+
+# It is a ggplot: restyle it for a paper
+plot_ecg(e, to = 5) + ggplot2::theme_classic(base_size = 9)
 }

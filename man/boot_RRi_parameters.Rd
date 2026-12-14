@@ -2,6 +2,7 @@
 % Please edit documentation in R/boot_RRi_parameters.R
 \name{boot_RRi_parameters}
 \alias{boot_RRi_parameters}
+\alias{boot_RRi_fit}
 \title{Bootstrap RRi Model Parameter Estimates}
 \usage{
 boot_RRi_parameters(

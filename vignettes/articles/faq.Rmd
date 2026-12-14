@@ -1,0 +1,331 @@
+---
+title: "Frequently asked questions"
+description: >
+  Short answers to the questions people ask when they start with
+  CardioCurveR: reading files, units, cleaning, HRV by phase, models, groups,
+  figures, reports and large studies.
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 3.2,
+                      dpi = 110, out.width = "100%")
+library(CardioCurveR)
+```
+
+Click a question to open its answer. Each one ends with where to read more.
+If your question is not here, [open an issue](https://github.com/matcasti/CardioCurveR/issues).
+
+## Getting data in
+
+<details>
+<summary>My file does not read, or the wrong column is used</summary>
+
+`read_rri()` guesses the RR column from its name and values. When the guess
+is wrong, name the columns and the unit yourself:
+
+```{r, eval = FALSE}
+read_rri("participant_01.csv", column = "RR (ms)", time_column = "Time")
+read_rri("export.txt", unit = "s")                  # values in seconds
+read_rri("watch.csv", column = "HR", unit = "bpm")  # beat-to-beat heart rate
+read_rri("peaks.txt", type = "peaks")               # R-peak times, not intervals
+```
+
+Any other argument goes to `data.table::fread()`, for example `skip = 3` or
+`sep = ";"`. Excel files need the `readxl` package. If nothing works, read the
+file your own way and pass the data frame to `as_rri()`.
+
+More: [Data preparation](data-preparation.html).
+</details>
+
+<details>
+<summary>Are my values in milliseconds, seconds or beats per minute?</summary>
+
+`as_rri()` and `read_rri()` decide from the median value: under 10 means
+seconds, between 25 and 250 means bpm, and anything else milliseconds. In a
+file, a header that names the unit, such as `RR (ms)` or `HR [bpm]`, wins over the
+guess. A message tells you when it converted bpm.
+Everything is stored in milliseconds. Set `unit = "ms"`, `"s"` or `"bpm"` to
+skip the guess, which is wise for unusual recordings such as a newborn or an
+athlete at very low heart rate.
+
+```{r}
+as_rri(c(0.80, 0.81, 0.79))            # seconds, converted
+as_rri(c(75, 74, 76), unit = "bpm")    # heart rate, converted
+```
+</details>
+
+<details>
+<summary>My time column is in minutes, or I have no time column</summary>
+
+Without a time column the times are the cumulative sum of the intervals,
+starting at the first beat. With one, say its unit with `time_unit = "min"`;
+the package keeps it and every result (windows, phases, plots) uses it.
+
+```{r}
+rr <- as_rri(sim_RRi, time_unit = "min")
+attr(rr, "time_unit")
+```
+</details>
+
+<details>
+<summary>My decimal separator is a comma</summary>
+
+`read_rri()` reads `0,812` as 0.812 and semicolon tables as used in many
+European exports. A file of two integer columns separated by commas, such as
+`1,800`, is read as two columns. If your file is unusual, set `dec = ","` and
+`sep = ";"`, which go to `fread()`.
+</details>
+
+<details>
+<summary>I have a raw ECG, not RR intervals</summary>
+
+Read it with `read_ecg()` (EDF, EDF+, BDF or text) and turn it into RR
+intervals with `ecg_to_rri()`. `read_rri()` does both when given an EDF or BDF
+file, so folders can mix RR files and ECG files.
+
+```{r}
+f <- system.file("extdata", "example_ecg.edf", package = "CardioCurveR")
+ecg_to_rri(read_ecg(f))
+```
+
+More: [From ECG to RR intervals](ecg.html).
+</details>
+
+<details>
+<summary>My device is not in the list</summary>
+
+Any table with RR intervals works: read it with `read.csv()`,
+`readxl::read_excel()` or anything else, then call `as_rri(df, column = ...)`.
+Garmin `.fit`, Polar, Elite HRV, Kubios, HRV Logger and EDF/BDF files are read
+directly by `read_rri()`.
+</details>
+
+## Cleaning
+
+<details>
+<summary>How many artifacts are too many?</summary>
+
+`clean_rri()` warns when more than 5% of beats are flagged
+(`max_artifacts = 0.05`), a common limit for short-term HRV. `quality_rri()`
+checks this together with the length of the recording and the longest gap, and
+says whether each check passes.
+
+```{r}
+rr <- simulate_rri(artifacts = 0.03, seed = 1)
+quality_rri(clean_rri(rr))
+```
+
+For exercise tests a higher share is common; raise the limit knowingly with
+`clean_rri(x, max_artifacts = 0.1)` and report it (`methods_text()` does).
+</details>
+
+<details>
+<summary>Should I interpolate artifacts or remove them?</summary>
+
+Interpolation (`correct = "spline"`, the default) keeps the timing of the
+series, which spectral methods need. Removal (`correct = "remove"`) avoids
+invented values and suits time-domain indices of short, clean recordings.
+Whatever you choose, keep it the same for every recording in a study.
+
+More: [Data preparation](data-preparation.html).
+</details>
+
+<details>
+<summary>The detector flags real beats during exercise</summary>
+
+During hard exercise the RR intervals change fast, and a 20% beat-to-beat rule
+can be too strict. Loosen it, or use only the range and MAD rules:
+
+```{r, eval = FALSE}
+clean_rri(x, percent = 0.3)
+clean_rri(x, detect = c("range", "mad"))
+```
+
+Check the result with `plot(clean)`: corrected beats are marked.
+</details>
+
+## Heart rate variability
+
+<details>
+<summary>How do I get HRV for rest, exercise and recovery separately?</summary>
+
+Mark the phases with `segment_rri()` and pass `by = "segment"` to
+`hrv_metrics()`. Use `-Inf` and `Inf` as the outer breaks so no beat is left
+out.
+
+```{r}
+rr <- clean_rri(as_rri(sim_RRi, time_unit = "min"), max_artifacts = 1)
+ph <- segment_rri(rr, breaks = c(-Inf, 5, 10, Inf),
+                  labels = c("rest", "exercise", "recovery"))
+hrv_metrics(ph, domains = "time", by = "segment")[, c("segment", "mean_rr", "sdnn", "rmssd")]
+```
+
+`window_rri(x, from, to)` keeps a single stretch.
+</details>
+
+<details>
+<summary>How do I follow HRV over time?</summary>
+
+`hrv_windowed()` computes the metrics in sliding windows. `window` and `step`
+are in seconds, whatever the time unit of the recording.
+
+```{r}
+w <- hrv_windowed(rr, window = 60, step = 30)
+head(w[, c("mid", "rmssd")])
+```
+</details>
+
+<details>
+<summary>Which spectrum should I use?</summary>
+
+Welch (the default) on the series resampled at 4 Hz is the most widely used.
+Lomb-Scargle (`method = "lomb"`) works on the uneven beat times directly and
+copes better with gaps. The autoregressive spectrum (`psd_ar()`) gives smooth
+spectra from short recordings. The wavelet transform (`cwt_rri()`) shows how
+the spectrum changes over time. Report the method, the bands and the
+recording length; `methods_text()` writes it for you.
+</details>
+
+<details>
+<summary>Why are my frequency-domain values NA or strange?</summary>
+
+A band needs several cycles to be estimated: use at least 2 minutes for HF
+and 5 minutes for LF power. Very short windows give `NA` or unstable
+values. During exercise, breathing can be faster than 0.4 Hz; widen the HF
+band with `bands = hrv_bands(hf = c(0.15, 0.6))`.
+</details>
+
+## Models
+
+<details>
+<summary>Which model should I use?</summary>
+
+- **Rest, exercise and recovery of the RR intervals:** the dual-logistic
+  model, `estimate_RRi_curve()`.
+- **Variability and spectral shares during exercise:** BAND, `fit_band()`.
+- **Fast and slow autonomic drives:** SPARK, `fit_spark()`.
+- **How far the recording leaves rest and whether it comes back:** STATE,
+  `state_recovery()`.
+- **Heart rate recovery after exercise:** `fit_hrr()`.
+- **Beat-by-beat statistics:** the point-process model, `fit_pointprocess()`.
+
+More: [Which function do I need?](function-guide.html).
+</details>
+
+<details>
+<summary>The dual-logistic fit looks wrong or parameters sit at their limits</summary>
+
+The model expects rest, a drop and a recovery, with time in minutes. Check
+that the recording covers all three, that times are in minutes
+(`as_rri(..., time_unit = "min")` or a recording read with times), and that
+artifacts are cleaned. If it still struggles, give it starting values close to
+your data and more random starts:
+
+```{r, eval = FALSE}
+estimate_RRi_curve(x, start_params = c(alpha = 900, beta = -450, c = 0.8,
+                                       lambda = -3, phi = -2, tau = 4, delta = 4),
+                   n_starts = 30)
+```
+
+The default Huber loss already limits the pull of outliers.
+</details>
+
+<details>
+<summary>How do I report the uncertainty of the parameters?</summary>
+
+`confint()` gives intervals from the fitted curve, `boot_RRi_parameters()` a
+bootstrap (`type = "block"` keeps the autocorrelation of the residuals), and `tidy_fit()` a data frame with
+estimates and intervals for every model. `fit_table()` puts several fits side
+by side for a paper.
+</details>
+
+## Groups and large studies
+
+<details>
+<summary>How do I compare groups or sessions?</summary>
+
+Fit every recording with `fit_cohort()`, then compare the parameters with
+`compare_groups()`. Repeated measures get a random intercept:
+
+```{r, eval = FALSE}
+cohort <- fit_cohort("recordings/", design = participants)
+compare_groups(cohort, ~ group + age)
+compare_groups(cohort, ~ session, random = ~ 1 | participant)
+```
+
+`fit_mixed_curve()` fits one nonlinear mixed model to the whole study, which
+helps when single recordings are noisy.
+
+More: [Comparing groups](group-comparisons.html).
+</details>
+
+<details>
+<summary>I have hundreds of files</summary>
+
+`rri_batch()` reads, cleans and analyses a whole folder, with
+`workers = 4` for parallel work on Linux and macOS. A file that fails does not
+stop the others; its error is kept in the result. From a terminal,
+`cardiocurver hrv data/ --workers 4 --out hrv.csv` does the same.
+
+More: [Batch processing](batch-processing.html), [Command line](command-line.html).
+</details>
+
+## Figures and reports
+
+<details>
+<summary>How do I change the look of a plot?</summary>
+
+Every plot is a ggplot, or a patchwork of ggplots, so the usual tools work.
+Use `+` on a single plot and `&` on a patchwork:
+
+```{r}
+plot(rr) + ggplot2::labs(title = "Participant 01") + ggplot2::theme_classic(base_size = 10)
+```
+
+`cardio_colors()` gives the palette and `theme_cardio()` the theme, to match
+your own plots. More: [Figures for publication](publication-plots.html).
+</details>
+
+<details>
+<summary>How do I write the methods section?</summary>
+
+`methods_text()` writes a paragraph from the objects you used (cleaning,
+quality checks, HRV, models, group comparisons), with references and DOIs.
+Use `format = "markdown"` in R Markdown or Quarto.
+</details>
+
+<details>
+<summary>The HTML report does not build</summary>
+
+`cardio_report()` needs `rmarkdown` and pandoc, which come with RStudio. In a
+plain R session, check `rmarkdown::pandoc_available()`. From a terminal,
+`cardiocurver report file.csv --out report.html` uses the same engine.
+</details>
+
+## Working without code
+
+<details>
+<summary>I do not use R. Can I still use the package?</summary>
+
+Yes, in two ways. `cardio_app()` opens a point-and-click app in the browser:
+load a file, clean it, see HRV and the model, and download the results and a
+report. The `cardiocurver` command runs the main analyses from a terminal.
+
+More: [Interactive app](interactive-app.html), [Command line](command-line.html).
+</details>
+
+<details>
+<summary>Where is the help for a function, an object or a command?</summary>
+
+- `?hrv_metrics` for a function, and `?RRi_fit`, `?rri` or `?band_fit` for the
+  objects they return, with their methods.
+- `cardiocurver help` and `cardiocurver help hrv` for the command line.
+- [Which function do I need?](function-guide.html) maps tasks to functions.
+</details>
+
+<details>
+<summary>How do I cite CardioCurveR?</summary>
+
+Run `citation("CardioCurveR")`. Please also cite the paper of each model you
+use; `methods_text()` lists them.
+</details>

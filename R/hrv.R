@@ -39,6 +39,16 @@
 #' rr <- clean_rri(sim_RRi$RRi_simulated)
 #' hrv_time(rr)
 #'
+#' # Any numeric vector of RR intervals works
+#' hrv_time(c(812, 798, 805, 830, 790, 801))
+#'
+#' # The usual short-term set
+#' hrv_time(rr)[, c("mean_rr", "sdnn", "rmssd", "pnn50", "mean_hr")]
+#'
+#' # One row per phase with hrv_metrics()
+#' ph <- segment_rri(clean_rri(as_rri(sim_RRi, time_unit = "min")),
+#'                   breaks = c(0, 5, 10, Inf), labels = c("rest", "exercise", "recovery"))
+#' hrv_metrics(ph, domains = "time", by = "segment")[, c("segment", "rmssd")]
 #' @export
 hrv_time <- function(x) {
   nn <- .nn_series(x)
@@ -99,6 +109,12 @@ hrv_time <- function(x) {
 #' hrv_frequency(rr)
 #' hrv_frequency(rr, method = "lomb")
 #'
+#' # Short recordings: the 5 min at rest
+#' rest <- window_rri(as_rri(sim_RRi, time_unit = "min"), from = 0, to = 5)
+#' hrv_frequency(clean_rri(rest))[, c("lf_nu", "hf_nu", "lf_hf")]
+#'
+#' # Exercise HF band and shorter Welch windows (passed to psd_rri())
+#' hrv_frequency(rr, bands = hrv_bands(hf = c(0.15, 0.6)), window = 60)
 #' @export
 hrv_frequency <- function(x, method = c("welch", "lomb"), bands = hrv_bands(), ...) {
   method <- match.arg(method)
@@ -175,6 +191,14 @@ hrv_frequency <- function(x, method = c("welch", "lomb"), bands = hrv_bands(), .
 #' rr <- clean_rri(sim_RRi$RRi_simulated)
 #' hrv_nonlinear(rr)
 #'
+#' # Sample entropy with m = 1 and a tolerance of 0.15 SD
+#' hrv_nonlinear(rr, m = 1, r = 0.15)[, "sampen"]
+#'
+#' # DFA over other scales
+#' hrv_nonlinear(rr, dfa_short = c(4, 11), dfa_long = c(12, 48))[, c("dfa_alpha1", "dfa_alpha2")]
+#'
+#' # The Poincare plot behind SD1 and SD2
+#' plot_poincare(rr)
 #' @export
 hrv_nonlinear <- function(x, m = 2L, r = 0.2, dfa_short = c(4, 16), dfa_long = c(16, 64)) {
   .check_scalar(m, "m", 1)
@@ -197,29 +221,85 @@ hrv_nonlinear <- function(x, m = 2L, r = 0.2, dfa_short = c(4, 16), dfa_long = c
 
 #' All HRV metrics in one call
 #'
-#' Binds the time-domain, frequency-domain and nonlinear metrics into one row.
+#' Binds the time-domain, frequency-domain and nonlinear metrics into one row,
+#' or one row per phase with `by`.
 #'
 #' @inheritParams hrv_time
 #' @param domains Any of `"time"`, `"frequency"` and `"nonlinear"`.
 #' @param frequency_args,nonlinear_args Lists of arguments passed to
 #'   [hrv_frequency()] and [hrv_nonlinear()].
+#' @param by Optional name of a column of `x` that splits the recording, such
+#'   as the `segment` column added by [segment_rri()]. The metrics are then
+#'   computed for each value, in order, and missing values of the column are
+#'   left out. A group with too few beats for a metric gets `NA`.
 #'
-#' @returns A one-row data frame.
+#' @returns A one-row data frame, or with `by` one row per group whose first
+#'   column is named after `by`.
+#'
+#' @seealso [hrv_windowed()] for sliding windows, [segment_rri()] to mark
+#'   phases.
 #'
 #' @examples
 #' rr <- clean_rri(sim_RRi$RRi_simulated)
 #' hrv_metrics(rr)
 #'
+#' # Only the time domain, the fastest
+#' hrv_metrics(rr, domains = "time")
+#'
+#' # Lomb-Scargle spectrum and a shorter entropy embedding
+#' hrv_metrics(rr, frequency_args = list(method = "lomb"),
+#'             nonlinear_args = list(m = 1))[, c("lf_hf", "sampen")]
+#'
+#' # One row per phase: rest, exercise and recovery (time in minutes here)
+#' rr <- as_rri(sim_RRi$RRi_simulated, time = sim_RRi$time, time_unit = "min")
+#' phases <- segment_rri(clean_rri(rr), breaks = c(0, 5, 10, Inf),
+#'                       labels = c("rest", "exercise", "recovery"))
+#' hrv_metrics(phases, domains = "time", by = "segment")[, c("segment", "mean_rr", "rmssd")]
+#'
+#' @aliases hrv
 #' @export
 hrv_metrics <- function(x, domains = c("time", "frequency", "nonlinear"),
-                        frequency_args = list(), nonlinear_args = list()) {
+                        frequency_args = list(), nonlinear_args = list(), by = NULL) {
   domains <- match.arg(domains, several.ok = TRUE)
+  if (!is.list(frequency_args) || !is.list(nonlinear_args))
+    stop("`frequency_args` and `nonlinear_args` must be lists.", call. = FALSE)
+  if (!is.null(by)) return(.hrv_by(x, by, domains, frequency_args, nonlinear_args))
   parts <- list(
     time      = if ("time" %in% domains) hrv_time(x),
     frequency = if ("frequency" %in% domains) do.call(hrv_frequency, c(list(x), frequency_args)),
     nonlinear = if ("nonlinear" %in% domains) do.call(hrv_nonlinear, c(list(x), nonlinear_args))
   )
   do.call(cbind, unname(parts[!vapply(parts, is.null, logical(1))]))
+}
+
+#' hrv_metrics() for each value of a column.
+#' @noRd
+.hrv_by <- function(x, by, domains, frequency_args, nonlinear_args) {
+  if (!is.character(by) || length(by) != 1L)
+    stop("`by` must be the name of one column.", call. = FALSE)
+  rri <- .as_rri_input(x)
+  if (!by %in% names(rri))
+    stop(sprintf("`x` has no column `%s`. Add one with segment_rri(), or name another column.", by),
+         call. = FALSE)
+  g <- rri[[by]]
+  lev <- if (is.factor(g)) levels(droplevels(g)) else unique(as.character(g[!is.na(g)]))
+  if (!length(lev)) stop(sprintf("Column `%s` has no values.", by), call. = FALSE)
+  errs <- character()
+  rows <- lapply(lev, function(l) {
+    tryCatch(suppressWarnings(hrv_metrics(rri[!is.na(g) & as.character(g) == l, ], domains,
+                                          frequency_args, nonlinear_args)),
+             error = function(e) { errs <<- c(errs, conditionMessage(e)); NULL })
+  })
+  ok <- !vapply(rows, is.null, logical(1))
+  if (!any(ok)) stop("No group had enough beats for the metrics: ", errs[1], call. = FALSE)
+  na_row <- rows[[which(ok)[1]]][NA_integer_, , drop = FALSE]
+  rows[!ok] <- list(na_row)
+  out <- do.call(rbind, rows)
+  rownames(out) <- NULL
+  key <- data.frame(lev, stringsAsFactors = FALSE)
+  names(key) <- by
+  if (is.factor(g)) key[[by]] <- factor(lev, levels = lev)
+  cbind(key, out)
 }
 
 #' HRV metrics in sliding windows
@@ -241,6 +321,14 @@ hrv_metrics <- function(x, domains = c("time", "frequency", "nonlinear"),
 #' w <- hrv_windowed(rr, window = 60, step = 30, domains = "time")
 #' head(w[, c("mid", "rmssd", "sdnn")])
 #'
+#' # Plot RMSSD across rest, exercise and recovery
+#' library(ggplot2)
+#' ggplot(w, aes(mid, rmssd)) + geom_line() +
+#'   labs(x = "Time (min)", y = "RMSSD (ms)") + theme_cardio()
+#'
+#' # Two-minute windows with the frequency domain
+#' w2 <- hrv_windowed(clean_rri(rr), window = 120, step = 60, domains = "frequency")
+#' head(w2[, c("mid", "lf_nu", "hf_nu")])
 #' @export
 hrv_windowed <- function(x, window = 60, step = 30, domains = "time", ...) {
   .check_scalar(window, "window", 0, lower_open = TRUE)
@@ -252,13 +340,21 @@ hrv_windowed <- function(x, window = 60, step = 30, domains = "time", ...) {
   if (diff(rng) < window) stop("The recording is shorter than `window`.", call. = FALSE)
   starts <- seq(rng[1], rng[2] - window, by = step)
 
+  dots <- list(...)
+  bad <- setdiff(names(dots), c("frequency_args", "nonlinear_args"))
+  if (length(dots) && (is.null(names(dots)) || length(bad)))
+    stop(sprintf("Unknown argument(s): %s. `hrv_windowed()` takes `window` and `step` (in seconds), `domains`, `frequency_args` and `nonlinear_args`.",
+                 paste(if (length(bad)) bad else "unnamed", collapse = ", ")), call. = FALSE)
+  errs <- character()
   rows <- lapply(starts, function(s) {
     seg <- rri[t >= s & t < s + window, ]
     tryCatch(suppressWarnings(hrv_metrics(seg, domains = domains, ...)),
-             error = function(e) NULL)
+             error = function(e) { errs <<- c(errs, conditionMessage(e)); NULL })
   })
   template <- rows[!vapply(rows, is.null, logical(1))]
-  if (!length(template)) stop("No window had enough beats for the metrics.", call. = FALSE)
+  if (!length(template))
+    stop("No window had enough beats for the metrics (", errs[1],
+         "). Try a longer `window`, in seconds.", call. = FALSE)
   na_row <- template[[1]][NA_integer_, , drop = FALSE]
   rows <- lapply(rows, function(r) r %||% na_row)
 
