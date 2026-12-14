@@ -24,6 +24,11 @@ state_params(...)
 
 A named list of class `state_params`.
 
+## See also
+
+[`simulate_state()`](https://matcasti.github.io/CardioCurveR/reference/simulate_state.md),
+[`state_recovery()`](https://matcasti.github.io/CardioCurveR/reference/state_recovery.md).
+
 ## Examples
 
 ``` r

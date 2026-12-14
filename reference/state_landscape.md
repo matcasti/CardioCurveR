@@ -12,12 +12,23 @@ units).
 ## Usage
 
 ``` r
+# S3 method for class 'state_landscape'
+plot(x, ...)
+
 state_landscape(p = state_params(), S = seq(-0.5, 1.6, length.out = 401))
 
 state_exact(p = state_params(), sigma = p$sigma, q = 0.999)
 ```
 
 ## Arguments
+
+- x:
+
+  A `state_landscape` table.
+
+- ...:
+
+  Not used.
 
 - p:
 
@@ -39,8 +50,15 @@ state_exact(p = state_params(), sigma = p$sigma, q = 0.999)
 
 ## Value
 
-`state_landscape()`: a data frame with `S`, `drift`, `slope` and
-`potential`. `state_exact()`: a list.
+`state_landscape()`: a data frame of class `state_landscape` with `S`,
+`drift`, `slope` and `potential`, which has a
+[`plot()`](https://rdrr.io/r/graphics/plot.default.html) method.
+`state_exact()`: a list.
+
+## See also
+
+[`state_params()`](https://matcasti.github.io/CardioCurveR/reference/state_params.md),
+[`simulate_state()`](https://matcasti.github.io/CardioCurveR/reference/simulate_state.md).
 
 ## Examples
 
@@ -54,6 +72,8 @@ head(state_landscape(p))
 #> 4 -0.48425 0.3360386 -1.203382 0.06319402
 #> 5 -0.47900 0.3297549 -1.190435 0.06144634
 #> 6 -0.47375 0.3235390 -1.177551 0.05973147
+plot(state_landscape(p))
+
 state_exact(p)
 #> $lambda_rest
 #> [1] 0.2736

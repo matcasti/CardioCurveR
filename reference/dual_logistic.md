@@ -111,6 +111,13 @@ characterizing RR interval fluctuations in exercise and recovery.
 *Scientific Reports*, 15, 8628.
 [doi:10.1038/s41598-025-93654-6](https://doi.org/10.1038/s41598-025-93654-6)
 
+## See also
+
+[`estimate_RRi_curve()`](https://matcasti.github.io/CardioCurveR/reference/estimate_RRi_curve.md)
+to fit it,
+[`dual_logistic_features()`](https://matcasti.github.io/CardioCurveR/reference/dual_logistic_features.md)
+for derived features.
+
 ## Examples
 
 ``` r

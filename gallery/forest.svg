@@ -37,7 +37,7 @@
 <polyline points='239.62,83.35 239.62,77.35 ' style='stroke-width: 1.07; stroke: #7A7A8C; stroke-linecap: butt;' />
 <polyline points='239.62,80.35 81.86,80.35 ' style='stroke-width: 1.07; stroke: #7A7A8C; stroke-linecap: butt;' />
 <polyline points='81.86,83.35 81.86,77.35 ' style='stroke-width: 1.07; stroke: #7A7A8C; stroke-linecap: butt;' />
-<circle cx='160.74' cy='80.35' r='3.27' style='stroke-width: 0.99; stroke: #3B4CC0; fill: #FFFFFF;' />
+<circle cx='160.74' cy='80.35' r='3.27' style='stroke-width: 0.99; stroke: #2E5C85; fill: #FFFFFF;' />
 </g>
 <g clip-path='url(#cpMC4wMHw0MzIuMDB8MC4wMHwyNTkuMjA=)'>
 </g>
@@ -54,7 +54,7 @@
 <polyline points='165.36,167.16 165.36,161.15 ' style='stroke-width: 1.07; stroke: #7A7A8C; stroke-linecap: butt;' />
 <polyline points='165.36,164.16 81.86,164.16 ' style='stroke-width: 1.07; stroke: #7A7A8C; stroke-linecap: butt;' />
 <polyline points='81.86,167.16 81.86,161.15 ' style='stroke-width: 1.07; stroke: #7A7A8C; stroke-linecap: butt;' />
-<circle cx='123.61' cy='164.16' r='3.27' style='stroke-width: 0.99; stroke: #3B4CC0; fill: #3B4CC0;' />
+<circle cx='123.61' cy='164.16' r='3.27' style='stroke-width: 0.99; stroke: #2E5C85; fill: #2E5C85;' />
 </g>
 <g clip-path='url(#cpMC4wMHw0MzIuMDB8MC4wMHwyNTkuMjA=)'>
 </g>
@@ -72,7 +72,7 @@
 <polyline points='418.63,83.35 418.63,77.35 ' style='stroke-width: 1.07; stroke: #7A7A8C; stroke-linecap: butt;' />
 <polyline points='418.63,80.35 260.87,80.35 ' style='stroke-width: 1.07; stroke: #7A7A8C; stroke-linecap: butt;' />
 <polyline points='260.87,83.35 260.87,77.35 ' style='stroke-width: 1.07; stroke: #7A7A8C; stroke-linecap: butt;' />
-<circle cx='339.75' cy='80.35' r='3.27' style='stroke-width: 0.99; stroke: #3B4CC0; fill: #FFFFFF;' />
+<circle cx='339.75' cy='80.35' r='3.27' style='stroke-width: 0.99; stroke: #2E5C85; fill: #FFFFFF;' />
 </g>
 <g clip-path='url(#cpMC4wMHw0MzIuMDB8MC4wMHwyNTkuMjA=)'>
 </g>
@@ -90,7 +90,7 @@
 <polyline points='418.63,167.16 418.63,161.15 ' style='stroke-width: 1.07; stroke: #7A7A8C; stroke-linecap: butt;' />
 <polyline points='418.63,164.16 260.87,164.16 ' style='stroke-width: 1.07; stroke: #7A7A8C; stroke-linecap: butt;' />
 <polyline points='260.87,167.16 260.87,161.15 ' style='stroke-width: 1.07; stroke: #7A7A8C; stroke-linecap: butt;' />
-<circle cx='339.75' cy='164.16' r='3.27' style='stroke-width: 0.99; stroke: #3B4CC0; fill: #FFFFFF;' />
+<circle cx='339.75' cy='164.16' r='3.27' style='stroke-width: 0.99; stroke: #2E5C85; fill: #FFFFFF;' />
 </g>
 <g clip-path='url(#cpMC4wMHw0MzIuMDB8MC4wMHwyNTkuMjA=)'>
 </g>
@@ -148,8 +148,8 @@
 <text x='69.04' y='167.36' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Liberation Sans";' textLength='63.56px' lengthAdjust='spacingAndGlyphs'>group: Training</text>
 <text x='250.25' y='212.15' text-anchor='middle' style='font-size: 11.00px; font-family: "Liberation Sans";' textLength='44.50px' lengthAdjust='spacingAndGlyphs'>Estimate</text>
 <text x='145.59' y='243.60' style='font-size: 11.00px; font-family: "Liberation Sans";' textLength='82.55px' lengthAdjust='spacingAndGlyphs'>Adjusted (holm)</text>
-<circle cx='242.26' cy='239.60' r='3.27' style='stroke-width: 0.99; stroke: #3B4CC0; fill: #3B4CC0;' />
-<circle cx='305.64' cy='239.60' r='3.27' style='stroke-width: 0.99; stroke: #3B4CC0; fill: #FFFFFF;' />
+<circle cx='242.26' cy='239.60' r='3.27' style='stroke-width: 0.99; stroke: #2E5C85; fill: #2E5C85;' />
+<circle cx='305.64' cy='239.60' r='3.27' style='stroke-width: 0.99; stroke: #2E5C85; fill: #FFFFFF;' />
 <text x='256.38' y='242.80' style='font-size: 8.80px; font-family: "Liberation Sans";' textLength='35.14px' lengthAdjust='spacingAndGlyphs'>p &lt; 0.05</text>
 <text x='319.76' y='242.80' style='font-size: 8.80px; font-family: "Liberation Sans";' textLength='35.14px' lengthAdjust='spacingAndGlyphs'>p ≥ 0.05</text>
 <text x='5.48' y='31.41' style='font-size: 11.00px; font-family: "Liberation Sans";' textLength='160.83px' lengthAdjust='spacingAndGlyphs'>Training minus control, 95% CI</text>

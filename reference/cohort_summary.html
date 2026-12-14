@@ -41,11 +41,16 @@ for your own plots or statistics."><meta property="og:image" content="https://ma
     <li><a class="dropdown-item" href="../articles/state.html">STATE: leaving and returning to rest</a></li>
     <li><a class="dropdown-item" href="../articles/classic-models.html">Classic models, tables and model comparison</a></li>
     <li><a class="dropdown-item" href="../articles/group-comparisons.html">Comparing groups</a></li>
+    <li><a class="dropdown-item" href="../articles/regimes.html">Changes of regime</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Figures and reports</h6></li>
     <li><a class="dropdown-item" href="../articles/publication-plots.html">Figures for publication</a></li>
     <li><a class="dropdown-item" href="../articles/reports.html">Reports and reproducibility</a></li>
     <li><a class="dropdown-item" href="../articles/interactive-app.html">Interactive app</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Teaching and development</h6></li>
+    <li><a class="dropdown-item" href="../articles/teaching.html">Teaching with simulated data</a></li>
+    <li><a class="dropdown-item" href="../articles/style-guide.html">Style guide for contributors</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>External</h6></li>
     <li><a class="external-link dropdown-item" href="https://doi.org/10.1038/s41598-025-93654-6">Dual-logistic paper (Scientific Reports)</a></li>
@@ -74,7 +79,7 @@ for your own plots or statistics."><meta property="og:image" content="https://ma
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Average curves across recordings and groups</h1>
-      <small class="dont-index">Source: <a href="https://github.com/matcasti/CardioCurveR/blob/main/R/cohort.R" class="external-link"><code>R/cohort.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/matcasti/CardioCurveR/blob/main/R/cohort.R" class="external-link"><code>R/cohort.R</code></a>, <a href="https://github.com/matcasti/CardioCurveR/blob/main/R/results.R" class="external-link"><code>R/results.R</code></a></small>
       <div class="d-none name"><code>cohort_summary.Rd</code></div>
     </div>
 
@@ -96,7 +101,16 @@ for your own plots or statistics.</p>
 <span>  conf_level <span class="op">=</span> <span class="fl">0.95</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">plot_cohort</span><span class="op">(</span><span class="va">x</span>, group <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span>, individual <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">plot_cohort</span><span class="op">(</span><span class="va">x</span>, group <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span>, individual <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S3 method for class 'cohort_summary'</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S3 method for class 'cohort_summary'</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S3 method for class 'cohort_summary'</span></span>
+<span><span class="fu"><a href="tidy_fit.html">tidy_fit</a></span><span class="op">(</span><span class="va">x</span>, conf_level <span class="op">=</span> <span class="fl">0.95</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -136,7 +150,7 @@ recording (default <code>"id"</code>).</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Arguments passed from <code>plot_cohort()</code> to <code>cohort_summary()</code>.</p></dd>
+<dd><p>Passed on by <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> to <code>plot_cohort()</code>; not used otherwise.</p></dd>
 
 
 <dt id="arg-individual">individual<a class="anchor" aria-label="anchor" href="#arg-individual"></a></dt>

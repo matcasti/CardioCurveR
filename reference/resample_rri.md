@@ -31,6 +31,12 @@ resample_rri(x, fs = 4, method = c("spline", "linear"))
 A data frame with columns `time` (seconds, evenly spaced) and `RRi`
 (ms). The attribute `"fs"` stores the sampling rate.
 
+## See also
+
+[`detrend_rri()`](https://matcasti.github.io/CardioCurveR/reference/detrend_rri.md),
+[`psd_rri()`](https://matcasti.github.io/CardioCurveR/reference/psd_rri.md),
+[`cwt_rri()`](https://matcasti.github.io/CardioCurveR/reference/cwt_rri.md).
+
 ## Examples
 
 ``` r

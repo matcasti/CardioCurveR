@@ -41,11 +41,16 @@ phase with hrv_metrics()."><meta property="og:image" content="https://matcasti.g
     <li><a class="dropdown-item" href="../articles/state.html">STATE: leaving and returning to rest</a></li>
     <li><a class="dropdown-item" href="../articles/classic-models.html">Classic models, tables and model comparison</a></li>
     <li><a class="dropdown-item" href="../articles/group-comparisons.html">Comparing groups</a></li>
+    <li><a class="dropdown-item" href="../articles/regimes.html">Changes of regime</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Figures and reports</h6></li>
     <li><a class="dropdown-item" href="../articles/publication-plots.html">Figures for publication</a></li>
     <li><a class="dropdown-item" href="../articles/reports.html">Reports and reproducibility</a></li>
     <li><a class="dropdown-item" href="../articles/interactive-app.html">Interactive app</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Teaching and development</h6></li>
+    <li><a class="dropdown-item" href="../articles/teaching.html">Teaching with simulated data</a></li>
+    <li><a class="dropdown-item" href="../articles/style-guide.html">Style guide for contributors</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>External</h6></li>
     <li><a class="external-link dropdown-item" href="https://doi.org/10.1038/s41598-025-93654-6">Dual-logistic paper (Scientific Reports)</a></li>
@@ -106,7 +111,9 @@ phase with <code><a href="hrv_metrics.html">hrv_metrics()</a></code>.</p>
 
 <dt id="arg-breaks">breaks<a class="anchor" aria-label="anchor" href="#arg-breaks"></a></dt>
 <dd><p>Increasing numeric vector of phase boundaries (time unit of <code>x</code>),
-including the start of the first and the end of the last phase.</p></dd>
+including the start of the first and the end of the last phase, or the
+result of <code><a href="detect_regimes.html">detect_regimes()</a></code> to cut at the changes it found (the segments
+then keep their names, <code>S1</code>, <code>S2</code>, ...).</p></dd>
 
 
 <dt id="arg-labels">labels<a class="anchor" aria-label="anchor" href="#arg-labels"></a></dt>
@@ -118,6 +125,10 @@ including the start of the first and the end of the last phase.</p></dd>
     <p>An <a href="as_rri.html">rri</a> object: the selected beats for <code>window_rri()</code>, or all
 beats with an extra factor column <code>segment</code> for <code>segment_rri()</code> (beats
 outside <code>breaks</code> get <code>NA</code>).</p>
+    </div>
+    <div class="section level2">
+    <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
+    <div class="dont-index"><p><code>segment_rri()</code>, <code><a href="resample_rri.html">resample_rri()</a></code>.</p></div>
     </div>
 
     <div class="section level2">

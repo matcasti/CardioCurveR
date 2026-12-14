@@ -9,6 +9,9 @@ are left out.
 ## Usage
 
 ``` r
+# S3 method for class 'spark_diagnostics'
+tidy_fit(x, conf_level = 0.95, ...)
+
 spark_diagnostics(fit)
 
 # S3 method for class 'spark_diagnostics'
@@ -20,18 +23,23 @@ plot(x, ...)
 
 ## Arguments
 
-- fit:
-
-  A `spark_fit` object.
-
 - x:
 
   A `spark_diagnostics` object (for
   [`plot()`](https://rdrr.io/r/graphics/plot.default.html)).
 
+- conf_level:
+
+  Not used; kept for the shape of
+  [`tidy_fit()`](https://matcasti.github.io/CardioCurveR/reference/tidy_fit.md).
+
 - ...:
 
   Unused.
+
+- fit:
+
+  A `spark_fit` object.
 
 ## Value
 
@@ -40,6 +48,11 @@ values `U = pnorm(z)`, the Kolmogorov-Smirnov test of `U` against
 Uniform(0, 1), the PACF with its 95% band and the number of lags outside
 it. [`plot()`](https://rdrr.io/r/graphics/plot.default.html) draws a Q-Q
 plot, the KS plot, the PACF and a histogram.
+
+## See also
+
+[`fit_spark()`](https://matcasti.github.io/CardioCurveR/reference/fit_spark.md),
+[`spark_states()`](https://matcasti.github.io/CardioCurveR/reference/spark_states.md).
 
 ## Examples
 

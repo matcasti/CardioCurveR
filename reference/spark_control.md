@@ -71,6 +71,11 @@ print(x, ...)
 
 A `spark_control` object.
 
+## See also
+
+[`fit_spark()`](https://matcasti.github.io/CardioCurveR/reference/fit_spark.md),
+[`spark_priors()`](https://matcasti.github.io/CardioCurveR/reference/spark_priors.md).
+
 ## Examples
 
 ``` r

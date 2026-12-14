@@ -40,6 +40,8 @@ methods_text(
   [`fit_hrr()`](https://matcasti.github.io/CardioCurveR/reference/fit_hrr.md)
   or
   [`fit_pointprocess()`](https://matcasti.github.io/CardioCurveR/reference/fit_pointprocess.md),
+  changes of regime from
+  [`detect_regimes()`](https://matcasti.github.io/CardioCurveR/reference/detect_regimes.md),
   R peaks from
   [`detect_rpeaks()`](https://matcasti.github.io/CardioCurveR/reference/detect_rpeaks.md)
   (or RR intervals from

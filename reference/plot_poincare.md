@@ -23,6 +23,10 @@ plot_poincare(x, ellipse = TRUE)
 
 A `ggplot` object (drawn when printed).
 
+## See also
+
+[`hrv_nonlinear()`](https://matcasti.github.io/CardioCurveR/reference/hrv_nonlinear.md).
+
 ## Examples
 
 ``` r

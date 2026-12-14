@@ -94,6 +94,13 @@ characterizing RR interval fluctuations in exercise and recovery.
 *Scientific Reports*, 15, 8628.
 [doi:10.1038/s41598-025-93654-6](https://doi.org/10.1038/s41598-025-93654-6)
 
+## See also
+
+[`cwt_rri()`](https://matcasti.github.io/CardioCurveR/reference/cwt_rri.md),
+[`fit_spark()`](https://matcasti.github.io/CardioCurveR/reference/fit_spark.md),
+[`band_stan_data()`](https://matcasti.github.io/CardioCurveR/reference/band_stan_data.md),
+[`tidy_fit()`](https://matcasti.github.io/CardioCurveR/reference/tidy_fit.md).
+
 ## Examples
 
 ``` r

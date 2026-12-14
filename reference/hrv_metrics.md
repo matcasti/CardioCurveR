@@ -48,8 +48,12 @@ hrv_metrics(
 
 ## Value
 
-A one-row data frame, or with `by` one row per group whose first column
-is named after `by`.
+A one-row data frame of class `rri_hrv`, or with `by` one row per group
+whose first column is named after `by`. It has a
+[plot()](https://matcasti.github.io/CardioCurveR/reference/plot.rri_hrv.md)
+method, and
+[`methods_text()`](https://matcasti.github.io/CardioCurveR/reference/methods_text.md)
+describes it.
 
 ## See also
 

@@ -31,6 +31,13 @@ rpeak_agreement(detected, reference, tolerance = 0.05)
 A one-row data frame with `n_reference`, `n_detected`, `tp`, `fp`, `fn`,
 `sensitivity`, `ppv`, `f1` and `mean_abs_error_ms`.
 
+## See also
+
+[`detect_rpeaks()`](https://matcasti.github.io/CardioCurveR/reference/detect_rpeaks.md),
+and
+[`artifact_agreement()`](https://matcasti.github.io/CardioCurveR/reference/artifact_agreement.md)
+for artifact detection.
+
 ## Examples
 
 ``` r

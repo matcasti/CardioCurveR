@@ -3,9 +3,12 @@
 Produces a single, self-contained HTML file that documents a recording
 from raw data to results: where the data came from, the quality checks,
 the cleaning, the tachogram, HRV indices, the spectrum and Poincaré
-plot, an optional model fit with its parameter table, a draft methods
-paragraph with references, and the R and package versions used. Send it
-to a colleague, attach it to a lab notebook or keep one per participant.
+plot, an optional model fit with its parameter table, optional changes
+of regime
+([`detect_regimes()`](https://matcasti.github.io/CardioCurveR/reference/detect_regimes.md)),
+a draft methods paragraph with references, and the R and package
+versions used. Send it to a colleague, attach it to a lab notebook or
+keep one per participant.
 
 ## Usage
 
@@ -14,6 +17,7 @@ cardio_report(
   x,
   file,
   model = c("none", "dual-logistic", "hrr"),
+  regimes = c("none", "pelt", "binseg", "hmm"),
   clean = TRUE,
   clean_args = list(),
   title = NULL,
@@ -44,6 +48,12 @@ cardio_report(
   ([`estimate_RRi_curve()`](https://matcasti.github.io/CardioCurveR/reference/estimate_RRi_curve.md))
   or `"hrr"`
   ([`fit_hrr()`](https://matcasti.github.io/CardioCurveR/reference/fit_hrr.md)).
+
+- regimes:
+
+  Add a section on changes of regime found by
+  [`detect_regimes()`](https://matcasti.github.io/CardioCurveR/reference/detect_regimes.md)
+  with this method: `"none"` (default), `"pelt"`, `"binseg"` or `"hmm"`.
 
 - clean:
 
@@ -104,7 +114,8 @@ writes the same report from a terminal.
 if (rmarkdown::pandoc_available()) {
   rr <- simulate_rri(seed = 1)
   out <- cardio_report(rr, file = file.path(tempdir(), "report.html"),
-                       model = "dual-logistic", title = "Participant 01")
+                       model = "dual-logistic", regimes = "hmm",
+                       title = "Participant 01")
   file.exists(out)
 }
 #> [1] TRUE

@@ -39,6 +39,18 @@ state_recovery(
   ...
 )
 
+# S3 method for class 'RRi_fit'
+state_recovery(
+  x,
+  rest_end,
+  challenge_end,
+  horizon = NULL,
+  tau = 5,
+  q = 0.999,
+  delta = NULL,
+  ...
+)
+
 # S3 method for class 'spark_fit'
 state_recovery(
   x,
@@ -60,17 +72,21 @@ plot(x, ...)
 - x:
 
   An `rri` object, a data frame with time and RR columns, a numeric
-  vector of values (with `time`), or a `spark_fit`. For a `spark_fit`
-  the signal is the distance of the reconstructed state from the origin,
-  \\\sqrt{x_p^2 + x_s^2}\\.
+  vector of values (with `time`), an `RRi_fit` from
+  [`estimate_RRi_curve()`](https://matcasti.github.io/CardioCurveR/reference/estimate_RRi_curve.md),
+  or a `spark_fit`. For a `spark_fit` the signal is the distance of the
+  reconstructed state from the origin, \\\sqrt{x_p^2 + x_s^2}\\.
 
 - ...:
 
-  Unused.
+  Not used; a misspelled argument gives a warning.
 
 - rest_end, challenge_end:
 
-  End of the resting segment and of the challenge, in seconds.
+  End of the resting segment and of the challenge, in seconds. When both
+  are left out for an RR series (or given an `RRi_fit`), they are taken
+  from the dual-logistic fit as \\\tau\\ and \\\tau + \delta\\, with a
+  message saying so.
 
 - horizon:
 
@@ -115,6 +131,12 @@ systems theory of cardiac-autonomic trajectories and equilibria.
 *bioRxiv* (preprint).
 [doi:10.64898/2026.11.02.763675](https://doi.org/10.64898/2026.11.02.763675)
 
+## See also
+
+[`estimate_RRi_curve()`](https://matcasti.github.io/CardioCurveR/reference/estimate_RRi_curve.md),
+[`simulate_state()`](https://matcasti.github.io/CardioCurveR/reference/simulate_state.md),
+[`state_params()`](https://matcasti.github.io/CardioCurveR/reference/state_params.md).
+
 ## Examples
 
 ``` r
@@ -125,4 +147,10 @@ rr <- 800 + rnorm(length(t), 0, 20) +
 state_recovery(rr, time = t, rest_end = 300, challenge_end = 420, horizon = 120)
 #>   rest_mean rest_sd    delta    D_max returned T_rec horizon censored
 #> 1  800.6324 19.3764 63.75857 310.7933     TRUE  12.8     120    FALSE
+
+# Without the windows, they come from the dual-logistic fit
+state_recovery(as_rri(sim_RRi, time_unit = "min"))
+#> Using the dual-logistic fit: rest_end = 359 s (tau), challenge_end = 538 s (tau + delta).
+#>   rest_mean  rest_sd    delta    D_max returned     T_rec  horizon censored
+#> 1  808.7664 113.9262 374.8771 565.6664     TRUE 0.4220056 660.8022    FALSE
 ```

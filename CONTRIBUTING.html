@@ -35,11 +35,16 @@
     <li><a class="dropdown-item" href="articles/state.html">STATE: leaving and returning to rest</a></li>
     <li><a class="dropdown-item" href="articles/classic-models.html">Classic models, tables and model comparison</a></li>
     <li><a class="dropdown-item" href="articles/group-comparisons.html">Comparing groups</a></li>
+    <li><a class="dropdown-item" href="articles/regimes.html">Changes of regime</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Figures and reports</h6></li>
     <li><a class="dropdown-item" href="articles/publication-plots.html">Figures for publication</a></li>
     <li><a class="dropdown-item" href="articles/reports.html">Reports and reproducibility</a></li>
     <li><a class="dropdown-item" href="articles/interactive-app.html">Interactive app</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Teaching and development</h6></li>
+    <li><a class="dropdown-item" href="articles/teaching.html">Teaching with simulated data</a></li>
+    <li><a class="dropdown-item" href="articles/style-guide.html">Style guide for contributors</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>External</h6></li>
     <li><a class="external-link dropdown-item" href="https://doi.org/10.1038/s41598-025-93654-6">Dual-logistic paper (Scientific Reports)</a></li>
@@ -73,7 +78,7 @@
 
 <div id="contributing-to-cardiocurver" class="section level1">
 
-<p>This outlines how to propose a change to CardioCurveR. For a detailed discussion on contributing to this and other tidyverse packages, please see the <a href="https://rstd.io/tidy-contrib" class="external-link">development contributing guide</a> and our <a href="https://code-review.tidyverse.org/" class="external-link">code review principles</a>.</p>
+<p>This outlines how to propose a change to CardioCurveR. Read the <a href="https://matcasti.github.io/CardioCurveR/articles/style-guide.html">style guide for contributors</a> first: it says how the package is written and which checks hold every function to it.</p>
 <div class="section level2">
 <h2 id="fixing-typos">Fixing typos<a class="anchor" aria-label="anchor" href="#fixing-typos"></a></h2>
 <p>You can fix typos, spelling mistakes, or grammatical errors in the documentation directly using the GitHub web interface, as long as the changes are made in the <em>source</em> file. This generally means you’ll need to edit <a href="https://roxygen2.r-lib.org/articles/roxygen2.html" class="external-link">roxygen2 comments</a> in an <code>.R</code>, not a <code>.Rd</code> file. You can find the <code>.R</code> file that generates the <code>.Rd</code> by reading the comment in the first line.</p>
@@ -91,10 +96,14 @@
 </ul></div>
 <div class="section level3">
 <h3 id="code-style">Code style<a class="anchor" aria-label="anchor" href="#code-style"></a></h3>
-<ul><li><p>New code should follow the tidyverse <a href="https://style.tidyverse.org" class="external-link">style guide</a>. You can use the <a href="https://CRAN.R-project.org/package=styler" class="external-link">styler</a> package to apply these styles, but please don’t restyle code that has nothing to do with your PR.</p></li>
-<li><p>We use <a href="https://cran.r-project.org/package=roxygen2" class="external-link">roxygen2</a>, with <a href="https://cran.r-project.org/web/packages/roxygen2/vignettes/rd-formatting.html" class="external-link">Markdown syntax</a>, for documentation.</p></li>
-<li><p>We use <a href="https://cran.r-project.org/package=testthat" class="external-link">testthat</a> for unit tests. Contributions with test cases included are easier to accept.</p></li>
-</ul></div>
+<p>CardioCurveR has its own <a href="https://matcasti.github.io/CardioCurveR/articles/style-guide.html">style guide for contributors</a>. In short:</p>
+<ul><li>Every exported function has a help page with <code>@returns</code>, <code>@seealso</code>, references with DOIs and examples that run in under five seconds.</li>
+<li>Every result can be printed, plotted, turned into a table (<code><a href="reference/tidy_fit.html">tidy_fit()</a></code> or a data frame) and described by <code><a href="reference/methods_text.html">methods_text()</a></code>.</li>
+<li>Every exported function is called in the tests, and analyses people use on real data are reachable from <code><a href="reference/cardio_report.html">cardio_report()</a></code>, the command line or the app, with an integration test for each path.</li>
+<li>Names are <code>snake_case</code>; code is ASCII only, with <code>\u</code> escapes for other characters.</li>
+</ul><p><code>tests/testthat/test-conventions.R</code> checks these rules, so <code>devtools::test()</code> tells you when something is missing.</p>
+<p>New code otherwise follows the tidyverse <a href="https://style.tidyverse.org" class="external-link">style guide</a>. We use <a href="https://cran.r-project.org/package=roxygen2" class="external-link">roxygen2</a>, with <a href="https://cran.r-project.org/web/packages/roxygen2/vignettes/rd-formatting.html" class="external-link">Markdown syntax</a>, for documentation, and <a href="https://cran.r-project.org/package=testthat" class="external-link">testthat</a> for tests.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="code-of-conduct">Code of Conduct<a class="anchor" aria-label="anchor" href="#code-of-conduct"></a></h2>

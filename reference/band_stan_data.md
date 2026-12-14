@@ -41,6 +41,11 @@ band_stan_data(
 
 A named list ready for Stan.
 
+## See also
+
+[`fit_band()`](https://matcasti.github.io/CardioCurveR/reference/fit_band.md),
+which fits BAND without Stan.
+
 ## Examples
 
 ``` r

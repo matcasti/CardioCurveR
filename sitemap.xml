@@ -20,9 +20,12 @@
 <url><loc>https://matcasti.github.io/CardioCurveR/articles/index.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/articles/interactive-app.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/articles/publication-plots.html</loc></url>
+<url><loc>https://matcasti.github.io/CardioCurveR/articles/regimes.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/articles/reports.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/articles/spark.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/articles/state.html</loc></url>
+<url><loc>https://matcasti.github.io/CardioCurveR/articles/style-guide.html</loc></url>
+<url><loc>https://matcasti.github.io/CardioCurveR/articles/teaching.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/articles/visual-tour.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/authors.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/index.html</loc></url>
@@ -30,6 +33,8 @@
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/CardioCurveR-package.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/CardioCurveR.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/RRi_fit-methods.html</loc></url>
+<url><loc>https://matcasti.github.io/CardioCurveR/reference/add_artifacts.html</loc></url>
+<url><loc>https://matcasti.github.io/CardioCurveR/reference/artifact_agreement.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/as_ecg.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/as_rri.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/band_fit-methods.html</loc></url>
@@ -46,6 +51,7 @@
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/correct_artifacts.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/cwt_rri.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/detect_artifacts.html</loc></url>
+<url><loc>https://matcasti.github.io/CardioCurveR/reference/detect_regimes.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/detect_rpeaks.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/detrend_rri.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/dual_logistic.html</loc></url>
@@ -75,7 +81,9 @@
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/plot.rri.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/plot.rri_ar.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/plot.rri_cwt.html</loc></url>
+<url><loc>https://matcasti.github.io/CardioCurveR/reference/plot.rri_hrv.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/plot.rri_psd.html</loc></url>
+<url><loc>https://matcasti.github.io/CardioCurveR/reference/plot.rri_quality.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/plot_ecg.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/plot_parameters.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/plot_poincare.html</loc></url>
@@ -90,13 +98,17 @@
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/resample_rri.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/rpeak_agreement.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/rri_batch.html</loc></url>
+<url><loc>https://matcasti.github.io/CardioCurveR/reference/rri_protocols.html</loc></url>
+<url><loc>https://matcasti.github.io/CardioCurveR/reference/rri_regimes-methods.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/sim_RRi.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/sim_cohort.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/simulate_ecg.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/simulate_ipfm.html</loc></url>
+<url><loc>https://matcasti.github.io/CardioCurveR/reference/simulate_protocol.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/simulate_rri.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/simulate_spark.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/simulate_state.html</loc></url>
+<url><loc>https://matcasti.github.io/CardioCurveR/reference/simulate_study.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/spark_control.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/spark_diagnostics.html</loc></url>
 <url><loc>https://matcasti.github.io/CardioCurveR/reference/spark_fit-methods.html</loc></url>

@@ -79,6 +79,11 @@ characterizing RR interval fluctuations in exercise and recovery.
 *Scientific Reports*, 15, 8628.
 [doi:10.1038/s41598-025-93654-6](https://doi.org/10.1038/s41598-025-93654-6)
 
+## See also
+
+[`detect_rpeaks()`](https://matcasti.github.io/CardioCurveR/reference/detect_rpeaks.md),
+[`detrend_rri()`](https://matcasti.github.io/CardioCurveR/reference/detrend_rri.md).
+
 ## Examples
 
 ``` r

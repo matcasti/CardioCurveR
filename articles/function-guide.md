@@ -14,6 +14,9 @@ and the last column to the article with worked examples.
 | look at the ECG and the detected peaks | [`plot_ecg()`](https://matcasti.github.io/CardioCurveR/reference/plot_ecg.md) | [From ECG to RR](https://matcasti.github.io/CardioCurveR/articles/ecg.md) |
 | check the detector against a reference | [`rpeak_agreement()`](https://matcasti.github.io/CardioCurveR/reference/rpeak_agreement.md), [`simulate_ecg()`](https://matcasti.github.io/CardioCurveR/reference/simulate_ecg.md) | [From ECG to RR](https://matcasti.github.io/CardioCurveR/articles/ecg.md) |
 | practise on realistic data with a known truth | [`simulate_rri()`](https://matcasti.github.io/CardioCurveR/reference/simulate_rri.md), [`simulate_ipfm()`](https://matcasti.github.io/CardioCurveR/reference/simulate_ipfm.md) | [Visual tour](https://matcasti.github.io/CardioCurveR/articles/visual-tour.md) |
+| simulate a classic experiment with known phases (standing, paced breathing, stress) | [`simulate_protocol()`](https://matcasti.github.io/CardioCurveR/reference/simulate_protocol.md), [`rri_protocols()`](https://matcasti.github.io/CardioCurveR/reference/rri_protocols.md) | [Teaching](https://matcasti.github.io/CardioCurveR/articles/teaching.md) |
+| plant artifacts and score a detector | [`add_artifacts()`](https://matcasti.github.io/CardioCurveR/reference/add_artifacts.md), [`artifact_agreement()`](https://matcasti.github.io/CardioCurveR/reference/artifact_agreement.md) | [Teaching](https://matcasti.github.io/CardioCurveR/articles/teaching.md) |
+| simulate a whole study with a known group effect | [`simulate_study()`](https://matcasti.github.io/CardioCurveR/reference/simulate_study.md) | [Teaching](https://matcasti.github.io/CardioCurveR/articles/teaching.md) |
 
 ## Check and clean
 
@@ -23,6 +26,7 @@ and the last column to the article with worked examples.
 | remove artifacts and ectopic beats in one step | [`clean_rri()`](https://matcasti.github.io/CardioCurveR/reference/clean_rri.md) | [Data preparation](https://matcasti.github.io/CardioCurveR/articles/data-preparation.md) |
 | choose the detection and correction rules myself | [`detect_artifacts()`](https://matcasti.github.io/CardioCurveR/reference/detect_artifacts.md), [`correct_artifacts()`](https://matcasti.github.io/CardioCurveR/reference/correct_artifacts.md) | [Data preparation](https://matcasti.github.io/CardioCurveR/articles/data-preparation.md) |
 | cut rest, exercise and recovery phases | [`window_rri()`, `segment_rri()`](https://matcasti.github.io/CardioCurveR/reference/window_rri.md) | [Data preparation](https://matcasti.github.io/CardioCurveR/articles/data-preparation.md) |
+| find where the rhythm changes, without protocol times | [`detect_regimes()`](https://matcasti.github.io/CardioCurveR/reference/detect_regimes.md) | [Changes of regime](https://matcasti.github.io/CardioCurveR/articles/regimes.md) |
 | remove slow trends or resample evenly | [`detrend_rri()`](https://matcasti.github.io/CardioCurveR/reference/detrend_rri.md), [`resample_rri()`](https://matcasti.github.io/CardioCurveR/reference/resample_rri.md) | [HRV analysis](https://matcasti.github.io/CardioCurveR/articles/hrv-analysis.md) |
 
 ## Heart rate variability
@@ -31,7 +35,7 @@ and the last column to the article with worked examples.
 |----|----|----|
 | all standard indices at once | [`hrv_metrics()`](https://matcasti.github.io/CardioCurveR/reference/hrv_metrics.md) | [HRV analysis](https://matcasti.github.io/CardioCurveR/articles/hrv-analysis.md) |
 | only time, frequency or nonlinear indices | [`hrv_time()`](https://matcasti.github.io/CardioCurveR/reference/hrv_time.md), [`hrv_frequency()`](https://matcasti.github.io/CardioCurveR/reference/hrv_frequency.md), [`hrv_nonlinear()`](https://matcasti.github.io/CardioCurveR/reference/hrv_nonlinear.md) | [HRV analysis](https://matcasti.github.io/CardioCurveR/articles/hrv-analysis.md) |
-| indices over sliding windows | [`hrv_windowed()`](https://matcasti.github.io/CardioCurveR/reference/hrv_windowed.md) | [HRV analysis](https://matcasti.github.io/CardioCurveR/articles/hrv-analysis.md) |
+| indices over sliding windows, and their plot | [`hrv_windowed()`](https://matcasti.github.io/CardioCurveR/reference/hrv_windowed.md), [`plot()`](https://matcasti.github.io/CardioCurveR/reference/plot.rri_hrv.md) | [HRV analysis](https://matcasti.github.io/CardioCurveR/articles/hrv-analysis.md) |
 | indices for each phase (rest, exercise, recovery) | [`hrv_metrics(by = "segment")`](https://matcasti.github.io/CardioCurveR/reference/hrv_metrics.md) | [FAQ](https://matcasti.github.io/CardioCurveR/articles/faq.md) |
 | a spectrum (Welch, Lomb-Scargle or autoregressive) | [`psd_rri()`](https://matcasti.github.io/CardioCurveR/reference/psd_rri.md), [`psd_ar()`](https://matcasti.github.io/CardioCurveR/reference/psd_ar.md) | [HRV analysis](https://matcasti.github.io/CardioCurveR/articles/hrv-analysis.md), [Classic models](https://matcasti.github.io/CardioCurveR/articles/classic-models.md) |
 | how the spectrum changes over time | [`cwt_rri()`](https://matcasti.github.io/CardioCurveR/reference/cwt_rri.md) | [HRV analysis](https://matcasti.github.io/CardioCurveR/articles/hrv-analysis.md) |

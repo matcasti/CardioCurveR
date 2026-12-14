@@ -66,11 +66,16 @@
     <li><a class="dropdown-item" href="../articles/state.html">STATE: leaving and returning to rest</a></li>
     <li><a class="dropdown-item" href="../articles/classic-models.html">Classic models, tables and model comparison</a></li>
     <li><a class="dropdown-item" href="../articles/group-comparisons.html">Comparing groups</a></li>
+    <li><a class="dropdown-item" href="../articles/regimes.html">Changes of regime</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Figures and reports</h6></li>
     <li><a class="dropdown-item" href="../articles/publication-plots.html">Figures for publication</a></li>
     <li><a class="dropdown-item" href="../articles/reports.html">Reports and reproducibility</a></li>
     <li><a class="dropdown-item" href="../articles/interactive-app.html">Interactive app</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Teaching and development</h6></li>
+    <li><a class="dropdown-item" href="../articles/teaching.html">Teaching with simulated data</a></li>
+    <li><a class="dropdown-item" href="../articles/style-guide.html">Style guide for contributors</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>External</h6></li>
     <li><a class="external-link dropdown-item" href="https://doi.org/10.1038/s41598-025-93654-6">Dual-logistic paper (Scientific Reports)</a></li>
@@ -181,6 +186,28 @@ page and the last column to the article with worked examples.</p>
 </td>
 <td><a href="visual-tour.html">Visual tour</a></td>
 </tr>
+<tr class="even">
+<td>simulate a classic experiment with known phases (standing, paced
+breathing, stress)</td>
+<td>
+<a href="../reference/simulate_protocol.html"><code>simulate_protocol()</code></a>,
+<a href="../reference/rri_protocols.html"><code>rri_protocols()</code></a>
+</td>
+<td><a href="teaching.html">Teaching</a></td>
+</tr>
+<tr class="odd">
+<td>plant artifacts and score a detector</td>
+<td>
+<a href="../reference/add_artifacts.html"><code>add_artifacts()</code></a>,
+<a href="../reference/artifact_agreement.html"><code>artifact_agreement()</code></a>
+</td>
+<td><a href="teaching.html">Teaching</a></td>
+</tr>
+<tr class="even">
+<td>simulate a whole study with a known group effect</td>
+<td><a href="../reference/simulate_study.html"><code>simulate_study()</code></a></td>
+<td><a href="teaching.html">Teaching</a></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -224,6 +251,11 @@ page and the last column to the article with worked examples.</p>
 <td><a href="data-preparation.html">Data preparation</a></td>
 </tr>
 <tr class="odd">
+<td>find where the rhythm changes, without protocol times</td>
+<td><a href="../reference/detect_regimes.html"><code>detect_regimes()</code></a></td>
+<td><a href="regimes.html">Changes of regime</a></td>
+</tr>
+<tr class="even">
 <td>remove slow trends or resample evenly</td>
 <td>
 <a href="../reference/detrend_rri.html"><code>detrend_rri()</code></a>, <a href="../reference/resample_rri.html"><code>resample_rri()</code></a>
@@ -262,8 +294,11 @@ page and the last column to the article with worked examples.</p>
 <td><a href="hrv-analysis.html">HRV analysis</a></td>
 </tr>
 <tr class="odd">
-<td>indices over sliding windows</td>
-<td><a href="../reference/hrv_windowed.html"><code>hrv_windowed()</code></a></td>
+<td>indices over sliding windows, and their plot</td>
+<td>
+<a href="../reference/hrv_windowed.html"><code>hrv_windowed()</code></a>,
+<a href="../reference/plot.rri_hrv.html"><code>plot()</code></a>
+</td>
 <td><a href="hrv-analysis.html">HRV analysis</a></td>
 </tr>
 <tr class="even">

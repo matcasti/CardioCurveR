@@ -94,6 +94,11 @@ applies a Butterworth low-pass filter if requested. Finally, it computes
 a time vector based on the cumulative sum of the cleaned RRi signal and
 returns the result in a data frame.
 
+## See also
+
+[`read_rri()`](https://matcasti.github.io/CardioCurveR/reference/read_rri.md),
+which reads more formats.
+
 ## Examples
 
 ``` r

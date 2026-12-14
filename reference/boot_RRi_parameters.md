@@ -85,6 +85,15 @@ each replicate is refitted with
 using the same loss and bounds as `fit`, started at the original
 estimates. The output has one row per bootstrap replicate.
 
+## See also
+
+[`estimate_RRi_curve()`](https://matcasti.github.io/CardioCurveR/reference/estimate_RRi_curve.md)
+for the fit,
+[`tidy_fit()`](https://matcasti.github.io/CardioCurveR/reference/tidy_fit.md)
+and
+[`fit_table()`](https://matcasti.github.io/CardioCurveR/reference/fit_table.md)
+for the intervals.
+
 ## Examples
 
 ``` r

@@ -37,11 +37,16 @@ changes across rest, exercise and recovery."><meta property="og:image" content="
     <li><a class="dropdown-item" href="../articles/state.html">STATE: leaving and returning to rest</a></li>
     <li><a class="dropdown-item" href="../articles/classic-models.html">Classic models, tables and model comparison</a></li>
     <li><a class="dropdown-item" href="../articles/group-comparisons.html">Comparing groups</a></li>
+    <li><a class="dropdown-item" href="../articles/regimes.html">Changes of regime</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Figures and reports</h6></li>
     <li><a class="dropdown-item" href="../articles/publication-plots.html">Figures for publication</a></li>
     <li><a class="dropdown-item" href="../articles/reports.html">Reports and reproducibility</a></li>
     <li><a class="dropdown-item" href="../articles/interactive-app.html">Interactive app</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Teaching and development</h6></li>
+    <li><a class="dropdown-item" href="../articles/teaching.html">Teaching with simulated data</a></li>
+    <li><a class="dropdown-item" href="../articles/style-guide.html">Style guide for contributors</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>External</h6></li>
     <li><a class="external-link dropdown-item" href="https://doi.org/10.1038/s41598-025-93654-6">Dual-logistic paper (Scientific Reports)</a></li>
@@ -113,9 +118,14 @@ that span a missing beat are not used.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A data frame with one row per window: <code>start</code>, <code>end</code> and <code>mid</code> (in
-the time unit of <code>x</code>), followed by the metrics. Windows where a metric
-cannot be computed get <code>NA</code>.</p>
+    <p>A data frame of class <code>rri_hrv_windowed</code> with one row per window:
+<code>start</code>, <code>end</code> and <code>mid</code> (in the time unit of <code>x</code>), followed by the
+metrics. Windows where a metric cannot be computed get <code>NA</code>. It has a
+<a href="plot.rri_hrv.html">plot()</a> method, and <code><a href="methods_text.html">methods_text()</a></code> describes it.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
+    <div class="dont-index"><p><code><a href="hrv_metrics.html">hrv_metrics()</a></code>, <code><a href="plot.rri_hrv.html">plot.rri_hrv()</a></code>, and <code><a href="detect_regimes.html">detect_regimes()</a></code> to find the phases from the data.</p></div>
     </div>
 
     <div class="section level2">
@@ -132,9 +142,7 @@ cannot be computed get <code>NA</code>.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 6 3.0 169.8035 117.94304</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Plot RMSSD across rest, exercise and recovery</span></span></span>
-<span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">w</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">mid</span>, <span class="va">rmssd</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Time (min)"</span>, y <span class="op">=</span> <span class="st">"RMSSD (ms)"</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="theme_cardio.html">theme_cardio</a></span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">w</span>, metrics <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mean_hr"</span>, <span class="st">"rmssd"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="hrv_windowed-1.png" alt="" width="768" height="528"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Two-minute windows with the frequency domain</span></span></span>

@@ -33,19 +33,28 @@ is_rri(x)
 
   Optional numeric vector of beat times, in `time_unit`. If `NULL` (the
   default) times are the cumulative sum of the RR intervals. For a data
-  frame a column named `time` or `t` is used when present.
+  frame a column named `time` or `t` is used when present, or else one
+  whose name starts with `time`, `seconds` or `minutes` (such as
+  `time_min` or `Time (s)`).
 
 - unit:
 
   Unit of the values: `"auto"` (default), `"ms"`, `"s"` or `"bpm"`
   (beat-to-beat heart rate, converted with \\60000/HR\\). With `"auto"`
-  a median below 10 is read as seconds, a median between 25 and 250 as
-  beat-to-beat heart rate (with a message) and anything else as
-  milliseconds. Intervals are always stored in milliseconds.
+  a unit written in the column name (`rr_ms`, `RR (s)`, `HR [bpm]`) is
+  used first; otherwise a median below 10 is read as seconds, a median
+  between 25 and 250 as beat-to-beat heart rate (with a message) and
+  anything else as milliseconds. Intervals are always stored in
+  milliseconds.
 
 - time_unit:
 
-  Unit of the `time` column: `"s"` (default) or `"min"`.
+  Unit of the `time` column: `"s"` (default) or `"min"`. When it is left
+  out and times are given, the unit is read from the time column's name
+  (`time_min`, `t_ms`, `Time (s)`) or, failing that, from how the span
+  of the times compares with the sum of the intervals: times in minutes
+  are kept in minutes and times in milliseconds are converted to
+  seconds, with a message. Set it to skip the check.
 
 - column:
 
@@ -115,6 +124,33 @@ as_rri(c(75, 74, 76, 75), unit = "bpm")
 
 # From a data frame
 as_rri(sim_RRi, time = sim_RRi$time, time_unit = "min")
+#> <rri> 1760 beats over 19.98 min
+#>   RR  : mean 681.4 ms (SD 150.0), range 243-1777 ms
+#>   HR  : mean 92.8 bpm
+#>        time   RRi
+#>  0.00000000 848.3
+#>  0.01413878 869.1
+#>  0.02862318 835.1
+#>  0.04254165 785.5
+#>  0.05563299 758.0
+#>  0.06826688 757.6
+#>   ... 1754 more rows
+
+# Units written in the column names are used
+d <- data.frame(time_min = c(0, 0.0133, 0.0268), `RR (s)` = c(0.80, 0.81, 0.79),
+                check.names = FALSE)
+as_rri(d)
+#> <rri> 3 beats over 0.03 min
+#>   RR  : mean 800.0 ms (SD 10.0), range 790-810 ms
+#>   HR  : mean 75.0 bpm
+#>    time RRi
+#>  0.0000 800
+#>  0.0133 810
+#>  0.0268 790
+
+# Times in minutes are recognised from their span
+as_rri(sim_RRi)
+#> Beat times look like minutes; set `time_unit` to override.
 #> <rri> 1760 beats over 19.98 min
 #>   RR  : mean 681.4 ms (SD 150.0), range 243-1777 ms
 #>   HR  : mean 92.8 bpm

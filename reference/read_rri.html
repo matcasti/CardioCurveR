@@ -41,11 +41,16 @@ explicit. To read and process many files at once, see rri_batch()."><meta proper
     <li><a class="dropdown-item" href="../articles/state.html">STATE: leaving and returning to rest</a></li>
     <li><a class="dropdown-item" href="../articles/classic-models.html">Classic models, tables and model comparison</a></li>
     <li><a class="dropdown-item" href="../articles/group-comparisons.html">Comparing groups</a></li>
+    <li><a class="dropdown-item" href="../articles/regimes.html">Changes of regime</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Figures and reports</h6></li>
     <li><a class="dropdown-item" href="../articles/publication-plots.html">Figures for publication</a></li>
     <li><a class="dropdown-item" href="../articles/reports.html">Reports and reproducibility</a></li>
     <li><a class="dropdown-item" href="../articles/interactive-app.html">Interactive app</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Teaching and development</h6></li>
+    <li><a class="dropdown-item" href="../articles/teaching.html">Teaching with simulated data</a></li>
+    <li><a class="dropdown-item" href="../articles/style-guide.html">Style guide for contributors</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>External</h6></li>
     <li><a class="external-link dropdown-item" href="https://doi.org/10.1038/s41598-025-93654-6">Dual-logistic paper (Scientific Reports)</a></li>
@@ -142,7 +147,9 @@ present; otherwise times are the cumulative sum of the intervals.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>An <a href="as_rri.html">rri</a> object. The attribute <code>source</code> holds the file path and, when
-the file had date-time stamps, <code>start_time</code> holds the first one.</p>
+the file had date-time stamps, <code>start_time</code> holds the first one. Columns
+named <code>phase</code>, <code>segment</code>, <code>regime</code> or <code>true_artifact</code> (as written by
+<code><a href="simulate_protocol.html">simulate_protocol()</a></code>, <code><a href="window_rri.html">segment_rri()</a></code> or <code><a href="detect_regimes.html">detect_regimes()</a></code>) are kept.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>

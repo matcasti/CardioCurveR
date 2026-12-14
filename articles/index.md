@@ -85,6 +85,12 @@
   Adjust any CardioCurveR plot, set a house style once, combine panels
   and export at journal sizes.
 
+- [Changes of
+  regime](https://matcasti.github.io/CardioCurveR/articles/regimes.md):
+
+  Find where the heart rhythm changes, without protocol times, and which
+  stretches of a recording share the same state.
+
 - [Reports and
   reproducibility](https://matcasti.github.io/CardioCurveR/articles/reports.md):
 
@@ -102,6 +108,20 @@
 
   Recovery descriptors, the stability landscape and simulations of
   monostable and bistable systems.
+
+- [Style guide for
+  contributors](https://matcasti.github.io/CardioCurveR/articles/style-guide.md):
+
+  How CardioCurveR is written: names, messages, documentation, plots,
+  reports and tests, and the automatic checks that hold every function
+  to them.
+
+- [Teaching with simulated
+  data](https://matcasti.github.io/CardioCurveR/articles/teaching.md):
+
+  Recordings and whole studies with a known truth, for classes,
+  practicals and exams: protocols with phases, planted artifacts to
+  find, and group effects to recover.
 
 - [A visual
   tour](https://matcasti.github.io/CardioCurveR/articles/visual-tour.md):

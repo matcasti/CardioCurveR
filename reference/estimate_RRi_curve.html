@@ -39,11 +39,16 @@ gradients and optional multi-start optimization."><meta property="og:image" cont
     <li><a class="dropdown-item" href="../articles/state.html">STATE: leaving and returning to rest</a></li>
     <li><a class="dropdown-item" href="../articles/classic-models.html">Classic models, tables and model comparison</a></li>
     <li><a class="dropdown-item" href="../articles/group-comparisons.html">Comparing groups</a></li>
+    <li><a class="dropdown-item" href="../articles/regimes.html">Changes of regime</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Figures and reports</h6></li>
     <li><a class="dropdown-item" href="../articles/publication-plots.html">Figures for publication</a></li>
     <li><a class="dropdown-item" href="../articles/reports.html">Reports and reproducibility</a></li>
     <li><a class="dropdown-item" href="../articles/interactive-app.html">Interactive app</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Teaching and development</h6></li>
+    <li><a class="dropdown-item" href="../articles/teaching.html">Teaching with simulated data</a></li>
+    <li><a class="dropdown-item" href="../articles/style-guide.html">Style guide for contributors</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>External</h6></li>
     <li><a class="external-link dropdown-item" href="https://doi.org/10.1038/s41598-025-93654-6">Dual-logistic paper (Scientific Reports)</a></li>
@@ -169,6 +174,10 @@ start can stop in one (set <code>n_starts = 1</code> for the behaviour of versio
 <dd><p>Starting values, bounds, loss and <code>huber_delta</code>, reused
 by <code><a href="boot_RRi_parameters.html">boot_RRi_parameters()</a></code>.</p></dd>
 
+<dt>diagnostics</dt>
+<dd><p>Character vector of problems found after the fit
+(empty when none); see Details.</p></dd>
+
 
 </dl><p>Methods: <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code>, <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code>, <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>, <code><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef()</a></code>, <code><a href="https://rdrr.io/r/stats/vcov.html" class="external-link">vcov()</a></code>,
 <code><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint()</a></code>, <code><a href="https://rdrr.io/r/stats/fitted.values.html" class="external-link">fitted()</a></code>, <code><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals()</a></code>, <code><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict()</a></code> and <code><a href="https://rdrr.io/r/stats/nobs.html" class="external-link">nobs()</a></code>; see
@@ -202,7 +211,14 @@ $$</p>
 <dd><p>Delay from the drop to the centre of the recovery.</p></dd>
 
 
-</dl><p>The gradient of the loss is computed analytically, so the optimizer does
+</dl><p><strong>Checks after the fit.</strong> The model expects a rest period, a drop and a
+recovery. When fewer than 5% of the beats fall before \(\tau\), or after
+\(\tau + \delta\), the recording probably lacks the rest or the recovery,
+and the function warns. It also warns when a parameter ends at one of its
+bounds, which usually means that the bound, or the recording, does not fit
+the protocol. The same messages are kept in <code>$diagnostics</code> and shown by
+<code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code>.</p>
+<p>The gradient of the loss is computed analytically, so the optimizer does
 not rely on finite differences. The covariance is the exact asymptotic
 covariance of an M-estimator,
 \(A^{-1} B A^{-1}\) with \(A = J^T \mathrm{diag}(\psi'(r)) J\) and
@@ -223,6 +239,10 @@ characterizing RR interval fluctuations in exercise and recovery.
 <em>Scientific Reports</em>, 15, 8628. <a href="https://doi.org/10.1038/s41598-025-93654-6" class="external-link">doi:10.1038/s41598-025-93654-6</a></p>
 <p>Huber, P. J. (1964). Robust estimation of a location parameter. <em>The Annals
 of Mathematical Statistics</em>, 35(1), 73-101. <a href="https://doi.org/10.1214/aoms/1177703732" class="external-link">doi:10.1214/aoms/1177703732</a></p>
+    </div>
+    <div class="section level2">
+    <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
+    <div class="dont-index"><p><code><a href="boot_RRi_parameters.html">boot_RRi_parameters()</a></code>, <code><a href="state_recovery.html">state_recovery()</a></code>, <code><a href="compare_fits.html">compare_fits()</a></code>, and <code><a href="fit_cohort.html">fit_cohort()</a></code> for many recordings.</p></div>
     </div>
 
     <div class="section level2">

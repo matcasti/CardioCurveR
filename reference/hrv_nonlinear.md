@@ -71,6 +71,11 @@ Quantification of scaling exponents and crossover phenomena in
 nonstationary heartbeat time series. *Chaos*, 5(1), 82-87.
 [doi:10.1063/1.166141](https://doi.org/10.1063/1.166141)
 
+## See also
+
+[`hrv_metrics()`](https://matcasti.github.io/CardioCurveR/reference/hrv_metrics.md),
+[`plot_poincare()`](https://matcasti.github.io/CardioCurveR/reference/plot_poincare.md).
+
 ## Examples
 
 ``` r

@@ -47,11 +47,16 @@ right-censored (returned = FALSE, T_rec = NA)."><meta property="og:image" conten
     <li><a class="dropdown-item" href="../articles/state.html">STATE: leaving and returning to rest</a></li>
     <li><a class="dropdown-item" href="../articles/classic-models.html">Classic models, tables and model comparison</a></li>
     <li><a class="dropdown-item" href="../articles/group-comparisons.html">Comparing groups</a></li>
+    <li><a class="dropdown-item" href="../articles/regimes.html">Changes of regime</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Figures and reports</h6></li>
     <li><a class="dropdown-item" href="../articles/publication-plots.html">Figures for publication</a></li>
     <li><a class="dropdown-item" href="../articles/reports.html">Reports and reproducibility</a></li>
     <li><a class="dropdown-item" href="../articles/interactive-app.html">Interactive app</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Teaching and development</h6></li>
+    <li><a class="dropdown-item" href="../articles/teaching.html">Teaching with simulated data</a></li>
+    <li><a class="dropdown-item" href="../articles/style-guide.html">Style guide for contributors</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>External</h6></li>
     <li><a class="external-link dropdown-item" href="https://doi.org/10.1038/s41598-025-93654-6">Dual-logistic paper (Scientific Reports)</a></li>
@@ -123,6 +128,18 @@ right-censored (<code>returned = FALSE</code>, <code>T_rec = NA</code>).</p>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
+<span><span class="co"># S3 method for class 'RRi_fit'</span></span>
+<span><span class="fu">state_recovery</span><span class="op">(</span></span>
+<span>  <span class="va">x</span>,</span>
+<span>  <span class="va">rest_end</span>,</span>
+<span>  <span class="va">challenge_end</span>,</span>
+<span>  horizon <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  tau <span class="op">=</span> <span class="fl">5</span>,</span>
+<span>  q <span class="op">=</span> <span class="fl">0.999</span>,</span>
+<span>  delta <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  <span class="va">...</span></span>
+<span><span class="op">)</span></span>
+<span></span>
 <span><span class="co"># S3 method for class 'spark_fit'</span></span>
 <span><span class="fu">state_recovery</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
@@ -145,18 +162,21 @@ right-censored (<code>returned = FALSE</code>, <code>T_rec = NA</code>).</p>
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
 <dd><p>An <code>rri</code> object, a data frame with time and RR columns, a numeric
-vector of values (with <code>time</code>), or a <code>spark_fit</code>. For a <code>spark_fit</code> the
+vector of values (with <code>time</code>), an <code>RRi_fit</code> from <code><a href="estimate_RRi_curve.html">estimate_RRi_curve()</a></code>,
+or a <code>spark_fit</code>. For a <code>spark_fit</code> the
 signal is the distance of the reconstructed state from the origin,
 \(\sqrt{x_p^2 + x_s^2}\).</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Unused.</p></dd>
+<dd><p>Not used; a misspelled argument gives a warning.</p></dd>
 
 
 <dt id="arg-rest-end-challenge-end">rest_end, challenge_end<a class="anchor" aria-label="anchor" href="#arg-rest-end-challenge-end"></a></dt>
 <dd><p>End of the resting segment and of the
-challenge, in seconds.</p></dd>
+challenge, in seconds. When both are left out for an RR series (or given
+an <code>RRi_fit</code>), they are taken from the dual-logistic fit as \(\tau\)
+and \(\tau + \delta\), with a message saying so.</p></dd>
 
 
 <dt id="arg-horizon">horizon<a class="anchor" aria-label="anchor" href="#arg-horizon"></a></dt>
@@ -200,6 +220,10 @@ few minutes of rest cannot support an extreme empirical quantile. Fix
 systems theory of cardiac-autonomic trajectories and equilibria. <em>bioRxiv</em>
 (preprint). <a href="https://doi.org/10.64898/2026.11.02.763675" class="external-link">doi:10.64898/2026.11.02.763675</a></p>
     </div>
+    <div class="section level2">
+    <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
+    <div class="dont-index"><p><code><a href="estimate_RRi_curve.html">estimate_RRi_curve()</a></code>, <code><a href="simulate_state.html">simulate_state()</a></code>, <code><a href="state_params.html">state_params()</a></code>.</p></div>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
@@ -210,6 +234,12 @@ systems theory of cardiac-autonomic trajectories and equilibria. <em>bioRxiv</em
 <span class="r-in"><span><span class="fu">state_recovery</span><span class="op">(</span><span class="va">rr</span>, time <span class="op">=</span> <span class="va">t</span>, rest_end <span class="op">=</span> <span class="fl">300</span>, challenge_end <span class="op">=</span> <span class="fl">420</span>, horizon <span class="op">=</span> <span class="fl">120</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   rest_mean rest_sd    delta    D_max returned T_rec horizon censored</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1  800.6324 19.3764 63.75857 310.7933     TRUE  12.8     120    FALSE</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Without the windows, they come from the dual-logistic fit</span></span></span>
+<span class="r-in"><span><span class="fu">state_recovery</span><span class="op">(</span><span class="fu"><a href="as_rri.html">as_rri</a></span><span class="op">(</span><span class="va">sim_RRi</span>, time_unit <span class="op">=</span> <span class="st">"min"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Using the dual-logistic fit: rest_end = 359 s (tau), challenge_end = 538 s (tau + delta).</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   rest_mean  rest_sd    delta    D_max returned     T_rec  horizon censored</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  808.7664 113.9262 374.8771 565.6664     TRUE 0.4220056 660.8022    FALSE</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

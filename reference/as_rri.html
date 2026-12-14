@@ -43,11 +43,16 @@ predictable starting point for any workflow."><meta property="og:image" content=
     <li><a class="dropdown-item" href="../articles/state.html">STATE: leaving and returning to rest</a></li>
     <li><a class="dropdown-item" href="../articles/classic-models.html">Classic models, tables and model comparison</a></li>
     <li><a class="dropdown-item" href="../articles/group-comparisons.html">Comparing groups</a></li>
+    <li><a class="dropdown-item" href="../articles/regimes.html">Changes of regime</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Figures and reports</h6></li>
     <li><a class="dropdown-item" href="../articles/publication-plots.html">Figures for publication</a></li>
     <li><a class="dropdown-item" href="../articles/reports.html">Reports and reproducibility</a></li>
     <li><a class="dropdown-item" href="../articles/interactive-app.html">Interactive app</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Teaching and development</h6></li>
+    <li><a class="dropdown-item" href="../articles/teaching.html">Teaching with simulated data</a></li>
+    <li><a class="dropdown-item" href="../articles/style-guide.html">Style guide for contributors</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>External</h6></li>
     <li><a class="external-link dropdown-item" href="https://doi.org/10.1038/s41598-025-93654-6">Dual-logistic paper (Scientific Reports)</a></li>
@@ -115,19 +120,27 @@ column is used.</p></dd>
 <dt id="arg-time">time<a class="anchor" aria-label="anchor" href="#arg-time"></a></dt>
 <dd><p>Optional numeric vector of beat times, in <code>time_unit</code>. If <code>NULL</code>
 (the default) times are the cumulative sum of the RR intervals. For a data
-frame a column named <code>time</code> or <code>t</code> is used when present.</p></dd>
+frame a column named <code>time</code> or <code>t</code> is used when present, or else one whose
+name starts with <code>time</code>, <code>seconds</code> or <code>minutes</code> (such as <code>time_min</code> or
+<code>Time (s)</code>).</p></dd>
 
 
 <dt id="arg-unit">unit<a class="anchor" aria-label="anchor" href="#arg-unit"></a></dt>
 <dd><p>Unit of the values: <code>"auto"</code> (default), <code>"ms"</code>, <code>"s"</code> or
 <code>"bpm"</code> (beat-to-beat heart rate, converted with \(60000/HR\)). With
-<code>"auto"</code> a median below 10 is read as seconds, a median between 25 and
+<code>"auto"</code> a unit written in the column name (<code>rr_ms</code>, <code>RR (s)</code>, <code>HR [bpm]</code>)
+is used first; otherwise a median below 10 is read as seconds, a median between 25 and
 250 as beat-to-beat heart rate (with a message) and anything else as
 milliseconds. Intervals are always stored in milliseconds.</p></dd>
 
 
 <dt id="arg-time-unit">time_unit<a class="anchor" aria-label="anchor" href="#arg-time-unit"></a></dt>
-<dd><p>Unit of the <code>time</code> column: <code>"s"</code> (default) or <code>"min"</code>.</p></dd>
+<dd><p>Unit of the <code>time</code> column: <code>"s"</code> (default) or <code>"min"</code>.
+When it is left out and times are given, the unit is read from the time
+column's name (<code>time_min</code>, <code>t_ms</code>, <code>Time (s)</code>) or, failing that, from
+how the span of the times compares with the sum of the intervals: times
+in minutes are kept in minutes and times in milliseconds are converted to
+seconds, with a message. Set it to skip the check.</p></dd>
 
 
 <dt id="arg-column">column<a class="anchor" aria-label="anchor" href="#arg-column"></a></dt>
@@ -190,6 +203,33 @@ kept. The attribute <code>time_unit</code> records the time unit.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># From a data frame</span></span></span>
 <span class="r-in"><span><span class="fu">as_rri</span><span class="op">(</span><span class="va">sim_RRi</span>, time <span class="op">=</span> <span class="va">sim_RRi</span><span class="op">$</span><span class="va">time</span>, time_unit <span class="op">=</span> <span class="st">"min"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 1760 beats over 19.98 min</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 681.4 ms (SD 150.0), range 243-1777 ms</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 92.8 bpm</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        time   RRi</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.00000000 848.3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.01413878 869.1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.02862318 835.1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.04254165 785.5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.05563299 758.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.06826688 757.6</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ... 1754 more rows</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Units written in the column names are used</span></span></span>
+<span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>time_min <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.0133</span>, <span class="fl">0.0268</span><span class="op">)</span>, `RR (s)` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.80</span>, <span class="fl">0.81</span>, <span class="fl">0.79</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                check.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">as_rri</span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 3 beats over 0.03 min</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 800.0 ms (SD 10.0), range 790-810 ms</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 75.0 bpm</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    time RRi</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0000 800</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0133 810</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0268 790</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Times in minutes are recognised from their span</span></span></span>
+<span class="r-in"><span><span class="fu">as_rri</span><span class="op">(</span><span class="va">sim_RRi</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Beat times look like minutes; set `time_unit` to override.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;rri&gt; 1760 beats over 19.98 min</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   RR  : mean 681.4 ms (SD 150.0), range 243-1777 ms</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   HR  : mean 92.8 bpm</span>

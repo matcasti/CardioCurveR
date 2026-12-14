@@ -51,6 +51,15 @@ clean_rri(
 An [rri](https://matcasti.github.io/CardioCurveR/reference/as_rri.md)
 object with an `artifact` column.
 
+## See also
+
+[`detect_artifacts()`](https://matcasti.github.io/CardioCurveR/reference/detect_artifacts.md),
+[`correct_artifacts()`](https://matcasti.github.io/CardioCurveR/reference/correct_artifacts.md),
+[`quality_rri()`](https://matcasti.github.io/CardioCurveR/reference/quality_rri.md),
+and
+[`add_artifacts()`](https://matcasti.github.io/CardioCurveR/reference/add_artifacts.md)
+to practise on known errors.
+
 ## Examples
 
 ``` r

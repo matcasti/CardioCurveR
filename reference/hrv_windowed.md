@@ -39,9 +39,21 @@ hrv_windowed(x, window = 60, step = 30, domains = "time", ...)
 
 ## Value
 
-A data frame with one row per window: `start`, `end` and `mid` (in the
-time unit of `x`), followed by the metrics. Windows where a metric
-cannot be computed get `NA`.
+A data frame of class `rri_hrv_windowed` with one row per window:
+`start`, `end` and `mid` (in the time unit of `x`), followed by the
+metrics. Windows where a metric cannot be computed get `NA`. It has a
+[plot()](https://matcasti.github.io/CardioCurveR/reference/plot.rri_hrv.md)
+method, and
+[`methods_text()`](https://matcasti.github.io/CardioCurveR/reference/methods_text.md)
+describes it.
+
+## See also
+
+[`hrv_metrics()`](https://matcasti.github.io/CardioCurveR/reference/hrv_metrics.md),
+[`plot.rri_hrv()`](https://matcasti.github.io/CardioCurveR/reference/plot.rri_hrv.md),
+and
+[`detect_regimes()`](https://matcasti.github.io/CardioCurveR/reference/detect_regimes.md)
+to find the phases from the data.
 
 ## Examples
 
@@ -58,9 +70,7 @@ head(w[, c("mid", "rmssd", "sdnn")])
 #> 6 3.0 169.8035 117.94304
 
 # Plot RMSSD across rest, exercise and recovery
-library(ggplot2)
-ggplot(w, aes(mid, rmssd)) + geom_line() +
-  labs(x = "Time (min)", y = "RMSSD (ms)") + theme_cardio()
+plot(w, metrics = c("mean_hr", "rmssd"))
 
 
 # Two-minute windows with the frequency domain

@@ -74,6 +74,11 @@ object with `time` (s, beat times), `RRi` (ms) and the true drives at
 each beat (`x_p`, `x_s`, Hz). The true parameters are in
 `attr(, "truth")`.
 
+## See also
+
+[`fit_spark()`](https://matcasti.github.io/CardioCurveR/reference/fit_spark.md),
+[`simulate_protocol()`](https://matcasti.github.io/CardioCurveR/reference/simulate_protocol.md).
+
 ## Examples
 
 ``` r

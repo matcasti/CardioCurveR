@@ -45,11 +45,16 @@ recording never stop the others: each row says whether it worked."><meta propert
     <li><a class="dropdown-item" href="../articles/state.html">STATE: leaving and returning to rest</a></li>
     <li><a class="dropdown-item" href="../articles/classic-models.html">Classic models, tables and model comparison</a></li>
     <li><a class="dropdown-item" href="../articles/group-comparisons.html">Comparing groups</a></li>
+    <li><a class="dropdown-item" href="../articles/regimes.html">Changes of regime</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Figures and reports</h6></li>
     <li><a class="dropdown-item" href="../articles/publication-plots.html">Figures for publication</a></li>
     <li><a class="dropdown-item" href="../articles/reports.html">Reports and reproducibility</a></li>
     <li><a class="dropdown-item" href="../articles/interactive-app.html">Interactive app</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Teaching and development</h6></li>
+    <li><a class="dropdown-item" href="../articles/teaching.html">Teaching with simulated data</a></li>
+    <li><a class="dropdown-item" href="../articles/style-guide.html">Style guide for contributors</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>External</h6></li>
     <li><a class="external-link dropdown-item" href="https://doi.org/10.1038/s41598-025-93654-6">Dual-logistic paper (Scientific Reports)</a></li>
@@ -143,6 +148,12 @@ parameters with confidence intervals (<code><a href="tidy_fit.html">tidy_fit()</
 <code>--end</code>), <code>point-process</code> (<code><a href="fit_pointprocess.html">fit_pointprocess()</a></code>, options <code>--order</code>,
 <code>--window</code>), <code>ar</code> (<code><a href="psd_ar.html">psd_ar()</a></code>, band powers; option <code>--order</code>).</p></dd>
 
+<dt><code>regimes &lt;inputs&gt;</code></dt>
+<dd><p>Changes of regime (<code><a href="detect_regimes.html">detect_regimes()</a></code>), one row
+per segment with its regime, start, end, beats, mean RR and RMSSD.
+Options <code>--method pelt|binseg|hmm</code>, <code>--min-length</code> (seconds),
+<code>--n-regimes</code>, <code>--penalty mbic|bic|aic|&lt;number&gt;</code>, <code>--change-in meanvar|mean</code> and <code>--signal rr|hr</code>.</p></dd>
+
 <dt><code>ecg &lt;input&gt;</code></dt>
 <dd><p>Detects the R peaks of an ECG file (EDF, EDF+, BDF
 or text; <code><a href="read_ecg.html">read_ecg()</a></code>, <code><a href="detect_rpeaks.html">detect_rpeaks()</a></code>) and writes each beat time with
@@ -156,18 +167,23 @@ recording (<code><a href="clean_rri.html">clean_rri()</a></code>).</p></dd>
 <dt><code>plot &lt;input&gt; --what &lt;name&gt; --out &lt;file&gt;</code></dt>
 <dd><p>Saves a figure (<code>.png</code>,
 <code>.pdf</code> or <code>.svg</code>) of <code>rri</code> (the series), <code>psd</code> (Welch spectrum), <code>ar</code>,
-<code>fit</code> (dual-logistic), <code>hrr</code>, <code>point-process</code> or <code>ecg</code> (the ECG with its
+<code>fit</code> (dual-logistic), <code>hrr</code>, <code>point-process</code>, <code>regimes</code> (with the
+options of <code>regimes</code>) or <code>ecg</code> (the ECG with its
 R peaks and RR intervals; options <code>--from</code>, <code>--to</code> in seconds). Options <code>--width</code>,
 <code>--height</code> (inches) and <code>--dpi</code>.</p></dd>
 
 <dt><code>report &lt;inputs&gt; --out &lt;file.html | folder&gt;</code></dt>
 <dd><p>Writes an HTML report
 of each recording (<code><a href="cardio_report.html">cardio_report()</a></code>); with several inputs <code>--out</code> is a
-folder and each report takes the name of its file. Options <code>--model none|dual-logistic|hrr</code> and <code>--title</code>.</p></dd>
+folder and each report takes the name of its file. Options <code>--model none|dual-logistic|hrr</code>, <code>--regimes none|pelt|binseg|hmm</code> and <code>--title</code>.</p></dd>
 
 <dt><code>simulate --model rri|ipfm</code></dt>
 <dd><p>Writes a simulated recording
-(<code><a href="simulate_rri.html">simulate_rri()</a></code>, <code><a href="simulate_ipfm.html">simulate_ipfm()</a></code>); options <code>--duration</code>, <code>--seed</code>.</p></dd>
+(<code><a href="simulate_rri.html">simulate_rri()</a></code>, <code><a href="simulate_ipfm.html">simulate_ipfm()</a></code>); options <code>--duration</code>, <code>--seed</code>.
+With <code>--protocol &lt;name&gt;</code> the recording follows one of the
+<code><a href="rri_protocols.html">rri_protocols()</a></code> and has a <code>phase</code> column (<code><a href="simulate_protocol.html">simulate_protocol()</a></code>);
+<code>--artifacts &lt;share&gt;</code> plants artifacts (<code><a href="add_artifacts.html">add_artifacts()</a></code>) marked in
+<code>true_artifact</code>.</p></dd>
 
 <dt><code>help</code>, <code>version</code></dt>
 <dd><p>Usage, and the package version.</p></dd>
@@ -238,23 +254,23 @@ the output can be piped safely.</p>
 <span class="r-in"><span><span class="fu">cardio_cli</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"info"</span>, <span class="va">f</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> cardiocurver: info on 1 input(s)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> "id","source","status","message","n_total","artifact_pct","beats","duration_s","mean_rr","sd_rr","mean_hr"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> "file1c8ef135fa4","/tmp/RtmpCIKtrp/file1c8ef135fa4.csv","ok","",374,0,374,298.541,800.296,31.604,75.0888</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> "file1ce238c83e21","/tmp/RtmpubgiqH/file1ce238c83e21.csv","ok","",374,0,374,298.541,800.296,31.604,75.0888</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> cardiocurver: done, 1 recording(s)</span>
 <span class="r-in"><span><span class="fu">cardio_cli</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"hrv"</span>, <span class="va">f</span>, <span class="st">"--domains"</span>, <span class="st">"time"</span>, <span class="st">"--format"</span>, <span class="st">"md"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> cardiocurver: hrv on 1 input(s)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> | id | source | status | message | n_total | artifact_pct | n_beats | mean_rr | median_rr | sdnn | rmssd | sdsd | nn50 | pnn50 | nn20 | pnn20 | cvnn | mean_hr | sd_hr | min_hr | max_hr | hti |</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> | file1c8ef135fa4 | /tmp/RtmpCIKtrp/file1c8ef135fa4.csv | ok |  | 374 | 0 | 374 | 800.296 | 798.959 | 31.604 | 29.6428 | 29.6818 | 35 | 9.38338 | 210 | 56.3003 | 3.94904 | 75.0888 | 2.96267 | 68.0882 | 82.3265 | 9.35 |</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> | file1ce238c83e21 | /tmp/RtmpubgiqH/file1ce238c83e21.csv | ok |  | 374 | 0 | 374 | 800.296 | 798.959 | 31.604 | 29.6428 | 29.6818 | 35 | 9.38338 | 210 | 56.3003 | 3.94904 | 75.0888 | 2.96267 | 68.0882 | 82.3265 | 9.35 |</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> cardiocurver: done, 1 recording(s)</span>
 <span class="r-in"><span><span class="fu">cardio_cli</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"fit"</span>, <span class="va">f</span>, <span class="st">"--model"</span>, <span class="st">"point-process"</span>, <span class="st">"--order"</span>, <span class="st">"4"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> cardiocurver: fit on 1 input(s)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> "id","source","status","message","n_total","artifact_pct","term","estimate","std_error","conf_low","conf_high"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> "file1c8ef135fa4","/tmp/RtmpCIKtrp/file1c8ef135fa4.csv","ok","",374,0,"theta0",0.389423,0.049286,0.292824,0.486022</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> "file1c8ef135fa4","/tmp/RtmpCIKtrp/file1c8ef135fa4.csv","ok","",374,0,"theta1",0.902614,0.0513638,0.801943,1.00329</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> "file1c8ef135fa4","/tmp/RtmpCIKtrp/file1c8ef135fa4.csv","ok","",374,0,"theta2",-0.527361,0.0689691,-0.662538,-0.392184</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> "file1c8ef135fa4","/tmp/RtmpCIKtrp/file1c8ef135fa4.csv","ok","",374,0,"theta3",-0.039064,0.0689835,-0.174269,0.0961412</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> "file1c8ef135fa4","/tmp/RtmpCIKtrp/file1c8ef135fa4.csv","ok","",374,0,"theta4",0.177415,0.051154,0.077155,0.277675</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> "file1c8ef135fa4","/tmp/RtmpCIKtrp/file1c8ef135fa4.csv","ok","",374,0,"lambda",1102.95,81.0902,944.012,1261.88</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> "file1ce238c83e21","/tmp/RtmpubgiqH/file1ce238c83e21.csv","ok","",374,0,"theta0",0.389423,0.049286,0.292824,0.486022</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> "file1ce238c83e21","/tmp/RtmpubgiqH/file1ce238c83e21.csv","ok","",374,0,"theta1",0.902614,0.0513638,0.801943,1.00329</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> "file1ce238c83e21","/tmp/RtmpubgiqH/file1ce238c83e21.csv","ok","",374,0,"theta2",-0.527361,0.0689691,-0.662538,-0.392184</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> "file1ce238c83e21","/tmp/RtmpubgiqH/file1ce238c83e21.csv","ok","",374,0,"theta3",-0.039064,0.0689835,-0.174269,0.0961412</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> "file1ce238c83e21","/tmp/RtmpubgiqH/file1ce238c83e21.csv","ok","",374,0,"theta4",0.177415,0.051154,0.077155,0.277675</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> "file1ce238c83e21","/tmp/RtmpubgiqH/file1ce238c83e21.csv","ok","",374,0,"lambda",1102.95,81.0902,944.012,1261.88</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> cardiocurver: done, 1 recording(s)</span>
 </code></pre></div>
     </div>

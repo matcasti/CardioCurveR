@@ -50,6 +50,8 @@ Duration, artifacts and gaps of each recording, against limits you set.
 
 - [`quality_rri()`](https://matcasti.github.io/CardioCurveR/reference/quality_rri.md)
   : Check the quality of a recording
+- [`plot(`*`<rri_quality>`*`)`](https://matcasti.github.io/CardioCurveR/reference/plot.rri_quality.md)
+  : Plot quality checks
 
 ## Prepare
 
@@ -87,11 +89,16 @@ recordings.
   : Nonlinear HRV metrics
 - [`hrv_windowed()`](https://matcasti.github.io/CardioCurveR/reference/hrv_windowed.md)
   : HRV metrics in sliding windows
+- [`plot(`*`<rri_hrv>`*`)`](https://matcasti.github.io/CardioCurveR/reference/plot.rri_hrv.md)
+  [`plot(`*`<rri_hrv_windowed>`*`)`](https://matcasti.github.io/CardioCurveR/reference/plot.rri_hrv.md)
+  : Plot HRV metrics
 - [`hrv_bands()`](https://matcasti.github.io/CardioCurveR/reference/hrv_bands.md)
   : Standard HRV frequency bands
 - [`psd_rri()`](https://matcasti.github.io/CardioCurveR/reference/psd_rri.md)
   : Power spectral density of an RR series
-- [`cwt_rri()`](https://matcasti.github.io/CardioCurveR/reference/cwt_rri.md)
+- [`print(`*`<rri_cwt>`*`)`](https://matcasti.github.io/CardioCurveR/reference/cwt_rri.md)
+  [`tidy_fit(`*`<rri_cwt>`*`)`](https://matcasti.github.io/CardioCurveR/reference/cwt_rri.md)
+  [`cwt_rri()`](https://matcasti.github.io/CardioCurveR/reference/cwt_rri.md)
   : Continuous wavelet transform of an RR series
 
 ## Dual-logistic model
@@ -153,7 +160,8 @@ recordings.
   : Methods for SPARK fits
 - [`spark_states()`](https://matcasti.github.io/CardioCurveR/reference/spark_states.md)
   : Reconstructed states of a SPARK fit
-- [`spark_diagnostics()`](https://matcasti.github.io/CardioCurveR/reference/spark_diagnostics.md)
+- [`tidy_fit(`*`<spark_diagnostics>`*`)`](https://matcasti.github.io/CardioCurveR/reference/spark_diagnostics.md)
+  [`spark_diagnostics()`](https://matcasti.github.io/CardioCurveR/reference/spark_diagnostics.md)
   [`print(`*`<spark_diagnostics>`*`)`](https://matcasti.github.io/CardioCurveR/reference/spark_diagnostics.md)
   [`plot(`*`<spark_diagnostics>`*`)`](https://matcasti.github.io/CardioCurveR/reference/spark_diagnostics.md)
   : Diagnostics of a SPARK fit
@@ -173,10 +181,12 @@ recordings.
   : STATE recovery descriptors
 - [`state_params()`](https://matcasti.github.io/CardioCurveR/reference/state_params.md)
   : STATE model parameters
-- [`state_landscape()`](https://matcasti.github.io/CardioCurveR/reference/state_landscape.md)
+- [`plot(`*`<state_landscape>`*`)`](https://matcasti.github.io/CardioCurveR/reference/state_landscape.md)
+  [`state_landscape()`](https://matcasti.github.io/CardioCurveR/reference/state_landscape.md)
   [`state_exact()`](https://matcasti.github.io/CardioCurveR/reference/state_landscape.md)
   : Exact results of the STATE model
-- [`simulate_state()`](https://matcasti.github.io/CardioCurveR/reference/simulate_state.md)
+- [`tidy_fit(`*`<state_sim>`*`)`](https://matcasti.github.io/CardioCurveR/reference/simulate_state.md)
+  [`simulate_state()`](https://matcasti.github.io/CardioCurveR/reference/simulate_state.md)
   [`summary(`*`<state_sim>`*`)`](https://matcasti.github.io/CardioCurveR/reference/simulate_state.md)
   [`plot(`*`<state_sim>`*`)`](https://matcasti.github.io/CardioCurveR/reference/simulate_state.md)
   : Simulate the STATE model
@@ -212,6 +222,19 @@ spectra, the IPFM pacemaker and the inverse Gaussian point process.
   : Simulate beats with the integral pulse frequency modulation (IPFM)
   model
 
+## Changes of regime
+
+Find where the heart rhythm changes and which stretches share a state:
+change-point search (PELT, binary segmentation) and a Markov-switching
+model.
+
+- [`detect_regimes()`](https://matcasti.github.io/CardioCurveR/reference/detect_regimes.md)
+  : Detect changes of regime in an RR series
+- [`print(`*`<rri_regimes>`*`)`](https://matcasti.github.io/CardioCurveR/reference/rri_regimes-methods.md)
+  [`summary(`*`<rri_regimes>`*`)`](https://matcasti.github.io/CardioCurveR/reference/rri_regimes-methods.md)
+  [`plot(`*`<rri_regimes>`*`)`](https://matcasti.github.io/CardioCurveR/reference/rri_regimes-methods.md)
+  : Methods for regime detection results
+
 ## Tables and model comparison
 
 Parameters of any model in one format, tables for papers, and
@@ -231,6 +254,7 @@ or fit one nonlinear mixed model.
 
 - [`fit_cohort()`](https://matcasti.github.io/CardioCurveR/reference/fit_cohort.md)
   [`plot(`*`<cohort_fit>`*`)`](https://matcasti.github.io/CardioCurveR/reference/fit_cohort.md)
+  [`tidy_fit(`*`<cohort_fit>`*`)`](https://matcasti.github.io/CardioCurveR/reference/fit_cohort.md)
   : Fit one model to every recording of a study
 - [`plot_parameters()`](https://matcasti.github.io/CardioCurveR/reference/plot_parameters.md)
   : See the parameters of every recording by group
@@ -252,6 +276,9 @@ report per recording.
 
 - [`cohort_summary()`](https://matcasti.github.io/CardioCurveR/reference/cohort_summary.md)
   [`plot_cohort()`](https://matcasti.github.io/CardioCurveR/reference/cohort_summary.md)
+  [`print(`*`<cohort_summary>`*`)`](https://matcasti.github.io/CardioCurveR/reference/cohort_summary.md)
+  [`plot(`*`<cohort_summary>`*`)`](https://matcasti.github.io/CardioCurveR/reference/cohort_summary.md)
+  [`tidy_fit(`*`<cohort_summary>`*`)`](https://matcasti.github.io/CardioCurveR/reference/cohort_summary.md)
   : Average curves across recordings and groups
 - [`methods_text()`](https://matcasti.github.io/CardioCurveR/reference/methods_text.md)
   : Write the methods section for your analysis
@@ -290,8 +317,22 @@ report per recording.
   [`cardio_colors()`](https://matcasti.github.io/CardioCurveR/reference/theme_cardio.md)
   : CardioCurveR plotting theme and colours
 
-## Simulated data
+## Simulated data and teaching
 
+Recordings and whole studies with a known truth: protocols with phases,
+planted artifacts to find, and group effects to recover.
+
+- [`simulate_protocol()`](https://matcasti.github.io/CardioCurveR/reference/simulate_protocol.md)
+  : Simulate a recording that follows a protocol
+- [`rri_protocols()`](https://matcasti.github.io/CardioCurveR/reference/rri_protocols.md)
+  : Protocols for simulated recordings
+- [`add_artifacts()`](https://matcasti.github.io/CardioCurveR/reference/add_artifacts.md)
+  : Add artifacts with a known position to a recording
+- [`artifact_agreement()`](https://matcasti.github.io/CardioCurveR/reference/artifact_agreement.md)
+  : Score an artifact detection against the truth
+- [`tidy_fit(`*`<rri_study>`*`)`](https://matcasti.github.io/CardioCurveR/reference/simulate_study.md)
+  [`simulate_study()`](https://matcasti.github.io/CardioCurveR/reference/simulate_study.md)
+  : Simulate a study with groups and sessions
 - [`simulate_rri()`](https://matcasti.github.io/CardioCurveR/reference/simulate_rri.md)
   : Simulate a beat-by-beat RR recording around exercise
 - [`sim_RRi`](https://matcasti.github.io/CardioCurveR/reference/sim_RRi.md)

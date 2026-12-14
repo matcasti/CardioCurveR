@@ -18,6 +18,15 @@ cohort_summary(
 )
 
 plot_cohort(x, group = NULL, ..., individual = TRUE)
+
+# S3 method for class 'cohort_summary'
+print(x, ...)
+
+# S3 method for class 'cohort_summary'
+plot(x, ...)
+
+# S3 method for class 'cohort_summary'
+tidy_fit(x, conf_level = 0.95, ...)
 ```
 
 ## Arguments
@@ -64,7 +73,8 @@ plot_cohort(x, group = NULL, ..., individual = TRUE)
 
 - ...:
 
-  Arguments passed from `plot_cohort()` to `cohort_summary()`.
+  Passed on by [`plot()`](https://rdrr.io/r/graphics/plot.default.html)
+  to `plot_cohort()`; not used otherwise.
 
 - individual:
 

@@ -52,10 +52,14 @@ cardiocurver("help")
 #>   ecg <input>                     R peaks of an ECG file (--channel, --fs)
 #>   clean <input>                   Cleaned series (time, RRi)
 #>   plot <input> --what <name> --out fig.png
-#>                                   rri, psd, ar, fit, hrr, point-process, ecg
+#>                                   rri, psd, ar, fit, hrr, point-process,
+#>                                   regimes, ecg
+#>   regimes <inputs>                Changes of regime, one row per segment
+#>                                   (--method pelt|binseg|hmm, --min-length)
 #>   report <inputs> --out <html|folder>
-#>                                   HTML report (--model none|dual-logistic|hrr)
-#>   simulate --model rri|ipfm       Simulated recording (--duration, --seed)
+#>                                   HTML report (--model, --regimes)
+#>   simulate --model rri|ipfm       Simulated recording (--duration, --seed,
+#>            --protocol <name>       --artifacts); a teaching protocol with phases
 #>   help [command] | version
 #> 
 #> Inputs are files or folders. Main options:
@@ -110,6 +114,29 @@ cardiocurver simulate --model ipfm --duration 300 --seed 1 --out rest.csv
 cardiocurver simulate --seed 2 --out exercise.csv
 ```
 
+A teaching protocol gives a recording in phases, and `--artifacts`
+plants errors that are marked in a `true_artifact` column, so students
+can check their cleaning:
+
+``` r
+
+cardiocurver("simulate", "--protocol", "orthostatic", "--artifacts", "0.02", "--seed", "3",
+             "--out", "standing.csv", "--quiet")
+head(read.csv("standing.csv"), 3)
+#>       time     RRi  phase true_artifact
+#> 1 0.000000 908.985 supine         FALSE
+#> 2 0.908985 432.289 supine          TRUE
+#> 3 1.341270 550.866 supine          TRUE
+```
+
+``` bash
+cardiocurver simulate --protocol orthostatic --artifacts 0.02 --seed 3 --out standing.csv
+```
+
+The protocols are `rest`, `orthostatic`, `paced_breathing`, `exercise`,
+`incremental` and `mental_stress`; see [Teaching with simulated
+data](https://matcasti.github.io/CardioCurveR/articles/teaching.md).
+
 ### What is in each file
 
 ``` r
@@ -134,6 +161,7 @@ cardiocurver("quality", ".", "--min-duration", "300", "--digits", "3", "--format
 #> |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 #> | exercise | ./exercise.csv | ok |  | 1746 | 1200 | 1746 | 0 | 1.72 | 1.55 | 91.1 | TRUE | TRUE | TRUE | TRUE |
 #> | rest | ./rest.csv | ok |  | 374 | 299 | 374 | 0 | 0 | 0.881 | 75.1 | FALSE | TRUE | TRUE | FALSE |
+#> | standing | ./standing.csv | ok |  | 748 | 620 | 748 | 0 | 3.07 | 1.48 | 73.8 | TRUE | TRUE | TRUE | TRUE |
 ```
 
 ### Heart rate variability
@@ -148,6 +176,7 @@ cardiocurver("hrv", ".", "--domains", "time", "--digits", "3", "--format", "md",
 #> |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 #> | exercise | ./exercise.csv | ok |  | 1746 | 1.72 | 1746 | 684 | 726 | 117 | 29.5 | 29.5 | 162 | 9.28 | 925 | 53 | 17.2 | 91.1 | 19.7 | 68.4 | 146 | 17.3 |
 #> | rest | ./rest.csv | ok |  | 374 | 0 | 374 | 800 | 799 | 31.6 | 29.6 | 29.7 | 35 | 9.38 | 210 | 56.3 | 3.95 | 75.1 | 2.96 | 68.1 | 82.3 | 9.35 |
+#> | standing | ./standing.csv | ok |  | 748 | 3.07 | 748 | 830 | 783 | 117 | 38.6 | 38.6 | 159 | 21.3 | 461 | 61.7 | 14.1 | 73.8 | 10.2 | 55.4 | 101 | 15 |
 ```
 
 With `--window` and `--step` (seconds) the metrics are computed over
@@ -183,6 +212,31 @@ cardiocurver("fit", "rest.csv", "--model", "ar", "--digits", "3", "--quiet")
 #> "rest","rest.csv","ok","",374,0,"hf_peak",0.251
 #> "rest","rest.csv","ok","",374,0,"lf_hf",1.24
 #> "rest","rest.csv","ok","",374,0,"order",19
+```
+
+### Changes of regime
+
+`regimes` finds where the rhythm changes and writes one row per segment,
+with its regime, start, end, beats, mean RR and RMSSD (see [Changes of
+regime](https://matcasti.github.io/CardioCurveR/articles/regimes.md)).
+`--method` is `pelt` (default), `binseg` or `hmm`; `--min-length` is the
+shortest segment in seconds and `--n-regimes` groups the segments.
+
+``` r
+
+cardiocurver("regimes", "exercise.csv", "--method", "hmm", "--digits", "1", "--quiet")
+#> "id","source","status","message","n_total","artifact_pct","segment","regime","start","end","duration_s","n_beats","mean_rr","sd_rr","rmssd","mean_hr"
+#> "exercise","exercise.csv","ok","",1746,2,"S1","R1",0.8,300,300,381,800,30,30,80
+#> "exercise","exercise.csv","ok","",1746,2,"S2","R2",300,400,50,76,700,50,30,90
+#> "exercise","exercise.csv","ok","",1746,2,"S3","R4",400,500,200,324,500,50,10,100
+#> "exercise","exercise.csv","ok","",1746,2,"S4","R3",500,600,50,89,600,40,20,100
+#> "exercise","exercise.csv","ok","",1746,2,"S5","R2",600,1000,600,876,700,40,30,80
+```
+
+``` bash
+cardiocurver regimes data/ --recursive --method hmm --n-regimes 3 --out regimes.csv
+cardiocurver plot exercise.csv --what regimes --out regimes.png
+cardiocurver report exercise.csv --regimes hmm --out exercise_report.html
 ```
 
 ### From an ECG
@@ -262,6 +316,7 @@ status <- cardio_cli(c("info", ".", "--quiet"))
 #> "broken","./broken.csv","error","The file holds no data.",,,,,,,
 #> "exercise","./exercise.csv","ok","",1746,1.71821,1746,1199.19,683.536,117.403,91.1249
 #> "rest","./rest.csv","ok","",374,0,374,298.541,800.296,31.604,75.0888
+#> "standing","./standing.csv","ok","",748,3.07487,748,619.858,829.636,117.194,73.7573
 status
 #> [1] 3
 ```

@@ -37,6 +37,12 @@ plot_ecg(x, peaks = NULL, from = NULL, to = NULL, fs = NULL, tachogram = FALSE)
 
 A `ggplot` object (a patchwork when `tachogram = TRUE`).
 
+## See also
+
+[`read_ecg()`](https://matcasti.github.io/CardioCurveR/reference/read_ecg.md),
+[`detect_rpeaks()`](https://matcasti.github.io/CardioCurveR/reference/detect_rpeaks.md),
+[`ecg_to_rri()`](https://matcasti.github.io/CardioCurveR/reference/ecg_to_rri.md).
+
 ## Examples
 
 ``` r

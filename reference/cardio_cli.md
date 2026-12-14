@@ -76,6 +76,15 @@ or, with no installation, through `Rscript`:
   ([`psd_ar()`](https://matcasti.github.io/CardioCurveR/reference/psd_ar.md),
   band powers; option `--order`).
 
+- `regimes <inputs>`:
+
+  Changes of regime
+  ([`detect_regimes()`](https://matcasti.github.io/CardioCurveR/reference/detect_regimes.md)),
+  one row per segment with its regime, start, end, beats, mean RR and
+  RMSSD. Options `--method pelt|binseg|hmm`, `--min-length` (seconds),
+  `--n-regimes`, `--penalty mbic|bic|aic|<number>`,
+  `--change-in meanvar|mean` and `--signal rr|hr`.
+
 - `ecg <input>`:
 
   Detects the R peaks of an ECG file (EDF, EDF+, BDF or text;
@@ -93,24 +102,32 @@ or, with no installation, through `Rscript`:
 - `plot <input> --what <name> --out <file>`:
 
   Saves a figure (`.png`, `.pdf` or `.svg`) of `rri` (the series), `psd`
-  (Welch spectrum), `ar`, `fit` (dual-logistic), `hrr`, `point-process`
-  or `ecg` (the ECG with its R peaks and RR intervals; options `--from`,
-  `--to` in seconds). Options `--width`, `--height` (inches) and
-  `--dpi`.
+  (Welch spectrum), `ar`, `fit` (dual-logistic), `hrr`, `point-process`,
+  `regimes` (with the options of `regimes`) or `ecg` (the ECG with its R
+  peaks and RR intervals; options `--from`, `--to` in seconds). Options
+  `--width`, `--height` (inches) and `--dpi`.
 
 - `report <inputs> --out <file.html | folder>`:
 
   Writes an HTML report of each recording
   ([`cardio_report()`](https://matcasti.github.io/CardioCurveR/reference/cardio_report.md));
   with several inputs `--out` is a folder and each report takes the name
-  of its file. Options `--model none|dual-logistic|hrr` and `--title`.
+  of its file. Options `--model none|dual-logistic|hrr`,
+  `--regimes none|pelt|binseg|hmm` and `--title`.
 
 - `simulate --model rri|ipfm`:
 
   Writes a simulated recording
   ([`simulate_rri()`](https://matcasti.github.io/CardioCurveR/reference/simulate_rri.md),
   [`simulate_ipfm()`](https://matcasti.github.io/CardioCurveR/reference/simulate_ipfm.md));
-  options `--duration`, `--seed`.
+  options `--duration`, `--seed`. With `--protocol <name>` the recording
+  follows one of the
+  [`rri_protocols()`](https://matcasti.github.io/CardioCurveR/reference/rri_protocols.md)
+  and has a `phase` column
+  ([`simulate_protocol()`](https://matcasti.github.io/CardioCurveR/reference/simulate_protocol.md));
+  `--artifacts <share>` plants artifacts
+  ([`add_artifacts()`](https://matcasti.github.io/CardioCurveR/reference/add_artifacts.md))
+  marked in `true_artifact`.
 
 - `help`, `version`:
 
@@ -184,22 +201,22 @@ cardio_cli(c("simulate", "--model", "ipfm", "--duration", "300",
 cardio_cli(c("info", f))
 #> cardiocurver: info on 1 input(s)
 #> "id","source","status","message","n_total","artifact_pct","beats","duration_s","mean_rr","sd_rr","mean_hr"
-#> "file1c8ef135fa4","/tmp/RtmpCIKtrp/file1c8ef135fa4.csv","ok","",374,0,374,298.541,800.296,31.604,75.0888
+#> "file1ce238c83e21","/tmp/RtmpubgiqH/file1ce238c83e21.csv","ok","",374,0,374,298.541,800.296,31.604,75.0888
 #> cardiocurver: done, 1 recording(s)
 cardio_cli(c("hrv", f, "--domains", "time", "--format", "md"))
 #> cardiocurver: hrv on 1 input(s)
 #> | id | source | status | message | n_total | artifact_pct | n_beats | mean_rr | median_rr | sdnn | rmssd | sdsd | nn50 | pnn50 | nn20 | pnn20 | cvnn | mean_hr | sd_hr | min_hr | max_hr | hti |
 #> |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-#> | file1c8ef135fa4 | /tmp/RtmpCIKtrp/file1c8ef135fa4.csv | ok |  | 374 | 0 | 374 | 800.296 | 798.959 | 31.604 | 29.6428 | 29.6818 | 35 | 9.38338 | 210 | 56.3003 | 3.94904 | 75.0888 | 2.96267 | 68.0882 | 82.3265 | 9.35 |
+#> | file1ce238c83e21 | /tmp/RtmpubgiqH/file1ce238c83e21.csv | ok |  | 374 | 0 | 374 | 800.296 | 798.959 | 31.604 | 29.6428 | 29.6818 | 35 | 9.38338 | 210 | 56.3003 | 3.94904 | 75.0888 | 2.96267 | 68.0882 | 82.3265 | 9.35 |
 #> cardiocurver: done, 1 recording(s)
 cardio_cli(c("fit", f, "--model", "point-process", "--order", "4"))
 #> cardiocurver: fit on 1 input(s)
 #> "id","source","status","message","n_total","artifact_pct","term","estimate","std_error","conf_low","conf_high"
-#> "file1c8ef135fa4","/tmp/RtmpCIKtrp/file1c8ef135fa4.csv","ok","",374,0,"theta0",0.389423,0.049286,0.292824,0.486022
-#> "file1c8ef135fa4","/tmp/RtmpCIKtrp/file1c8ef135fa4.csv","ok","",374,0,"theta1",0.902614,0.0513638,0.801943,1.00329
-#> "file1c8ef135fa4","/tmp/RtmpCIKtrp/file1c8ef135fa4.csv","ok","",374,0,"theta2",-0.527361,0.0689691,-0.662538,-0.392184
-#> "file1c8ef135fa4","/tmp/RtmpCIKtrp/file1c8ef135fa4.csv","ok","",374,0,"theta3",-0.039064,0.0689835,-0.174269,0.0961412
-#> "file1c8ef135fa4","/tmp/RtmpCIKtrp/file1c8ef135fa4.csv","ok","",374,0,"theta4",0.177415,0.051154,0.077155,0.277675
-#> "file1c8ef135fa4","/tmp/RtmpCIKtrp/file1c8ef135fa4.csv","ok","",374,0,"lambda",1102.95,81.0902,944.012,1261.88
+#> "file1ce238c83e21","/tmp/RtmpubgiqH/file1ce238c83e21.csv","ok","",374,0,"theta0",0.389423,0.049286,0.292824,0.486022
+#> "file1ce238c83e21","/tmp/RtmpubgiqH/file1ce238c83e21.csv","ok","",374,0,"theta1",0.902614,0.0513638,0.801943,1.00329
+#> "file1ce238c83e21","/tmp/RtmpubgiqH/file1ce238c83e21.csv","ok","",374,0,"theta2",-0.527361,0.0689691,-0.662538,-0.392184
+#> "file1ce238c83e21","/tmp/RtmpubgiqH/file1ce238c83e21.csv","ok","",374,0,"theta3",-0.039064,0.0689835,-0.174269,0.0961412
+#> "file1ce238c83e21","/tmp/RtmpubgiqH/file1ce238c83e21.csv","ok","",374,0,"theta4",0.177415,0.051154,0.077155,0.277675
+#> "file1ce238c83e21","/tmp/RtmpubgiqH/file1ce238c83e21.csv","ok","",374,0,"lambda",1102.95,81.0902,944.012,1261.88
 #> cardiocurver: done, 1 recording(s)
 ```

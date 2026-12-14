@@ -77,10 +77,10 @@ groups](gallery/groups.svg)](https://matcasti.github.io/CardioCurveR/articles/gr
 
 Mean curve of each group
 
-[![Forest plot of group
-differences](gallery/forest.svg)](https://matcasti.github.io/CardioCurveR/articles/group-comparisons.md)
+[![RR intervals split into three
+regimes](gallery/regimes.svg)](https://matcasti.github.io/CardioCurveR/articles/regimes.md)
 
-Group differences in model parameters
+Changes of regime found by a hidden Markov model
 
 ## Installation
 

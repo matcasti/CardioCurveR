@@ -74,6 +74,11 @@ A one-row data frame with:
 Rates and durations are in the time unit of the fit (minutes by
 default).
 
+## See also
+
+[`dual_logistic()`](https://matcasti.github.io/CardioCurveR/reference/dual_logistic.md),
+[`estimate_RRi_curve()`](https://matcasti.github.io/CardioCurveR/reference/estimate_RRi_curve.md).
+
 ## Examples
 
 ``` r

@@ -63,6 +63,12 @@ advanced detrending method with application to HRV analysis. *IEEE
 Transactions on Biomedical Engineering*, 49(2), 172-175.
 [doi:10.1109/10.979357](https://doi.org/10.1109/10.979357)
 
+## See also
+
+[`resample_rri()`](https://matcasti.github.io/CardioCurveR/reference/resample_rri.md),
+[`filter_signal()`](https://matcasti.github.io/CardioCurveR/reference/filter_signal.md),
+[`psd_rri()`](https://matcasti.github.io/CardioCurveR/reference/psd_rri.md).
+
 ## Examples
 
 ``` r

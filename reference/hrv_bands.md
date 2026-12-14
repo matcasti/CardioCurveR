@@ -35,6 +35,12 @@ standards of measurement, physiological interpretation and clinical use.
 *Circulation*, 93(5), 1043-1065.
 [doi:10.1161/01.CIR.93.5.1043](https://doi.org/10.1161/01.CIR.93.5.1043)
 
+## See also
+
+[`hrv_frequency()`](https://matcasti.github.io/CardioCurveR/reference/hrv_frequency.md),
+[`psd_rri()`](https://matcasti.github.io/CardioCurveR/reference/psd_rri.md),
+[`fit_band()`](https://matcasti.github.io/CardioCurveR/reference/fit_band.md).
+
 ## Examples
 
 ``` r

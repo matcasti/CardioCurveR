@@ -70,7 +70,7 @@ and `CardioCurveR.colors` replaces any of the package colours by name:
 
 cardio_colors()
 #>      signal         fit        band    artifact         vlf          lf 
-#>   "#7A7A8C"   "#3B4CC0"   "#9FA8E8"   "#D7301F"   "#B8B8C8"   "#E69F00" 
+#>   "#7A7A8C"   "#2E5C85"   "#9DBDDB"   "#D7301F"   "#B8B8C8"   "#E69F00" 
 #>          hf       vagal sympathetic     neutral 
 #>   "#0072B2"   "#0072B2"   "#D55E00"    "grey40"
 ```

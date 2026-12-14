@@ -68,7 +68,13 @@ read_rri(
 
 An [rri](https://matcasti.github.io/CardioCurveR/reference/as_rri.md)
 object. The attribute `source` holds the file path and, when the file
-had date-time stamps, `start_time` holds the first one.
+had date-time stamps, `start_time` holds the first one. Columns named
+`phase`, `segment`, `regime` or `true_artifact` (as written by
+[`simulate_protocol()`](https://matcasti.github.io/CardioCurveR/reference/simulate_protocol.md),
+[`segment_rri()`](https://matcasti.github.io/CardioCurveR/reference/window_rri.md)
+or
+[`detect_regimes()`](https://matcasti.github.io/CardioCurveR/reference/detect_regimes.md))
+are kept.
 
 ## Details
 

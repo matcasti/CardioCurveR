@@ -66,16 +66,28 @@ as_rri(c(75, 74, 76), unit = "bpm")    # heart rate, converted
 My time column is in minutes, or I have no time column
 
 Without a time column the times are the cumulative sum of the intervals,
-starting at the first beat. With one, say its unit with
-`time_unit = "min"`; the package keeps it and every result (windows,
-phases, plots) uses it.
+starting at the first beat. With one, the unit is read from the column
+name (`time_min`, `Time (s)`, `t_ms`) or, if the name says nothing, from
+how long the times last compared with the sum of the intervals. Times in
+minutes stay in minutes and times in milliseconds become seconds, and a
+message says so. Set `time_unit` yourself to skip the guess.
 
 ``` r
 
-rr <- as_rri(sim_RRi, time_unit = "min")
+rr <- as_rri(sim_RRi)                    # times in minutes are recognised
+#> Beat times look like minutes; set `time_unit` to override.
 attr(rr, "time_unit")
 #> [1] "min"
+rr <- as_rri(sim_RRi, time_unit = "min")   # no message
 ```
+
+The same check runs on long tables given to
+[`fit_cohort()`](https://matcasti.github.io/CardioCurveR/reference/fit_cohort.md)
+or
+[`compare_groups()`](https://matcasti.github.io/CardioCurveR/reference/compare_groups.md),
+so a study table with times in minutes is read correctly. `sim_RRi`
+keeps its times in minutes and `sim_cohort` in seconds, so the two show
+both cases.
 
 My decimal separator is a comma
 
@@ -202,6 +214,30 @@ hrv_metrics(ph, domains = "time", by = "segment")[, c("segment", "mean_rr", "sdn
 
 `window_rri(x, from, to)` keeps a single stretch.
 
+I do not know when each phase started. Can the package find it?
+
+Yes.
+[`detect_regimes()`](https://matcasti.github.io/CardioCurveR/reference/detect_regimes.md)
+finds where the RR intervals change level or variability and returns the
+segments, ready for `hrv_metrics(by = "segment")` or `by = "regime"`.
+`method = "hmm"` groups stretches that share a state, such as the rest
+before exercise and the recovery after it. Clean the artifacts first: an
+ectopic beat looks like a short regime.
+
+``` r
+
+reg <- detect_regimes(rr, method = "hmm", n_regimes = 3)
+hrv_metrics(reg$data, domains = "time", by = "regime")[, c("regime", "mean_rr", "rmssd")]
+#>   regime  mean_rr     rmssd
+#> 1     R1 811.3470 37.583881
+#> 2     R2 699.5769 29.781909
+#> 3     R3 461.7058  9.364309
+```
+
+See [Changes of
+regime](https://matcasti.github.io/CardioCurveR/articles/regimes.md) for
+the methods and how to choose `min_length` and the penalty.
+
 How do I follow HRV over time?
 
 [`hrv_windowed()`](https://matcasti.github.io/CardioCurveR/reference/hrv_windowed.md)
@@ -219,7 +255,10 @@ head(w[, c("mid", "rmssd")])
 #> 4 2.0 35.95973
 #> 5 2.5 38.84303
 #> 6 3.0 39.92246
+plot(w, metrics = c("mean_hr", "rmssd"))
 ```
+
+![](faq_files/figure-html/unnamed-chunk-10-1.png)
 
 Which spectrum should I use?
 
@@ -279,6 +318,38 @@ estimate_RRi_curve(x, start_params = c(alpha = 900, beta = -450, c = 0.8,
 ```
 
 The default Huber loss already limits the pull of outliers.
+
+The fit warns, and [`print()`](https://rdrr.io/r/base/print.html) lists
+the problem under “Check:”, when fewer than 5% of the beats fall before
+the drop or after the recovery starts, or when a parameter ends at one
+of its limits. The same notes are kept in `fit$diagnostics`:
+
+``` r
+
+r <- as_rri(sim_RRi, time_unit = "min")
+fit <- suppressWarnings(estimate_RRi_curve(r[r$time > 6.5, ]))  # no rest
+fit$diagnostics
+#> [1] "only 0% of the beats come before the drop (tau): the recording may lack a rest period."                 
+#> [2] "c, lambda, delta ended at a bound (2, -0.1, 6.5); widen `lower_lim`/`upper_lim` or check the recording."
+```
+
+R ignored an argument I gave, or says “unused argument”
+
+Arguments in CardioCurveR use `snake_case`, so it is `conf_level`, not
+`conf.level`, and `time_unit`, not `timeunit`. Where a function would
+otherwise drop a misspelled argument without a word, it warns and
+suggests the closest name:
+
+``` r
+
+fit <- estimate_RRi_curve(as_rri(sim_RRi, time_unit = "min"))
+tab <- tidy_fit(fit, conf.level = 0.9)
+#> Warning: `tidy_fit()` ignored unknown argument(s): `conf.level` (did you mean
+#> `conf_level`?).
+```
+
+Every command-line command also lists its options with
+`cardiocurver help <command>`.
 
 How do I report the uncertainty of the parameters?
 
@@ -341,7 +412,7 @@ work. Use `+` on a single plot and `&` on a patchwork:
 plot(rr) + ggplot2::labs(title = "Participant 01") + ggplot2::theme_classic(base_size = 10)
 ```
 
-![](faq_files/figure-html/unnamed-chunk-12-1.png)
+![](faq_files/figure-html/unnamed-chunk-15-1.png)
 
 [`cardio_colors()`](https://matcasti.github.io/CardioCurveR/reference/theme_cardio.md)
 gives the palette and
@@ -393,6 +464,34 @@ Where is the help for a function, an object or a command?
 - [Which function do I
   need?](https://matcasti.github.io/CardioCurveR/articles/function-guide.md)
   maps tasks to functions.
+
+Can I use the package to teach?
+
+Yes.
+[`simulate_protocol()`](https://matcasti.github.io/CardioCurveR/reference/simulate_protocol.md)
+makes recordings of classic experiments (rest, active standing, paced
+breathing, exercise, an incremental test, mental stress) whose phases
+are known,
+[`add_artifacts()`](https://matcasti.github.io/CardioCurveR/reference/add_artifacts.md)
+plants errors for students to find and
+[`artifact_agreement()`](https://matcasti.github.io/CardioCurveR/reference/artifact_agreement.md)
+scores them, and
+[`simulate_study()`](https://matcasti.github.io/CardioCurveR/reference/simulate_study.md)
+makes a whole trial with a known group effect. The article [Teaching
+with simulated
+data](https://matcasti.github.io/CardioCurveR/articles/teaching.md) has
+exercises with solutions.
+
+Does every result come with a plot and a methods sentence?
+
+Yes, that is a rule of the package: whatever a function returns can be
+printed, plotted, turned into a table
+([`tidy_fit()`](https://matcasti.github.io/CardioCurveR/reference/tidy_fit.md),
+or it already is one) and described by
+[`methods_text()`](https://matcasti.github.io/CardioCurveR/reference/methods_text.md).
+Automatic tests check it for every class. The [style
+guide](https://matcasti.github.io/CardioCurveR/articles/style-guide.md)
+lists the rules and the few exceptions.
 
 How do I cite CardioCurveR?
 

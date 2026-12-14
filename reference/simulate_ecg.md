@@ -61,6 +61,12 @@ An `ecg` object (see
 [`as_ecg()`](https://matcasti.github.io/CardioCurveR/reference/as_ecg.md))
 with the attribute `r_peaks` (true R-peak times in seconds).
 
+## See also
+
+[`detect_rpeaks()`](https://matcasti.github.io/CardioCurveR/reference/detect_rpeaks.md),
+[`rpeak_agreement()`](https://matcasti.github.io/CardioCurveR/reference/rpeak_agreement.md),
+[`simulate_rri()`](https://matcasti.github.io/CardioCurveR/reference/simulate_rri.md).
+
 ## Examples
 
 ``` r

@@ -74,6 +74,12 @@ This adaptive approach ensures that dynamic changes in the RRi signal,
 such as those observed during exercise, are preserved, while ectopic or
 spurious beats are corrected without "chopping" the data.
 
+## See also
+
+[`clean_rri()`](https://matcasti.github.io/CardioCurveR/reference/clean_rri.md)
+for the whole cleaning step,
+[`detect_artifacts()`](https://matcasti.github.io/CardioCurveR/reference/detect_artifacts.md).
+
 ## Examples
 
 ``` r

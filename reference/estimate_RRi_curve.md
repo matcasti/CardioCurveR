@@ -102,6 +102,11 @@ An object of class `RRi_fit`, a list with:
   Starting values, bounds, loss and `huber_delta`, reused by
   [`boot_RRi_parameters()`](https://matcasti.github.io/CardioCurveR/reference/boot_RRi_parameters.md).
 
+- diagnostics:
+
+  Character vector of problems found after the fit (empty when none);
+  see Details.
+
 Methods: [`print()`](https://rdrr.io/r/base/print.html),
 [`summary()`](https://rdrr.io/r/base/summary.html),
 [`plot()`](https://rdrr.io/r/graphics/plot.default.html),
@@ -149,6 +154,14 @@ The model is
 
   Delay from the drop to the centre of the recovery.
 
+**Checks after the fit.** The model expects a rest period, a drop and a
+recovery. When fewer than 5% of the beats fall before \\\tau\\, or after
+\\\tau + \delta\\, the recording probably lacks the rest or the
+recovery, and the function warns. It also warns when a parameter ends at
+one of its bounds, which usually means that the bound, or the recording,
+does not fit the protocol. The same messages are kept in `$diagnostics`
+and shown by [`print()`](https://rdrr.io/r/base/print.html).
+
 The gradient of the loss is computed analytically, so the optimizer does
 not rely on finite differences. The covariance is the exact asymptotic
 covariance of an M-estimator, \\A^{-1} B A^{-1}\\ with \\A = J^T
@@ -174,6 +187,15 @@ characterizing RR interval fluctuations in exercise and recovery.
 Huber, P. J. (1964). Robust estimation of a location parameter. *The
 Annals of Mathematical Statistics*, 35(1), 73-101.
 [doi:10.1214/aoms/1177703732](https://doi.org/10.1214/aoms/1177703732)
+
+## See also
+
+[`boot_RRi_parameters()`](https://matcasti.github.io/CardioCurveR/reference/boot_RRi_parameters.md),
+[`state_recovery()`](https://matcasti.github.io/CardioCurveR/reference/state_recovery.md),
+[`compare_fits()`](https://matcasti.github.io/CardioCurveR/reference/compare_fits.md),
+and
+[`fit_cohort()`](https://matcasti.github.io/CardioCurveR/reference/fit_cohort.md)
+for many recordings.
 
 ## Examples
 

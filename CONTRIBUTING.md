@@ -1,9 +1,10 @@
 # Contributing to CardioCurveR
 
-This outlines how to propose a change to CardioCurveR. For a detailed
-discussion on contributing to this and other tidyverse packages, please
-see the [development contributing guide](https://rstd.io/tidy-contrib)
-and our [code review principles](https://code-review.tidyverse.org/).
+This outlines how to propose a change to CardioCurveR. Read the [style
+guide for
+contributors](https://matcasti.github.io/CardioCurveR/articles/style-guide.html)
+first: it says how the package is written and which checks hold every
+function to it.
 
 ## Fixing typos
 
@@ -50,20 +51,32 @@ advice.
 
 ### Code style
 
-- New code should follow the tidyverse [style
-  guide](https://style.tidyverse.org). You can use the
-  [styler](https://CRAN.R-project.org/package=styler) package to apply
-  these styles, but please don’t restyle code that has nothing to do
-  with your PR.
+CardioCurveR has its own [style guide for
+contributors](https://matcasti.github.io/CardioCurveR/articles/style-guide.html).
+In short:
 
-- We use [roxygen2](https://cran.r-project.org/package=roxygen2), with
-  [Markdown
-  syntax](https://cran.r-project.org/web/packages/roxygen2/vignettes/rd-formatting.html),
-  for documentation.
+- Every exported function has a help page with `@returns`, `@seealso`,
+  references with DOIs and examples that run in under five seconds.
+- Every result can be printed, plotted, turned into a table
+  ([`tidy_fit()`](https://matcasti.github.io/CardioCurveR/reference/tidy_fit.md)
+  or a data frame) and described by
+  [`methods_text()`](https://matcasti.github.io/CardioCurveR/reference/methods_text.md).
+- Every exported function is called in the tests, and analyses people
+  use on real data are reachable from
+  [`cardio_report()`](https://matcasti.github.io/CardioCurveR/reference/cardio_report.md),
+  the command line or the app, with an integration test for each path.
+- Names are `snake_case`; code is ASCII only, with `\u` escapes for
+  other characters.
 
-- We use [testthat](https://cran.r-project.org/package=testthat) for
-  unit tests. Contributions with test cases included are easier to
-  accept.
+`tests/testthat/test-conventions.R` checks these rules, so
+`devtools::test()` tells you when something is missing.
+
+New code otherwise follows the tidyverse [style
+guide](https://style.tidyverse.org). We use
+[roxygen2](https://cran.r-project.org/package=roxygen2), with [Markdown
+syntax](https://cran.r-project.org/web/packages/roxygen2/vignettes/rd-formatting.html),
+for documentation, and
+[testthat](https://cran.r-project.org/package=testthat) for tests.
 
 ## Code of Conduct
 

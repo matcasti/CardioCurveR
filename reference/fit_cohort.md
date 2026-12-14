@@ -30,6 +30,9 @@ fit_cohort(
 
 # S3 method for class 'cohort_fit'
 plot(x, y, group = NULL, ...)
+
+# S3 method for class 'cohort_fit'
+tidy_fit(x, conf_level = 0.95, ...)
 ```
 
 ## Arguments
@@ -81,6 +84,11 @@ plot(x, y, group = NULL, ...)
 - group:
 
   Name of a design column that defines the groups.
+
+- conf_level:
+
+  Not used; kept for the shape of
+  [`tidy_fit()`](https://matcasti.github.io/CardioCurveR/reference/tidy_fit.md).
 
 ## Value
 

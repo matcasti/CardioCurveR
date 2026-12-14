@@ -25,6 +25,11 @@ A data frame with one row per beat: `time` (s), `rr` and `rr_filtered`
 sympathetic-like drive `x_s` (Hz) with their bands, the standardized
 innovation and the artifact gate multiplier.
 
+## See also
+
+[`fit_spark()`](https://matcasti.github.io/CardioCurveR/reference/fit_spark.md),
+[`spark_diagnostics()`](https://matcasti.github.io/CardioCurveR/reference/spark_diagnostics.md).
+
 ## Examples
 
 ``` r

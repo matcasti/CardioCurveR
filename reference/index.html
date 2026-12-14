@@ -35,11 +35,16 @@
     <li><a class="dropdown-item" href="../articles/state.html">STATE: leaving and returning to rest</a></li>
     <li><a class="dropdown-item" href="../articles/classic-models.html">Classic models, tables and model comparison</a></li>
     <li><a class="dropdown-item" href="../articles/group-comparisons.html">Comparing groups</a></li>
+    <li><a class="dropdown-item" href="../articles/regimes.html">Changes of regime</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Figures and reports</h6></li>
     <li><a class="dropdown-item" href="../articles/publication-plots.html">Figures for publication</a></li>
     <li><a class="dropdown-item" href="../articles/reports.html">Reports and reproducibility</a></li>
     <li><a class="dropdown-item" href="../articles/interactive-app.html">Interactive app</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Teaching and development</h6></li>
+    <li><a class="dropdown-item" href="../articles/teaching.html">Teaching with simulated data</a></li>
+    <li><a class="dropdown-item" href="../articles/style-guide.html">Style guide for contributors</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>External</h6></li>
     <li><a class="external-link dropdown-item" href="https://doi.org/10.1038/s41598-025-93654-6">Dual-logistic paper (Scientific Reports)</a></li>
@@ -197,6 +202,13 @@
 
         </dt>
         <dd>Check the quality of a recording</dd>
+
+        <dt>
+
+          <code><a href="plot.rri_quality.html">plot(<i>&lt;rri_quality&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Plot quality checks</dd>
       </dl></div><div class="section level2">
       <h2 id="prepare">Prepare<a class="anchor" aria-label="anchor" href="#prepare"></a></h2>
 
@@ -309,6 +321,13 @@
 
         <dt>
 
+          <code><a href="plot.rri_hrv.html">plot(<i>&lt;rri_hrv&gt;</i>)</a></code> <code><a href="plot.rri_hrv.html">plot(<i>&lt;rri_hrv_windowed&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Plot HRV metrics</dd>
+
+        <dt>
+
           <code><a href="hrv_bands.html">hrv_bands()</a></code>
 
         </dt>
@@ -323,7 +342,7 @@
 
         <dt>
 
-          <code><a href="cwt_rri.html">cwt_rri()</a></code>
+          <code><a href="cwt_rri.html">print(<i>&lt;rri_cwt&gt;</i>)</a></code> <code><a href="cwt_rri.html">tidy_fit(<i>&lt;rri_cwt&gt;</i>)</a></code> <code><a href="cwt_rri.html">cwt_rri()</a></code>
 
         </dt>
         <dd>Continuous wavelet transform of an RR series</dd>
@@ -462,7 +481,7 @@
 
         <dt>
 
-          <code><a href="spark_diagnostics.html">spark_diagnostics()</a></code> <code><a href="spark_diagnostics.html">print(<i>&lt;spark_diagnostics&gt;</i>)</a></code> <code><a href="spark_diagnostics.html">plot(<i>&lt;spark_diagnostics&gt;</i>)</a></code>
+          <code><a href="spark_diagnostics.html">tidy_fit(<i>&lt;spark_diagnostics&gt;</i>)</a></code> <code><a href="spark_diagnostics.html">spark_diagnostics()</a></code> <code><a href="spark_diagnostics.html">print(<i>&lt;spark_diagnostics&gt;</i>)</a></code> <code><a href="spark_diagnostics.html">plot(<i>&lt;spark_diagnostics&gt;</i>)</a></code>
 
         </dt>
         <dd>Diagnostics of a SPARK fit</dd>
@@ -513,14 +532,14 @@
 
         <dt>
 
-          <code><a href="state_landscape.html">state_landscape()</a></code> <code><a href="state_landscape.html">state_exact()</a></code>
+          <code><a href="state_landscape.html">plot(<i>&lt;state_landscape&gt;</i>)</a></code> <code><a href="state_landscape.html">state_landscape()</a></code> <code><a href="state_landscape.html">state_exact()</a></code>
 
         </dt>
         <dd>Exact results of the STATE model</dd>
 
         <dt>
 
-          <code><a href="simulate_state.html">simulate_state()</a></code> <code><a href="simulate_state.html">summary(<i>&lt;state_sim&gt;</i>)</a></code> <code><a href="simulate_state.html">plot(<i>&lt;state_sim&gt;</i>)</a></code>
+          <code><a href="simulate_state.html">tidy_fit(<i>&lt;state_sim&gt;</i>)</a></code> <code><a href="simulate_state.html">simulate_state()</a></code> <code><a href="simulate_state.html">summary(<i>&lt;state_sim&gt;</i>)</a></code> <code><a href="simulate_state.html">plot(<i>&lt;state_sim&gt;</i>)</a></code>
 
         </dt>
         <dd>Simulate the STATE model</dd>
@@ -583,6 +602,29 @@
         </dt>
         <dd>Simulate beats with the integral pulse frequency modulation (IPFM) model</dd>
       </dl></div><div class="section level2">
+      <h2 id="changes-of-regime">Changes of regime<a class="anchor" aria-label="anchor" href="#changes-of-regime"></a></h2>
+
+      <div class="section-desc"><p>Find where the heart rhythm changes and which stretches share a state: change-point search (PELT, binary segmentation) and a Markov-switching model.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="detect_regimes.html">detect_regimes()</a></code>
+
+        </dt>
+        <dd>Detect changes of regime in an RR series</dd>
+
+        <dt>
+
+          <code><a href="rri_regimes-methods.html">print(<i>&lt;rri_regimes&gt;</i>)</a></code> <code><a href="rri_regimes-methods.html">summary(<i>&lt;rri_regimes&gt;</i>)</a></code> <code><a href="rri_regimes-methods.html">plot(<i>&lt;rri_regimes&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Methods for regime detection results</dd>
+      </dl></div><div class="section level2">
       <h2 id="tables-and-model-comparison">Tables and model comparison<a class="anchor" aria-label="anchor" href="#tables-and-model-comparison"></a></h2>
 
       <div class="section-desc"><p>Parameters of any model in one format, tables for papers, and information criteria.</p></div>
@@ -624,7 +666,7 @@
 
       <dl><dt>
 
-          <code><a href="fit_cohort.html">fit_cohort()</a></code> <code><a href="fit_cohort.html">plot(<i>&lt;cohort_fit&gt;</i>)</a></code>
+          <code><a href="fit_cohort.html">fit_cohort()</a></code> <code><a href="fit_cohort.html">plot(<i>&lt;cohort_fit&gt;</i>)</a></code> <code><a href="fit_cohort.html">tidy_fit(<i>&lt;cohort_fit&gt;</i>)</a></code>
 
         </dt>
         <dd>Fit one model to every recording of a study</dd>
@@ -661,7 +703,7 @@
 
       <dl><dt>
 
-          <code><a href="cohort_summary.html">cohort_summary()</a></code> <code><a href="cohort_summary.html">plot_cohort()</a></code>
+          <code><a href="cohort_summary.html">cohort_summary()</a></code> <code><a href="cohort_summary.html">plot_cohort()</a></code> <code><a href="cohort_summary.html">print(<i>&lt;cohort_summary&gt;</i>)</a></code> <code><a href="cohort_summary.html">plot(<i>&lt;cohort_summary&gt;</i>)</a></code> <code><a href="cohort_summary.html">tidy_fit(<i>&lt;cohort_summary&gt;</i>)</a></code>
 
         </dt>
         <dd>Average curves across recordings and groups</dd>
@@ -770,9 +812,9 @@
         </dt>
         <dd>CardioCurveR plotting theme and colours</dd>
       </dl></div><div class="section level2">
-      <h2 id="simulated-data">Simulated data<a class="anchor" aria-label="anchor" href="#simulated-data"></a></h2>
+      <h2 id="simulated-data-and-teaching">Simulated data and teaching<a class="anchor" aria-label="anchor" href="#simulated-data-and-teaching"></a></h2>
 
-
+      <div class="section-desc"><p>Recordings and whole studies with a known truth: protocols with phases, planted artifacts to find, and group effects to recover.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -780,6 +822,41 @@
 
 
       <dl><dt>
+
+          <code><a href="simulate_protocol.html">simulate_protocol()</a></code>
+
+        </dt>
+        <dd>Simulate a recording that follows a protocol</dd>
+
+        <dt>
+
+          <code><a href="rri_protocols.html">rri_protocols()</a></code>
+
+        </dt>
+        <dd>Protocols for simulated recordings</dd>
+
+        <dt>
+
+          <code><a href="add_artifacts.html">add_artifacts()</a></code>
+
+        </dt>
+        <dd>Add artifacts with a known position to a recording</dd>
+
+        <dt>
+
+          <code><a href="artifact_agreement.html">artifact_agreement()</a></code>
+
+        </dt>
+        <dd>Score an artifact detection against the truth</dd>
+
+        <dt>
+
+          <code><a href="simulate_study.html">tidy_fit(<i>&lt;rri_study&gt;</i>)</a></code> <code><a href="simulate_study.html">simulate_study()</a></code>
+
+        </dt>
+        <dd>Simulate a study with groups and sessions</dd>
+
+        <dt>
 
           <code><a href="simulate_rri.html">simulate_rri()</a></code>
 

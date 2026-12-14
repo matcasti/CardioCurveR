@@ -66,11 +66,16 @@
     <li><a class="dropdown-item" href="../articles/state.html">STATE: leaving and returning to rest</a></li>
     <li><a class="dropdown-item" href="../articles/classic-models.html">Classic models, tables and model comparison</a></li>
     <li><a class="dropdown-item" href="../articles/group-comparisons.html">Comparing groups</a></li>
+    <li><a class="dropdown-item" href="../articles/regimes.html">Changes of regime</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Figures and reports</h6></li>
     <li><a class="dropdown-item" href="../articles/publication-plots.html">Figures for publication</a></li>
     <li><a class="dropdown-item" href="../articles/reports.html">Reports and reproducibility</a></li>
     <li><a class="dropdown-item" href="../articles/interactive-app.html">Interactive app</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Teaching and development</h6></li>
+    <li><a class="dropdown-item" href="../articles/teaching.html">Teaching with simulated data</a></li>
+    <li><a class="dropdown-item" href="../articles/style-guide.html">Style guide for contributors</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>External</h6></li>
     <li><a class="external-link dropdown-item" href="https://doi.org/10.1038/s41598-025-93654-6">Dual-logistic paper (Scientific Reports)</a></li>
@@ -169,13 +174,22 @@ recordings such as a newborn or an athlete at very low heart rate.</p>
 </details><details><summary>
 My time column is in minutes, or I have no time column
 </summary><p>Without a time column the times are the cumulative sum of the
-intervals, starting at the first beat. With one, say its unit with
-<code>time_unit = "min"</code>; the package keeps it and every result
-(windows, phases, plots) uses it.</p>
+intervals, starting at the first beat. With one, the unit is read from
+the column name (<code>time_min</code>, <code>Time (s)</code>,
+<code>t_ms</code>) or, if the name says nothing, from how long the times
+last compared with the sum of the intervals. Times in minutes stay in
+minutes and times in milliseconds become seconds, and a message says so.
+Set <code>time_unit</code> yourself to skip the guess.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">rr</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/as_rri.html">as_rri</a></span><span class="op">(</span><span class="va">sim_RRi</span>, time_unit <span class="op">=</span> <span class="st">"min"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">rr</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/as_rri.html">as_rri</a></span><span class="op">(</span><span class="va">sim_RRi</span><span class="op">)</span>                    <span class="co"># times in minutes are recognised</span></span>
+<span><span class="co">#&gt; Beat times look like minutes; set `time_unit` to override.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">rr</span>, <span class="st">"time_unit"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "min"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "min"</span></span>
+<span><span class="va">rr</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/as_rri.html">as_rri</a></span><span class="op">(</span><span class="va">sim_RRi</span>, time_unit <span class="op">=</span> <span class="st">"min"</span><span class="op">)</span>   <span class="co"># no message</span></span></code></pre></div>
+The same check runs on long tables given to <code><a href="../reference/fit_cohort.html">fit_cohort()</a></code> or
+<code><a href="../reference/compare_groups.html">compare_groups()</a></code>, so a study table with times in minutes is
+read correctly. <code>sim_RRi</code> keeps its times in minutes and
+<code>sim_cohort</code> in seconds, so the two show both cases.
 </details><details><summary>
 My decimal separator is a comma
 </summary><code><a href="../reference/read_rri.html">read_rri()</a></code> reads <code>0,812</code> as 0.812 and semicolon
@@ -274,11 +288,28 @@ left out.</p>
 <span><span class="co">#&gt; 3 recovery 708.9366  34.93019 30.72147</span></span></code></pre></div>
 <code>window_rri(x, from, to)</code> keeps a single stretch.
 </details><details><summary>
+I do not know when each phase started. Can the package find it?
+</summary><p>Yes. <code><a href="../reference/detect_regimes.html">detect_regimes()</a></code> finds where the RR intervals
+change level or variability and returns the segments, ready for
+<code>hrv_metrics(by = "segment")</code> or <code>by = "regime"</code>.
+<code>method = "hmm"</code> groups stretches that share a state, such as
+the rest before exercise and the recovery after it. Clean the artifacts
+first: an ectopic beat looks like a short regime.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">reg</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/detect_regimes.html">detect_regimes</a></span><span class="op">(</span><span class="va">rr</span>, method <span class="op">=</span> <span class="st">"hmm"</span>, n_regimes <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/hrv_metrics.html">hrv_metrics</a></span><span class="op">(</span><span class="va">reg</span><span class="op">$</span><span class="va">data</span>, domains <span class="op">=</span> <span class="st">"time"</span>, by <span class="op">=</span> <span class="st">"regime"</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"regime"</span>, <span class="st">"mean_rr"</span>, <span class="st">"rmssd"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt;   regime  mean_rr     rmssd</span></span>
+<span><span class="co">#&gt; 1     R1 811.3470 37.583881</span></span>
+<span><span class="co">#&gt; 2     R2 699.5769 29.781909</span></span>
+<span><span class="co">#&gt; 3     R3 461.7058  9.364309</span></span></code></pre></div>
+See <a href="regimes.html">Changes of regime</a> for the methods and how
+to choose <code>min_length</code> and the penalty.
+</details><details><summary>
 How do I follow HRV over time?
 </summary><p><code><a href="../reference/hrv_windowed.html">hrv_windowed()</a></code> computes the metrics in sliding windows.
 <code>window</code> and <code>step</code> are in seconds, whatever the
 time unit of the recording.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">w</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/hrv_windowed.html">hrv_windowed</a></span><span class="op">(</span><span class="va">rr</span>, window <span class="op">=</span> <span class="fl">60</span>, step <span class="op">=</span> <span class="fl">30</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">w</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mid"</span>, <span class="st">"rmssd"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   mid    rmssd</span></span>
@@ -287,8 +318,9 @@ time unit of the recording.</p>
 <span><span class="co">#&gt; 3 1.5 37.27178</span></span>
 <span><span class="co">#&gt; 4 2.0 35.95973</span></span>
 <span><span class="co">#&gt; 5 2.5 38.84303</span></span>
-<span><span class="co">#&gt; 6 3.0 39.92246</span></span></code></pre></div>
-</details><details><summary>
+<span><span class="co">#&gt; 6 3.0 39.92246</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">w</span>, metrics <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mean_hr"</span>, <span class="st">"rmssd"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<img src="faq_files/figure-html/unnamed-chunk-10-1.png" class="r-plt" alt="" width="100%"></details><details><summary>
 Which spectrum should I use?
 </summary>
 Welch (the default) on the series resampled at 4 Hz is the most widely
@@ -341,11 +373,35 @@ Check that the recording covers all three, that times are in minutes
 (<code>as_rri(..., time_unit = "min")</code> or a recording read with
 times), and that artifacts are cleaned. If it still struggles, give it
 starting values close to your data and more random starts:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/estimate_RRi_curve.html">estimate_RRi_curve</a></span><span class="op">(</span><span class="va">x</span>, start_params <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">900</span>, beta <span class="op">=</span> <span class="op">-</span><span class="fl">450</span>, c <span class="op">=</span> <span class="fl">0.8</span>,</span>
 <span>                                       lambda <span class="op">=</span> <span class="op">-</span><span class="fl">3</span>, phi <span class="op">=</span> <span class="op">-</span><span class="fl">2</span>, tau <span class="op">=</span> <span class="fl">4</span>, delta <span class="op">=</span> <span class="fl">4</span><span class="op">)</span>,</span>
 <span>                   n_starts <span class="op">=</span> <span class="fl">30</span><span class="op">)</span></span></code></pre></div>
-The default Huber loss already limits the pull of outliers.
+<p>The default Huber loss already limits the pull of outliers.</p>
+<p>The fit warns, and <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> lists the problem under
+“Check:”, when fewer than 5% of the beats fall before the drop or after
+the recovery starts, or when a parameter ends at one of its limits. The
+same notes are kept in <code>fit$diagnostics</code>:</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/as_rri.html">as_rri</a></span><span class="op">(</span><span class="va">sim_RRi</span>, time_unit <span class="op">=</span> <span class="st">"min"</span><span class="op">)</span></span>
+<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/warning.html" class="external-link">suppressWarnings</a></span><span class="op">(</span><span class="fu"><a href="../reference/estimate_RRi_curve.html">estimate_RRi_curve</a></span><span class="op">(</span><span class="va">r</span><span class="op">[</span><span class="va">r</span><span class="op">$</span><span class="va">time</span> <span class="op">&gt;</span> <span class="fl">6.5</span>, <span class="op">]</span><span class="op">)</span><span class="op">)</span>  <span class="co"># no rest</span></span>
+<span><span class="va">fit</span><span class="op">$</span><span class="va">diagnostics</span></span>
+<span><span class="co">#&gt; [1] "only 0% of the beats come before the drop (tau): the recording may lack a rest period."                 </span></span>
+<span><span class="co">#&gt; [2] "c, lambda, delta ended at a bound (2, -0.1, 6.5); widen `lower_lim`/`upper_lim` or check the recording."</span></span></code></pre></div>
+</details><details><summary>
+R ignored an argument I gave, or says “unused argument”
+</summary><p>Arguments in CardioCurveR use <code>snake_case</code>, so it is
+<code>conf_level</code>, not <code>conf.level</code>, and
+<code>time_unit</code>, not <code>timeunit</code>. Where a function
+would otherwise drop a misspelled argument without a word, it warns and
+suggests the closest name:</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/estimate_RRi_curve.html">estimate_RRi_curve</a></span><span class="op">(</span><span class="fu"><a href="../reference/as_rri.html">as_rri</a></span><span class="op">(</span><span class="va">sim_RRi</span>, time_unit <span class="op">=</span> <span class="st">"min"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">tab</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/tidy_fit.html">tidy_fit</a></span><span class="op">(</span><span class="va">fit</span>, conf.level <span class="op">=</span> <span class="fl">0.9</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning: `tidy_fit()` ignored unknown argument(s): `conf.level` (did you mean</span></span>
+<span><span class="co">#&gt; `conf_level`?).</span></span></code></pre></div>
+Every command-line command also lists its options with
+<code>cardiocurver help &lt;command&gt;</code>.
 </details><details><summary>
 How do I report the uncertainty of the parameters?
 </summary><code><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint()</a></code> gives intervals from the fitted curve,
@@ -364,7 +420,7 @@ How do I compare groups or sessions?
 </summary><p>Fit every recording with <code><a href="../reference/fit_cohort.html">fit_cohort()</a></code>, then compare the
 parameters with <code><a href="../reference/compare_groups.html">compare_groups()</a></code>. Repeated measures get a
 random intercept:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cohort</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fit_cohort.html">fit_cohort</a></span><span class="op">(</span><span class="st">"recordings/"</span>, design <span class="op">=</span> <span class="va">participants</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/compare_groups.html">compare_groups</a></span><span class="op">(</span><span class="va">cohort</span>, <span class="op">~</span> <span class="va">group</span> <span class="op">+</span> <span class="va">age</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/compare_groups.html">compare_groups</a></span><span class="op">(</span><span class="va">cohort</span>, <span class="op">~</span> <span class="va">session</span>, random <span class="op">=</span> <span class="op">~</span> <span class="fl">1</span> <span class="op">|</span> <span class="va">participant</span><span class="op">)</span></span></code></pre></div>
@@ -390,9 +446,9 @@ How do I change the look of a plot?
 </summary><p>Every plot is a ggplot, or a patchwork of ggplots, so the usual tools
 work. Use <code>+</code> on a single plot and <code>&amp;</code> on a
 patchwork:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">rr</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Participant 01"</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_classic</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></code></pre></div>
-<p><img src="faq_files/figure-html/unnamed-chunk-12-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="faq_files/figure-html/unnamed-chunk-15-1.png" class="r-plt" alt="" width="100%"></p>
 <code><a href="../reference/theme_cardio.html">cardio_colors()</a></code> gives the palette and
 <code><a href="../reference/theme_cardio.html">theme_cardio()</a></code> the theme, to match your own plots. More: <a href="publication-plots.html">Figures for publication</a>.
 </details><details><summary>
@@ -434,6 +490,25 @@ with their methods.</li>
 <a href="function-guide.html">Which function do I need?</a> maps
 tasks to functions.</li>
 </ul></details><details><summary>
+Can I use the package to teach?
+</summary>
+Yes. <code><a href="../reference/simulate_protocol.html">simulate_protocol()</a></code> makes recordings of classic
+experiments (rest, active standing, paced breathing, exercise, an
+incremental test, mental stress) whose phases are known,
+<code><a href="../reference/add_artifacts.html">add_artifacts()</a></code> plants errors for students to find and
+<code><a href="../reference/artifact_agreement.html">artifact_agreement()</a></code> scores them, and
+<code><a href="../reference/simulate_study.html">simulate_study()</a></code> makes a whole trial with a known group
+effect. The article <a href="teaching.html">Teaching with simulated
+data</a> has exercises with solutions.
+</details><details><summary>
+Does every result come with a plot and a methods sentence?
+</summary>
+Yes, that is a rule of the package: whatever a function returns can be
+printed, plotted, turned into a table (<code><a href="../reference/tidy_fit.html">tidy_fit()</a></code>, or it
+already is one) and described by <code><a href="../reference/methods_text.html">methods_text()</a></code>. Automatic
+tests check it for every class. The <a href="style-guide.html">style
+guide</a> lists the rules and the few exceptions.
+</details><details><summary>
 How do I cite CardioCurveR?
 </summary>
 Run <code>citation("CardioCurveR")</code>. Please also cite the paper of

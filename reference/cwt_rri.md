@@ -10,6 +10,12 @@ spectrum of BAND.
 ## Usage
 
 ``` r
+# S3 method for class 'rri_cwt'
+print(x, ...)
+
+# S3 method for class 'rri_cwt'
+tidy_fit(x, conf_level = 0.95, bands = hrv_bands(vlf = NULL), ...)
+
 cwt_rri(
   x,
   fs = 4,
@@ -28,6 +34,22 @@ cwt_rri(
   An [rri](https://matcasti.github.io/CardioCurveR/reference/as_rri.md)
   object, a data frame or a numeric vector of RR intervals. With
   `signal = "hr"` the transform uses the heart rate in Hz (1000 / RRi).
+
+- ...:
+
+  Not used.
+
+- conf_level:
+
+  Not used; kept for the shape of
+  [`tidy_fit()`](https://matcasti.github.io/CardioCurveR/reference/tidy_fit.md).
+
+- bands:
+
+  For
+  [`tidy_fit()`](https://matcasti.github.io/CardioCurveR/reference/tidy_fit.md),
+  frequency bands from
+  [`hrv_bands()`](https://matcasti.github.io/CardioCurveR/reference/hrv_bands.md).
 
 - fs:
 
@@ -65,6 +87,14 @@ Torrence, C., & Compo, G. P. (1998). A practical guide to wavelet
 analysis. *Bulletin of the American Meteorological Society*, 79(1),
 61-78.
 [doi:10.1175/1520-0477(1998)079\<0061:APGTWA\>2.0.CO;2](https://doi.org/10.1175/1520-0477%281998%29079%3C0061%3AAPGTWA%3E2.0.CO%3B2)
+
+## See also
+
+[`psd_rri()`](https://matcasti.github.io/CardioCurveR/reference/psd_rri.md)
+for a spectrum of the whole recording,
+[`fit_band()`](https://matcasti.github.io/CardioCurveR/reference/fit_band.md)
+to model band power over time,
+[`hrv_bands()`](https://matcasti.github.io/CardioCurveR/reference/hrv_bands.md).
 
 ## Examples
 

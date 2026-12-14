@@ -48,6 +48,10 @@ To change the look of every package plot in a session, set the options
 named character vector that overrides any of the colours below), e.g.
 `options(CardioCurveR.theme = ggplot2::theme_classic(base_size = 9), CardioCurveR.colors = c(fit = "black", band = "grey80"))`.
 
+## See also
+
+`cardio_colors()`.
+
 ## Examples
 
 ``` r

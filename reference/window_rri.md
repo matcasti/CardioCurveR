@@ -28,7 +28,11 @@ segment_rri(x, breaks, labels = NULL)
 - breaks:
 
   Increasing numeric vector of phase boundaries (time unit of `x`),
-  including the start of the first and the end of the last phase.
+  including the start of the first and the end of the last phase, or the
+  result of
+  [`detect_regimes()`](https://matcasti.github.io/CardioCurveR/reference/detect_regimes.md)
+  to cut at the changes it found (the segments then keep their names,
+  `S1`, `S2`, ...).
 
 - labels:
 
@@ -40,6 +44,11 @@ An [rri](https://matcasti.github.io/CardioCurveR/reference/as_rri.md)
 object: the selected beats for `window_rri()`, or all beats with an
 extra factor column `segment` for `segment_rri()` (beats outside
 `breaks` get `NA`).
+
+## See also
+
+`segment_rri()`,
+[`resample_rri()`](https://matcasti.github.io/CardioCurveR/reference/resample_rri.md).
 
 ## Examples
 

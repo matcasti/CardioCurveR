@@ -7,6 +7,9 @@ Vectorised over replicates.
 ## Usage
 
 ``` r
+# S3 method for class 'state_sim'
+tidy_fit(x, conf_level = 0.95, ...)
+
 simulate_state(
   n = 1L,
   p = state_params(),
@@ -24,6 +27,15 @@ plot(x, ...)
 ```
 
 ## Arguments
+
+- conf_level:
+
+  Not used; kept for the shape of
+  [`tidy_fit()`](https://matcasti.github.io/CardioCurveR/reference/tidy_fit.md).
+
+- ...:
+
+  Unused.
 
 - n:
 
@@ -60,10 +72,6 @@ plot(x, ...)
   Tolerance in reporting units; defaults to
   [`state_exact()`](https://matcasti.github.io/CardioCurveR/reference/state_landscape.md)`$delta`.
 
-- ...:
-
-  Unused.
-
 ## Value
 
 An object of class `state_sim`: `time`, and for each system a list with
@@ -73,6 +81,12 @@ reporting units), plus `params` and `sigma`.
 per-replicate descriptors of the manuscript;
 [`plot()`](https://rdrr.io/r/graphics/plot.default.html) draws the
 median and the 10-90% band of the distance.
+
+## See also
+
+[`state_recovery()`](https://matcasti.github.io/CardioCurveR/reference/state_recovery.md),
+[`state_params()`](https://matcasti.github.io/CardioCurveR/reference/state_params.md),
+[`state_landscape()`](https://matcasti.github.io/CardioCurveR/reference/state_landscape.md).
 
 ## Examples
 
