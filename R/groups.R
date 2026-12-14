@@ -372,7 +372,7 @@ plot.group_comparison <- function(x, y, ..., intercept = FALSE) {
   d$term <- .pretty_terms(d$term, all.vars(attr(x, "formula")))
   d$term <- factor(d$term, levels = rev(unique(d$term)))
   d$parameter <- factor(d$parameter, levels = unique(d$parameter))
-  d$sig <- ifelse(!is.na(d$p_adjusted) & d$p_adjusted < 0.05, "p < 0.05", "p \u2265 0.05")
+  d$sig <- ifelse(!is.na(d$p_adjusted) & d$p_adjusted < 0.05, "p < 0.05", "p >= 0.05")
   ggplot2::ggplot(d, ggplot2::aes(.data$estimate, .data$term)) +
     ggplot2::geom_vline(xintercept = 0, colour = col[["neutral"]], linetype = 2, linewidth = 0.3) +
     ggplot2::geom_errorbar(ggplot2::aes(xmin = .data$conf_low, xmax = .data$conf_high),
@@ -381,7 +381,7 @@ plot.group_comparison <- function(x, y, ..., intercept = FALSE) {
     ggplot2::geom_point(ggplot2::aes(fill = .data$sig), shape = 21, size = 2.6,
                         colour = col[["fit"]], stroke = 0.7) +
     ggplot2::scale_fill_manual(values = stats::setNames(c(col[["fit"]], "white"),
-                                                         c("p < 0.05", "p \u2265 0.05")),
+                                                         c("p < 0.05", "p >= 0.05")),
                                name = sprintf("Adjusted (%s)", attr(x, "p_adjust")),
                                drop = FALSE) +
     ggplot2::facet_wrap(~ parameter, scales = "free_x") +
