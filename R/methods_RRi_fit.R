@@ -1,139 +1,207 @@
-#' Print method for RRi_fit objects
+#' Methods for dual-logistic fits
 #'
-#' Displays a concise summary of the RRi_fit object produced by
-#' \code{estimate_RRi_curve()}. The printed output includes the optimization method,
-#' estimated parameters, the final objective value, and the convergence code.
+#' Print, summarize, plot and query `RRi_fit` objects returned by
+#' [estimate_RRi_curve()].
 #'
-#' @param x An object of class "RRi_fit".
-#' @param ... Additional arguments passed to print.
+#' @param x,object An object of class `RRi_fit`.
+#' @param which For `plot()`: any of `"fit"`, `"residuals"` and `"histogram"`.
+#' @param band Draw the 95\% confidence band of the curve in the `"fit"` panel
+#'   (needs a covariance matrix).
+#' @param newdata For `predict()`: a numeric vector of times or a data frame
+#'   with a `time` column. Defaults to the fitted times.
+#' @param se.fit For `predict()`: also return standard errors (delta method).
+#' @param parm,level For `confint()`: parameters and confidence level.
+#' @param ... Unused.
 #'
-#' @returns A message (of class `NULL`) with optimization method used, estimated parameters,
-#' objective value from the Hubber loss algorithm and the convergence code
-#' of the optimization method.
+#' @returns
+#' * `print()` returns `x` invisibly.
+#' * `summary()` returns a `summary.RRi_fit` list with the parameters, a
+#'   `coefficients` table (estimate, standard error, z and p value), RSS, TSS,
+#'   `R_squared`, RMSE, MAPE, `n` and the convergence code.
+#' * `plot()` draws the selected panels and returns the plot invisibly.
+#' * `coef()`, `vcov()`, `fitted()`, `residuals()` and `nobs()` return the
+#'   usual quantities.
+#' * `confint()` returns a matrix of Wald intervals (see
+#'   [boot_RRi_parameters()] for bootstrap intervals).
+#' * `predict()` returns a numeric vector, or with `se.fit = TRUE` a data frame
+#'   with `time`, `fit` and `se`.
 #'
+#' @examples
+#' fit <- estimate_RRi_curve(sim_RRi$time, sim_RRi$RRi_simulated)
+#' coef(fit)
+#' confint(fit)
+#' head(predict(fit, newdata = seq(0, 20, by = 0.5), se.fit = TRUE))
+#' plot(fit, which = "fit")
+#'
+#' @name RRi_fit-methods
+NULL
+
+#' @rdname RRi_fit-methods
 #' @export
 print.RRi_fit <- function(x, ...) {
   cat("RRi_fit Object\n")
   cat("Optimization Method:", x$method, "\n")
   cat("Estimated Parameters:\n")
   print(x$parameters)
-  cat("Objective Value (Huber loss):", x$objective_value, "\n")
+  cat("Objective Value (", .loss_label(x), "): ", x$objective_value, "\n", sep = "")
   cat("Convergence Code:", x$convergence, "\n")
   invisible(x)
 }
 
-#' Summary method for RRi_fit objects
-#'
-#' Provides a detailed summary of the fitted dual-logistic model, including
-#' measures of fit such as the residual sum of squares (RSS), total sum of squares (TSS),
-#' and R-squared. The summary also includes basic information about the optimization.
-#'
-#' @param object An object of class "RRi_fit".
-#' @param ... Additional arguments (unused).
-#'
-#' @returns A list with the following components:
-#'   \item{method}{The optimization method used.}
-#'   \item{parameters}{The estimated parameters from the model.}
-#'   \item{objective_value}{The final value of the objective (Huber loss) function.}
-#'   \item{convergence}{An integer code indicating convergence (0 indicates success).}
-#'   \item{RSS}{Residual sum of squares.}
-#'   \item{TSS}{Total sum of squares of the observed RRi values.}
-#'   \item{R_squared}{Coefficient of determination.}
-#'   \item{n}{The number of observations used.}
-#'
+#' @rdname RRi_fit-methods
 #' @export
 summary.RRi_fit <- function(object, ...) {
-  res <- object
-  residuals <- res$data$RRi - res$data$fitted
-  rss <- sum(residuals^2)
-  tss <- sum((res$data$RRi - mean(res$data$RRi))^2)
-  summary_list <- list(
-    method = res$method,
-    parameters = res$parameters,
-    objective_value = res$objective_value,
-    convergence = res$convergence,
+  res <- object$data$RRi - object$data$fitted
+  rss <- sum(res^2)
+  tss <- sum((object$data$RRi - mean(object$data$RRi))^2)
+  out <- list(
+    method = object$method,
+    loss = .loss_label(object),
+    parameters = object$parameters,
+    coefficients = .coef_table(object),
+    objective_value = object$objective_value,
+    convergence = object$convergence,
     RSS = rss,
     TSS = tss,
-    R_squared = 1 - rss/tss,
-    RMSE = sqrt(mean(residuals^2)),
-    MAPE = mean(abs(residuals/res$data$RRi)),
-    n = nrow(res$data)
+    R_squared = 1 - rss / tss,
+    RMSE = sqrt(mean(res^2)),
+    MAPE = mean(abs(res / object$data$RRi)),
+    n = nrow(object$data)
   )
-  class(summary_list) <- "summary.RRi_fit"
-  return(summary_list)
+  class(out) <- "summary.RRi_fit"
+  out
 }
 
-#' Print summary of RRi_fit objects
-#'
-#' @param x An object of class "summary.RRi_fit".
-#' @param ... Additional arguments.
-#'
-#' @returns A message (of class `NULL`) with optimization method used, estimated parameters,
-#' objective value from the Hubber loss algorithm, performance statistics of
-#' the RRi model and the convergence code of the optimization method.
-#'
+#' @rdname RRi_fit-methods
 #' @export
 print.summary.RRi_fit <- function(x, ...) {
   cat("Summary of RRi_fit Object\n")
   cat("Optimization Method:", x$method, "\n")
   cat("Estimated Parameters:\n")
-  print(x$parameters)
-  cat("\nObjective Value (Huber loss):", x$objective_value, "\n")
+  if (!is.null(x$coefficients)) {
+    stats::printCoefmat(x$coefficients, digits = 4, signif.legend = FALSE)
+    cat("(Sandwich standard errors; they ignore autocorrelation, see boot_RRi_parameters())\n")
+  } else {
+    print(x$parameters)
+  }
+  cat("\nObjective Value (", x$loss %||% "Huber loss", "): ", x$objective_value, "\n", sep = "")
   cat("Residual Sum of Squares (RSS):", x$RSS, "\n")
   cat("Total Sum of Squares (TSS):", x$TSS, "\n")
   cat("R-squared:", round(x$R_squared, 4), "\n")
   cat("Root Mean Squared Error (RMSE):", round(x$RMSE, 1), " ms \n")
-  cat("Mean Absolute Percentage Error (MAPE):", round(x$MAPE*100, 1), " % \n")
+  cat("Mean Absolute Percentage Error (MAPE):", round(x$MAPE * 100, 1), " % \n")
   cat("Number of observations:", x$n, "\n")
   cat("Convergence Code:", x$convergence, "\n")
   invisible(x)
 }
 
-#' Plot method for RRi_fit objects
-#'
-#' Produces a panel of diagnostic plots for the fitted dual-logistic model.
-#' The output includes a plot of the observed RRi signal with the fitted curve overlay,
-#' a residuals versus time plot, and a histogram of the residuals.
-#'
-#' @param x An object of class "RRi_fit".
-#' @param ... Additional arguments (unused).
-#'
-#' @import ggplot2
-#' @importFrom gridExtra grid.arrange
-#'
-#' @returns A ggplot object with a panel of diagnostic plots for the fitted
-#' dual-logistic model.
-#'
+#' @rdname RRi_fit-methods
 #' @export
-plot.RRi_fit <- function(x, ...) {
-  ## Global variables used in NSE
-  assign("time", NULL); assign("RRi", NULL)
-  assign("fitted", NULL); assign("residuals", NULL)
-
+plot.RRi_fit <- function(x, which = c("fit", "residuals", "histogram"), band = TRUE, ...) {
+  which <- match.arg(which, several.ok = TRUE)
+  col <- cardio_colors()
   df <- x$data
-  df$residuals <- df$RRi - df$fitted
+  df$residual <- df$RRi - df$fitted
 
-  p1 <- ggplot2::ggplot(df, ggplot2::aes(x = time)) +
-    ggplot2::geom_line(ggplot2::aes(y = RRi), color = "purple", linewidth = 1/2) +
-    ggplot2::geom_line(ggplot2::aes(y = fitted), color = "blue", linewidth = 1) +
-    ggplot2::labs(title = "Observed RRi and Fitted Dual-Logistic Model",
-                  x = "Time", y = "RR Interval (ms)") +
-    ggplot2::theme_minimal()
+  panels <- list(
+    fit = if ("fit" %in% which) {
+      p <- ggplot2::ggplot(df, ggplot2::aes(x = .data$time))
+      if (isTRUE(band) && !is.null(x$vcov)) {
+        pr <- predict.RRi_fit(x, se.fit = TRUE)
+        df$lo <- pr$fit - 1.96 * pr$se
+        df$hi <- pr$fit + 1.96 * pr$se
+        p <- ggplot2::ggplot(df, ggplot2::aes(x = .data$time)) +
+          ggplot2::geom_ribbon(ggplot2::aes(ymin = .data$lo, ymax = .data$hi),
+                               fill = col[["band"]], alpha = 0.6)
+      }
+      p + ggplot2::geom_line(ggplot2::aes(y = .data$RRi), colour = col[["signal"]],
+                             linewidth = 0.4) +
+        ggplot2::geom_line(ggplot2::aes(y = .data$fitted), colour = col[["fit"]],
+                           linewidth = 1) +
+        ggplot2::labs(title = "Observed RRi and dual-logistic fit",
+                      x = "Time (min)", y = "RR interval (ms)") +
+        .cardio_theme()
+    },
+    residuals = if ("residuals" %in% which) {
+      ggplot2::ggplot(df, ggplot2::aes(.data$time, .data$residual)) +
+        ggplot2::geom_line(colour = col[["signal"]], linewidth = 0.4) +
+        ggplot2::geom_hline(yintercept = 0, linetype = "dashed") +
+        ggplot2::labs(title = "Residuals over time", x = "Time (min)", y = "Residual (ms)") +
+        .cardio_theme()
+    },
+    histogram = if ("histogram" %in% which) {
+      ggplot2::ggplot(df, ggplot2::aes(.data$residual)) +
+        ggplot2::geom_histogram(fill = col[["band"]], colour = "white", bins = 30) +
+        ggplot2::labs(title = "Distribution of residuals", x = "Residual (ms)", y = "Count") +
+        .cardio_theme()
+    }
+  )
+  .draw(.stack_plots(panels))
+}
 
-  p2 <- ggplot2::ggplot(df, ggplot2::aes(x = time, y = residuals)) +
-    ggplot2::geom_line(color = "purple", linewidth = 1/2) +
-    ggplot2::geom_hline(ggplot2::aes(yintercept = 0), linetype = "dashed") +
-    ggplot2::labs(title = "Residuals vs. Time",
-                  x = "Time", y = "Residuals (ms)") +
-    ggplot2::theme_minimal()
+#' @rdname RRi_fit-methods
+#' @export
+coef.RRi_fit <- function(object, ...) object$parameters
 
-  p3 <- ggplot2::ggplot(df, ggplot2::aes(x = residuals)) +
-    ggplot2::geom_histogram(fill = "gray", color = "gray25", bins = 30) +
-    ggplot2::labs(title = "Histogram of Residuals",
-                  x = "Residuals (ms)", y = "Count") +
-    ggplot2::theme_minimal()
+#' @rdname RRi_fit-methods
+#' @export
+vcov.RRi_fit <- function(object, ...) {
+  if (is.null(object$vcov)) stop("This fit has no covariance matrix.", call. = FALSE)
+  object$vcov
+}
 
-  gridExtra::grid.arrange(p1, p2, p3, ncol = 1)
+#' @rdname RRi_fit-methods
+#' @export
+confint.RRi_fit <- function(object, parm, level = 0.95, ...) {
+  est <- object$parameters
+  se <- sqrt(diag(vcov.RRi_fit(object)))
+  if (!missing(parm)) { est <- est[parm]; se <- se[parm] }
+  z <- stats::qnorm(1 - (1 - level) / 2)
+  ci <- cbind(est - z * se, est + z * se)
+  pct <- paste0(format(100 * c((1 - level) / 2, 1 - (1 - level) / 2), trim = TRUE), " %")
+  dimnames(ci) <- list(names(est), pct)
+  ci
+}
 
-  invisible(x)
+#' @rdname RRi_fit-methods
+#' @export
+fitted.RRi_fit <- function(object, ...) object$data$fitted
+
+#' @rdname RRi_fit-methods
+#' @export
+residuals.RRi_fit <- function(object, ...) object$data$RRi - object$data$fitted
+
+#' @rdname RRi_fit-methods
+#' @export
+nobs.RRi_fit <- function(object, ...) nrow(object$data)
+
+#' @rdname RRi_fit-methods
+#' @export
+predict.RRi_fit <- function(object, newdata = NULL, se.fit = FALSE, ...) {
+  t <- if (is.null(newdata)) object$data$time
+       else if (is.data.frame(newdata)) newdata$time else newdata
+  if (!is.numeric(t)) stop("`newdata` must be numeric times or have a `time` column.",
+                           call. = FALSE)
+  p <- .dl_order(object$parameters, "parameters")
+  fit <- .dl_eval(t, p)
+  if (!isTRUE(se.fit)) return(fit)
+  J <- .dl_jacobian(t, p)
+  se <- sqrt(rowSums((J %*% vcov.RRi_fit(object)) * J))
+  data.frame(time = t, fit = fit, se = se)
+}
+
+# Internal ---------------------------------------------------------------------
+
+.loss_label <- function(x) {
+  s <- x$settings
+  if (is.null(s) || identical(s$loss, "huber")) "Huber loss" else "least squares"
+}
+
+.coef_table <- function(x) {
+  if (is.null(x$vcov)) return(NULL)
+  est <- x$parameters
+  se <- sqrt(pmax(diag(x$vcov), 0))
+  z <- est / se
+  cbind(Estimate = est, `Std. Error` = se, `z value` = z,
+        `Pr(>|z|)` = 2 * stats::pnorm(-abs(z)))
 }

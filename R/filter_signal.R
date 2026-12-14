@@ -15,7 +15,11 @@
 #' @param W A numeric value (between 0 and 1) specifying the normalized critical frequency for the low-pass filter.
 #'   Default is \code{0.5}.
 #' @param abs An integer indicating the number of samples at both the beginning and end of the filtered signal
-#'   to be trimmed (set to \code{NA}) to remove edge artifacts. Default is \code{5}.
+#'   to be trimmed (set to \code{NA}) to remove edge artifacts. Default is \code{5}. Use \code{0} to keep
+#'   every sample.
+#' @param type Filter type passed to [signal::butter()]: \code{"low"} (default), \code{"high"},
+#'   \code{"pass"} (band-pass) or \code{"stop"} (band-stop). For \code{"pass"} and \code{"stop"}, \code{W}
+#'   must be a length-2 vector of normalized frequencies.
 #'
 #' @returns A numeric vector of the same length as \code{x} containing the denoised RRi signal, with the first and last
 #'   \code{abs} values set to \code{NA}.
@@ -55,16 +59,32 @@
 #'
 #' @importFrom signal butter filtfilt
 #' @export
-filter_signal <- function(x, n = 3, W = 0.5, abs = 5) {
+filter_signal <- function(x, n = 3, W = 0.5, abs = 5,
+                          type = c("low", "high", "pass", "stop")) {
+  type <- match.arg(type)
+  .check_numeric(x, "x", min_len = 2L)
+  .check_scalar(n, "n", 1)
+  .check_scalar(abs, "abs", 0)
+  if (!is.numeric(W) || any(!is.finite(W)) || any(W <= 0) || any(W >= 1) ||
+      length(W) != if (type %in% c("pass", "stop")) 2L else 1L)
+    stop("`W` must hold normalized frequencies in (0, 1): one for 'low'/'high', ",
+         "two for 'pass'/'stop'.", call. = FALSE)
+  if (anyNA(x))
+    stop("`x` contains missing values; correct them first (see correct_artifacts()).",
+         call. = FALSE)
+  if (2 * abs >= length(x))
+    warning("`abs` trims the whole signal; every value is returned as NA.", call. = FALSE)
+
   trim <- function(x, abs) {
+    if (abs == 0) return(x)
     x_len <- length(x)
-    ind <- c(1:abs, (x_len - abs + 1):x_len)
+    ind <- c(seq_len(abs), (x_len - abs + 1):x_len)
     x[ind] <- NA
     x
   }
 
   x_denoised <- signal::filtfilt(
-    filt = signal::butter(n = n, W = W, type = "low"),
+    filt = signal::butter(n = n, W = W, type = type),
     x = x
   )
 

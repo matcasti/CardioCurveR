@@ -13,13 +13,23 @@ Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.2
 Imports: 
-    signal (>= 1.8.1),
+    data.table (>= 1.16.4),
     ggplot2 (>= 3.5.1),
-    gridExtra (>= 2.3),
-    data.table (>= 1.16.4)
+    graphics,
+    Matrix,
+    numDeriv,
+    parallel,
+    patchwork,
+    Rcpp,
+    signal (>= 1.8.1),
+    stats,
+    tools,
+    utils
 URL: https://github.com/matcasti/CardioCurveR, https://matcasti.github.io/CardioCurveR/
 BugReports: https://github.com/matcasti/CardioCurveR/issues
 Depends: 
     R (>= 3.5)
 LazyData: true
+LinkingTo: 
+    Rcpp
 Config/Needs/website: rmarkdown

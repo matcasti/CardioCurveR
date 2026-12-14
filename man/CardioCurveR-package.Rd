@@ -19,7 +19,7 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Matías Castillo-Aguilar \email{m99castillo@gmail.com} (\href{https://orcid.org/0000-0001-7291-247X}{ORCID}) [copyright holder]
+\strong{Maintainer}: Mat<c3><ad>as Castillo-Aguilar \email{m99castillo@gmail.com} (\href{https://orcid.org/0000-0001-7291-247X}{ORCID}) [copyright holder]
 
 }
 \keyword{internal}

@@ -22,7 +22,7 @@ sim_RRi
 A data frame containing a simulated RR interval (RRi) signal generated using the dual-logistic model as
 described by Castillo-Aguilar et al. (2025). The data are produced by first computing a theoretical RRi curve
 based on specified model parameters, then adding Gaussian noise to mimic natural variability, and finally
-introducing ectopic beats by modifying 5\% of the data points (multiplying by a factor of 0.3 or 1.7). This
+introducing ectopic beats by modifying 5\\% of the data points (multiplying by a factor of 0.3 or 1.7). This
 simulated dataset is intended for demonstrating and testing the preprocessing and modeling functions provided
 in the CardioCurveR package.
 }

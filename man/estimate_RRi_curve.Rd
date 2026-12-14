@@ -2,7 +2,7 @@
 % Please edit documentation in R/estimate_RRi_curve.R
 \name{estimate_RRi_curve}
 \alias{estimate_RRi_curve}
-\title{Estimate RRi Curve Using a Dual-Logistic Model for RR Interval Dynamics (Castillo-Aguilar et al.)}
+\title{Estimate the dual-logistic RRi curve (Castillo-Aguilar et al., 2025)}
 \usage{
 estimate_RRi_curve(
   time,
@@ -13,103 +13,111 @@ estimate_RRi_curve(
     min(time), delta = min(time)),
   upper_lim = c(alpha = 2000, beta = -10, c = 2, lambda = -0.1, phi = -0.1, tau =
     max(time), delta = max(time)),
-  method = "L-BFGS-B"
+  method = "L-BFGS-B",
+  loss = c("huber", "l2"),
+  huber_delta = 50,
+  n_starts = 10L
 )
 }
 \arguments{
-\item{time}{A numeric vector of time points.}
+\item{time}{A numeric vector of time points (minutes with the default
+bounds), or an \link{rri} object / data frame (then \code{RRi} is left empty and
+time is converted to minutes).}
 
-\item{RRi}{A numeric vector of RR interval values.}
+\item{RRi}{A numeric vector of RR intervals (ms).}
 
-\item{start_params}{A named numeric vector or list of initial parameter estimates. Default is
-\code{c(alpha = 800, beta = -380, c = 0.85, lambda = -3, phi = -2, tau = 6, delta = 3)}.}
+\item{start_params}{Named vector of starting values.}
 
-\item{lower_lim}{A named numeric vector specifying the lower bound for each parameter.
-Default is \code{c(alpha = 300, beta = -750, c = 0.1, lambda = -10, phi = -10, tau = min(time), delta = min(time))}.}
+\item{lower_lim, upper_lim}{Named vectors of box constraints (used by
+\code{"L-BFGS-B"} only).}
 
-\item{upper_lim}{A named numeric vector specifying the upper bound for each parameter.
-Default is \code{c(alpha = 2000, beta = -10, c = 2.0, lambda = -0.1, phi = -0.1, tau = max(time), delta = max(time))}.}
+\item{method}{Optimizer passed to \code{\link[stats:optim]{stats::optim()}}; \code{"L-BFGS-B"} (default)
+respects the bounds.}
 
-\item{method}{A character string specifying the optimization method to use with \code{optim()}. The default is
-\code{"L-BFGS-B"}, which allows for parameter constraints.}
+\item{loss}{\code{"huber"} (default, robust to remaining artifacts) or \code{"l2"}
+(least squares).}
+
+\item{huber_delta}{Threshold (ms) between quadratic and linear Huber loss.}
+
+\item{n_starts}{Number of starting points (default 10). Besides
+\code{start_params}, \code{n_starts - 1} starts are spread over the bounds with a
+deterministic Halton sequence, and the fit with the lowest loss is kept.
+The two logistic phases overlap, so the loss has local minima and a single
+start can stop in one (set \code{n_starts = 1} for the behaviour of version 1.0).}
 }
 \value{
-A list containing:
+An object of class \code{RRi_fit}, a list with:
 \describe{
-\item{data}{A data frame with columns for time, the original RRi values, and the fitted values obtained from the dual-logistic model.}
-\item{method}{The optimization method used.}
-\item{parameters}{The estimated parameters from the model.}
-\item{objective_value}{The final value of the objective (Huber loss) function.}
-\item{convergence}{An integer code indicating convergence (0 indicates success).}
+\item{data}{Data frame with \code{time}, \code{RRi}, \code{fitted} and \code{residual}.}
+\item{method}{Optimizer used.}
+\item{parameters}{Estimated parameters.}
+\item{objective_value}{Final value of the loss.}
+\item{convergence}{Convergence code of \code{\link[stats:optim]{stats::optim()}} (0 = success).}
+\item{vcov}{Sandwich (M-estimator) covariance of the parameters.}
+\item{settings}{Starting values, bounds, loss and \code{huber_delta}, reused
+by \code{\link[=boot_RRi_parameters]{boot_RRi_parameters()}}.}
 }
+Methods: \code{print()}, \code{summary()}, \code{plot()}, \code{coef()}, \code{vcov()},
+\code{confint()}, \code{fitted()}, \code{residuals()}, \code{predict()} and \code{nobs()}; see
+also \code{\link[=dual_logistic_features]{dual_logistic_features()}}.
 }
 \description{
-This function estimates parameters for a dual-logistic model applied to RR interval (RRi)
-signals. The model is designed to capture both the rapid drop and subsequent recovery of RRi values
-during exercise and recovery periods, as described in Castillo-Aguilar et al. (2025). A robust Huber loss
-function (with a default \eqn{\delta} of 50 ms) is used to downweight the influence of outliers, ensuring
-that the optimization process is robust even in the presence of noisy or ectopic beats.
+Fits the dual-logistic model of RR interval dynamics during rest, exercise
+and recovery (Castillo-Aguilar et al., 2025) with a robust loss, analytical
+gradients and optional multi-start optimization.
 }
 \details{
-The dual-logistic model, as described in Castillo-Aguilar et al. (2025), is defined as:
+The model is
 
 \deqn{
-RRi(t) = \alpha + \frac{\beta}{1 + e^{\lambda (t - \tau)}} + \frac{-c \cdot \beta}{1 + e^{\phi (t - \tau - \delta)}}
+RRi(t) = \alpha + \frac{\beta}{1 + e^{\lambda (t - \tau)}} - \frac{c \cdot \beta}{1 + e^{\phi (t - \tau - \delta)}}
 }
-
-where:
 
 \describe{
-\item{\eqn{\alpha}}{is the baseline RRi level.}
-\item{\eqn{\beta}}{controls the amplitude of the drop.}
-\item{\eqn{\lambda}}{modulates the steepness of the drop phase.}
-\item{\eqn{\tau}}{represents the time at which the drop is centered.}
-\item{\eqn{c}}{scales the amplitude of the recovery relative to \eqn{\beta}.}
-\item{\eqn{\phi}}{controls the steepness of the recovery phase.}
-\item{\eqn{\delta}}{shifts the recovery phase in time relative to \eqn{\tau}.}
+\item{\eqn{\alpha}}{Baseline RRi (ms) before the drop.}
+\item{\eqn{\beta}}{Amplitude of the drop (ms, negative).}
+\item{\eqn{\lambda}}{Steepness of the drop (1/time, negative).}
+\item{\eqn{\tau}}{Time at the centre of the drop.}
+\item{\eqn{c}}{Proportion of the drop that is recovered.}
+\item{\eqn{\phi}}{Steepness of the recovery (1/time, negative).}
+\item{\eqn{\delta}}{Delay from the drop to the centre of the recovery.}
 }
 
-The function first removes any missing cases from the input data and then defines the dual-logistic model,
-which represents the dynamic behavior of RR intervals during exercise and recovery. The objective function
-is based on the Huber loss (with a default threshold of 50 ms), which provides robustness against outliers by
-penalizing large deviations less harshly than the standard squared error. This objective function quantifies
-the discrepancy between the observed RRi values and those predicted by the model.
+The gradient of the loss is computed analytically, so the optimizer does
+not rely on finite differences. The covariance is the exact asymptotic
+covariance of an M-estimator,
+\eqn{A^{-1} B A^{-1}} with \eqn{A = J^T \mathrm{diag}(\psi'(r)) J} and
+\eqn{B = J^T \mathrm{diag}(\psi(r)^2) J}, where \eqn{J} is the Jacobian of
+the model and \eqn{\psi} the derivative of the loss. For least squares it is
+the heteroscedasticity-consistent (HC0) covariance. Standard errors ignore
+autocorrelation of the residuals, so they are optimistic for beat-to-beat
+data; prefer \code{\link[=boot_RRi_parameters]{boot_RRi_parameters()}} for inference, and treat parameters at
+a bound with caution.
 
-Parameter optimization is performed using \code{optim()} with box constraints when the \code{"L-BFGS-B"} method is
-used. These constraints ensure that the parameters remain within physiologically plausible ranges. For other optimization
-methods, the bounds are ignored by setting the lower limit to \code{-Inf} and the upper limit to \code{Inf}.
-
-It is important to note that the default starting parameters and bounds provided in the function are general
-guidelines and may not be optimal for every dataset or experimental scenario. Users are encouraged to customize the
-starting parameters (\code{start_params}) and, if necessary, the lower and upper bounds (\code{lower_lim} and \code{upper_lim})
-based on the specific characteristics of their RRi signal. This customization is crucial for achieving robust convergence
-and accurate parameter estimates in diverse applications.
+The default starting values and bounds suit a rest-exercise-recovery test
+with time in minutes; adjust them for other protocols.
 }
 \examples{
 true_params <- c(alpha = 800, beta = -300, c = 0.80,
                  lambda = -3, phi = -1, tau = 6, delta = 3)
-
 time_vec <- seq(0, 20, by = 0.01)
-
 set.seed(1234)
-
-# Simulate an example RRi signal:
 RRi_simulated <- dual_logistic(time_vec, true_params) +
-                  rnorm(length(time_vec), sd = 30)
+  rnorm(length(time_vec), sd = 30)
 
-# Estimate the model parameters:
 fit <- estimate_RRi_curve(time = time_vec, RRi = RRi_simulated)
-
-# Print method
-print(fit)
-
-# Summary method
+fit
 summary(fit)
-
-# Plot method
+confint(fit)
+dual_logistic_features(fit)
 plot(fit)
 
 }
 \references{
-Castillo-Aguilar, et al. (2025). \emph{Enhancing Cardiovascular Monitoring: A Non-linear Model for Characterizing RR Interval Fluctuations in Exercise and Recovery}. \strong{Scientific Reports}, 15(1), 8628.
+Castillo-Aguilar, M., et al. (2025). Enhancing cardiovascular monitoring: a
+non-linear model for characterizing RR interval fluctuations in exercise and
+recovery. \emph{Scientific Reports}, 15(1), 8628. \doi{10.1038/s41598-025-93654-6}
+
+Huber, P. J. (1964). Robust estimation of a location parameter. \emph{The Annals
+of Mathematical Statistics}, 35(1), 73-101.
 }

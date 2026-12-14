@@ -1,0 +1,329 @@
+#' Time-domain HRV metrics
+#'
+#' Computes the standard time-domain heart rate variability indices of the
+#' Task Force (1996) from a series of normal-to-normal (NN) intervals.
+#'
+#' @param x An [rri] object, a data frame or a numeric vector of RR intervals
+#'   in ms. Clean the series first (see [clean_rri()]): corrected beats are
+#'   used as they are, missing values are dropped and successive differences
+#'   that span a missing beat are not used.
+#'
+#' @returns A one-row data frame with:
+#' \describe{
+#'   \item{n_beats}{Number of NN intervals used.}
+#'   \item{mean_rr, median_rr}{Mean and median NN interval (ms).}
+#'   \item{sdnn}{Standard deviation of NN intervals (ms).}
+#'   \item{rmssd}{Root mean square of successive differences (ms).}
+#'   \item{sdsd}{Standard deviation of successive differences (ms).}
+#'   \item{nn50, pnn50, nn20, pnn20}{Count and percentage of successive
+#'     differences larger than 50 and 20 ms.}
+#'   \item{cvnn}{Coefficient of variation, `sdnn / mean_rr` (\%).}
+#'   \item{mean_hr, sd_hr, min_hr, max_hr}{Instantaneous heart rate summary (bpm).}
+#'   \item{hti}{HRV triangular index: beats divided by the height of the NN
+#'     histogram with 7.8125 ms (1/128 s) bins.}
+#' }
+#'
+#' @references
+#' Task Force of the European Society of Cardiology and the North American
+#' Society of Pacing and Electrophysiology (1996). Heart rate variability:
+#' standards of measurement, physiological interpretation and clinical use.
+#' *Circulation*, 93(5), 1043-1065.
+#'
+#' Shaffer, F., & Ginsberg, J. P. (2017). An overview of heart rate variability
+#' metrics and norms. *Frontiers in Public Health*, 5, 258.
+#'
+#' @seealso [hrv_frequency()], [hrv_nonlinear()], [hrv_metrics()], [hrv_windowed()].
+#'
+#' @examples
+#' rr <- clean_rri(sim_RRi$RRi_simulated)
+#' hrv_time(rr)
+#'
+#' @export
+hrv_time <- function(x) {
+  nn <- .nn_series(x)
+  rr <- nn$rr
+  d <- nn$diffs
+  if (length(rr) < 3L) stop("At least 3 valid NN intervals are needed.", call. = FALSE)
+  hr <- 60000 / rr
+  bins <- seq(min(rr), max(rr) + 7.8125, by = 7.8125)
+
+  data.frame(
+    n_beats   = length(rr),
+    mean_rr   = mean(rr),
+    median_rr = stats::median(rr),
+    sdnn      = stats::sd(rr),
+    rmssd     = sqrt(mean(d^2)),
+    sdsd      = stats::sd(d),
+    nn50      = sum(abs(d) > 50),
+    pnn50     = 100 * mean(abs(d) > 50),
+    nn20      = sum(abs(d) > 20),
+    pnn20     = 100 * mean(abs(d) > 20),
+    cvnn      = 100 * stats::sd(rr) / mean(rr),
+    mean_hr   = mean(hr),
+    sd_hr     = stats::sd(hr),
+    min_hr    = min(hr),
+    max_hr    = max(hr),
+    hti       = length(rr) / max(graphics::hist(rr, breaks = bins, plot = FALSE)$counts)
+  )
+}
+
+#' Frequency-domain HRV metrics
+#'
+#' Integrates the power spectral density of the tachogram (see [psd_rri()]) over
+#' the HRV frequency bands.
+#'
+#' @inheritParams psd_rri
+#' @param bands Named list of frequency bands, see [hrv_bands()].
+#' @param ... Further arguments passed to [psd_rri()] (`fs`, `window`,
+#'   `overlap`, `detrend`, `f_max`, `n_freq`).
+#'
+#' @returns A one-row data frame with, for each band `b`: `b_power` (ms^2),
+#'   `b_log` (natural log of the power), `b_rel` (\% of total power) and
+#'   `b_peak` (Hz); plus `total_power` (ms^2, from the lowest to the highest band
+#'   limit), `lf_nu` and `hf_nu` (normalized units, \% of LF + HF) and `lf_hf`.
+#'
+#' @details
+#' Band power needs recordings long enough to contain several cycles of the
+#' slowest band: at least 1 minute for HF, 2 minutes for LF and much longer for
+#' VLF (Task Force, 1996). Use [hrv_windowed()] for non-stationary recordings.
+#'
+#' @references
+#' Task Force of the European Society of Cardiology and the North American
+#' Society of Pacing and Electrophysiology (1996). Heart rate variability:
+#' standards of measurement, physiological interpretation and clinical use.
+#' *Circulation*, 93(5), 1043-1065.
+#'
+#' @examples
+#' rr <- clean_rri(sim_RRi$RRi_simulated)
+#' hrv_frequency(rr)
+#' hrv_frequency(rr, method = "lomb")
+#'
+#' @export
+hrv_frequency <- function(x, method = c("welch", "lomb"), bands = hrv_bands(), ...) {
+  method <- match.arg(method)
+  if (!is.list(bands) || is.null(names(bands)) || any(names(bands) == ""))
+    stop("`bands` must be a named list, see hrv_bands().", call. = FALSE)
+  nn <- .nn_rri(x)
+  psd <- psd_rri(nn, method = method, ...)
+  bp <- .band_powers(psd, bands)
+
+  lims <- range(unlist(bands))
+  inside <- psd$freq >= lims[1] & psd$freq < lims[2]
+  total <- .trapz(psd$freq[inside], psd$power[inside])
+
+  out <- list()
+  for (b in names(bands)) {
+    out[[paste0(b, "_power")]] <- bp$power[[b]]
+    out[[paste0(b, "_log")]]   <- log(bp$power[[b]])
+    out[[paste0(b, "_rel")]]   <- 100 * bp$power[[b]] / total
+    out[[paste0(b, "_peak")]]  <- bp$peak[[b]]
+  }
+  out$total_power <- total
+  if (all(c("lf", "hf") %in% names(bands))) {
+    lf <- bp$power[["lf"]]; hf <- bp$power[["hf"]]
+    out$lf_nu <- 100 * lf / (lf + hf)
+    out$hf_nu <- 100 * hf / (lf + hf)
+    out$lf_hf <- lf / hf
+  }
+  as.data.frame(out)
+}
+
+#' Nonlinear HRV metrics
+#'
+#' Computes the Poincaré plot descriptors, sample entropy and detrended
+#' fluctuation analysis (DFA) scaling exponents of an NN series.
+#'
+#' @inheritParams hrv_time
+#' @param m Embedding dimension for sample entropy (default 2).
+#' @param r Tolerance for sample entropy as a fraction of the SD of the series
+#'   (default 0.2).
+#' @param dfa_short,dfa_long Box-size ranges (beats) for the short-term
+#'   (\eqn{\alpha_1}) and long-term (\eqn{\alpha_2}) DFA exponents.
+#'
+#' @returns A one-row data frame with `sd1`, `sd2` (ms), `sd1_sd2`, `ellipse_area`
+#'   (\eqn{\pi \cdot SD1 \cdot SD2}, ms^2), `sampen`, `dfa_alpha1` and
+#'   `dfa_alpha2`. Values that the series is too short for are `NA`.
+#'
+#' @details
+#' * **Poincaré:** \eqn{SD1^2 = Var(\Delta RR)/2} and
+#'   \eqn{SD2^2 = 2\,SDNN^2 - SD1^2} (Brennan et al., 2001).
+#' * **Sample entropy:** \eqn{-\log(A/B)}, where \eqn{B} and \eqn{A} count pairs of
+#'   templates of length `m` and `m + 1` within tolerance (Chebyshev distance),
+#'   excluding self-matches (Richman & Moorman, 2000). Computed exactly in
+#'   \eqn{O(N^2)} time, vectorized over lags.
+#' * **DFA:** the integrated series is split into non-overlapping boxes (from
+#'   both ends), detrended linearly in each box, and \eqn{\alpha} is the slope of
+#'   \eqn{\log F(n)} on \eqn{\log n} (Peng et al., 1995).
+#'
+#' @references
+#' Brennan, M., Palaniswami, M., & Kamen, P. (2001). Do existing measures of
+#' Poincaré plot geometry reflect nonlinear features of heart rate
+#' variability? *IEEE Transactions on Biomedical Engineering*, 48(11), 1342-1347.
+#'
+#' Richman, J. S., & Moorman, J. R. (2000). Physiological time-series analysis
+#' using approximate entropy and sample entropy. *American Journal of
+#' Physiology-Heart and Circulatory Physiology*, 278(6), H2039-H2049.
+#'
+#' Peng, C. K., Havlin, S., Stanley, H. E., & Goldberger, A. L. (1995).
+#' Quantification of scaling exponents and crossover phenomena in nonstationary
+#' heartbeat time series. *Chaos*, 5(1), 82-87.
+#'
+#' @examples
+#' rr <- clean_rri(sim_RRi$RRi_simulated)
+#' hrv_nonlinear(rr)
+#'
+#' @export
+hrv_nonlinear <- function(x, m = 2L, r = 0.2, dfa_short = c(4, 16), dfa_long = c(16, 64)) {
+  .check_scalar(m, "m", 1)
+  .check_scalar(r, "r", 0, lower_open = TRUE)
+  .check_interval(dfa_short, "dfa_short")
+  .check_interval(dfa_long, "dfa_long")
+  nn <- .nn_series(x)
+  rr <- nn$rr
+  if (length(rr) < 3L) stop("At least 3 valid NN intervals are needed.", call. = FALSE)
+
+  sd1 <- sqrt(stats::var(nn$diffs) / 2)
+  sd2 <- sqrt(max(2 * stats::var(rr) - sd1^2, 0))
+  data.frame(
+    sd1 = sd1, sd2 = sd2, sd1_sd2 = sd1 / sd2, ellipse_area = pi * sd1 * sd2,
+    sampen = .sample_entropy(rr, as.integer(m), r * stats::sd(rr)),
+    dfa_alpha1 = .dfa_alpha(rr, dfa_short),
+    dfa_alpha2 = .dfa_alpha(rr, dfa_long)
+  )
+}
+
+#' All HRV metrics in one call
+#'
+#' Binds the time-domain, frequency-domain and nonlinear metrics into one row.
+#'
+#' @inheritParams hrv_time
+#' @param domains Any of `"time"`, `"frequency"` and `"nonlinear"`.
+#' @param frequency_args,nonlinear_args Lists of arguments passed to
+#'   [hrv_frequency()] and [hrv_nonlinear()].
+#'
+#' @returns A one-row data frame.
+#'
+#' @examples
+#' rr <- clean_rri(sim_RRi$RRi_simulated)
+#' hrv_metrics(rr)
+#'
+#' @export
+hrv_metrics <- function(x, domains = c("time", "frequency", "nonlinear"),
+                        frequency_args = list(), nonlinear_args = list()) {
+  domains <- match.arg(domains, several.ok = TRUE)
+  parts <- list(
+    time      = if ("time" %in% domains) hrv_time(x),
+    frequency = if ("frequency" %in% domains) do.call(hrv_frequency, c(list(x), frequency_args)),
+    nonlinear = if ("nonlinear" %in% domains) do.call(hrv_nonlinear, c(list(x), nonlinear_args))
+  )
+  do.call(cbind, unname(parts[!vapply(parts, is.null, logical(1))]))
+}
+
+#' HRV metrics in sliding windows
+#'
+#' Computes HRV metrics in sliding time windows, to follow how variability
+#' changes across rest, exercise and recovery.
+#'
+#' @inheritParams hrv_metrics
+#' @param window Window length in seconds (default 60).
+#' @param step Step between window starts in seconds (default 30).
+#' @param ... Further arguments passed to [hrv_metrics()].
+#'
+#' @returns A data frame with one row per window: `start`, `end` and `mid` (in
+#'   the time unit of `x`), followed by the metrics. Windows where a metric
+#'   cannot be computed get `NA`.
+#'
+#' @examples
+#' rr <- as_rri(sim_RRi$RRi_simulated, time = sim_RRi$time, time_unit = "min")
+#' w <- hrv_windowed(rr, window = 60, step = 30, domains = "time")
+#' head(w[, c("mid", "rmssd", "sdnn")])
+#'
+#' @export
+hrv_windowed <- function(x, window = 60, step = 30, domains = "time", ...) {
+  .check_scalar(window, "window", 0, lower_open = TRUE)
+  .check_scalar(step, "step", 0, lower_open = TRUE)
+  rri <- .as_rri_input(x)
+  t <- .time_s(rri)
+  scale <- if (identical(attr(rri, "time_unit"), "min")) 60 else 1
+  rng <- range(t, na.rm = TRUE)
+  if (diff(rng) < window) stop("The recording is shorter than `window`.", call. = FALSE)
+  starts <- seq(rng[1], rng[2] - window, by = step)
+
+  rows <- lapply(starts, function(s) {
+    seg <- rri[t >= s & t < s + window, ]
+    tryCatch(suppressWarnings(hrv_metrics(seg, domains = domains, ...)),
+             error = function(e) NULL)
+  })
+  template <- rows[!vapply(rows, is.null, logical(1))]
+  if (!length(template)) stop("No window had enough beats for the metrics.", call. = FALSE)
+  na_row <- template[[1]][NA_integer_, , drop = FALSE]
+  rows <- lapply(rows, function(r) r %||% na_row)
+
+  out <- do.call(rbind, rows)
+  rownames(out) <- NULL
+  cbind(data.frame(start = starts / scale, end = (starts + window) / scale,
+                   mid = (starts + window / 2) / scale), out)
+}
+
+# Internal ---------------------------------------------------------------------
+
+#' rri object without missing values.
+#' @noRd
+.nn_rri <- function(x) {
+  rri <- .as_rri_input(x)
+  rri[is.finite(rri$RRi), ]
+}
+
+#' NN intervals and successive differences that do not span a missing beat.
+#' @noRd
+.nn_series <- function(x) {
+  rri <- .as_rri_input(x)
+  bad <- !is.finite(rri$RRi)
+  rr_all <- rri$RRi
+  d <- diff(rr_all)
+  d <- d[!(bad[-1L] | bad[-length(bad)])]
+  list(rr = rr_all[!bad], diffs = d)
+}
+
+#' Exact sample entropy (Richman & Moorman, 2000), vectorized over lags.
+#' @noRd
+.sample_entropy <- function(x, m, tol) {
+  n <- length(x)
+  if (n < m + 3L) return(NA_real_)
+  A <- 0; B <- 0
+  for (d in seq_len(n - m - 1L)) {
+    y <- abs(x[seq_len(n - d)] - x[(1L + d):n])
+    L <- n - m - d                                  # templates i = 1..L
+    dm <- y[seq_len(L)]
+    if (m > 1L) for (k in seq_len(m - 1L)) dm <- pmax(dm, y[seq_len(L) + k])
+    B <- B + sum(dm <= tol)
+    A <- A + sum(pmax(dm, y[seq_len(L) + m]) <= tol)
+  }
+  if (A == 0 || B == 0) return(NA_real_)
+  -log(A / B)
+}
+
+#' DFA fluctuation function F(n) for one box size, boxes from both ends.
+#' @noRd
+.dfa_fluct <- function(profile, n) {
+  N <- length(profile)
+  k <- N %/% n
+  idx <- c(seq_len(k * n), (N - k * n + 1L):N)
+  seg <- matrix(profile[idx], nrow = n)
+  tc <- seq_len(n) - (n + 1) / 2
+  slope <- colSums(tc * seg) / sum(tc^2)
+  res <- sweep(seg, 2L, colMeans(seg)) - outer(tc, slope)
+  sqrt(mean(res^2))
+}
+
+#' DFA scaling exponent over a range of box sizes.
+#' @noRd
+.dfa_alpha <- function(x, range) {
+  N <- length(x)
+  sizes <- unique(round(exp(seq(log(range[1]), log(range[2]), length.out = 12))))
+  sizes <- sizes[sizes >= 4 & sizes <= N %/% 4]
+  if (length(sizes) < 3L) return(NA_real_)
+  profile <- cumsum(x - mean(x))
+  fl <- vapply(sizes, function(n) .dfa_fluct(profile, n), numeric(1))
+  unname(stats::coef(stats::lm(log(fl) ~ log(sizes)))[2])
+}

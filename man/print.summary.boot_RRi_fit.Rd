@@ -13,7 +13,7 @@
 }
 \value{
 A message (of class \code{NULL}) with bootstrapped parameter estimates, standard
-errors (SE) and 95\% quantile-based confidence intervals.
+errors (SE) and 95\\% quantile-based confidence intervals.
 }
 \description{
 Prints a human-readable summary of the bootstrap RRi model parameter

@@ -83,7 +83,7 @@ summary.boot_RRi_fit <- function(object, robust = TRUE, ...) {
 #' @param ... Additional arguments.
 #'
 #' @returns A message (of class `NULL`) with bootstrapped parameter estimates, standard
-#' errors (SE) and 95% quantile-based confidence intervals.
+#' errors (SE) and 95\% quantile-based confidence intervals.
 #'
 #' @export
 print.summary.boot_RRi_fit <- function(x, ...) {
@@ -125,15 +125,20 @@ plot.boot_RRi_fit <- function(x, ...) {
                             variable.name = "parameter",
                             value.name = "estimate")
 
+  col <- cardio_colors()
+  med <- dt_long[, list(estimate = stats::median(estimate)), by = "parameter"]
   p <- ggplot2::ggplot(dt_long, ggplot2::aes(x = estimate)) +
-    ggplot2::geom_density(fill = "purple", alpha = 0.5) +
-    ggplot2::geom_histogram(ggplot2::aes(y = ggplot2::after_stat(density)/2), fill = "purple4", alpha = 0.7) +
+    ggplot2::geom_histogram(ggplot2::aes(y = ggplot2::after_stat(density)), bins = 30,
+                            fill = col[["band"]], colour = "white", linewidth = 0.2) +
+    ggplot2::geom_density(colour = col[["fit"]], linewidth = 0.6) +
+    ggplot2::geom_vline(data = med, ggplot2::aes(xintercept = estimate),
+                        colour = col[["fit"]], linetype = 2) +
     ggplot2::facet_wrap(~ parameter, scales = "free", ncol = 2,
                         labeller = ggplot2::label_parsed) +
-    ggplot2::labs(title = "Bootstrap Distribution of RRi Model Parameters",
-                  x = "Parameter Estimate", y = "Density") +
-    ggplot2::theme_minimal()
+    ggplot2::labs(title = "Bootstrap distribution of the dual-logistic parameters",
+                  subtitle = "Dashed line: bootstrap median",
+                  x = "Estimate", y = "Density") +
+    .cardio_theme()
 
-  print(p)
-  invisible(p)
+  .draw(p)
 }

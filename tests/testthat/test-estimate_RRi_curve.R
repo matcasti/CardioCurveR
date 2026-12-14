@@ -10,7 +10,7 @@ test_that("estimate_RRi_curve runs correctly on simulated data", {
   fit <- estimate_RRi_curve(time = time_vec, RRi = RRi_simulated)
 
   expect_type(fit, "list")
-  expect_named(fit, c("data", "method", "parameters", "objective_value", "convergence"))
+  expect_named(fit, c("data", "method", "parameters", "objective_value", "convergence", "vcov", "settings"))
   expect_length(fit$parameters, length(true_params))
   expect_true(fit$convergence == 0)  # Check if optimization converged
 })
@@ -65,5 +65,7 @@ test_that("estimate_RRi_curve works with boundary conditions", {
 
   expect_type(fit, "list")
   expect_true(fit$convergence == 0)
-  expect_true(all(abs(fit$parameters - c(800, -380, 0.85, -3, -2, 6, 3)) < 100))  # Rough check
+  # A flat series does not identify the curve parameters; the fit must still reproduce it
+  expect_equal(fit$parameters[["alpha"]], 800, tolerance = 1e-6)
+  expect_lt(max(abs(fit$data$fitted - 800)), 1e-3)
 })

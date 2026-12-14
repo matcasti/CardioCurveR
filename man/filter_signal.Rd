@@ -4,7 +4,13 @@
 \alias{filter_signal}
 \title{Low-Pass Filter for RR Interval Signals with Edge Trimming}
 \usage{
-filter_signal(x, n = 3, W = 0.5, abs = 5)
+filter_signal(
+  x,
+  n = 3,
+  W = 0.5,
+  abs = 5,
+  type = c("low", "high", "pass", "stop")
+)
 }
 \arguments{
 \item{x}{A numeric vector representing the RRi signal to be filtered.}
@@ -15,7 +21,12 @@ filter_signal(x, n = 3, W = 0.5, abs = 5)
 Default is \code{0.5}.}
 
 \item{abs}{An integer indicating the number of samples at both the beginning and end of the filtered signal
-to be trimmed (set to \code{NA}) to remove edge artifacts. Default is \code{5}.}
+to be trimmed (set to \code{NA}) to remove edge artifacts. Default is \code{5}. Use \code{0} to keep
+every sample.}
+
+\item{type}{Filter type passed to \code{\link[signal:butter]{signal::butter()}}: \code{"low"} (default), \code{"high"},
+\code{"pass"} (band-pass) or \code{"stop"} (band-stop). For \code{"pass"} and \code{"stop"}, \code{W}
+must be a length-2 vector of normalized frequencies.}
 }
 \value{
 A numeric vector of the same length as \code{x} containing the denoised RRi signal, with the first and last

@@ -29,5 +29,7 @@ NULL
 "_PACKAGE"
 
 ## usethis namespace: start
+#' @useDynLib CardioCurveR, .registration = TRUE
+#' @importFrom Rcpp sourceCpp
 ## usethis namespace: end
 NULL

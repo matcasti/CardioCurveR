@@ -62,7 +62,12 @@ test_that("import_RRi_txt applies filter_signal when filter_noise is TRUE", {
   data_lines <- as.character(x = c(800, 810, 820, 830, 840, 850, 860))
   writeLines(data_lines, tmp)
 
-  result <- import_RRi_txt(file = tmp, remove_ectopic = FALSE, filter_noise = TRUE, min = 250, max = 2000)
+  # Seven beats are shorter than the filter's edge trim, so all values become NA.
+  expect_warning(
+    result <- import_RRi_txt(file = tmp, remove_ectopic = FALSE, filter_noise = TRUE,
+                             min = 250, max = 2000),
+    "whole signal"
+  )
 
   # Because filter_signal typically trims edge values, final data should have fewer rows than original.
   expect_true(nrow(result) < length(data_lines))
