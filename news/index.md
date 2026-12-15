@@ -2,6 +2,8 @@
 
 ## CardioCurveR 2.0.0
 
+CRAN release: 2026-12-14
+
 ### New features
 
 - Teaching with simulated data:

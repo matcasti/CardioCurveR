@@ -81,7 +81,7 @@ large studies can be processed unattended and the problems reviewed later."><met
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Process many RR recordings in one call</h1>
-      <small class="dont-index">Source: <a href="https://github.com/matcasti/CardioCurveR/blob/main/R/batch.R" class="external-link"><code>R/batch.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/matcasti/CardioCurveR/blob/v2.0.0/R/batch.R" class="external-link"><code>R/batch.R</code></a></small>
       <div class="d-none name"><code>rri_batch.Rd</code></div>
     </div>
 
@@ -187,9 +187,9 @@ cleaned beats of every recording are returned in long format.</p>
 <span class="r-in"><span><span class="co"># Standard HRV indices for every file</span></span></span>
 <span class="r-in"><span><span class="fu">rri_batch</span><span class="op">(</span><span class="va">dir</span>, <span class="va">hrv_metrics</span>, domains <span class="op">=</span> <span class="st">"time"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>           id                                  source status message n_total</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 subject_01 /tmp/RtmpjQb040/rr_batch/subject_01.txt     ok             400</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 subject_02 /tmp/RtmpjQb040/rr_batch/subject_02.txt     ok             400</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 subject_03 /tmp/RtmpjQb040/rr_batch/subject_03.txt     ok             400</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 subject_01 /tmp/RtmpgrBPuc/rr_batch/subject_01.txt     ok             400</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 subject_02 /tmp/RtmpgrBPuc/rr_batch/subject_02.txt     ok             400</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 subject_03 /tmp/RtmpgrBPuc/rr_batch/subject_03.txt     ok             400</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   artifact_pct n_beats  mean_rr median_rr     sdnn    rmssd     sdsd nn50</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1         0.50     400 800.8484     798.5 38.65326 54.70055 54.76902  143</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2         1.25     400 796.3097     795.0 43.20244 59.24429 59.31726  174</span>
@@ -202,9 +202,9 @@ cleaned beats of every recording are returned in long format.</p>
 <span class="r-in"><span><span class="co"># Any custom summary</span></span></span>
 <span class="r-in"><span><span class="fu">rri_batch</span><span class="op">(</span><span class="va">dir</span>, <span class="kw">function</span><span class="op">(</span><span class="va">r</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>mean_hr <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="fl">60000</span> <span class="op">/</span> <span class="va">r</span><span class="op">$</span><span class="va">RRi</span><span class="op">)</span>, n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">r</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>           id                                  source status message n_total</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 subject_01 /tmp/RtmpjQb040/rr_batch/subject_01.txt     ok             400</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 subject_02 /tmp/RtmpjQb040/rr_batch/subject_02.txt     ok             400</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 subject_03 /tmp/RtmpjQb040/rr_batch/subject_03.txt     ok             400</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 subject_01 /tmp/RtmpgrBPuc/rr_batch/subject_01.txt     ok             400</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 subject_02 /tmp/RtmpgrBPuc/rr_batch/subject_02.txt     ok             400</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 subject_03 /tmp/RtmpgrBPuc/rr_batch/subject_03.txt     ok             400</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   artifact_pct  mean_hr   n</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1         0.50 75.09668 400</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2         1.25 75.57013 400</span>
