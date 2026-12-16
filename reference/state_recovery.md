@@ -151,6 +151,6 @@ state_recovery(rr, time = t, rest_end = 300, challenge_end = 420, horizon = 120)
 # Without the windows, they come from the dual-logistic fit
 state_recovery(as_rri(sim_RRi, time_unit = "min"))
 #> Using the dual-logistic fit: rest_end = 359 s (tau), challenge_end = 538 s (tau + delta).
-#>   rest_mean  rest_sd    delta    D_max returned     T_rec horizon censored
-#> 1  808.7664 113.9262 374.8771 565.6664     TRUE 0.4227546 660.803    FALSE
+#>   rest_mean  rest_sd    delta    D_max returned     T_rec  horizon censored
+#> 1  808.7664 113.9262 374.8771 565.6664     TRUE 0.4220056 660.8022    FALSE
 ```

@@ -99,10 +99,10 @@ plot(rr)
 # Clean it and fit the dual-logistic curve
 fit <- estimate_RRi_curve(clean_rri(rr))
 coef(fit)
-#>       alpha        beta           c      lambda         phi         tau 
-#>  815.523345 -407.323064    0.739669   -3.143184   -2.224998    5.984656 
-#>       delta 
-#>    2.966046 
+#>        alpha         beta            c       lambda          phi          tau 
+#>  815.5226289 -407.3306796    0.7396763   -3.1430012   -2.2247042    5.9846912 
+#>        delta 
+#>    2.9660017 
 plot(fit)
 
 

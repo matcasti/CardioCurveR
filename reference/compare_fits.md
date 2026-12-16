@@ -61,6 +61,6 @@ compare_fits(order_2 = fit_pointprocess(rr, order = 2, burn_in = 8),
 x <- clean_rri(simulate_rri(seed = 1))
 compare_fits(huber = estimate_RRi_curve(x), l2 = estimate_RRi_curve(x, loss = "l2"))
 #>   model nobs df    logLik      AIC      BIC delta_AIC    weight     rmse
-#> 1    l2 1730  8 -8532.711 17081.42 17125.07  0.000000 0.7016048 33.55764
-#> 2 huber 1730  8 -8533.566 17083.13 17126.78  1.709903 0.2983952 33.57422
+#> 1    l2 1730  8 -8532.711 17081.42 17125.07  0.000000 0.7009984 33.55764
+#> 2 huber 1730  8 -8533.563 17083.13 17126.77  1.704113 0.2990016 33.57417
 ```

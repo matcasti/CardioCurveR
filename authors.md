@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/matcasti/CardioCurveR/blob/v2.0.0/inst/CITATION)
+[`inst/CITATION`](https://github.com/matcasti/CardioCurveR/blob/main/inst/CITATION)
 
 Castillo-Aguilar M, Mabe-Castro D, Medina D, Núñez-Espinosa C (2025).
 “Enhancing cardiovascular monitoring: a non-linear model for

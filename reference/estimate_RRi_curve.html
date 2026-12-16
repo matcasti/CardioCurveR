@@ -77,7 +77,7 @@ gradients and optional multi-start optimization."><meta property="og:image" cont
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Estimate the dual-logistic RRi curve (Castillo-Aguilar et al., 2025)</h1>
-      <small class="dont-index">Source: <a href="https://github.com/matcasti/CardioCurveR/blob/v2.0.0/R/estimate_RRi_curve.R" class="external-link"><code>R/estimate_RRi_curve.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/matcasti/CardioCurveR/blob/main/R/estimate_RRi_curve.R" class="external-link"><code>R/estimate_RRi_curve.R</code></a></small>
       <div class="d-none name"><code>estimate_RRi_curve.Rd</code></div>
     </div>
 
@@ -259,28 +259,28 @@ of Mathematical Statistics</em>, 35(1), 73-101. <a href="https://doi.org/10.1214
 <span class="r-out co"><span class="r-pr">#&gt;</span> RRi_fit Object</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Optimization Method: L-BFGS-B </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Estimated Parameters:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       alpha        beta           c      lambda         phi         tau </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  800.179397 -294.331927    0.797985   -3.071095   -1.031995    5.976790 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       delta </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    3.111951 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Objective Value (Huber loss): 852816.2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        alpha         beta            c       lambda          phi          tau </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  800.1257083 -294.5415571    0.7983439   -3.0698453   -1.0305784    5.9773304 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        delta </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    3.1086697 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Objective Value (Huber loss): 852815.4</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Convergence Code: 0 </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Summary of RRi_fit Object</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Optimization Method: L-BFGS-B </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Estimated Parameters:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>          Estimate Std. Error z value Pr(&gt;|z|)    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> alpha   800.17940    1.39593  573.22   &lt;2e-16 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> beta   -294.33193   10.87693  -27.06   &lt;2e-16 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> c         0.79799    0.01043   76.53   &lt;2e-16 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> lambda   -3.07110    0.18063  -17.00   &lt;2e-16 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> phi      -1.03199    0.06601  -15.63   &lt;2e-16 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> tau       5.97679    0.02093  285.56   &lt;2e-16 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> delta     3.11195    0.12931   24.07   &lt;2e-16 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> alpha   800.12571    1.39610  573.12   &lt;2e-16 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> beta   -294.54156   10.92923  -26.95   &lt;2e-16 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> c         0.79834    0.01045   76.40   &lt;2e-16 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> lambda   -3.06985    0.18071  -16.99   &lt;2e-16 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> phi      -1.03058    0.06595  -15.63   &lt;2e-16 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> tau       5.97733    0.02093  285.60   &lt;2e-16 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> delta     3.10867    0.12978   23.95   &lt;2e-16 ***</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> (Sandwich standard errors; they ignore autocorrelation, see boot_RRi_parameters())</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Objective Value (Huber loss): 852816.2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Residual Sum of Squares (RSS): 1758806 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Objective Value (Huber loss): 852815.4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Residual Sum of Squares (RSS): 1758803 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Total Sum of Squares (TSS): 12795299 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> R-squared: 0.8625 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Root Mean Squared Error (RMSE): 29.6  ms </span>
@@ -288,21 +288,21 @@ of Mathematical Statistics</em>, 35(1), 73-101. <a href="https://doi.org/10.1214
 <span class="r-out co"><span class="r-pr">#&gt;</span> Number of observations: 2001 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Convergence Code: 0 </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>              2.5 %       97.5 %</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> alpha   797.443421  802.9153718</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> beta   -315.650311 -273.0135424</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> c         0.777549    0.8184210</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> lambda   -3.425127   -2.7170629</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> phi      -1.161365   -0.9026242</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> tau       5.935769    6.0178116</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> delta     2.858500    3.3654022</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>               2.5 %       97.5 %</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> alpha   797.3894017  802.8620149</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> beta   -315.9624624 -273.1206517</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> c         0.7778629    0.8188249</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> lambda   -3.4240281   -2.7156625</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> phi      -1.1598420   -0.9013147</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> tau       5.9363105    6.0183502</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> delta     2.8543088    3.3630307</span>
 <span class="r-in"><span><span class="fu"><a href="dual_logistic_features.html">dual_logistic_features</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   baseline_rr exercise_rr recovery_rr nadir_rr nadir_time drop_amplitude</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1    800.1794    505.8475    740.7199 541.6065   7.126662      -294.3319</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1    800.1257    505.5842    740.7296 541.5422   7.126429      -294.5416</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   recovery_amplitude recovery_fraction drop_time recovery_time max_drop_rate</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1           234.8725          0.797985   5.97679      9.088742     -225.9803</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1           235.1455         0.7983439   5.97733         9.086     -226.0493</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   max_recovery_rate drop_duration recovery_duration</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1          60.59678      1.430906          4.258209</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1          60.58396      1.431489          4.264061</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="estimate_RRi_curve-1.png" alt="" width="768" height="528"></span>
 <span class="r-in"><span></span></span>
