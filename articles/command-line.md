@@ -197,7 +197,7 @@ cardiocurver("fit", "exercise.csv", "--model", "dual-logistic", "--digits", "4",
 #> "id","source","status","message","n_total","artifact_pct","term","estimate","std_error","conf_low","conf_high"
 #> "exercise","exercise.csv","ok","",1746,1.718,"alpha",778.7,1.902,774.9,782.4
 #> "exercise","exercise.csv","ok","",1746,1.718,"beta",-361.9,4.747,-371.2,-352.6
-#> "exercise","exercise.csv","ok","",1746,1.718,"c",0.8834,0.006127,0.8713,0.8954
+#> "exercise","exercise.csv","ok","",1746,1.718,"c",0.8833,0.006127,0.8713,0.8953
 #> "exercise","exercise.csv","ok","",1746,1.718,"lambda",-2.86,0.108,-3.072,-2.648
 #> "exercise","exercise.csv","ok","",1746,1.718,"phi",-1.995,0.08963,-2.171,-1.819
 #> "exercise","exercise.csv","ok","",1746,1.718,"tau",5.988,0.01336,5.961,6.014

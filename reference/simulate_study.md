@@ -132,7 +132,7 @@ cf <- fit_cohort(st$data, st$design, progress = FALSE)
 compare_groups(cf, ~ group * session, random = ~ 1 | participant, parameters = "phi")
 #> <group_comparison> linear mixed model: value ~group * session, random ~1 | participant
 #>  parameter term                      estimate 95% CI          p     p (holm)
-#>  phi       groupTraining             -0.245   [-0.913, 0.424] 0.367 0.367   
+#>  phi       groupTraining             -0.245   [-0.914, 0.424] 0.367 0.367   
 #>  phi       sessionpost               0.357    [-0.312, 1.03]  0.212 0.212   
 #>  phi       groupTraining:sessionpost -1.39    [-2.34, -0.447] 0.015 0.015   
 aggregate(phi ~ group + session, st$truth, mean)

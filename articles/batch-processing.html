@@ -190,7 +190,7 @@ run:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res</span><span class="op">[</span><span class="va">res</span><span class="op">$</span><span class="va">status</span> <span class="op">==</span> <span class="st">"error"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"source"</span>, <span class="st">"message"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;    id                        source                            message</span></span>
-<span><span class="co">#&gt; 7 S07 /tmp/RtmpPoTbvq/study/S07.txt No numeric RR column found in `x`.</span></span></code></pre></div>
+<span><span class="co">#&gt; 7 S07 /tmp/RtmpD67Wla/study/S07.txt No numeric RR column found in `x`.</span></span></code></pre></div>
 <p>The bookkeeping columns come first:</p>
 <table class="table">
 <thead><tr class="header">
@@ -288,12 +288,12 @@ per subject, with its parameters and fit quality:</p>
 <span><span class="op">}</span>, read_args <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>time_unit <span class="op">=</span> <span class="st">"min"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">fits</span><span class="op">[</span><span class="va">fits</span><span class="op">$</span><span class="va">status</span> <span class="op">==</span> <span class="st">"ok"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"alpha"</span>, <span class="st">"beta"</span>, <span class="st">"c"</span>, <span class="st">"tau"</span>, <span class="st">"delta"</span>, <span class="st">"R2"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;    id    alpha      beta         c      tau    delta        R2</span></span>
-<span><span class="co">#&gt; 1 S01 749.2433 -325.5163 0.8788041 5.952029 3.059457 0.9049445</span></span>
-<span><span class="co">#&gt; 2 S02 768.8063 -337.8628 0.8852815 5.984133 2.969380 0.9122522</span></span>
-<span><span class="co">#&gt; 3 S03 820.3651 -380.5480 0.8354028 5.982453 3.038916 0.9279479</span></span>
-<span><span class="co">#&gt; 4 S04 856.0242 -447.7268 0.8691015 6.055561 2.772323 0.9329350</span></span>
-<span><span class="co">#&gt; 5 S05 859.1417 -381.3637 0.9245860 5.995480 3.167442 0.9395960</span></span>
-<span><span class="co">#&gt; 6 S06 891.0304 -409.5361 0.8825483 6.017950 3.004037 0.9369817</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 S01 749.2453 -325.5225 0.8788026 5.952062 3.059377 0.9049448</span></span>
+<span><span class="co">#&gt; 2 S02 768.8095 -337.8749 0.8852751 5.984129 2.969383 0.9122522</span></span>
+<span><span class="co">#&gt; 3 S03 820.3779 -380.6297 0.8354072 5.982545 3.038603 0.9279479</span></span>
+<span><span class="co">#&gt; 4 S04 856.0329 -447.6899 0.8690648 6.055513 2.772525 0.9329351</span></span>
+<span><span class="co">#&gt; 5 S05 859.1291 -381.3212 0.9246169 5.995450 3.167633 0.9395959</span></span>
+<span><span class="co">#&gt; 6 S06 891.0359 -409.5389 0.8825352 6.017927 3.004047 0.9369818</span></span></code></pre></div>
 <p>Your own summaries work the same way:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/rri_batch.html">rri_batch</a></span><span class="op">(</span><span class="va">dir</span>, <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>minutes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/diff.html" class="external-link">diff</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/range.html" class="external-link">range</a></span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">time</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="fl">60</span>,</span>

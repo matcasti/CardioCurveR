@@ -212,28 +212,28 @@ fit
 #> RRi_fit Object
 #> Optimization Method: L-BFGS-B 
 #> Estimated Parameters:
-#>        alpha         beta            c       lambda          phi          tau 
-#>  800.1257083 -294.5415571    0.7983439   -3.0698453   -1.0305784    5.9773304 
-#>        delta 
-#>    3.1086697 
-#> Objective Value (Huber loss): 852815.4
+#>       alpha        beta           c      lambda         phi         tau 
+#>  800.179397 -294.331927    0.797985   -3.071095   -1.031995    5.976790 
+#>       delta 
+#>    3.111951 
+#> Objective Value (Huber loss): 852816.2
 #> Convergence Code: 0 
 summary(fit)
 #> Summary of RRi_fit Object
 #> Optimization Method: L-BFGS-B 
 #> Estimated Parameters:
 #>          Estimate Std. Error z value Pr(>|z|)    
-#> alpha   800.12571    1.39610  573.12   <2e-16 ***
-#> beta   -294.54156   10.92923  -26.95   <2e-16 ***
-#> c         0.79834    0.01045   76.40   <2e-16 ***
-#> lambda   -3.06985    0.18071  -16.99   <2e-16 ***
-#> phi      -1.03058    0.06595  -15.63   <2e-16 ***
-#> tau       5.97733    0.02093  285.60   <2e-16 ***
-#> delta     3.10867    0.12978   23.95   <2e-16 ***
+#> alpha   800.17940    1.39593  573.22   <2e-16 ***
+#> beta   -294.33193   10.87693  -27.06   <2e-16 ***
+#> c         0.79799    0.01043   76.53   <2e-16 ***
+#> lambda   -3.07110    0.18063  -17.00   <2e-16 ***
+#> phi      -1.03199    0.06601  -15.63   <2e-16 ***
+#> tau       5.97679    0.02093  285.56   <2e-16 ***
+#> delta     3.11195    0.12931   24.07   <2e-16 ***
 #> (Sandwich standard errors; they ignore autocorrelation, see boot_RRi_parameters())
 #> 
-#> Objective Value (Huber loss): 852815.4
-#> Residual Sum of Squares (RSS): 1758803 
+#> Objective Value (Huber loss): 852816.2
+#> Residual Sum of Squares (RSS): 1758806 
 #> Total Sum of Squares (TSS): 12795299 
 #> R-squared: 0.8625 
 #> Root Mean Squared Error (RMSE): 29.6  ms 
@@ -241,21 +241,21 @@ summary(fit)
 #> Number of observations: 2001 
 #> Convergence Code: 0 
 confint(fit)
-#>               2.5 %       97.5 %
-#> alpha   797.3894017  802.8620149
-#> beta   -315.9624624 -273.1206517
-#> c         0.7778629    0.8188249
-#> lambda   -3.4240281   -2.7156625
-#> phi      -1.1598420   -0.9013147
-#> tau       5.9363105    6.0183502
-#> delta     2.8543088    3.3630307
+#>              2.5 %       97.5 %
+#> alpha   797.443421  802.9153718
+#> beta   -315.650311 -273.0135424
+#> c         0.777549    0.8184210
+#> lambda   -3.425127   -2.7170629
+#> phi      -1.161365   -0.9026242
+#> tau       5.935769    6.0178116
+#> delta     2.858500    3.3654022
 dual_logistic_features(fit)
 #>   baseline_rr exercise_rr recovery_rr nadir_rr nadir_time drop_amplitude
-#> 1    800.1257    505.5842    740.7296 541.5422   7.126429      -294.5416
+#> 1    800.1794    505.8475    740.7199 541.6065   7.126662      -294.3319
 #>   recovery_amplitude recovery_fraction drop_time recovery_time max_drop_rate
-#> 1           235.1455         0.7983439   5.97733         9.086     -226.0493
+#> 1           234.8725          0.797985   5.97679      9.088742     -225.9803
 #>   max_recovery_rate drop_duration recovery_duration
-#> 1          60.58396      1.431489          4.264061
+#> 1          60.59678      1.430906          4.258209
 plot(fit)
 
 ```

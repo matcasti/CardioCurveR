@@ -107,13 +107,13 @@ compare_groups(study, ~ group * session, random = ~ 1 | participant,
 #> <group_comparison> linear mixed model: value ~group * session, random ~1 | participant
 #>  parameter term                      estimate 95% CI           p      p (holm)
 #>  alpha     groupTraining             -7.73    [-69.4, 54.0]    0.780  0.780   
-#>  alpha     sessionpost               11.5     [-5.86, 28.9]    0.165  0.440   
-#>  alpha     groupTraining:sessionpost 18.3     [-6.31, 42.9]    0.125  0.249   
-#>  c         groupTraining             0.0398   [-0.0547, 0.134] 0.360  0.720   
-#>  c         sessionpost               0.00650  [-0.0872, 0.100] 0.877  0.877   
+#>  alpha     sessionpost               11.5     [-5.85, 28.9]    0.165  0.438   
+#>  alpha     groupTraining:sessionpost 18.3     [-6.30, 42.9]    0.125  0.249   
+#>  c         groupTraining             0.0397   [-0.0547, 0.134] 0.360  0.721   
+#>  c         sessionpost               0.00653  [-0.0871, 0.100] 0.876  0.876   
 #>  c         groupTraining:sessionpost 0.0790   [-0.0534, 0.211] 0.206  0.249   
 #>  phi       groupTraining             0.508    [0.0305, 0.986]  0.040  0.119   
-#>  phi       sessionpost               0.306    [-0.133, 0.744]  0.147  0.440   
+#>  phi       sessionpost               0.306    [-0.132, 0.745]  0.146  0.438   
 #>  phi       groupTraining:sessionpost -1.66    [-2.28, -1.04]   <0.001 <0.001  
 # }
 ```
