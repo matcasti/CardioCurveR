@@ -13,3 +13,4 @@
 ^revdep$
 ^CRAN-SUBMISSION$
 ^vignettes/articles$
+^paper$
